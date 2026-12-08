@@ -3880,6 +3880,58 @@ html.forma-benefit-drawer-is-open {
 .forma-wish-modal__visibility label {
   min-height: 76px;
   display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 6px;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.12);
+  cursor: pointer;
+  margin: 0;
+  color: #171717;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.forma-wish-modal__visibility input[type="radio"] {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  accent-color: #171717;
+}
+
+.forma-wish-modal__visibility-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.forma-wish-modal__visibility strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.forma-wish-modal__visibility small {
+  display: block;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.forma-wish-modal__visibility {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.forma-wish-modal__visibility label {
+  min-height: 76px;
+  display: flex;
   align-items: flex-start;
   gap: 16px;
   padding: 18px 0;
