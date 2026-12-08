@@ -214,25 +214,45 @@
             <label>Visibility</label>
 
             <div class="forma-wish-modal__visibility">
-              <label>
-                <input
-                  type="radio"
-                  name="wish-detail-visibility"
-                  value="private"
-                  data-wish-edit-visibility
-                >
-                Private
-              </label>
 
-              <label>
+            <label class="forma-wish-modal__visibility-option">
                 <input
-                  type="radio"
-                  name="wish-detail-visibility"
-                  value="shared"
-                  data-wish-edit-visibility
+                type="radio"
+                name="wish-detail-visibility"
+                value="private"
+                data-wish-edit-visibility
                 >
-                Shareable
-              </label>
+
+                <span class="forma-wish-modal__visibility-copy">
+                <span class="forma-wish-modal__visibility-title">
+                    Private
+                </span>
+
+                <span class="forma-wish-modal__visibility-description">
+                    Only you can access this collection.
+                </span>
+                </span>
+            </label>
+
+            <label class="forma-wish-modal__visibility-option">
+                <input
+                type="radio"
+                name="wish-detail-visibility"
+                value="shared"
+                data-wish-edit-visibility
+                >
+
+                <span class="forma-wish-modal__visibility-copy">
+                <span class="forma-wish-modal__visibility-title">
+                    Shareable
+                </span>
+
+                <span class="forma-wish-modal__visibility-description">
+                    Make this collection ready to share with others.
+                </span>
+                </span>
+            </label>
+
             </div>
           </div>
 

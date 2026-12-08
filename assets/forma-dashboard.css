@@ -5992,3 +5992,37 @@ span:last-child {
 
   text-transform: uppercase;
 }
+
+/* FORMA — Collection visibility options */
+
+.forma-wish-modal__visibility-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px 6px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.10);
+  cursor: pointer;
+}
+
+.forma-wish-modal__visibility-option input {
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.forma-wish-modal__visibility-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.forma-wish-modal__visibility-title {
+  font-size: 14px;
+  color: #222;
+}
+
+.forma-wish-modal__visibility-description {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #888;
+  font-weight: 400;
+}
