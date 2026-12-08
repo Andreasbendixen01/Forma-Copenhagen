@@ -613,5 +613,6 @@
     }
   });
 
+  addModalStyles();
   console.info("[Forma] Add to Collection ready.");
 })();
