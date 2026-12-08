@@ -1,0 +1,169 @@
+/* FORMA – mega menu med flyout: Discover | kategorier | underpunkter for den kategori, musen er over | billeder */
+
+/* Layout: menuen står til venstre, billederne (valgfrit) til højre */
+.fm-mm .mega-menu__top {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  gap: 48px !important;
+  grid-template-columns: none !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  padding-bottom: calc(32px + 20vh) !important;
+}
+
+.fm-mm .mega-menu__linklist {
+  grid-template-columns: 300px 300px 400px !important;
+  transform: none !important;
+  padding-left: 0 !important;
+  margin: 0 !important;
+  justify-content: start !important;
+  width: auto !important;
+  flex: 0 0 auto;
+}
+
+.fm-mm .mega-menu__linklist > .fm-mm-panels {
+  padding-right: 0 !important;
+  max-width: none !important;
+}
+
+.fm-mm .fm-mm-grouplist,
+.fm-mm .fm-mm-panel {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Men / Women / Accessories – tættere på hinanden */
+.fm-mm .fm-mm-grouplist li {
+  margin-bottom: 4px;
+}
+
+.fm-mm .mega-menu__linklist a.fm-mm-group {
+  font-family: var(--forma-serif) !important;
+  font-size: 22px !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0.02em !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Dæmp kun linkene i den kolonne, musen er over et link i */
+.fm-mm .mega-menu__linklist:hover li a {
+  opacity: 1;
+}
+
+.fm-mm .mega-menu__linklist > li:has(a:hover) a {
+  opacity: 0.38;
+}
+
+/* Den kategori, man har valgt, bliver ved med at se "hovered" ud, mens man kigger på underpunkterne */
+.fm-mm .fm-mm-grouplist.has-sel a.fm-mm-group {
+  opacity: 0.38 !important;
+}
+
+.fm-mm .fm-mm-grouplist.has-sel a.fm-mm-group.is-on,
+.fm-mm .fm-mm-grouplist a.fm-mm-group:hover {
+  opacity: 1 !important;
+  transform: translateX(6px);
+}
+
+.fm-mm .fm-mm-grouplist a.fm-mm-group.is-on::after {
+  opacity: 0.35;
+  transform: scaleX(1);
+}
+
+/* Underpunkter: højst 6 pr. kolonne – flere punkter fortsætter i en ny kolonne til højre */
+.fm-mm .fm-mm-panel {
+  display: none !important;
+}
+
+.fm-mm .fm-mm-panel.is-active {
+  display: grid !important;
+  grid-template-rows: repeat(6, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: 170px;
+  column-gap: 36px;
+  align-content: start;
+}
+
+/* Billeder til højre (vælges i temaeditoren under menuens "Mega menu"-blok) */
+.fm-mm .fm-mm-promo {
+  display: flex !important;
+  gap: 24px;
+  flex: 0 1 544px;
+  min-width: 0;
+  padding-top: 8px;
+}
+
+.fm-mm .fm-mm-promo > * {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 260px;
+}
+
+.fm-mm .fm-mm-promo img {
+  width: 100%;
+  height: auto;
+}
+
+/* Når musen forlader menuen: den kan ikke klikkes eller åbnes igen, mens den lukker (animationen styres i forma-mega-flyout.js) */
+.fm-mm.fm-closing {
+  pointer-events: none !important;
+}
+
+.fm-mm.fm-closed {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Indtil man har valgt en kategori (Men/Women/...), står underpunkterne grå */
+.fm-mm:not(.fm-has-sel) .fm-mm-panel a.mega-menu__link {
+  opacity: 0.38 !important;
+}
+
+.fm-mm:not(.fm-has-sel) .fm-mm-panel a.mega-menu__link:hover {
+  opacity: 1 !important;
+}
+
+/* Billede ved underpunkterne – skifter med den kategori, musen er over */
+.fm-mm .mega-menu__linklist.fm-mm-linklist--images {
+  grid-template-columns: 300px 300px 400px 340px !important;
+}
+
+.fm-mm .mega-menu__linklist > li.fm-mm-images {
+  max-width: none !important;
+  border-right: 0 !important;
+  padding-left: 20px !important;
+  padding-right: 0 !important;
+}
+
+.fm-mm .fm-mm-gimg {
+  display: none;
+}
+
+.fm-mm .fm-mm-gimg.is-active {
+  display: block;
+}
+
+.fm-mm .fm-mm-gimg img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fm-mm .mega-menu__linklist a.fm-mm-gimg__link,
+.fm-mm .mega-menu__linklist a.fm-mm-gimg__link:hover {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.fm-mm .mega-menu__linklist a.fm-mm-gimg__link::after {
+  display: none !important;
+}
+
+/* Mindre skærme: smallere kolonner, så billedet stadig er stort og alt kan være der */
+@media screen and (max-width: 1399px) {
+  .fm-mm .mega-menu__linklist.fm-mm-linklist--images {
+    grid-template-columns: 260px 240px 400px clamp(220px, 22vw, 300px) !important;
+  }
+}

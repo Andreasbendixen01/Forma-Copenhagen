@@ -1,0 +1,284 @@
+<!doctype html>
+
+<html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=5.0">
+
+    <title>
+      {% if page_title == blank -%}
+        {{- shop.name -}}
+      {%- else -%}
+        {{- page_title -}}
+        {%- if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif -%}
+      {%- endif %}
+    </title>
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon -%}
+      <link rel="shortcut icon" href="{{ settings.favicon | image_url: width: 96 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180 }}">
+    {%- endif -%}
+
+    {%- comment -%}Few prefetch to increase performance on commonly used third-parties{%- endcomment -%}
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+
+    {%- unless settings.heading_font.system? -%}
+      <link rel="preload" href="{{ settings.heading_font | font_url }}" as="font" type="font/woff2" crossorigin>
+    {%- endunless -%}
+
+    {%- unless settings.text_font.system? -%}
+      <link rel="preload" href="{{ settings.text_font | font_url }}" as="font" type="font/woff2" crossorigin>
+    {%- endunless -%}
+
+    {%- render 'social-meta-tags' -%}
+    {%- render 'microdata-schema' -%}
+    {%- render 'css-variables' -%}
+    {%- render 'js-variables' -%}
+
+    {%- if request.page_type == 'gift_card' -%}
+      <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+    {%- endif -%}
+
+    <script type="importmap">
+      {%- comment -%}On Safari 16.3 and lower, a polyfill is used to load importmap{%- endcomment -%}
+      {
+        "imports": {
+          "vendor": "{{ 'vendor.min.js' | asset_url }}",
+          "theme": "{{ 'theme.js' | asset_url }}",
+          "photoswipe": "{{ 'photoswipe.min.js' | asset_url }}"
+        }
+      }
+    </script>
+
+    <script type="module" src="{{ 'vendor.min.js' | asset_url }}"></script>
+    <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
+
+    {{ content_for_header }}
+
+    {{- 'theme.css' | asset_url | stylesheet_tag: preload: true -}}
+    {{- 'forma.css' | asset_url | stylesheet_tag -}}
+    {{ 'forma-dashboard.css' | asset_url | stylesheet_tag }}
+    <style id="forma-side-padding">:root { --forma-side-pad: 10px; } .shopify-section--featured-collections { padding-inline: var(--forma-side-pad); box-sizing: border-box; } .shopify-section--featured-collections .product-list { padding-inline: var(--forma-side-pad) !important; box-sizing: border-box; }</style>
+  </head>
+
+  {% liquid
+    assign features_class = ''
+
+    if settings.show_button_transition
+      assign features_class = features_class | append: 'features--button-transition '
+    endif
+
+    if settings.show_image_zoom_on_hover
+      assign features_class = features_class | append: 'features--zoom-image '
+    endif
+  %}
+
+  <body class="{{ features_class }} color-scheme color-scheme--{{ settings.default_color_scheme.id }}">
+    {%- render 'shadow-dom-templates' -%}
+
+    <loading-bar class="loading-bar" aria-hidden="true"></loading-bar>
+    <a href="#main" allow-hash-change class="skip-to-content sr-only">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+    {%- comment -%}
+      This placeholder will be filled to screen readers for any kind of announcements
+    {%- endcomment -%}
+    <div class="sr-only" role="status" aria-live="polite" aria-atomic="true">
+      <span id="status-announcement"></span>
+    </div>
+
+    <div class="sr-only" role="alert" aria-live="assertive" aria-atomic="true">
+      <span id="error-announcement"></span>
+    </div>
+
+    <span id="header-scroll-tracker" style="position: absolute; width: 1px; height: 1px; top: var(--header-scroll-tracker-offset, 10px); left: 0;">
+      {%- comment -%}
+        This allows our theme to track when the user has scrolled a given amount of pixels, without relying on a global scroll listener. This helps
+        to improve performance and reduce reflows.
+      {%- endcomment -%}
+    </span>
+
+    {%- if request.page_type != 'password' -%}
+      {%- sections 'header-group' -%}
+      {%- sections 'overlay-group' -%}
+    {%- endif -%}
+
+    <main id="main" class="anchor">
+      {{ content_for_layout }}
+
+      {%- comment -%}
+        IMPLEMENTATION NOTE: For best semantics, having the footer group outside the main would be slightly better, but
+          moving it inside the main allows to have all the sections (including sections inside the footer group) to be
+          consecutive, and hence having a cleaner margin collapsing management.
+      {%- endcomment -%}
+      {%- if request.page_type != 'password' -%}
+        {%- sections 'footer-group' -%}
+      {%- endif -%}
+    </main>
+
+    {%- comment -%}
+  ==========================================================
+  FORMA — CORE
+  Global foundation loaded across the storefront
+  ==========================================================
+{%- endcomment -%}
+
+{{ 'forma-engine.js' | asset_url | script_tag }}
+{{ 'forma-cache.js' | asset_url | script_tag }}
+{{ 'forma-toast.js' | asset_url | script_tag }}
+{{ 'forma-api.js' | asset_url | script_tag }}
+{{ 'forma-profile.js' | asset_url | script_tag }}
+{{ 'forma-score.js' | asset_url | script_tag }}
+{{ 'forma-activity.js' | asset_url | script_tag }}
+
+{{ 'forma.js' | asset_url | script_tag }}
+
+
+{%- comment -%}
+  ==========================================================
+  FORMA — GLOBAL MEMBER FEATURES
+  Saved products, recently viewed and followed brands
+  ==========================================================
+{%- endcomment -%}
+
+{{ 'forma-saved-products-ui.js' | asset_url | script_tag }}
+{{ 'forma-recently-viewed.js' | asset_url | script_tag }}
+{{ 'forma-wishlists.js' | asset_url | script_tag }}
+
+{{ 'forma-followed-brands.js' | asset_url | script_tag }}
+{{ 'forma-followed-brands-ui.js' | asset_url | script_tag }}
+
+
+{%- comment -%}
+  ==========================================================
+  FORMA — DATA & INTELLIGENCE
+  Product data, signals, entities and recommendations
+  ==========================================================
+{%- endcomment -%}
+
+{{ 'forma-products.js' | asset_url | script_tag }}
+{{ 'forma-collections.js' | asset_url | script_tag }}
+{{ 'forma-signals.js' | asset_url | script_tag }}
+{{ 'forma-entities.js' | asset_url | script_tag }}
+{{ 'forma-persona.js' | asset_url | script_tag }}
+
+{{ 'forma-recommendations.js' | asset_url | script_tag }}
+{{ 'forma-daily-edit-service.js' | asset_url | script_tag }}
+{{ 'forma-recommendation-service.js' | asset_url | script_tag }}
+
+
+{%- comment -%}
+  ==========================================================
+  FORMA — PRODUCT PAGE
+  Only loaded on product pages
+  ==========================================================
+{%- endcomment -%}
+
+{%- if request.page_type == 'product' -%}
+  {{ 'forma-product-tracker.js' | asset_url | script_tag }}
+  {{ 'forma-score-ui.js' | asset_url | script_tag }}
+{%- endif -%}
+
+
+{%- comment -%}
+  ==========================================================
+Membership Center
+  ==========================================================
+{%- endcomment -%}
+
+{%- if template.suffix == 'your-membership' -%}
+  {{ 'forma-membership-center.js' | asset_url | script_tag }}
+{%- endif -%}
+
+
+{%- comment -%}
+  ==========================================================
+Onboarding
+Loads on both Your Forma and Create Membership
+  ==========================================================
+{%- endcomment -%}
+
+{%- if template.suffix == 'your-forma'
+  or template.suffix == 'create-membership'
+-%}
+  {{ 'forma-onboarding.js' | asset_url | script_tag }}
+{%- endif -%}
+
+
+{%- comment -%}
+  ==========================================================
+YOUR FORMA PAGE
+  ==========================================================
+{%- endcomment -%}
+
+{%- if template.suffix == 'your-forma' -%}
+
+  {%- comment -%}
+    ==========================================================
+  Member data and page modules
+    ==========================================================
+  {%- endcomment -%}
+
+  {{ 'forma-saved-products.js' | asset_url | script_tag }}
+  {{ 'forma-recently-viewed-page.js' | asset_url | script_tag }}
+  {{ 'forma-followed-brands-page.js' | asset_url | script_tag }}
+  {{ 'forma-wish-collections-page.js' | asset_url | script_tag }}
+
+  {%- comment -%}
+    ==========================================================
+  Passport
+    ==========================================================
+  {%- endcomment -%}
+
+  {{ 'forma-passport.js' | asset_url | script_tag }}
+  {{ 'forma-passport-benefits.js' | asset_url | script_tag }}
+
+  {%- comment -%}
+    ==========================================================
+  Ranking and recommendation engines
+    ==========================================================
+  {%- endcomment -%}
+
+  {{ 'forma-ranking.js' | asset_url | script_tag }}
+  {{ 'forma-recommended-products.js' | asset_url | script_tag }}
+  {{ 'forma-recommendation-engine.js' | asset_url | script_tag }}
+
+  {%- comment -%}
+    ==========================================================
+  Daily discovery modules
+    ==========================================================
+  {%- endcomment -%}
+
+  {{ 'forma-daily-edit.js' | asset_url | script_tag }}
+  {{ 'forma-daily-edit-engine.js' | asset_url | script_tag }}
+
+  {{ 'forma-new-arrivals.js' | asset_url | script_tag }}
+  {{ 'forma-new-arrivals-engine.js' | asset_url | script_tag }}
+
+  {{ 'forma-continue-exploring.js' | asset_url | script_tag }}
+  {{ 'forma-discover-again.js' | asset_url | script_tag }}
+
+  {%- comment -%}
+    ==========================================================
+  Dashboard UI and orchestration
+  These load last because they depend on the modules above
+    ==========================================================
+  {%- endcomment -%}
+
+  {{ 'forma-dashboard.js' | asset_url | script_tag }}
+  {{ 'forma-dashboard-hero.js' | asset_url | script_tag }}
+  {{ 'forma-page-transitions.js' | asset_url | script_tag }}
+  {{ 'forma-dashboard-navigation.js' | asset_url | script_tag }}
+  {{ 'forma-activity-feed.js' | asset_url | script_tag }}
+  {{ 'forma-dashboard-polish.js' | asset_url | script_tag }}
+  {{ 'forma-dashboard-manager.js' | asset_url | script_tag }}
+
+{%- endif -%}
+
+  </body>
+</html>

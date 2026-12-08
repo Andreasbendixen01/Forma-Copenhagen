@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "main": {
+      "type": "forma-places-landing-v2",
+      "settings": {
+        "hero_kicker": "FORMA PLACES",
+        "hero_heading": "Places worth discovering.",
+        "hero_text": "<p>Discover the restaurants, cafés, hotels and destinations that shape the way we experience a city.</p>",
+        "hero_button_label": "Explore places",
+        "categories_heading": "Explore by category",
+        "cities_heading": "Explore the cities",
+        "editorial_heading": "The Forma Edit",
+        "editorial_intro": "Curated guides and stories from our world of places.",
+        "map_heading": "Explore the city, our way.",
+        "map_text": "A curated map of our favorite places in Copenhagen.",
+        "map_button_label": "Open the map",
+        "places_heading": "Discover more places"
+      }
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,128 @@
+{%- comment -%}
+------------------------------------------------------------------------------------------------------------------------
+MEGA MENU COMPONENT (FORMA flyout)
+------------------------------------------------------------------------------------------------------------------------
+
+Layout: the first second-level link (e.g. "Discover") is shown as the editorial column on the left. The other
+second-level links (e.g. Men, Women, Accessories) are listed in the middle column. The third-level links of the
+category the mouse is over are shown in the right column (the first category is shown when the menu opens).
+
+Supported variables
+************************************
+
+* link: the link from which we need to render the mega-menu.
+* block: the block containing all the information about the menu to render
+{%- endcomment -%}
+
+{{- 'forma-mega-flyout.css' | asset_url | stylesheet_tag -}}
+<script src="{{ 'forma-mega-flyout.js' | asset_url }}" defer></script>
+
+<div class="mega-menu mega-menu--forma fm-mm {% if block.settings.images_position == 'left' %}mega-menu--reverse{% endif %}" {{ block.shopify_attributes }}>
+  <div class="mega-menu__top">
+    {%- if link.levels > 0 -%}
+      <ul class="mega-menu__linklist unstyled-list{% if block.settings.group_image_1 != blank or block.settings.group_image_2 != blank or block.settings.group_image_3 != blank or block.settings.group_image_4 != blank %} fm-mm-linklist--images{% endif %}">
+        {%- assign discover_link = link.links.first -%}
+        <li class="mega-menu__column">
+          <a href="{{ discover_link.url }}" class="mega-menu__column-title">{{ discover_link.title }}</a>
+
+          {%- if discover_link.links.size > 0 -%}
+            <ul class="mega-menu__sublist unstyled-list">
+              {%- for sub_sub_link in discover_link.links -%}
+                <li>
+                  <a href="{{ sub_sub_link.url }}" class="mega-menu__link">{{ sub_sub_link.title }}</a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </li>
+
+        {%- if link.links.size > 1 -%}
+          <li class="mega-menu__column fm-mm-groups">
+            <ul class="fm-mm-grouplist unstyled-list">
+              {%- for sub_link in link.links offset: 1 -%}
+                <li>
+                  <a href="{{ sub_link.url }}" class="mega-menu__link fm-mm-group" data-fm-group="{{ forloop.index }}">{{ sub_link.title }}</a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </li>
+
+          <li class="mega-menu__column fm-mm-panels">
+            {%- for sub_link in link.links offset: 1 -%}
+              <ul class="mega-menu__sublist unstyled-list fm-mm-panel{% if forloop.first %} is-active{% endif %}" data-fm-panel="{{ forloop.index }}">
+                {%- comment -%} "Shop all ..." always first, then the rest alphabetically {%- endcomment -%}
+                {%- for sub_sub_link in sub_link.links -%}
+                  {%- assign fm_title = sub_sub_link.title | downcase -%}
+                  {%- if fm_title contains 'shop all' -%}
+                    <li>
+                      <a href="{{ sub_sub_link.url }}" class="mega-menu__link">{{ sub_sub_link.title }}</a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- assign fm_sorted_links = sub_link.links | sort_natural: 'title' -%}
+                {%- for sub_sub_link in fm_sorted_links -%}
+                  {%- assign fm_title = sub_sub_link.title | downcase -%}
+                  {%- unless fm_title contains 'shop all' -%}
+                    <li>
+                      <a href="{{ sub_sub_link.url }}" class="mega-menu__link">{{ sub_sub_link.title }}</a>
+                    </li>
+                  {%- endunless -%}
+                {%- endfor -%}
+              </ul>
+            {%- endfor -%}
+          </li>
+
+          {%- assign fm_has_group_images = false -%}
+          {%- for i in (1..4) -%}
+            {%- assign fm_img_key = 'group_image_' | append: i -%}
+            {%- if block.settings[fm_img_key] != blank -%}{%- assign fm_has_group_images = true -%}{%- endif -%}
+          {%- endfor -%}
+
+          {%- if fm_has_group_images -%}
+            <li class="mega-menu__column fm-mm-images">
+              {%- for sub_link in link.links offset: 1 -%}
+                {%- assign fm_img_key = 'group_image_' | append: forloop.index -%}
+                {%- assign fm_link_key = 'group_link_' | append: forloop.index -%}
+                {%- assign fm_img = block.settings[fm_img_key] -%}
+                {%- assign fm_alt = fm_img.alt | default: sub_link.title -%}
+                <div class="fm-mm-gimg{% if forloop.first %} is-active{% endif %}" data-fm-panel="{{ forloop.index }}">
+                  {%- if fm_img != blank -%}
+                    <a href="{{ block.settings[fm_link_key] | default: sub_link.url }}" class="fm-mm-gimg__link">
+                      {{- fm_img | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '340px', widths: '340,680,1000', alt: fm_alt -}}
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+            </li>
+          {%- endif -%}
+        {%- endif -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if block.settings.image_1 != blank or block.settings.image_2 != blank -%}
+      <div class="mega-menu__promo fm-mm-promo">
+        {%- render 'mega-menu-images', block: block, context: 'menu' -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="forma-mega-menu-brands">
+    <p class="mega-menu__heading">Selected Brands</p>
+
+    <div class="forma-mega-menu-brands__track">
+      {% assign brand_logos = shop.metaobjects.mega_menu_brand_logo.values %}
+
+      {% for brand in brand_logos %}
+        {% if brand.logo.value %}
+          <a href="{{ brand.collection.value.url }}">
+            <img
+              src="{{ brand.logo.value | image_url: width: 140 }}"
+              alt="{{ brand.name.value | escape }}"
+              loading="lazy"
+            >
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>

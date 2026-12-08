@@ -1,0 +1,1593 @@
+/* ==========================================================
+   FORMA — MEMBERSHIP CENTER
+   ========================================================== */
+
+.forma-membership-center {
+  min-height: 100vh;
+  background: #f5f4f0;
+  color: #171717;
+}
+
+.forma-membership-center__container {
+  width: min(100% - 48px, 1440px);
+  margin: 0 auto;
+  padding: 96px 0 140px;
+}
+
+.forma-membership-center__hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+  padding-bottom: 72px;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-membership-center__hero-copy {
+  max-width: 860px;
+}
+
+.forma-membership-center__eyebrow,
+.forma-membership-panel__eyebrow {
+  margin: 0 0 24px;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.forma-membership-center__title {
+  margin: 0;
+  font-size: clamp(58px, 8vw, 124px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+}
+
+.forma-membership-center__description {
+  max-width: 620px;
+  margin: 32px 0 0;
+  color: rgba(23, 23, 23, 0.58);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.forma-membership-center__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.forma-membership-center__layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.32fr) minmax(0, 1fr);
+  gap: clamp(56px, 8vw, 140px);
+  padding-top: 72px;
+}
+
+.forma-membership-center__navigation {
+  position: sticky;
+  top: 120px;
+  align-self: start;
+  border-top: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-membership-center__nav-item {
+  width: 100%;
+  min-height: 72px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  border: 0;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+  background: transparent;
+  color: rgba(23, 23, 23, 0.48);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    padding-left 0.2s ease;
+}
+
+.forma-membership-center__nav-item span:first-child {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.forma-membership-center__nav-item:hover,
+.forma-membership-center__nav-item.is-active {
+  color: #171717;
+  padding-left: 8px;
+}
+
+.forma-membership-center__content {
+  min-width: 0;
+}
+
+.forma-membership-panel[hidden] {
+  display: none;
+}
+
+.forma-membership-panel__header {
+  padding-bottom: 52px;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-membership-panel__title {
+  margin: 0;
+  font-size: clamp(48px, 6vw, 92px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+}
+
+.forma-membership-panel__description {
+  max-width: 580px;
+  margin: 26px 0 0;
+  color: rgba(23, 23, 23, 0.56);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.forma-membership-panel__placeholder {
+  min-height: 300px;
+  padding: 32px 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  color: rgba(23, 23, 23, 0.44);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media screen and (max-width: 989px) {
+  .forma-membership-center__hero {
+    display: block;
+  }
+
+  .forma-membership-center__back {
+    margin-top: 42px;
+  }
+
+  .forma-membership-center__layout {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .forma-membership-center__navigation {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    border-top: 0;
+    border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+  }
+
+  .forma-membership-center__nav-item {
+    min-width: max-content;
+    min-height: 58px;
+    padding-right: 32px;
+    grid-template-columns: 30px auto;
+    border-bottom: 0;
+  }
+
+  .forma-membership-center__nav-item:hover,
+  .forma-membership-center__nav-item.is-active {
+    padding-left: 0;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .forma-membership-center__container {
+    width: min(100% - 40px, 1440px);
+    padding: 72px 0 96px;
+  }
+
+  .forma-membership-center__hero {
+    padding-bottom: 48px;
+  }
+
+  .forma-membership-center__title {
+    font-size: clamp(52px, 16vw, 76px);
+  }
+
+  .forma-membership-center__layout {
+    padding-top: 42px;
+  }
+
+  .forma-membership-panel__header {
+    padding-bottom: 38px;
+  }
+
+  .forma-membership-panel__title {
+    font-size: clamp(44px, 14vw, 68px);
+  }
+}
+
+/* ==========================================================
+   FORMA — MEMBERSHIP PROFILE
+   ========================================================== */
+
+.forma-membership-profile {
+  padding-top: 54px;
+}
+
+.forma-membership-profile__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 5vw, 72px);
+  row-gap: 44px;
+}
+
+.forma-membership-field {
+  min-width: 0;
+}
+
+.forma-membership-field__label {
+  display: block;
+  margin-bottom: 14px;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.forma-membership-field__input {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 0 12px;
+  border: 0;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.24);
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: #171717;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.4;
+  transition:
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.forma-membership-field__input:focus {
+  border-bottom-color: #171717;
+}
+
+.forma-membership-field__input--readonly {
+  color: rgba(23, 23, 23, 0.48);
+  cursor: default;
+}
+
+.forma-membership-field__note {
+  max-width: 420px;
+  margin: 12px 0 0;
+  color: rgba(23, 23, 23, 0.42);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.forma-membership-profile__footer {
+  min-height: 92px;
+  margin-top: 72px;
+  padding-top: 26px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  border-top: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-membership-profile__status {
+  min-height: 20px;
+  margin: 5px 0 0;
+  color: rgba(23, 23, 23, 0.54);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.forma-membership-profile__status.is-success {
+  color: #315f43;
+}
+
+.forma-membership-profile__status.is-error {
+  color: #8a3030;
+}
+
+.forma-membership-profile__save {
+  width: min(100%, 250px);
+  min-height: 54px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border: 1px solid #171717;
+  background: #171717;
+  color: #ffffff;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.forma-membership-profile__save:hover {
+  background: transparent;
+  color: #171717;
+}
+
+.forma-membership-profile__save:disabled {
+  cursor: wait;
+  opacity: 0.52;
+}
+
+@media screen and (max-width: 749px) {
+  .forma-membership-profile {
+    padding-top: 42px;
+  }
+
+  .forma-membership-profile__grid {
+    grid-template-columns: 1fr;
+    row-gap: 36px;
+  }
+
+  .forma-membership-profile__footer {
+    margin-top: 52px;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .forma-membership-profile__save {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* ==========================================================
+   FORMA — MEMBERSHIP PREFERENCES
+   ========================================================== */
+
+.forma-membership-preferences {
+  padding-top: 54px;
+}
+
+.forma-membership-preference-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 58px;
+  border: 0;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-membership-preference-group + 
+.forma-membership-preference-group {
+  padding-top: 58px;
+}
+
+.forma-membership-preference-group__header {
+  width: 100%;
+  margin: 0 0 36px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.forma-membership-preference-group__number {
+  padding-top: 6px;
+  color: rgba(23, 23, 23, 0.4);
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+}
+
+.forma-membership-preference-group__title {
+  display: block;
+  margin: 0;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.forma-membership-preference-group__description {
+  display: block;
+  max-width: 560px;
+  margin-top: 14px;
+  color: rgba(23, 23, 23, 0.5);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.forma-membership-preference-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-left: 66px;
+}
+
+.forma-membership-preference-option {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid rgba(23, 23, 23, 0.2);
+  border-radius: 100px;
+  background: transparent;
+  color: #171717;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.forma-membership-preference-option:hover {
+  border-color: #171717;
+  transform: translateY(-1px);
+}
+
+.forma-membership-preference-option.is-selected,
+.forma-membership-preference-option[aria-pressed="true"] {
+  border-color: #171717;
+  background: #171717;
+  color: #ffffff;
+}
+
+.forma-membership-preferences__footer {
+  min-height: 110px;
+  padding-top: 28px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.forma-membership-preferences__status {
+  min-height: 18px;
+  margin: 3px 0 0;
+  color: rgba(23, 23, 23, 0.54);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.forma-membership-preferences__status.is-success {
+  color: #315f43;
+}
+
+.forma-membership-preferences__status.is-error {
+  color: #8a3030;
+}
+
+.forma-membership-preferences__note {
+  max-width: 420px;
+  margin: 9px 0 0;
+  color: rgba(23, 23, 23, 0.4);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.forma-membership-preferences__save {
+  width: min(100%, 250px);
+  min-height: 54px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex: 0 0 auto;
+  border: 1px solid #171717;
+  background: #171717;
+  color: #ffffff;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.forma-membership-preferences__save:hover {
+  background: transparent;
+  color: #171717;
+}
+
+.forma-membership-preferences__save:disabled {
+  cursor: wait;
+  opacity: 0.52;
+}
+
+@media screen and (max-width: 749px) {
+  .forma-membership-preferences {
+    padding-top: 42px;
+  }
+
+  .forma-membership-preference-group {
+    padding-bottom: 44px;
+  }
+
+  .forma-membership-preference-group +
+  .forma-membership-preference-group {
+    padding-top: 44px;
+  }
+
+  .forma-membership-preference-group__header {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .forma-membership-preference-options {
+    padding-left: 0;
+  }
+
+  .forma-membership-preference-option {
+    min-height: 44px;
+    padding: 0 17px;
+    font-size: 11px;
+  }
+
+  .forma-membership-preferences__footer {
+    flex-direction: column-reverse;
+    padding-top: 26px;
+  }
+
+  .forma-membership-preferences__save {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* ==========================================================
+   FORMA — MEMBERSHIP SIZES
+   ========================================================== */
+
+.forma-membership-sizes {
+  padding-top: 54px;
+}
+
+.forma-membership-sizes__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(23, 23, 23, 0.14);
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-membership-size-card {
+  min-width: 0;
+  min-height: 360px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(23, 23, 23, 0.14);
+  cursor: default;
+}
+
+.forma-membership-size-card:last-child {
+  border-right: 0;
+}
+
+.forma-membership-size-card__number {
+  color: rgba(23, 23, 23, 0.4);
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+}
+
+.forma-membership-size-card__content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.forma-membership-size-card__label {
+  margin-top: 62px;
+  font-size: clamp(30px, 3vw, 46px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.forma-membership-size-card__description {
+  max-width: 260px;
+  margin-top: 18px;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.forma-membership-size-card__select-wrap {
+  position: relative;
+  margin-top: auto;
+  display: block;
+}
+
+.forma-membership-size-card__select {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 34px 12px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.24);
+  border-radius: 0;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  color: #171717;
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.forma-membership-size-card__select:focus {
+  border-bottom-color: #171717;
+}
+
+.forma-membership-size-card__select-wrap > span {
+  position: absolute;
+  right: 2px;
+  bottom: 17px;
+  pointer-events: none;
+  color: rgba(23, 23, 23, 0.5);
+  font-size: 12px;
+}
+
+.forma-membership-sizes__footer {
+  min-height: 110px;
+  padding-top: 28px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.forma-membership-sizes__status {
+  min-height: 18px;
+  margin: 3px 0 0;
+  color: rgba(23, 23, 23, 0.54);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.forma-membership-sizes__status.is-success {
+  color: #315f43;
+}
+
+.forma-membership-sizes__status.is-error {
+  color: #8a3030;
+}
+
+.forma-membership-sizes__note {
+  max-width: 420px;
+  margin: 9px 0 0;
+  color: rgba(23, 23, 23, 0.4);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.forma-membership-sizes__save {
+  width: min(100%, 250px);
+  min-height: 54px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex: 0 0 auto;
+  border: 1px solid #171717;
+  background: #171717;
+  color: #ffffff;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.forma-membership-sizes__save:hover {
+  background: transparent;
+  color: #171717;
+}
+
+.forma-membership-sizes__save:disabled {
+  cursor: wait;
+  opacity: 0.52;
+}
+
+@media screen and (max-width: 989px) {
+  .forma-membership-sizes__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .forma-membership-size-card {
+    min-height: 280px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+  }
+
+  .forma-membership-size-card:last-child {
+    border-bottom: 0;
+  }
+
+  .forma-membership-size-card__label {
+    margin-top: 42px;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .forma-membership-sizes {
+    padding-top: 42px;
+  }
+
+  .forma-membership-size-card {
+    min-height: 260px;
+    padding: 24px 20px;
+  }
+
+  .forma-membership-sizes__footer {
+    flex-direction: column-reverse;
+    padding-top: 26px;
+  }
+
+  .forma-membership-sizes__save {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* ==========================================================
+   FORMA — MEMBERSHIP PASSPORT
+   ========================================================== */
+
+.forma-membership-passport {
+  padding-top: 54px;
+  display: grid;
+  grid-template-columns:
+    minmax(320px, 0.9fr)
+    minmax(0, 1.1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.forma-membership-passport__identity {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.42 / 1;
+  padding: clamp(28px, 4vw, 46px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      circle at 14% 8%,
+      rgba(255, 255, 255, 0.055),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 88% 94%,
+      rgba(255, 255, 255, 0.025),
+      transparent 38%
+    ),
+    #171717;
+  color: #ffffff;
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.13),
+    0 7px 18px rgba(0, 0, 0, 0.08);
+}
+
+.forma-membership-passport__identity-top,
+.forma-membership-passport__identity-bottom {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.forma-membership-passport__mark,
+.forma-membership-passport__type,
+.forma-membership-passport__member-label,
+.forma-membership-passport__meta-label {
+  margin: 0;
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.forma-membership-passport__type,
+.forma-membership-passport__member-label,
+.forma-membership-passport__meta-label {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.forma-membership-passport__identity-main {
+  margin: auto 0;
+}
+
+.forma-membership-passport__member-label {
+  margin-bottom: 18px;
+}
+
+.forma-membership-passport__name {
+  max-width: 520px;
+  margin: 0;
+  font-size: clamp(38px, 4.5vw, 66px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+
+.forma-membership-passport__city {
+  margin: 20px 0 0;
+  color: rgba(255, 255, 255, 0.64);
+  font-size: 13px;
+}
+
+.forma-membership-passport__identity-bottom {
+  align-items: flex-end;
+}
+
+.forma-membership-passport__identity-bottom > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.forma-membership-passport__meta-value {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.forma-membership-passport__information {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.forma-membership-passport__information-header {
+  padding-bottom: 34px;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-membership-passport__information-eyebrow {
+  margin: 0 0 20px;
+  color: rgba(23, 23, 23, 0.44);
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.forma-membership-passport__information-title {
+  max-width: 540px;
+  margin: 0;
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.forma-membership-passport__rows {
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-membership-passport__row {
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-membership-passport__row:last-child {
+  border-bottom: 0;
+}
+
+.forma-membership-passport__row span {
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.forma-membership-passport__row strong {
+  max-width: 60%;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.forma-membership-passport__actions {
+  margin-top: auto;
+  padding-top: 38px;
+}
+
+.forma-membership-passport__primary-action {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border: 1px solid #171717;
+  background: #171717;
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.forma-membership-passport__primary-action:hover {
+  background: transparent;
+  color: #171717;
+}
+
+.forma-membership-passport__secondary-action {
+  display: inline-block;
+  margin-top: 18px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid currentColor;
+  color: rgba(23, 23, 23, 0.58);
+  font-size: 11px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+@media screen and (max-width: 989px) {
+  .forma-membership-passport {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .forma-membership-passport__identity {
+    max-width: 720px;
+  }
+
+  .forma-membership-passport__actions {
+    margin-top: 42px;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .forma-membership-passport {
+    padding-top: 42px;
+  }
+
+  .forma-membership-passport__identity {
+    min-height: 430px;
+    aspect-ratio: auto;
+    padding: 28px;
+    border-radius: 18px;
+  }
+
+  .forma-membership-passport__identity-bottom {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .forma-membership-passport__row {
+    align-items: flex-start;
+    padding: 20px 0;
+  }
+}
+
+/* ==========================================================
+   FORMA — MEMBERSHIP NOTIFICATIONS
+   ========================================================== */
+
+.forma-membership-notifications {
+  padding-top: 54px;
+}
+
+.forma-membership-notifications__list {
+  border-top: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-membership-notification {
+  min-height: 126px;
+  padding: 26px 0;
+  display: grid;
+  grid-template-columns:
+    46px
+    minmax(0, 1fr)
+    auto;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+  cursor: pointer;
+}
+
+.forma-membership-notification__number {
+  align-self: flex-start;
+  padding-top: 5px;
+  color: rgba(23, 23, 23, 0.4);
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+}
+
+.forma-membership-notification__content {
+  display: block;
+}
+
+.forma-membership-notification__title {
+  display: block;
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 34px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.forma-membership-notification__description {
+  display: block;
+  max-width: 610px;
+  margin-top: 13px;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.forma-membership-notification__control {
+  position: relative;
+  display: block;
+}
+
+.forma-membership-notification__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.forma-membership-notification__toggle {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  display: block;
+  border: 1px solid rgba(23, 23, 23, 0.24);
+  border-radius: 100px;
+  background: transparent;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.forma-membership-notification__toggle > span {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(23, 23, 23, 0.54);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease;
+}
+
+.forma-membership-notification__input:checked +
+.forma-membership-notification__toggle {
+  border-color: #171717;
+  background: #171717;
+}
+
+.forma-membership-notification__input:checked +
+.forma-membership-notification__toggle > span {
+  background: #ffffff;
+  transform: translateX(24px);
+}
+
+.forma-membership-notification__input:focus-visible +
+.forma-membership-notification__toggle {
+  outline: 2px solid #171717;
+  outline-offset: 4px;
+}
+
+.forma-membership-notifications__footer {
+  min-height: 110px;
+  padding-top: 28px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.forma-membership-notifications__status {
+  min-height: 18px;
+  margin: 3px 0 0;
+  color: rgba(23, 23, 23, 0.54);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.forma-membership-notifications__status.is-success {
+  color: #315f43;
+}
+
+.forma-membership-notifications__status.is-error {
+  color: #8a3030;
+}
+
+.forma-membership-notifications__note {
+  max-width: 440px;
+  margin: 9px 0 0;
+  color: rgba(23, 23, 23, 0.4);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.forma-membership-notifications__save {
+  width: min(100%, 250px);
+  min-height: 54px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex: 0 0 auto;
+  border: 1px solid #171717;
+  background: #171717;
+  color: #ffffff;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.forma-membership-notifications__save:hover {
+  background: transparent;
+  color: #171717;
+}
+
+.forma-membership-notifications__save:disabled {
+  cursor: wait;
+  opacity: 0.52;
+}
+
+@media screen and (max-width: 749px) {
+  .forma-membership-notifications {
+    padding-top: 42px;
+  }
+
+  .forma-membership-notification {
+    min-height: 0;
+    grid-template-columns:
+      32px
+      minmax(0, 1fr)
+      auto;
+    gap: 14px;
+    padding: 24px 0;
+  }
+
+  .forma-membership-notification__toggle {
+    width: 46px;
+    height: 26px;
+  }
+
+  .forma-membership-notification__toggle > span {
+    width: 16px;
+    height: 16px;
+  }
+
+  .forma-membership-notification__input:checked +
+  .forma-membership-notification__toggle > span {
+    transform: translateX(20px);
+  }
+
+  .forma-membership-notifications__footer {
+    flex-direction: column-reverse;
+    padding-top: 26px;
+  }
+
+  .forma-membership-notifications__save {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* ==========================================================
+   FORMA — MEMBERSHIP PRIVACY
+   ========================================================== */
+
+.forma-membership-privacy {
+  padding-top: 54px;
+}
+
+.forma-membership-privacy__list {
+  border-top: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-membership-privacy-row {
+  min-height: 150px;
+  padding: 30px 0;
+  display: grid;
+  grid-template-columns:
+    46px
+    minmax(0, 1fr)
+    auto;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+label.forma-membership-privacy-row {
+  cursor: pointer;
+}
+
+.forma-membership-privacy-row__number {
+  align-self: flex-start;
+  padding-top: 5px;
+  color: rgba(23, 23, 23, 0.4);
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+}
+
+.forma-membership-privacy-row__content {
+  display: block;
+}
+
+.forma-membership-privacy-row__title {
+  display: block;
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 34px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.forma-membership-privacy-row__description {
+  display: block;
+  max-width: 620px;
+  margin-top: 13px;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.forma-membership-privacy-row__control {
+  position: relative;
+  display: block;
+}
+
+.forma-membership-privacy-row__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.forma-membership-privacy-row__toggle {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  display: block;
+  border: 1px solid rgba(23, 23, 23, 0.24);
+  border-radius: 100px;
+  background: transparent;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.forma-membership-privacy-row__toggle > span {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(23, 23, 23, 0.54);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease;
+}
+
+.forma-membership-privacy-row__input:checked +
+.forma-membership-privacy-row__toggle {
+  border-color: #171717;
+  background: #171717;
+}
+
+.forma-membership-privacy-row__input:checked +
+.forma-membership-privacy-row__toggle > span {
+  background: #ffffff;
+  transform: translateX(24px);
+}
+
+.forma-membership-privacy-row__input:focus-visible +
+.forma-membership-privacy-row__toggle {
+  outline: 2px solid #171717;
+  outline-offset: 4px;
+}
+
+.forma-membership-privacy-row__actions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 30px;
+}
+
+.forma-membership-privacy-row__link {
+  padding: 0 0 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: #171717;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.forma-membership-privacy-row__link--danger {
+  color: #8a3030;
+}
+
+.forma-membership-privacy-row--danger {
+  margin-top: 50px;
+  border-top: 1px solid rgba(138, 48, 48, 0.28);
+  border-bottom-color: rgba(138, 48, 48, 0.28);
+}
+
+.forma-membership-privacy-row--danger
+.forma-membership-privacy-row__number,
+.forma-membership-privacy-row--danger
+.forma-membership-privacy-row__description {
+  color: rgba(138, 48, 48, 0.62);
+}
+
+.forma-membership-privacy__footer {
+  min-height: 110px;
+  padding-top: 28px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.forma-membership-privacy__status {
+  min-height: 18px;
+  margin: 4px 0 0;
+  color: rgba(23, 23, 23, 0.54);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.forma-membership-privacy__status.is-success {
+  color: #315f43;
+}
+
+.forma-membership-privacy__status.is-error {
+  color: #8a3030;
+}
+
+.forma-membership-privacy__save {
+  width: min(100%, 250px);
+  min-height: 54px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border: 1px solid #171717;
+  background: #171717;
+  color: #ffffff;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.forma-membership-privacy__save:hover {
+  background: transparent;
+  color: #171717;
+}
+
+.forma-membership-privacy__save:disabled {
+  cursor: wait;
+  opacity: 0.52;
+}
+
+/* Confirmation */
+
+.forma-membership-confirmation[hidden] {
+  display: none;
+}
+
+.forma-membership-confirmation {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.forma-membership-confirmation__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+
+.forma-membership-confirmation__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 620px);
+  padding: clamp(34px, 5vw, 58px);
+  background: #f5f4f0;
+  color: #171717;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.2);
+}
+
+.forma-membership-confirmation__eyebrow {
+  margin: 0 0 24px;
+  color: rgba(23, 23, 23, 0.46);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.forma-membership-confirmation__title {
+  margin: 0;
+  font-size: clamp(42px, 6vw, 70px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+.forma-membership-confirmation__description {
+  max-width: 480px;
+  margin: 28px 0 0;
+  color: rgba(23, 23, 23, 0.54);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.forma-membership-confirmation__actions {
+  margin-top: 52px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.forma-membership-confirmation__cancel,
+.forma-membership-confirmation__confirm {
+  min-height: 52px;
+  padding: 0 18px;
+  border: 1px solid #171717;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.forma-membership-confirmation__cancel {
+  background: transparent;
+  color: #171717;
+}
+
+.forma-membership-confirmation__confirm {
+  background: #171717;
+  color: #ffffff;
+}
+
+html.forma-privacy-modal-is-open {
+  overflow: hidden;
+}
+
+@media screen and (max-width: 749px) {
+  .forma-membership-privacy {
+    padding-top: 42px;
+  }
+
+  .forma-membership-privacy-row {
+    min-height: 0;
+    grid-template-columns:
+      32px
+      minmax(0, 1fr)
+      auto;
+    gap: 14px;
+    padding: 26px 0;
+  }
+
+  .forma-membership-privacy-row:not(
+    :has(.forma-membership-privacy-row__control)
+  ) {
+    grid-template-columns:
+      32px
+      minmax(0, 1fr);
+  }
+
+  .forma-membership-privacy-row__toggle {
+    width: 46px;
+    height: 26px;
+  }
+
+  .forma-membership-privacy-row__toggle > span {
+    width: 16px;
+    height: 16px;
+  }
+
+  .forma-membership-privacy-row__input:checked +
+  .forma-membership-privacy-row__toggle > span {
+    transform: translateX(20px);
+  }
+
+  .forma-membership-privacy__footer {
+    flex-direction: column-reverse;
+  }
+
+  .forma-membership-privacy__save {
+    width: 100%;
+    max-width: none;
+  }
+
+  .forma-membership-confirmation__actions {
+    grid-template-columns: 1fr;
+  }
+}

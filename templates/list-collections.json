@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "forma-list-collections",
+      "settings": {
+        "title": "Collections",
+        "side_padding": 10
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

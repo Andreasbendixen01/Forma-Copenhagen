@@ -1,0 +1,5622 @@
+
+/* ==========================================================
+   FORMA — DASHBOARD ENTRANCE ANIMATION
+   ========================================================== */
+
+[data-forma-dashboard].is-managed
+.forma-dashboard-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-forma-dashboard].is-managed
+.forma-dashboard-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-forma-dashboard].is-managed
+  .forma-dashboard-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+/* ==========================================================
+   FORMA — NEW ARRIVALS SKELETON
+   ========================================================== */
+
+.forma-new-arrivals__skeleton[hidden] {
+  display: none !important;
+}
+
+.forma-new-arrivals__skeleton {
+  overflow: hidden;
+  border-top: 1px solid rgba(23, 23, 23, 0.16);
+  transition:
+    opacity 320ms ease,
+    visibility 320ms ease;
+}
+
+.forma-new-arrivals__skeleton.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.forma-new-arrivals__skeleton-row {
+  position: relative;
+  min-height: 126px;
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr) 150px 34px;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.16);
+}
+
+.forma-new-arrivals__skeleton-row::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.62) 48%,
+    transparent 76%
+  );
+  content: "";
+  transform: translateX(-110%);
+  animation: forma-skeleton-shimmer 1.55s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.forma-new-arrivals__skeleton-row:nth-child(2)::after {
+  animation-delay: 120ms;
+}
+
+.forma-new-arrivals__skeleton-row:nth-child(3)::after {
+  animation-delay: 240ms;
+}
+
+.forma-new-arrivals__skeleton-index,
+.forma-new-arrivals__skeleton-name,
+.forma-new-arrivals__skeleton-count,
+.forma-new-arrivals__skeleton-icon {
+  display: block;
+  background: rgba(23, 23, 23, 0.075);
+}
+
+.forma-new-arrivals__skeleton-index {
+  width: 22px;
+  height: 8px;
+}
+
+.forma-new-arrivals__skeleton-name {
+  width: min(340px, 64%);
+  height: clamp(26px, 3vw, 45px);
+}
+
+.forma-new-arrivals__skeleton-count {
+  width: 116px;
+  height: 10px;
+  justify-self: end;
+}
+
+.forma-new-arrivals__skeleton-icon {
+  width: 20px;
+  height: 1px;
+  justify-self: center;
+}
+
+@keyframes forma-skeleton-shimmer {
+  to {
+    transform: translateX(110%);
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .forma-new-arrivals__skeleton-row {
+    min-height: 104px;
+    grid-template-columns: 34px minmax(0, 1fr) 32px 24px;
+    gap: 12px;
+  }
+
+  .forma-new-arrivals__skeleton-name {
+    width: 72%;
+    height: 29px;
+  }
+
+  .forma-new-arrivals__skeleton-count {
+    width: 22px;
+    height: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forma-new-arrivals__skeleton-row::after {
+    animation: none;
+  }
+}
+
+/* ==========================================================
+   FORMA — DASHBOARD POLISH
+   ========================================================== */
+
+.forma-dashboard-section {
+  position: relative;
+  margin-top: clamp(96px, 10vw, 176px);
+}
+
+.forma-dashboard-section:first-child {
+  margin-top: 0;
+}
+
+.forma-dashboard-section__header {
+  margin-bottom: clamp(34px, 4.5vw, 70px);
+}
+
+.forma-dashboard-section__heading {
+  max-width: 920px;
+}
+
+.forma-dashboard-section__eyebrow {
+  margin-bottom: 20px;
+}
+
+.forma-dashboard-section__title {
+  text-wrap: balance;
+}
+
+.forma-dashboard-section__description {
+  max-width: 620px;
+  margin-top: 22px;
+  text-wrap: pretty;
+}
+
+/* Reveal system */
+
+.forma-reveal-section {
+  opacity: 0;
+  transform: translateY(38px);
+  transition:
+    opacity 760ms
+      cubic-bezier(0.22, 1, 0.36, 1),
+    transform 920ms
+      cubic-bezier(0.22, 1, 0.36, 1);
+  will-change:
+    opacity,
+    transform;
+}
+
+.forma-reveal-section.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.forma-reveal-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 620ms
+      cubic-bezier(0.22, 1, 0.36, 1),
+    transform 760ms
+      cubic-bezier(0.22, 1, 0.36, 1);
+
+  transition-delay:
+    calc(
+      90ms +
+      var(--forma-reveal-index, 0)
+      * 55ms
+    );
+}
+
+.forma-reveal-section.is-revealed
+.forma-reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle separator rhythm */
+
+.forma-dashboard-section
++ .forma-dashboard-section::before {
+  position: absolute;
+  top: calc(
+    clamp(96px, 10vw, 176px) / -2
+  );
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(23, 23, 23, 0),
+      rgba(23, 23, 23, 0.13) 12%,
+      rgba(23, 23, 23, 0.13) 88%,
+      rgba(23, 23, 23, 0)
+    );
+  content: "";
+}
+
+/* Premium interactive movement */
+
+.forma-dashboard-section a,
+.forma-dashboard-section button {
+  -webkit-tap-highlight-color:
+    transparent;
+}
+
+.forma-dashboard-section a:focus-visible,
+.forma-dashboard-section button:focus-visible {
+  outline:
+    1px solid rgba(23, 23, 23, 0.75);
+  outline-offset: 5px;
+}
+
+.forma-new-product__media,
+.forma-continue-card__media,
+.forma-discover-card__media {
+  transition:
+    transform 520ms
+      cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 520ms
+      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .forma-new-product:hover
+  .forma-new-product__media,
+  .forma-continue-card:hover
+  .forma-continue-card__media,
+  .forma-discover-card:hover
+  .forma-discover-card__media {
+    transform: translateY(-5px);
+    box-shadow:
+      0 24px 50px
+      rgba(23, 23, 23, 0.08);
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .forma-dashboard-section {
+    margin-top: 92px;
+  }
+
+  .forma-dashboard-section__header {
+    margin-bottom: 32px;
+  }
+
+  .forma-dashboard-section
+  + .forma-dashboard-section::before {
+    top: -46px;
+  }
+
+  .forma-reveal-section {
+    transform: translateY(24px);
+  }
+
+  .forma-reveal-item {
+    transform: translateY(15px);
+  }
+}
+
+@media (
+  prefers-reduced-motion: reduce
+) {
+  .forma-reveal-section,
+  .forma-reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .forma-new-product__media,
+  .forma-continue-card__media,
+  .forma-discover-card__media {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================
+   FORMA — SINCE YOUR LAST VISIT
+   ========================================================== */
+
+.forma-new-arrivals[hidden],
+.forma-new-arrivals__empty[hidden] {
+  display: none !important;
+}
+
+.forma-new-arrivals__total {
+  margin: 0;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.forma-new-arrivals__list {
+  border-top: 1px solid rgba(23, 23, 23, 0.16);
+}
+
+.forma-new-brand {
+  border-bottom: 1px solid rgba(23, 23, 23, 0.16);
+}
+
+.forma-new-brand__trigger {
+  width: 100%;
+  min-height: 126px;
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr) auto 34px;
+  align-items: center;
+  gap: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.forma-new-brand__index {
+  color: rgba(23, 23, 23, 0.38);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.forma-new-brand__name {
+  margin: 0;
+  font-size: clamp(42px, 4.8vw, 72px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  transition:
+    opacity 200ms ease,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forma-new-brand__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(23, 23, 23, 0.54);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.forma-new-brand__count-number {
+  color: #171717;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+.forma-new-brand__icon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.forma-new-brand__icon::before,
+.forma-new-brand__icon::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 15px;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  transform: translate(-50%, -50%);
+  transition: transform 260ms ease;
+}
+
+.forma-new-brand__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.forma-new-brand__trigger[aria-expanded="true"]
+.forma-new-brand__icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.forma-new-brand__trigger:hover
+.forma-new-brand__name {
+  opacity: 0.58;
+  transform: translateX(7px);
+}
+
+.forma-new-brand__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease,
+    visibility 0s linear 520ms;
+}
+
+.forma-new-brand.is-open
+.forma-new-brand__panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 380ms ease 100ms,
+    visibility 0s;
+}
+
+.forma-new-brand__panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.forma-new-brand__content {
+  padding: 6px 0 54px 94px;
+}
+
+.forma-new-brand__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.forma-new-brand__label {
+  margin: 0;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.forma-new-brand__view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  font-size: 12px;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    gap 220ms ease,
+    opacity 180ms ease;
+}
+
+.forma-new-brand__view-all:hover {
+  gap: 31px;
+  opacity: 0.58;
+}
+
+.forma-new-brand__products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.forma-new-product {
+  min-width: 0;
+}
+
+.forma-new-product__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #efefeb;
+}
+
+.forma-new-product__link {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.forma-new-product__image {
+  width: auto;
+  height: auto;
+  max-width: 72%;
+  max-height: 76%;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition:
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forma-new-product:hover
+.forma-new-product__image {
+  transform: scale(1.045);
+}
+
+.forma-new-product__save {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #171717;
+  cursor: pointer;
+}
+
+.forma-new-product__save svg {
+  width: 21px;
+  height: 21px;
+  display: block;
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  transition:
+    fill 180ms ease,
+    transform 180ms ease;
+}
+
+.forma-new-product__save:hover svg {
+  transform: scale(1.08);
+}
+
+.forma-new-product__save[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+.forma-new-product__content {
+  padding-top: 15px;
+}
+
+.forma-new-product__vendor {
+  margin: 0 0 7px;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.forma-new-product__title {
+  margin: 0;
+  font-size: clamp(15px, 1.25vw, 19px);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.forma-new-product__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.forma-new-product__price {
+  margin: 10px 0 0;
+  color: rgba(23, 23, 23, 0.54);
+  font-size: 11px;
+}
+
+.forma-new-arrivals__empty {
+  min-height: 460px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  padding: 42px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.62),
+      rgba(223, 223, 216, 0.4)
+    );
+}
+
+.forma-new-arrivals__empty-index {
+  margin: 0 0 auto;
+  color: rgba(23, 23, 23, 0.42);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.forma-new-arrivals__empty-title {
+  max-width: 680px;
+  margin: 80px 0 0;
+  font-size: clamp(32px, 4vw, 60px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.forma-new-arrivals__empty-text {
+  max-width: 520px;
+  margin: 24px 0 36px;
+  color: rgba(23, 23, 23, 0.56);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.forma-new-arrivals__empty-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    gap 220ms ease,
+    opacity 180ms ease;
+}
+
+.forma-new-arrivals__empty-link:hover {
+  gap: 48px;
+  opacity: 0.58;
+}
+
+@media screen and (max-width: 989px) {
+  .forma-new-brand__content {
+    padding-left: 0;
+  }
+
+  .forma-new-brand__products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .forma-new-arrivals__total {
+    margin-top: 4px;
+  }
+
+  .forma-new-brand__trigger {
+    min-height: 104px;
+    grid-template-columns: 34px minmax(0, 1fr) auto 24px;
+    gap: 12px;
+  }
+
+  .forma-new-brand__name {
+    font-size: clamp(25px, 8vw, 37px);
+  }
+
+  .forma-new-brand__count {
+    font-size: 0;
+  }
+
+  .forma-new-brand__count-number {
+    font-size: 12px;
+  }
+
+  .forma-new-brand__count-number::before {
+    content: "+";
+  }
+
+  .forma-new-brand__content {
+    padding: 2px 0 40px;
+  }
+
+  .forma-new-brand__meta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .forma-new-brand__products {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(76vw, 1fr);
+    grid-template-columns: none;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .forma-new-brand__products::-webkit-scrollbar {
+    display: none;
+  }
+
+  .forma-new-product {
+    scroll-snap-align: start;
+  }
+
+  .forma-new-arrivals__empty {
+    min-height: 400px;
+    padding: 28px;
+  }
+}
+
+/* ==========================================================
+   Daily Edit
+   ========================================================== */
+
+.forma-daily-edit[hidden] {
+  display: none !important;
+}
+
+.forma-daily-edit__date {
+  margin: 0;
+  color: rgba(23, 23, 23, 0.5);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.forma-daily-edit__layout {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-areas:
+    "featured featured secondary secondary"
+    "featured featured small-one small-two"
+    "small-three small-four small-five small-six";
+  gap: 18px;
+}
+
+.forma-daily-card {
+  min-width: 0;
+}
+
+.forma-daily-card:nth-child(1) {
+  grid-area: featured;
+}
+
+.forma-daily-card:nth-child(2) {
+  grid-area: secondary;
+}
+
+.forma-daily-card:nth-child(3) {
+  grid-area: small-one;
+}
+
+.forma-daily-card:nth-child(4) {
+  grid-area: small-two;
+}
+
+.forma-daily-card:nth-child(5) {
+  grid-area: small-three;
+}
+
+.forma-daily-card:nth-child(6) {
+  grid-area: small-four;
+}
+
+.forma-daily-card:nth-child(7) {
+  grid-area: small-five;
+}
+
+.forma-daily-card:nth-child(8) {
+  grid-area: small-six;
+}
+
+.forma-daily-card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #f1f1ee;
+}
+
+.forma-daily-card:nth-child(1)
+.forma-daily-card__media {
+  aspect-ratio: auto;
+  min-height: 760px;
+}
+
+.forma-daily-card:nth-child(2)
+.forma-daily-card__media {
+  aspect-ratio: 16 / 9;
+  min-height: 360px;
+}
+
+.forma-daily-card__link {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.forma-daily-card__image {
+  width: auto;
+  height: auto;
+  max-width: 70%;
+  max-height: 74%;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition:
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forma-daily-card:hover
+.forma-daily-card__image {
+  transform: scale(1.045);
+}
+
+.forma-daily-card__number {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  margin: 0;
+  color: rgba(23, 23, 23, 0.45);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.forma-daily-card__reason {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  margin: 0;
+  color: rgba(23, 23, 23, 0.58);
+  font-size: 9px;
+  line-height: 1.45;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.forma-daily-card__save {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  z-index: 4;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #171717;
+  cursor: pointer;
+}
+
+.forma-daily-card__save svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  transition:
+    fill 180ms ease,
+    transform 180ms ease;
+}
+
+.forma-daily-card__save:hover svg {
+  transform: scale(1.08);
+}
+
+.forma-daily-card__save[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+.forma-daily-card__content {
+  padding-top: 16px;
+}
+
+.forma-daily-card__brand {
+  margin: 0 0 7px;
+  color: rgba(23, 23, 23, 0.5);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.forma-daily-card__title {
+  margin: 0;
+  font-size: clamp(17px, 1.35vw, 23px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.forma-daily-card:nth-child(1)
+.forma-daily-card__title {
+  font-size: clamp(27px, 2.3vw, 42px);
+}
+
+.forma-daily-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.forma-daily-card__price {
+  margin: 12px 0 0;
+  color: rgba(23, 23, 23, 0.55);
+  font-size: 12px;
+}
+
+@media screen and (max-width: 989px) {
+  .forma-daily-edit__layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "featured featured"
+      "secondary secondary"
+      "small-one small-two"
+      "small-three small-four"
+      "small-five small-six";
+  }
+
+  .forma-daily-card:nth-child(1)
+  .forma-daily-card__media {
+    min-height: 620px;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .forma-daily-edit__layout {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(78vw, 1fr);
+    grid-template-columns: none;
+    grid-template-areas: none;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 8px;
+  }
+
+  .forma-daily-edit__layout::-webkit-scrollbar {
+    display: none;
+  }
+
+  .forma-daily-card,
+  .forma-daily-card:nth-child(n) {
+    grid-area: auto;
+    scroll-snap-align: start;
+  }
+
+  .forma-daily-card:nth-child(1)
+  .forma-daily-card__media,
+  .forma-daily-card:nth-child(2)
+  .forma-daily-card__media,
+  .forma-daily-card__media {
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+  }
+
+  .forma-daily-card:nth-child(1)
+  .forma-daily-card__title {
+    font-size: 22px;
+  }
+}
+
+/* ==========================================================
+   Recommended for You
+   ========================================================== */
+
+.forma-recommended[hidden] {
+  display: none !important;
+}
+
+.forma-recommended__refresh {
+  flex: 0 0 auto;
+  padding: 0 0 9px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.forma-recommended__refresh:hover {
+  opacity: 0.55;
+  transform: translateY(-1px);
+}
+
+.forma-recommended__refresh:disabled {
+  opacity: 0.35;
+  cursor: wait;
+}
+
+.forma-recommended__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.forma-recommended-card {
+  min-width: 0;
+}
+
+.forma-recommended-card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #f1f1ee;
+}
+
+.forma-recommended-card__media-link {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.forma-recommended-card__image {
+  width: auto;
+  height: auto;
+  max-width: 72%;
+  max-height: 76%;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition:
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forma-recommended-card:hover
+.forma-recommended-card__image {
+  transform: scale(1.045);
+}
+
+.forma-recommended-card__number {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  margin: 0;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.15em;
+}
+
+.forma-recommended-card__reason {
+  position: absolute;
+  right: 17px;
+  bottom: 17px;
+  left: 17px;
+  margin: 0;
+  color: rgba(23, 23, 23, 0.62);
+  font-size: 9px;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.forma-recommended-card__content {
+  padding-top: 18px;
+}
+
+.forma-recommended-card__brand {
+  margin: 0 0 8px;
+  color: rgba(23, 23, 23, 0.52);
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.forma-recommended-card__title {
+  margin: 0;
+  font-size: clamp(17px, 1.4vw, 22px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.forma-recommended-card__title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.forma-recommended-card__title-link:hover {
+  opacity: 0.58;
+}
+
+.forma-recommended-card__footer {
+  margin-top: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.forma-recommended-card__price {
+  margin: 0;
+  color: rgba(23, 23, 23, 0.58);
+  font-size: 12px;
+}
+
+.forma-recommended-card__save {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  z-index: 4;
+
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #171717;
+  cursor: pointer;
+
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.forma-recommended-card__number {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  margin: 0;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.15em;
+}
+
+.forma-recommended-card__save svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  transition:
+    fill 180ms ease,
+    transform 180ms ease;
+}
+
+.forma-recommended-card__save:hover {
+  opacity: 0.6;
+}
+
+.forma-recommended-card__save:hover svg {
+  transform: scale(1.08);
+}
+
+.forma-recommended-card__save[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+.forma-recommended-card__save svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  transition:
+    fill 180ms ease,
+    transform 180ms ease;
+}
+
+.forma-recommended-card__save:hover svg {
+  transform: scale(1.08);
+}
+
+.forma-recommended-card__save[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+@media screen and (max-width: 989px) {
+  .forma-recommended__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px 18px;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .forma-recommended .forma-dashboard-section__header {
+    align-items: flex-start;
+  }
+
+  .forma-recommended__refresh {
+    margin-top: 18px;
+  }
+
+  .forma-recommended__grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(76vw, 1fr);
+    grid-template-columns: none;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 8px;
+  }
+
+  .forma-recommended__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .forma-recommended-card {
+    scroll-snap-align: start;
+  }
+
+  .forma-recommended-card__media {
+    padding: 24px;
+  }
+}
+
+/* ==========================================================
+   Discover Again
+   ========================================================== */
+
+.forma-discover-again[hidden] {
+  display: none !important;
+}
+
+.forma-discover-again__layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.25fr)
+    minmax(280px, 0.75fr);
+  gap: clamp(28px, 4vw, 64px);
+}
+
+.forma-discover-again__featured {
+  min-height: 520px;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(260px, 0.48fr);
+  border: 1px solid rgba(23, 23, 23, 0.14);
+  background: #f2f2ef;
+}
+
+.forma-discover-again__featured-media {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 32px;
+  background: #f2f2ef;
+}
+
+.forma-discover-again__featured-image {
+  width: auto;
+  height: auto;
+  max-width: 62%;
+  max-height: 76%;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition:
+    transform 650ms
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forma-discover-again__featured:hover
+.forma-discover-again__featured-image {
+  transform: scale(1.035);
+}
+
+.forma-discover-again__featured-info {
+  padding: clamp(30px, 4vw, 54px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  border-left: 1px solid rgba(23, 23, 23, 0.12);
+  background: #f7f7f4;
+}
+
+.forma-discover-again__meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.forma-discover-again__index,
+.forma-discover-again__reason,
+.forma-discover-again-card__index,
+.forma-discover-again-card__reason {
+  margin: 0;
+  color: rgba(23, 23, 23, 0.64);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.forma-discover-again__reason {
+  max-width: 180px;
+  text-align: right;
+}
+
+.forma-discover-again__brand,
+.forma-discover-again-card__brand {
+  margin: 0 0 12px;
+  color: rgba(23, 23, 23, 0.5);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.forma-discover-again__title {
+  margin: 0;
+  font-size: clamp(36px, 4vw, 64px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.forma-discover-again__price,
+.forma-discover-again-card__price {
+  margin: 18px 0 0;
+  color: rgba(23, 23, 23, 0.56);
+  font-size: 13px;
+}
+
+.forma-discover-again__link {
+  width: 100%;
+  margin-top: 42px;
+  padding-bottom: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  font-size: 13px;
+  text-decoration: none;
+  transition:
+    opacity 180ms ease,
+    gap 220ms ease;
+}
+
+.forma-discover-again__link:hover {
+  gap: 44px;
+  opacity: 0.58;
+}
+
+.forma-discover-again__secondary {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.forma-discover-again-card {
+  min-height: 248px;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(160px, 1.1fr);
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid rgba(23, 23, 23, 0.14);
+  background: #f2f2ef;
+}
+
+.forma-discover-again-card__media {
+  position: relative;
+  min-height: 248px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 24px;
+  background: #f2f2ef;
+}
+
+.forma-discover-again-card__image {
+  width: auto;
+  height: auto;
+  max-width: 68%;
+  max-height: 70%;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition:
+    transform 550ms
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forma-discover-again-card:hover
+.forma-discover-again-card__image {
+  transform: scale(1.045);
+}
+
+.forma-discover-again-card__index {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+.forma-discover-again-card__content {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid rgba(23, 23, 23, 0.12);
+  background: #f7f7f4;
+}
+
+.forma-discover-again-card__title {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.forma-discover-again-card__reason {
+  margin-top: 20px;
+}
+
+@media screen and (max-width: 749px) {
+  .forma-discover-again__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .forma-discover-again__featured {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .forma-discover-again__featured-media {
+    min-height: 360px;
+    padding: 28px;
+  }
+
+  .forma-discover-again__featured-image {
+    max-width: 68%;
+    max-height: 72%;
+  }
+
+  .forma-discover-again__featured-info {
+    padding: 28px;
+    border-left: 0;
+    border-top: 1px solid rgba(23, 23, 23, 0.12);
+  }
+
+  .forma-discover-again__secondary {
+    grid-template-rows: none;
+    gap: 20px;
+  }
+
+  .forma-discover-again-card {
+    grid-template-columns: 1fr;
+  }
+
+  .forma-discover-again-card__media {
+    min-height: 320px;
+  }
+
+  .forma-discover-again-card__content {
+    border-left: 0;
+    border-top: 1px solid rgba(23, 23, 23, 0.12);
+  }
+}
+
+
+  .forma-dashboard {
+    background: #f7f7f4;
+    color: #171717;
+  }
+
+  .forma-dashboard__container {
+    width: min(100% - 48px, 1440px);
+    margin: 0 auto;
+    padding: clamp(64px, 9vw, 140px) 0;
+  }
+
+ .forma-dashboard__hero {
+  min-height: clamp(440px, 52vw, 640px);
+
+  padding:
+    clamp(32px, 4vw, 56px)
+    0
+    clamp(32px, 4vw, 56px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  gap: clamp(48px, 7vw, 96px);
+}
+
+  .forma-dashboard__hero-main {
+  max-width: 1120px;
+}
+
+.forma-dashboard__hero-message {
+  max-width: 820px;
+  margin: clamp(32px, 5vw, 68px) 0 0;
+  color: rgba(23, 23, 23, 0.72);
+  font-size: clamp(28px, 4.4vw, 68px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.forma-dashboard__hero-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.forma-dashboard__hero-context {
+  max-width: 320px;
+  margin: 0;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+  .forma-dashboard__eyebrow,
+  .forma-dashboard-section__eyebrow {
+    margin: 0 0 22px;
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+  }
+
+  .forma-dashboard__title {
+    max-width: 980px;
+    margin: 0;
+    font-size: clamp(52px, 8vw, 118px);
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+  }
+
+  .forma-dashboard__edit-profile,
+  .forma-dashboard-section__link,
+  .forma-following__empty-link,
+  .forma-empty-state__link,
+  .forma-recently-viewed__empty-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 0 0 10px;
+    transition:
+      opacity 180ms ease,
+      gap 220ms ease;
+  }
+
+  .forma-dashboard__edit-profile:hover,
+  .forma-dashboard-section__link:hover,
+  .forma-following__empty-link:hover,
+  .forma-empty-state__link:hover,
+  .forma-recently-viewed__empty-link:hover {
+    gap: 48px;
+    opacity: 0.58;
+  }
+
+  .forma-dashboard__overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  }
+
+  .forma-dashboard__overview-item {
+  min-height: 110px;
+  padding: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  border-right:
+    1px solid rgba(23, 23, 23, 0.14);
+}
+
+  .forma-dashboard__overview-item:first-child {
+    padding-left: 0;
+  }
+
+  .forma-dashboard__overview-item:last-child {
+    border-right: 0;
+  }
+  
+/* ==========================================================
+   FORMA — PERSONAL STATUS / REFINED SCALE
+   ========================================================== */
+
+.forma-dashboard__overview-value {
+  font-size: clamp(28px, 2.6vw, 40px); 
+  line-height: 1; 
+  letter-spacing: -0.04em; 
+}
+
+.forma-dashboard__overview-label {
+  margin-top: 8px; 
+  font-size: 8px; 
+  line-height: 1; 
+  letter-spacing: 0.15em; 
+}
+
+  .forma-dashboard-section {
+    padding: clamp(76px, 10vw, 150px) 0;
+
+  }
+
+  .forma-dashboard-section__header {
+    margin-bottom: clamp(42px, 6vw, 78px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .forma-dashboard-section__title {
+    margin: 0;
+    font-size: clamp(38px, 5vw, 72px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .forma-dashboard-section__description {
+    max-width: 480px;
+    margin: 22px 0 0;
+    color: rgba(23, 23, 23, 0.56);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .forma-following__empty,
+  .forma-empty-state,
+  .forma-recently-viewed__empty,
+  .forma-recommendations__placeholder {
+    min-height: 420px;
+    padding: clamp(36px, 5vw, 72px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    border: 1px solid rgba(23, 23, 23, 0.16);
+    background: rgba(255, 255, 255, 0.38);
+  }
+
+  .forma-following__empty[hidden],
+  .forma-empty-state[hidden],
+  .forma-recently-viewed__empty[hidden] {
+    display: none !important;
+  }
+
+  .forma-following__empty-index,
+  .forma-empty-state__index,
+  .forma-recently-viewed__empty-index,
+  .forma-recommendations__placeholder-index {
+    margin: 0 0 auto;
+    color: rgba(23, 23, 23, 0.42);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .forma-following__empty-title,
+  .forma-empty-state__title,
+  .forma-recently-viewed__empty-title,
+  .forma-recommendations__placeholder-title {
+    max-width: 680px;
+    margin: 80px 0 0;
+    font-size: clamp(32px, 4vw, 60px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .forma-following__empty-text,
+  .forma-empty-state__text,
+  .forma-recently-viewed__empty-text,
+  .forma-recommendations__placeholder-text {
+    max-width: 520px;
+    margin: 24px 0 36px;
+    color: rgba(23, 23, 23, 0.56);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .forma-recommendations__placeholder {
+    background:
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.62),
+        rgba(223, 223, 216, 0.4)
+      );
+  }
+
+/* ==========================================================
+   Continue Exploring
+   ========================================================== */
+
+.forma-continue__content[hidden] {
+  display: none !important;
+}
+
+.forma-continue__featured {
+  display: grid;
+  grid-template-columns:
+  minmax(0, 1fr)
+  minmax(300px, 0.38fr);
+  min-height: 440px;
+  border: 1px solid rgba(23, 23, 23, 0.14);
+  background: #f2f2ef;
+}
+
+
+.forma-continue__featured-media {
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 44px;
+  background: #f2f2ef;
+}
+
+.forma-continue__featured-image {
+  width: auto;
+  height: auto;
+  max-width: 38%;
+  max-height: 62%;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition:
+    transform 700ms
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forma-continue__featured:hover
+.forma-continue__featured-image {
+  transform: scale(1.03);
+}
+
+.forma-continue__featured-info {
+  min-height: 440px;
+  padding: 44px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  background: #f7f7f4;
+  border-left: 1px solid rgba(23, 23, 23, 0.12);
+}
+
+.forma-continue__featured-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.forma-continue__number,
+.forma-continue__reason,
+.forma-continue-card__reason {
+  margin: 0;
+  color: rgba(23, 23, 23, 0.72);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+
+.forma-continue__reason {
+  max-width: 220px;
+  text-align: right;
+}
+
+.forma-continue__featured-brand,
+.forma-continue-card__brand {
+  margin: 0 0 14px;
+  color: rgba(23, 23, 23, 0.5);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.forma-continue__featured-title {
+  max-width: 520px;
+  margin: 0;
+  font-size: clamp(42px, 5vw, 78px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.forma-continue__featured-price,
+.forma-continue-card__price {
+  margin: 20px 0 0;
+  color: rgba(23, 23, 23, 0.58);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.forma-continue__featured-link {
+  margin-top: clamp(42px, 6vw, 76px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    gap 220ms ease,
+    opacity 180ms ease;
+}
+
+.forma-continue__featured-link:hover {
+  gap: 54px;
+  opacity: 0.58;
+}
+
+.forma-continue__secondary {
+  margin-top: clamp(52px, 7vw, 94px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 34px);
+}
+
+.forma-continue-card {
+  color: inherit;
+  text-decoration: none;
+}
+
+.forma-continue-card__media {
+  position: relative;
+  aspect-ratio: 4 / 4.4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 34px;
+  background: #f2f2ef;
+  border: 1px solid rgba(23, 23, 23, 0.12);
+}
+
+
+.forma-continue-card__image {
+  width: auto;
+  height: auto;
+
+  max-width: 48%;
+  max-height: 62%;
+
+  display: block;
+  object-fit: contain;
+
+  mix-blend-mode: multiply;
+}
+
+.forma-continue-card:hover
+.forma-continue-card__image {
+  transform: scale(1.04);
+}
+
+.forma-continue-card__index {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  margin: 0;
+  color: rgba(23, 23, 23, 0.72);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.forma-continue-card__content {
+  padding-top: 22px;
+}
+
+.forma-continue-card__title {
+  margin: 0;
+  font-size: clamp(21px, 2.2vw, 32px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.forma-continue-card__reason {
+  margin-top: 18px;
+}
+
+.forma-continue__image-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(23, 23, 23, 0.34);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+
+/* ==========================================================
+   Activity Feed
+   ========================================================== */
+
+.forma-activity-feed {
+  display: grid;
+  gap: clamp(58px, 7vw, 96px);
+}
+
+.forma-activity-group {
+  display: grid;
+  grid-template-columns:
+    minmax(130px, 0.3fr)
+    minmax(0, 1fr);
+  gap: clamp(30px, 5vw, 90px);
+}
+
+.forma-activity-group__header {
+  padding-top: 28px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid rgba(23, 23, 23, 0.18);
+}
+
+.forma-activity-group__title,
+.forma-activity-group__count {
+  margin: 0;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.forma-activity-group__list {
+  border-top: 1px solid rgba(23, 23, 23, 0.18);
+}
+
+.forma-activity-card {
+  min-height: 118px;
+  padding: 28px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.forma-dashboard-section {
+  border-bottom: 0 !important;
+}
+
+.forma-activity-card__left {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.forma-activity-card__icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(23, 23, 23, 0.16);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.forma-activity-card__content {
+  min-width: 0;
+}
+
+.forma-activity-card__label {
+  margin: 0 0 8px;
+  color: rgba(23, 23, 23, 0.46);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.forma-activity-card__title {
+  margin: 0;
+  overflow: hidden;
+  font-size: clamp(20px, 2vw, 30px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.forma-activity-card__time {
+  flex: 0 0 auto;
+  color: rgba(23, 23, 23, 0.42);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.forma-activity-card--link {
+  color: inherit;
+  text-decoration: none;
+  transition:
+    opacity 180ms ease,
+    padding 220ms ease;
+}
+
+.forma-activity-card--link:hover {
+  padding-left: 12px;
+  opacity: 0.58;
+}
+
+.forma-activity-empty {
+  min-height: 360px;
+  padding: clamp(36px, 5vw, 72px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  border: 1px solid rgba(23, 23, 23, 0.16);
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.forma-activity-empty[hidden] {
+  display: none !important;
+}
+
+.forma-activity-empty__index {
+  margin: 0 0 auto;
+  color: rgba(23, 23, 23, 0.42);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.forma-activity-empty__title {
+  max-width: 680px;
+  margin: 80px 0 0;
+  font-size: clamp(32px, 4vw, 60px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.forma-activity-empty__text {
+  max-width: 520px;
+  margin: 24px 0 0;
+  color: rgba(23, 23, 23, 0.56);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+  @media screen and (max-width: 749px) {
+    .forma-dashboard__container {
+      width: calc(100% - 40px);
+      padding: 68px 0;
+    }
+
+  .forma-continue__featured-media {
+  aspect-ratio: 4 / 5;
+  min-height: 0;
+  padding: 36px 24px;
+}
+
+.forma-continue__featured-image {
+  width: 82%;
+  height: 82%;
+  max-width: none;
+  max-height: none;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.forma-continue__featured {
+  grid-template-columns: 1fr;
+  min-height: 0;
+}
+
+.forma-continue__featured-media {
+  aspect-ratio: 4 / 5;
+  min-height: 0;
+}
+
+.forma-continue__featured-image {
+  min-height: 0;
+}
+
+.forma-continue__featured-info {
+  padding: 28px;
+  gap: 64px;
+}
+
+.forma-continue__featured-top {
+  gap: 16px;
+}
+
+.forma-continue__reason {
+  max-width: 150px;
+}
+
+.forma-continue__featured-title {
+  font-size: clamp(42px, 12vw, 62px);
+}
+
+.forma-continue__featured-link {
+  width: 100%;
+}
+
+.forma-continue__secondary {
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+
+.forma-continue-card__media {
+  aspect-ratio: 4 / 5;
+}
+
+  .forma-activity-feed {
+  gap: 58px;
+}
+
+.forma-activity-group {
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+.forma-activity-group__header {
+  padding-top: 20px;
+}
+
+.forma-activity-card {
+  min-height: 104px;
+  padding: 22px 0;
+  align-items: center;
+  gap: 18px;
+}
+
+.forma-activity-card__left {
+  gap: 16px;
+}
+
+.forma-activity-card__icon {
+  width: 40px;
+  height: 40px;
+  flex-basis: 40px;
+  font-size: 16px;
+}
+
+.forma-activity-card__title {
+  font-size: 20px;
+}
+
+.forma-activity-card__time {
+  max-width: 60px;
+  font-size: 9px;
+  text-align: right;
+}
+
+.forma-activity-card--link:hover {
+  padding-left: 0;
+}
+
+.forma-activity-empty {
+  min-height: 360px;
+  padding: 28px;
+}
+
+
+
+    .forma-dashboard__hero {
+    min-height: min(780px, calc(100svh - 40px));
+    padding: 32px 0 44px;
+    justify-content: space-between;
+    gap: 72px;
+  }
+
+  .forma-dashboard__hero-message {
+  margin-top: 32px;
+  font-size: clamp(30px, 10vw, 48px);
+  line-height: 1.04;
+}
+
+.forma-dashboard__hero-footer {
+  width: 100%;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.forma-dashboard__hero-context {
+  max-width: 240px;
+}
+
+    .forma-dashboard__title {
+      font-size: clamp(50px, 16vw, 78px);
+    }
+
+    .forma-dashboard__hero-actions {
+      width: 100%;
+    }
+
+    .forma-dashboard__edit-profile {
+      width: 100%;
+    }
+
+    .forma-dashboard__overview {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .forma-dashboard__overview-item {
+      min-height: 145px;
+      padding: 24px 20px;
+      border-bottom: 1px solid rgba(23, 23, 23, 0.16);
+    }
+
+    .forma-dashboard__overview-item:first-child,
+    .forma-dashboard__overview-item:nth-child(3) {
+      padding-left: 0;
+    }
+
+    .forma-dashboard__overview-item:nth-child(even) {
+      border-right: 0;
+    }
+
+    .forma-dashboard__overview-item:nth-child(3),
+    .forma-dashboard__overview-item:nth-child(4) {
+      border-bottom: 0;
+    }
+
+    .forma-dashboard-section__header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .forma-dashboard-section__link {
+      width: 100%;
+    }
+
+    .forma-following__empty,
+    .forma-empty-state,
+    .forma-recently-viewed__empty,
+    .forma-recommendations__placeholder {
+      min-height: 400px;
+      padding: 28px;
+    }
+  }
+
+  /* ==========================================================
+   FORMA — PASSPORT
+   ========================================================== */
+
+.forma-passport__layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(320px, 0.85fr);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: stretch;
+}
+
+.forma-passport__card {
+  min-height:540px;
+  padding: clamp(34px, 5vw, 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #171717;
+  color: #ffffff;
+}
+
+.forma-passport__card-top,
+.forma-passport__card-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.forma-passport__mark,
+.forma-passport__type,
+.forma-passport__label,
+.forma-passport__meta-label,
+.forma-passport__serial {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.forma-passport__type,
+.forma-passport__label,
+.forma-passport__meta-label,
+.forma-passport__serial {
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.forma-passport__identity {
+  margin: auto 0;
+}
+
+.forma-passport__label {
+  margin-bottom: 22px;
+}
+
+.forma-passport__name {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(48px, 7vw, 102px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+
+.forma-passport__city {
+  margin: 28px 0 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 15px;
+}
+
+.forma-passport__card-bottom {
+  align-items: flex-end;
+}
+
+.forma-passport__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.forma-passport__meta-value {
+  font-size: 15px;
+}
+
+.forma-passport__serial {
+  margin-left: auto;
+  text-align: right;
+}
+
+.forma-passport__details {
+  min-height: 620px;
+  padding: clamp(36px, 5vw, 64px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(23, 23, 23, 0.14);
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.forma-passport__details-eyebrow {
+  margin: 0 0 24px;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.forma-passport__details-title {
+  max-width: 560px;
+  margin: 0;
+  font-size: clamp(34px, 4vw, 62px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.forma-passport__details-text {
+  max-width: 500px;
+  margin: 28px 0 0;
+  color: rgba(23, 23, 23, 0.58);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.forma-passport__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: auto;
+  padding-top: 64px;
+}
+
+.forma-passport__stat {
+  padding: 0 24px;
+  border-right: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-passport__stat:first-child {
+  padding-left: 0;
+}
+
+.forma-passport__stat:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.forma-passport__stat-value {
+  display: block;
+  font-size: clamp(38px, 4vw, 62px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.forma-passport__stat-label {
+  display: block;
+  margin-top: 12px;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.forma-passport__wallet-button {
+  width: 100%;
+  margin-top: 48px;
+  padding: 0 0 12px;
+  display: inline-flex;
+  justify-content: space-between;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: not-allowed;
+  opacity: 0.46;
+}
+
+.forma-passport__wallet-note {
+  margin: 14px 0 0;
+  color: rgba(23, 23, 23, 0.44);
+  font-size: 11px;
+}
+
+@media screen and (max-width: 989px) {
+  .forma-passport__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .forma-passport__card,
+  .forma-passport__details {
+    min-height: 500px;
+    padding: 28px;
+  }
+
+  .forma-passport__card-bottom {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .forma-passport__serial {
+    grid-column: 1 / -1;
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .forma-passport__stats {
+    padding-top: 48px;
+  }
+
+  .forma-passport__stat {
+    padding: 0 14px;
+  }
+}
+
+/* ==========================================================
+   FORMA — PASSPORT MEMBER PANEL
+   ========================================================== */
+
+.forma-passport__details {
+  padding: clamp(36px, 5vw, 64px);
+}
+
+.forma-passport__details-header {
+  padding-bottom: 42px;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-passport__details-eyebrow {
+  margin: 0 0 38px;
+}
+
+.forma-passport__status-group {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.forma-passport__status {
+  margin: 0;
+  font-size: clamp(46px, 5vw, 76px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+}
+
+.forma-passport__member-since {
+  margin: 0 0 6px;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.forma-passport__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.forma-passport__metric {
+  min-height: 168px;
+  padding: 30px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid rgba(23, 23, 23, 0.14);
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-passport__metric:nth-child(3) {
+  border-right: 0;
+}
+
+.forma-passport__metric--benefits {
+  grid-column: 1 / -1;
+  min-height: 112px;
+  border-right: 0;
+}
+
+.forma-passport__metric-label {
+  margin: 0;
+  color: rgba(23, 23, 23, 0.46);
+  font-size: 9px;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.forma-passport__metric-value {
+  margin: 0;
+  font-size: clamp(44px, 5vw, 72px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.forma-passport__metric-text {
+  margin: 22px 0 0;
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.forma-passport__carry {
+  margin-top: auto;
+  padding-top: 42px;
+}
+
+.forma-passport__wallet-button {
+  margin-top: 0;
+}
+
+@media screen and (max-width: 749px) {
+  .forma-passport__details-header {
+    padding-bottom: 30px;
+  }
+
+  .forma-passport__details-eyebrow {
+    margin-bottom: 26px;
+  }
+
+  .forma-passport__status-group {
+    display: block;
+  }
+
+  .forma-passport__member-since {
+    margin-top: 14px;
+    text-align: left;
+  }
+
+  .forma-passport__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .forma-passport__metric {
+    min-height: 140px;
+    padding: 24px 18px;
+  }
+
+  .forma-passport__metric:nth-child(2) {
+    border-right: 0;
+  }
+
+  .forma-passport__metric:nth-child(3) {
+    border-right: 1px solid rgba(23, 23, 23, 0.14);
+  }
+
+  .forma-passport__metric--benefits {
+    grid-column: auto;
+    border-right: 0;
+  }
+
+  .forma-passport__carry {
+    padding-top: 34px;
+  }
+}
+
+/* ==========================================================
+   FORMA — PASSPORT CARD SHAPE OVERRIDE
+   ========================================================== */
+
+.forma-passport__layout {
+  align-items: start;
+}
+
+.forma-passport__card {
+  position: relative;
+  align-self: start;
+  width: 100%;
+  min-height: 0 !important;
+  aspect-ratio: 1.42 / 1;
+  border-radius: 24px !important;
+  overflow: hidden;
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.13),
+    0 7px 18px rgba(0, 0, 0, 0.08);
+}
+
+.forma-passport__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 14% 8%,
+      rgba(255, 255, 255, 0.055),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 88% 94%,
+      rgba(255, 255, 255, 0.025),
+      transparent 38%
+    );
+}
+
+.forma-passport__card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media screen and (max-width: 749px) {
+  .forma-passport__card {
+    aspect-ratio: auto;
+    min-height: 500px !important;
+    border-radius: 18px !important;
+  }
+}
+
+/* ==========================================================
+   FORMA — PASSPORT CARRY PANEL
+   ========================================================== */
+
+.forma-passport-carry[hidden] {
+  display: none;
+}
+
+.forma-passport-carry {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.forma-passport-carry__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+
+.forma-passport-carry__panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px);
+  min-height: 100%;
+  padding: clamp(32px, 5vw, 64px);
+  display: flex;
+  flex-direction: column;
+  background: #f5f4f0;
+  color: #171717;
+  box-shadow: -24px 0 80px rgba(0, 0, 0, 0.16);
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forma-passport-carry.is-visible
+.forma-passport-carry__panel {
+  transform: translateX(0);
+}
+
+.forma-passport-carry__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  padding-bottom: 42px;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-passport-carry__eyebrow {
+  margin: 0 0 20px;
+  color: rgba(23, 23, 23, 0.46);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.forma-passport-carry__title {
+  max-width: 380px;
+  margin: 0;
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+}
+
+.forma-passport-carry__close {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(23, 23, 23, 0.18);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.forma-passport-carry__options {
+  margin-top: 46px;
+  border-top: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-passport-carry__option {
+  width: 100%;
+  min-height: 86px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border: 0;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.forma-passport-carry__option span:first-child {
+  font-size: 17px;
+}
+
+.forma-passport-carry__option span:last-child {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.forma-passport-carry__identity {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: auto;
+  padding-top: 56px;
+}
+
+.forma-passport-carry__identity > div {
+  min-height: 100px;
+  padding: 22px;
+  border-top: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-passport-carry__identity > div:first-child {
+  padding-left: 0;
+  border-right: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-passport-carry__identity-label {
+  display: block;
+  margin-bottom: 14px;
+  color: rgba(23, 23, 23, 0.44);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.forma-passport-carry__identity strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.forma-passport-carry__note {
+  margin: 24px 0 0;
+  color: rgba(23, 23, 23, 0.46);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+html.forma-passport-carry-is-open {
+  overflow: hidden;
+}
+
+@media screen and (max-width: 749px) {
+  .forma-passport-carry__panel {
+    width: 100%;
+    padding: 28px 22px;
+  }
+
+  .forma-passport-carry__header {
+    padding-bottom: 30px;
+  }
+
+  .forma-passport-carry__identity {
+    grid-template-columns: 1fr;
+  }
+
+  .forma-passport-carry__identity > div {
+    padding: 20px 0;
+  }
+
+  .forma-passport-carry__identity > div:first-child {
+    border-right: 0;
+  }
+}
+
+/* ==========================================================
+   FORMA — PASSPORT CARRY VIEWPORT FIX
+   ========================================================== */
+
+.forma-passport-carry {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100%;
+  height: 100dvh;
+  z-index: 2147483647 !important;
+}
+
+.forma-passport-carry__panel {
+  width: min(100%, 560px);
+  height: 100dvh;
+  min-height: 0;
+  max-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.forma-passport-carry__backdrop {
+  position: fixed;
+  inset: 0;
+}
+
+@media screen and (max-width: 749px) {
+  .forma-passport-carry__panel {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+}
+
+/* ==========================================================
+   FORMA — PASSPORT MEMBERSHIP LINK
+   ========================================================== */
+
+.forma-passport__membership-actions {
+  margin-top: 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.forma-passport__membership-actions
+.forma-passport__wallet-note {
+  margin: 0;
+}
+
+.forma-passport__manage-link {
+  flex: 0 0 auto;
+  padding-bottom: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid currentColor;
+  color: rgba(23, 23, 23, 0.64);
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    color 0.2s ease,
+    gap 0.2s ease;
+}
+
+.forma-passport__manage-link:hover {
+  gap: 24px;
+  color: #171717;
+}
+
+@media screen and (max-width: 749px) {
+  .forma-passport__membership-actions {
+    display: block;
+  }
+
+  .forma-passport__manage-link {
+    margin-top: 18px;
+  }
+}
+
+/* ==========================================================
+   FORMA — PASSPORT BENEFITS
+   ========================================================== */
+
+.forma-passport-benefits__total {
+  margin: 0;
+  align-self: flex-end;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.forma-passport-benefits__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(23, 23, 23, 0.14);
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-benefit-card {
+  position: relative;
+  min-width: 0;
+  min-height: 480px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(23, 23, 23, 0.14);
+  background: transparent;
+}
+
+.forma-benefit-card:last-child {
+  border-right: 0;
+}
+
+.forma-benefit-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.forma-benefit-card__number,
+.forma-benefit-card__preview {
+  margin: 0;
+  color: rgba(23, 23, 23, 0.42);
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.forma-benefit-card__preview {
+  text-align: right;
+}
+
+.forma-benefit-card__main {
+  margin: auto 0;
+}
+
+.forma-benefit-card__brand {
+  margin: 0 0 22px;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.forma-benefit-card__title {
+  max-width: 380px;
+  margin: 0;
+  font-size: clamp(34px, 3.5vw, 54px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.forma-benefit-card__city {
+  margin: 22px 0 0;
+  color: rgba(23, 23, 23, 0.5);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.forma-benefit-card__bottom {
+  padding-top: 26px;
+  border-top: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-benefit-card__status {
+  display: inline-block;
+  margin: 0 0 22px;
+  padding: 8px 11px;
+  border: 1px solid rgba(23, 23, 23, 0.22);
+  border-radius: 100px;
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.forma-benefit-card__button {
+  width: 100%;
+  padding: 0 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: #171717;
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.forma-benefit-card--locked {
+  color: rgba(23, 23, 23, 0.52);
+}
+
+.forma-benefit-card--locked
+.forma-benefit-card__status {
+  border-style: dashed;
+}
+
+.forma-benefit-card--redeemed {
+  background: rgba(23, 23, 23, 0.035);
+}
+
+.forma-benefit-card--redeemed
+.forma-benefit-card__status {
+  background: #171717;
+  color: #ffffff;
+}
+
+.forma-passport-benefits__preview-note {
+  max-width: 620px;
+  margin: 22px 0 0;
+  color: rgba(23, 23, 23, 0.4);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.forma-passport-benefits__empty[hidden] {
+  display: none;
+}
+
+.forma-passport-benefits__empty {
+  min-height: 340px;
+  padding: 48px 0;
+  border-top: 1px solid rgba(23, 23, 23, 0.14);
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-passport-benefits__empty-index {
+  margin: 0 0 42px;
+  color: rgba(23, 23, 23, 0.42);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.forma-passport-benefits__empty-title {
+  max-width: 680px;
+  margin: 0;
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.forma-passport-benefits__empty-text {
+  max-width: 520px;
+  margin: 24px 0 0;
+  color: rgba(23, 23, 23, 0.5);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* Benefit drawer */
+
+.forma-benefit-drawer[hidden] {
+  display: none;
+}
+
+.forma-benefit-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.forma-benefit-drawer__backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+
+.forma-benefit-drawer__panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 620px);
+  height: 100dvh;
+  padding: clamp(32px, 5vw, 62px);
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #f5f4f0;
+  color: #171717;
+  box-shadow: -24px 0 80px rgba(0, 0, 0, 0.16);
+  transform: translateX(100%);
+  transition:
+    transform 0.4s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forma-benefit-drawer.is-visible
+.forma-benefit-drawer__panel {
+  transform: translateX(0);
+}
+
+.forma-benefit-drawer__header {
+  padding-bottom: 42px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 30px;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-benefit-drawer__eyebrow {
+  margin: 0 0 20px;
+  color: rgba(23, 23, 23, 0.46);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.forma-benefit-drawer__title {
+  max-width: 460px;
+  margin: 0;
+  font-size: clamp(42px, 5vw, 72px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+}
+
+.forma-benefit-drawer__close {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(23, 23, 23, 0.18);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.forma-benefit-drawer__status-row {
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-benefit-drawer__status,
+.forma-benefit-drawer__city {
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.forma-benefit-drawer__city {
+  color: rgba(23, 23, 23, 0.46);
+}
+
+.forma-benefit-drawer__section {
+  padding: 40px 0;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-benefit-drawer__section-label {
+  margin: 0 0 22px;
+  color: rgba(23, 23, 23, 0.44);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.forma-benefit-drawer__description {
+  max-width: 500px;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.forma-benefit-drawer__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.forma-benefit-drawer__steps li {
+  min-height: 60px;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: center;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.1);
+}
+
+.forma-benefit-drawer__steps li:last-child {
+  border-bottom: 0;
+}
+
+.forma-benefit-drawer__steps span {
+  color: rgba(23, 23, 23, 0.4);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.forma-benefit-drawer__steps p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.forma-benefit-drawer__details > div {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.1);
+}
+
+.forma-benefit-drawer__details > div:last-child {
+  border-bottom: 0;
+}
+
+.forma-benefit-drawer__details span {
+  color: rgba(23, 23, 23, 0.46);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.forma-benefit-drawer__details strong {
+  max-width: 60%;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: right;
+}
+
+.forma-benefit-drawer__footer {
+  margin-top: auto;
+  padding-top: 42px;
+}
+
+.forma-benefit-drawer__use {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border: 1px solid #171717;
+  background: #171717;
+  color: #ffffff;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.forma-benefit-drawer__use:disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+}
+
+.forma-benefit-drawer__note {
+  margin: 16px 0 0;
+  color: rgba(23, 23, 23, 0.42);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+html.forma-benefit-drawer-is-open {
+  overflow: hidden;
+}
+
+@media screen and (max-width: 989px) {
+  .forma-passport-benefits__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .forma-benefit-card {
+    min-height: 390px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+  }
+
+  .forma-benefit-card:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .forma-passport-benefits__total {
+    margin-top: 22px;
+    align-self: flex-start;
+  }
+
+  .forma-benefit-card {
+    min-height: 360px;
+    padding: 24px 20px;
+  }
+
+  .forma-benefit-drawer__panel {
+    width: 100%;
+    padding: 28px 22px;
+  }
+
+  .forma-benefit-drawer__header {
+    padding-bottom: 30px;
+  }
+}
+
+/* ==========================================================
+   FORMA — FEATURED PASSPORT BENEFIT
+   ========================================================== */
+
+.forma-benefit-card--featured {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 12% 8%,
+      rgba(255, 255, 255, 0.07),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 92% 92%,
+      rgba(255, 255, 255, 0.035),
+      transparent 38%
+    ),
+    #171717;
+  color: #ffffff;
+}
+
+.forma-benefit-card--featured::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      125deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.025) 45%,
+      transparent 72%
+    );
+}
+
+.forma-benefit-card--featured > * {
+  position: relative;
+  z-index: 1;
+}
+
+.forma-benefit-card--featured
+.forma-benefit-card__number,
+.forma-benefit-card--featured
+.forma-benefit-card__preview,
+.forma-benefit-card--featured
+.forma-benefit-card__brand,
+.forma-benefit-card--featured
+.forma-benefit-card__city {
+  color: rgba(255, 255, 255, 0.54);
+}
+
+.forma-benefit-card--featured
+.forma-benefit-card__preview {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.forma-benefit-card--featured
+.forma-benefit-card__bottom {
+  border-top-color: rgba(255, 255, 255, 0.18);
+}
+
+.forma-benefit-card--featured
+.forma-benefit-card__status {
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+}
+
+.forma-benefit-card--featured
+.forma-benefit-card__button {
+  border-bottom-color: rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+}
+
+.forma-benefit-card--featured
+.forma-benefit-card__button:hover {
+  border-bottom-color: #ffffff;
+}
+
+.forma-benefit-card--featured
+.forma-benefit-card__title {
+  max-width: 430px;
+}
+
+/* ==========================================================
+   FORMA — WISH COLLECTIONS
+   ========================================================== */
+
+.forma-wish-collections__create {
+  align-self: flex-end;
+  padding: 0 0 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: #171717;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.forma-wish-collections__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.forma-wish-card {
+  min-width: 0;
+}
+
+.forma-wish-card__cover {
+  position: relative;
+  aspect-ratio: 0.86 / 1;
+  display: block;
+  overflow: hidden;
+  background: #e8e6e0;
+  color: #171717;
+  text-decoration: none;
+}
+
+.forma-wish-card__cover img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.forma-wish-card__placeholder {
+  width: 100%;
+  height: 100%;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(255, 255, 255, 0.48),
+      transparent 36%
+    ),
+    #dfddd6;
+}
+
+.forma-wish-card__placeholder span {
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.forma-wish-card__index,
+.forma-wish-card__visibility {
+  position: absolute;
+  top: 18px;
+  z-index: 2;
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.forma-wish-card__index {
+  left: 18px;
+}
+
+.forma-wish-card__visibility {
+  right: 18px;
+}
+
+.forma-wish-card__content {
+  padding-top: 22px;
+}
+
+.forma-wish-card__occasion {
+  margin: 0 0 14px;
+  color: rgba(23, 23, 23, 0.45);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.forma-wish-card__title {
+  margin: 0;
+  font-size: clamp(30px, 3vw, 46px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.forma-wish-card__meta {
+  margin-top: 24px;
+  padding-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid rgba(23, 23, 23, 0.14);
+  color: rgba(23, 23, 23, 0.52);
+  font-size: 10px;
+}
+
+.forma-wish-card__meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  color: #171717;
+  text-decoration: none;
+}
+
+.forma-wish-collections__empty {
+  min-height: 420px;
+  padding: 50px 0;
+  border-top: 1px solid rgba(23, 23, 23, 0.14);
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-wish-collections__empty-index {
+  margin: 0 0 54px;
+  color: rgba(23, 23, 23, 0.42);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.forma-wish-collections__empty-title {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(46px, 6vw, 82px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+}
+
+.forma-wish-collections__empty-text {
+  max-width: 520px;
+  margin: 28px 0 0;
+  color: rgba(23, 23, 23, 0.5);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.forma-wish-collections__empty-action {
+  margin-top: 42px;
+  padding: 0 0 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: #171717;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* Modal */
+
+.forma-wish-modal[hidden] {
+  display: none;
+}
+
+.forma-wish-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+
+  padding: 32px 24px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.forma-wish-modal__backdrop {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  border: 0;
+
+  background: rgba(20, 20, 20, 0.24);
+
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+
+  cursor: pointer;
+}
+
+.forma-wish-modal__dialog {
+  position: relative;
+  z-index: 1;
+
+  width: min(100%, 760px);
+  height: auto;
+  max-height: none;
+
+  margin: auto;
+  padding: clamp(34px, 5vw, 62px);
+
+  overflow: visible;
+
+  background: #f5f4f0;
+  color: #171717;
+
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, 0.16),
+    0 8px 28px rgba(0, 0, 0, 0.08);
+}
+
+.forma-wish-modal__header {
+  padding-bottom: 38px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 30px;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-wish-modal__eyebrow {
+  margin: 0 0 20px;
+  color: rgba(23, 23, 23, 0.46);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.forma-wish-modal__title {
+  max-width: 560px;
+  margin: 0;
+  font-size: clamp(42px, 6vw, 72px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+}
+
+.forma-wish-modal__close {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(23, 23, 23, 0.2);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.forma-wish-modal__form {
+  padding-top: 40px;
+}
+
+.forma-wish-modal__field {
+  margin-bottom: 34px;
+}
+
+.forma-wish-modal__field label,
+.forma-wish-modal__visibility legend {
+  display: block;
+  margin-bottom: 13px;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.forma-wish-modal__field input,
+.forma-wish-modal__field textarea,
+.forma-wish-modal__field select {
+  width: 100%;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.24);
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: #171717;
+  font: inherit;
+  font-size: 16px;
+}
+
+.forma-wish-modal__field textarea {
+  resize: vertical;
+}
+
+.forma-wish-modal__visibility {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.forma-wish-modal__visibility label {
+  min-height: 76px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.12);
+  cursor: pointer;
+}
+
+.forma-wish-modal__visibility strong,
+.forma-wish-modal__visibility small {
+  display: block;
+}
+
+.forma-wish-modal__visibility strong {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.forma-wish-modal__visibility small {
+  margin-top: 7px;
+  color: rgba(23, 23, 23, 0.46);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.forma-wish-modal__status {
+  min-height: 20px;
+  margin: 24px 0 0;
+  font-size: 11px;
+}
+
+.forma-wish-modal__status.is-error {
+  color: #8a3030;
+}
+
+.forma-wish-modal__submit {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 20px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #171717;
+  background: #171717;
+  color: #ffffff;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+html.forma-wish-modal-is-open {
+  overflow: hidden;
+}
+
+@media screen and (max-width: 989px) {
+  .forma-wish-collections__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .forma-wish-collections__create {
+    margin-top: 22px;
+    align-self: flex-start;
+  }
+
+  .forma-wish-collections__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .forma-wish-modal {
+  padding: 0;
+  overflow-y: auto;
+}
+
+.forma-wish-modal__dialog {
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 30px 20px 48px;
+
+  overflow: visible;
+
+  box-shadow: none;
+}
+}
+
+/* ==========================================================
+   FORMA — HERO QUICK ACTIONS
+   ========================================================== */
+
+.forma-dashboard__quick-actions {
+  width: min(100%, 620px);
+  margin-top: clamp(54px, 8vh, 96px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 54px;
+  border-top: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-dashboard__quick-action {
+  min-height: 52px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border: 0;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+  background: transparent;
+  color: #171717;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    padding-left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forma-dashboard__quick-action:hover {
+  padding-left: 8px;
+}
+
+.forma-dashboard__quick-action span:last-child {
+  color: rgba(23, 23, 23, 0.48);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease;
+}
+
+.forma-dashboard__quick-action:hover span:last-child {
+  color: #171717;
+  transform: translateX(4px);
+}
+
+
+/* ==========================================================
+   FORMA — FLOATING DASHBOARD DOCK 2.0
+   ========================================================== */
+
+.forma-dashboard-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(
+    24px,
+    env(safe-area-inset-bottom)
+  );
+  z-index: 2147483000;
+
+  width: min(
+    calc(100vw - 40px),
+    850px
+  );
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform:
+    translateX(-50%)
+    translateY(28px)
+    scale(0.985);
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.42s
+      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forma-dashboard-dock.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform:
+    translateX(-50%)
+    translateY(0)
+    scale(1);
+}
+
+.forma-dashboard-dock__inner {
+  position: relative;
+
+  min-height: 58px;
+  padding: 7px 10px 7px 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  border: 1px solid
+    rgba(23, 23, 23, 0.12);
+
+  border-radius: 18px;
+
+  background:
+    rgba(245, 244, 240, 0.88);
+
+  backdrop-filter:
+    blur(24px)
+    saturate(135%);
+
+  -webkit-backdrop-filter:
+    blur(24px)
+    saturate(135%);
+
+  box-shadow:
+    0 18px 55px
+      rgba(0, 0, 0, 0.12),
+    0 4px 14px
+      rgba(0, 0, 0, 0.055);
+}
+
+.forma-dashboard-dock__sections {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.4vw, 34px);
+}
+
+.forma-dashboard-dock__item {
+  position: relative;
+
+  min-height: 42px;
+  padding: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  flex: 0 0 auto;
+
+  border: 0;
+  background: transparent;
+
+  color: rgba(23, 23, 23, 0.48);
+
+  font: inherit;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.025em;
+
+  text-align: center;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    color 0.22s ease,
+    opacity 0.22s ease;
+}
+
+.forma-dashboard-dock__item::before {
+  content: "";
+
+  position: absolute;
+  top: 4px;
+  left: 50%;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+  background: #171717;
+
+  opacity: 0;
+
+  transform:
+    translateX(-50%)
+    translateY(-4px);
+
+  transition:
+    opacity 0.22s ease,
+    transform 0.3s
+      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forma-dashboard-dock__item:hover {
+  color: #171717;
+}
+
+.forma-dashboard-dock__item.is-active {
+  color: #171717;
+}
+
+.forma-dashboard-dock__item.is-active::before {
+  opacity: 1;
+
+  transform:
+    translateX(-50%)
+    translateY(0);
+}
+
+.forma-dashboard-dock__divider {
+  width: 1px;
+  height: 24px;
+
+  flex: 0 0 auto;
+
+  background:
+    rgba(23, 23, 23, 0.16);
+}
+
+.forma-dashboard-dock__item--membership {
+  min-height: 42px;
+  padding: 0 15px;
+
+  border-radius: 11px;
+
+  color: #ffffff;
+  background: #171717;
+
+  font-size: 9px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.25s ease;
+}
+
+.forma-dashboard-dock__item--membership::before {
+  display: none;
+}
+
+.forma-dashboard-dock__item--membership:hover {
+  background: rgba(23, 23, 23, 0.84);
+  color: #ffffff;
+
+  transform: translateY(-1px);
+}
+
+.forma-dashboard-dock__external {
+  font-size: 12px;
+  line-height: 1;
+
+  transition:
+    transform 0.25s
+      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forma-dashboard-dock__item--membership:hover
+.forma-dashboard-dock__external {
+  transform:
+    translate(2px, -2px);
+}
+
+
+/* ==========================================================
+   FORMA — NAVIGATION TARGET HIGHLIGHT
+   ========================================================== */
+
+[data-forma-navigation-target] {
+  scroll-margin-top: 120px;
+}
+
+[data-forma-navigation-target].is-forma-navigation-highlight {
+  animation:
+    forma-navigation-highlight
+    0.85s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes forma-navigation-highlight {
+  0% {
+    opacity: 0.58;
+    transform: translateY(8px);
+  }
+
+  45% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ==========================================================
+   FORMA — RESPONSIVE NAVIGATION
+   ========================================================== */
+
+@media screen and (max-width: 749px) {
+  .forma-dashboard__quick-actions {
+    width: 100%;
+    margin-top: 52px;
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+
+  .forma-dashboard-dock {
+  width: calc(100vw - 20px);
+
+  bottom: max(
+    10px,
+    env(safe-area-inset-bottom)
+  );
+}
+
+.forma-dashboard-dock__inner {
+  min-height: 60px;
+  padding: 7px;
+
+  gap: 7px;
+
+  border-radius: 16px;
+}
+
+.forma-dashboard-dock__sections {
+  min-width: 0;
+  flex: 1 1 auto;
+
+  gap: 0;
+
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.forma-dashboard-dock__sections::-webkit-scrollbar {
+  display: none;
+}
+
+.forma-dashboard-dock__item {
+  min-height: 44px;
+  padding: 0 13px;
+
+  font-size: 9px;
+}
+
+.forma-dashboard-dock__item::before {
+  top: 3px;
+}
+
+.forma-dashboard-dock__divider {
+  height: 28px;
+}
+
+.forma-dashboard-dock__item--membership {
+  padding: 0 13px;
+
+  background: #171717;
+  color: #ffffff;
+
+  font-size: 8px;
+}
+
+.forma-dashboard-dock__external {
+  font-size: 11px;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forma-dashboard-dock,
+  .forma-dashboard-dock__item,
+  .forma-dashboard__quick-action,
+  [data-forma-navigation-target] {
+    transition: none;
+    animation: none;
+    scroll-behavior: auto;
+  }
+}
+
+/* ==========================================================
+   FORMA — MEMBER SHELL LAYOUT
+   Editorial sidebar navigation
+   ========================================================== */
+
+.forma-dashboard__layout {
+  width: 100%;
+  display: block;
+}
+
+.forma-dashboard__content {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ==========================================================
+   SIDEBAR
+   ========================================================== */
+
+.forma-shell {
+  position: relative;
+
+  width: 100%;
+  min-height: 100%;
+
+  border-right:
+    1px solid rgba(23, 23, 23, 0.11);
+}
+
+.forma-shell__inner {
+  position: sticky;
+
+  top: 120px;
+
+  min-height:
+    calc(100vh - 170px);
+
+  padding:
+    4px
+    clamp(28px, 3vw, 48px)
+    40px
+    clamp(24px, 3vw, 40px);
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ==========================================================
+   YOUR FORMA
+   ========================================================== */
+
+.forma-shell__identity {
+  margin-bottom: 46px;
+
+  color: #171717;
+
+  font-size: 9px;
+  line-height: 1;
+
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+
+  text-decoration: none;
+}
+
+
+/* ==========================================================
+   PRIMARY NAVIGATION
+   ========================================================== */
+
+.forma-shell__navigation {
+  display: flex;
+  flex-direction: column;
+}
+
+.forma-shell__link {
+  position: relative;
+
+  min-height: 47px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  color: rgba(23, 23, 23, 0.42);
+
+  font-size: 12px;
+  line-height: 1;
+
+  text-decoration: none;
+
+  border-bottom:
+    1px solid rgba(23, 23, 23, 0.09);
+
+  transition:
+    color 0.25s ease,
+    padding-left 0.35s
+      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forma-shell__link:first-child {
+  border-top:
+    1px solid rgba(23, 23, 23, 0.09);
+}
+
+.forma-shell__link:hover {
+  color: #171717;
+  padding-left: 4px;
+}
+
+.forma-shell__link.is-active {
+  color: #171717;
+}
+
+
+/* ==========================================================
+   ACTIVE INDICATOR
+   ========================================================== */
+
+.forma-shell__link.is-active::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 50%;
+
+  width: 14px;
+  height: 1px;
+
+  background: #171717;
+
+  transform:
+    translateY(-50%);
+}
+
+.forma-shell__link.is-active {
+  padding-left: 24px;
+}
+
+
+/* ==========================================================
+   ARROW
+   ========================================================== */
+
+.forma-shell__arrow {
+  opacity: 0;
+
+  transform:
+    translateX(-6px);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s
+      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forma-shell__link:hover
+.forma-shell__arrow,
+.forma-shell__link.is-active
+.forma-shell__arrow {
+  opacity: 1;
+
+  transform:
+    translateX(0);
+}
+
+
+/* ==========================================================
+   MEMBERSHIP
+   ========================================================== */
+
+.forma-shell__secondary {
+  margin-top: auto;
+  padding-top: 48px;
+}
+
+.forma-shell__membership {
+  min-height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  color: rgba(23, 23, 23, 0.5);
+
+  font-size: 10px;
+  line-height: 1;
+
+  letter-spacing: 0.035em;
+
+  text-decoration: none;
+
+  border-top:
+    1px solid rgba(23, 23, 23, 0.11);
+
+  border-bottom:
+    1px solid rgba(23, 23, 23, 0.11);
+
+  transition:
+    color 0.25s ease;
+}
+
+.forma-shell__membership:hover {
+  color: #171717;
+}
+
+.forma-shell__membership
+span:last-child {
+  transition:
+    transform 0.35s
+      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forma-shell__membership:hover
+span:last-child {
+  transform:
+    translate(2px, -2px);
+}
+
+
+/* ==========================================================
+   CONTENT
+   ========================================================== */
+
+.forma-dashboard__content {
+  min-width: 0;
+
+  padding-top: 4px;
+}
+
+/* ==========================================================
+   FORMA — PAGE TRANSITIONS
+   ========================================================== */
+
+[data-forma-dashboard] {
+  transition:
+    opacity 0.38s ease,
+    transform 0.44s
+      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* Enter from right */
+
+.forma-page-enter {
+  opacity: 0;
+
+  transform:
+    translateX(44px);
+}
+
+.forma-page-enter.forma-page-enter-active {
+  opacity: 1;
+
+  transform:
+    translateX(0);
+}
+
+
+/* Navigate deeper */
+
+.forma-page-leave {
+  opacity: 0;
+
+  transform:
+    translateX(-32px);
+}
+
+
+/* Navigate back toward Home */
+
+.forma-page-leave-back {
+  opacity: 0;
+
+  transform:
+    translateX(32px);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  [data-forma-dashboard] {
+    transition: none;
+  }
+
+}
+
+/* ==========================================================
+   FORMA SHELL — MOBILE
+   ========================================================== */
+
+@media screen and (max-width: 899px) {
+
+  .forma-dashboard__layout {
+    display: block;
+  }
+
+  .forma-shell {
+    width: 100%;
+
+    border-right: 0;
+
+    border-bottom:
+      1px solid rgba(23, 23, 23, 0.11);
+
+    margin-bottom: 48px;
+  }
+
+  .forma-shell__inner {
+    position: relative;
+
+    top: auto;
+
+    min-height: 0;
+
+    padding: 0;
+  }
+
+  .forma-shell__identity {
+    margin-bottom: 20px;
+  }
+
+  .forma-shell__navigation {
+    width: 100%;
+
+    display: flex;
+    flex-direction: row;
+
+    gap: 28px;
+
+    overflow-x: auto;
+
+    scrollbar-width: none;
+  }
+
+  .forma-shell__navigation::-webkit-scrollbar {
+    display: none;
+  }
+
+  .forma-shell__link {
+    min-height: 52px;
+
+    flex: 0 0 auto;
+
+    border: 0;
+
+    padding: 0;
+
+    font-size: 10px;
+  }
+
+  .forma-shell__link:first-child {
+    border-top: 0;
+  }
+
+  .forma-shell__link.is-active {
+    padding-left: 0;
+  }
+
+  .forma-shell__link.is-active::before {
+    left: 0;
+    top: auto;
+    bottom: -1px;
+
+    width: 100%;
+  }
+
+  .forma-shell__arrow {
+    display: none;
+  }
+
+  .forma-shell__secondary {
+    display: none;
+  }
+
+}
+
+/* ==========================================================
+   FORMA — HOME NAVIGATION
+   Canonical Your Forma member navigation
+   ========================================================== */
+
+.forma-home-navigation {
+  width: 100%;
+  margin-top: clamp(72px, 8vw, 120px);
+}
+
+.forma-home-navigation__header {
+  width: 100%;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.forma-home-navigation__title {
+  max-width: 980px;
+  margin: 0;
+
+  font-size: clamp(48px, 6.5vw, 92px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+}
+
+
+/* ==========================================================
+   GRID
+   ========================================================== */
+
+.forma-home-navigation__grid {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  border-top:
+    1px solid rgba(23, 23, 23, 0.16);
+
+  border-left:
+    1px solid rgba(23, 23, 23, 0.16);
+}
+
+
+/* ==========================================================
+   CARD
+   ========================================================== */
+
+.forma-home-card {
+  position: relative;
+
+  min-height: clamp(250px, 25vw, 360px);
+
+  padding: clamp(26px, 3vw, 42px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  overflow: hidden;
+
+  border-right:
+    1px solid rgba(23, 23, 23, 0.16);
+
+  border-bottom:
+    1px solid rgba(23, 23, 23, 0.16);
+
+  color: #171717;
+  text-decoration: none;
+
+  background: #f7f7f4;
+
+  transition:
+    background-color 320ms ease,
+    color 320ms ease,
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forma-home-card:hover {
+  background: #eeeeeb;
+}
+
+
+/* ==========================================================
+   DARK CARD
+   ========================================================== */
+
+.forma-home-card--dark {
+  background: #171717;
+  color: #ffffff;
+}
+
+.forma-home-card--dark:hover {
+  background: #171717;
+  color: #ffffff;
+}
+
+
+/* ==========================================================
+   NUMBER
+   ========================================================== */
+
+.forma-home-card__number {
+  color: currentColor;
+
+  opacity: 0.38;
+
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+}
+
+
+/* ==========================================================
+   CONTENT
+   ========================================================== */
+
+.forma-home-card__content {
+  max-width: 620px;
+}
+
+.forma-home-card__content h3 {
+  margin: 0;
+
+  font-size: clamp(42px, 5vw, 72px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+.forma-home-card__content p {
+  max-width: 360px;
+
+  margin: 16px 0 0;
+
+  color: currentColor;
+  opacity: 0.48;
+
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+
+/* ==========================================================
+   ARROW
+   ========================================================== */
+
+.forma-home-card__arrow {
+  align-self: flex-end;
+
+  font-size: 20px;
+  line-height: 1;
+
+  opacity: 0.45;
+
+  transform: translateX(0);
+
+  transition:
+    opacity 250ms ease,
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.forma-home-card:hover
+.forma-home-card__arrow {
+  opacity: 1;
+  transform: translateX(6px);
+}
+
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media screen and (max-width: 899px) {
+
+  .forma-home-navigation {
+    margin-top: 64px;
+  }
+
+  .forma-home-navigation__title {
+    font-size: clamp(46px, 13vw, 72px);
+  }
+
+  .forma-home-navigation__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .forma-home-card {
+    min-height: 230px;
+    padding: 26px;
+  }
+
+}
+
+
+/* ==========================================================
+   REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .forma-home-card,
+  .forma-home-card__arrow {
+    animation: none;
+    transition: none;
+  }
+
+}
+
+
+/* ==========================================================
+   CARD
+   ========================================================== */
+
+.forma-home-card {
+  position: relative;
+
+  min-height: clamp(250px, 25vw, 360px);
+
+  padding: clamp(26px, 3vw, 42px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  overflow: hidden;
+
+  color: #171717;
+
+  text-decoration: none;
+
+  background: #f7f7f4;
+
+  border-right:
+    1px solid rgba(23, 23, 23, 0.16);
+
+  border-bottom:
+    1px solid rgba(23, 23, 23, 0.16);
+
+  transform: translateZ(0);
+
+  transition:
+    background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* ==========================================================
+   CONTENT
+   ========================================================== */
+
+.forma-home-card__content {
+  max-width: 620px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+
+/* ==========================================================
+   HOVER
+   ========================================================== */
+
+.forma-home-card:hover {
+  background: #171717;
+
+  color: #ffffff;
+
+  transform:
+    translateY(-4px);
+
+  z-index: 2;
+}
+
+.forma-home-card:hover
+.forma-home-card__number {
+  opacity: 0.58;
+}
+
+.forma-home-card:hover
+.forma-home-card__description {
+  opacity: 0.58;
+}
+
+.forma-home-card:hover
+.forma-home-card__arrow {
+  opacity: 1;
+
+  transform:
+    translate3d(7px, -7px, 0);
+}
+
+
+/* ==========================================================
+   ACTIVE
+   ========================================================== */
+
+.forma-home-card.is-active {
+  background: #171717;
+
+  color: #ffffff;
+
+  z-index: 1;
+}
+
+.forma-home-card.is-active
+.forma-home-card__number {
+  opacity: 0.58;
+}
+
+.forma-home-card.is-active
+.forma-home-card__description {
+  opacity: 0.58;
+}
+
+.forma-home-card.is-active
+.forma-home-card__arrow {
+  opacity: 1;
+}
+
+
+/* ==========================================================
+   ENTRANCE ANIMATION
+   ========================================================== */
+
+.forma-home-card {
+  opacity: 0;
+
+  animation:
+    forma-home-card-enter
+    700ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    forwards;
+}
+
+.forma-home-card:nth-child(1) {
+  animation-delay: 80ms;
+}
+
+.forma-home-card:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.forma-home-card:nth-child(3) {
+  animation-delay: 200ms;
+}
+
+.forma-home-card:nth-child(4) {
+  animation-delay: 260ms;
+}
+
+.forma-home-card:nth-child(5) {
+  animation-delay: 320ms;
+}
+
+.forma-home-card:nth-child(6) {
+  animation-delay: 380ms;
+}
+
+@keyframes forma-home-card-enter {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+
+}
+
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media screen and (max-width: 899px) {
+
+  .forma-home-navigation {
+    margin-top: 64px;
+  }
+
+  .forma-home-navigation__title {
+    font-size:
+      clamp(46px, 13vw, 72px);
+  }
+
+  .forma-home-navigation__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .forma-home-card {
+    min-height: 230px;
+
+    padding: 26px;
+  }
+
+  .forma-home-card__arrow {
+    top: 26px;
+
+    right: 26px;
+  }
+
+}
+
+
+/* ==========================================================
+   REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .forma-home-card,
+  .forma-home-card__arrow {
+    animation: none;
+
+    transition: none;
+  }
+
+  .forma-home-card {
+    opacity: 1;
+  }
+
+}
+
+
+/* ==========================================================
+   MEMBER PAGE HEADER
+   ========================================================== */
+
+.forma-member-page-header {
+  min-height:
+    clamp(360px, 48vw, 620px);
+
+  padding-bottom:
+    clamp(56px, 7vw, 96px);
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: flex-end;
+
+  border-bottom:
+    1px solid rgba(23, 23, 23, 0.16);
+}
+
+
+.forma-member-page-header__title {
+  max-width: 980px;
+
+  margin: 0;
+
+  font-size:
+    clamp(52px, 7vw, 104px);
+
+  font-weight: 400;
+
+  line-height: 0.92;
+
+  letter-spacing: -0.065em;
+}
+
+
+.forma-member-page-header__description {
+  max-width: 580px;
+
+  margin:
+    28px 0 0;
+
+  color:
+    rgba(23, 23, 23, 0.52);
+
+  font-size: 15px;
+
+  line-height: 1.55;
+}
+
+
+/* ==========================================================
+   VIEW TRANSITION
+   ========================================================== */
+
+.forma-member-view {
+  animation:
+    forma-member-view-enter
+    0.5s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+@keyframes forma-member-view-enter {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+
+}
+
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media screen and (max-width: 899px) {
+
+  .forma-home-navigation__grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .forma-home-card {
+    min-height: 260px;
+  }
+
+
+  .forma-member-page-header {
+    min-height: 420px;
+  }
+
+
+  .forma-member-page-header__title {
+    font-size:
+      clamp(48px, 14vw, 76px);
+  }
+
+}
+
+/* ==========================================================
+   FORMA — NO SIDEBAR ON YOUR FORMA
+   ========================================================== */
+
+.forma-shell {
+  display: none !important;
+}
+/* ==========================================================
+   FORMA — PERSONAL STATUS
+   ========================================================== */
+
+.forma-dashboard__overview {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  margin-top: 28px;
+
+  border-top:
+    1px solid rgba(23, 23, 23, 0.14);
+
+  border-bottom:
+    1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-dashboard__overview-item {
+  min-height: 82px;
+
+  padding:
+    18px 24px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  border-right:
+    1px solid rgba(23, 23, 23, 0.12);
+}
+
+.forma-dashboard__overview-item:first-child {
+  padding-left: 0;
+}
+
+.forma-dashboard__overview-item:last-child {
+  border-right: none;
+}
+
+.forma-dashboard__overview-value {
+  display: block;
+
+  font-size: 24px;
+  line-height: 1;
+
+  letter-spacing: -0.04em;
+
+  font-weight: 400;
+}
+
+.forma-dashboard__overview-label {
+  display: block;
+
+  margin-top: 7px;
+
+  font-size: 9px;
+  line-height: 1;
+
+  letter-spacing: 0.16em;
+
+  text-transform: uppercase;
+
+  color:
+    rgba(23, 23, 23, 0.42);
+}
+
+
+/* ==========================================================
+   NAVIGATION GRID
+   ========================================================== */
+
+.forma-home-navigation__grid {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  border-top:
+    1px solid rgba(23, 23, 23, 0.16);
+
+  border-left:
+    1px solid rgba(23, 23, 23, 0.16);
+}
+
+
+/* ==========================================================
+   NAVIGATION ITEM
+   ========================================================== */
+
+.forma-home-navigation__item {
+  position: relative;
+
+  min-height: 210px;
+
+  padding: 26px 28px 28px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  border-right:
+    1px solid rgba(23, 23, 23, 0.16);
+
+  border-bottom:
+    1px solid rgba(23, 23, 23, 0.16);
+
+  background: #f7f7f4;
+
+  color: #171717;
+
+  text-decoration: none;
+
+  overflow: hidden;
+
+  transition:
+    background-color 320ms ease,
+    color 320ms ease,
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* ==========================================================
+   NUMBER
+   ========================================================== */
+
+.forma-home-navigation__number {
+  color:
+    rgba(23, 23, 23, 0.42);
+
+  font-size: 10px;
+
+  line-height: 1;
+
+  letter-spacing: 0.14em;
+}
+
+
+/* ==========================================================
+   DESCRIPTION
+   ========================================================== */
+
+.forma-home-navigation__description {
+  max-width: 360px;
+
+  margin-top: 14px;
+
+  color:
+    rgba(23, 23, 23, 0.48);
+
+  font-size: 12px;
+
+  line-height: 1.45;
+
+  transition:
+    color 320ms ease;
+}
+
+
+/* ==========================================================
+   ARROW
+   ========================================================== */
+
+.forma-home-navigation__arrow {
+  position: absolute;
+
+  top: 26px;
+  right: 28px;
+
+  font-size: 22px;
+
+  line-height: 1;
+
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 320ms ease;
+}
+
+
+/* ==========================================================
+   HOVER — BLACK
+   ========================================================== */
+
+.forma-home-navigation__item:hover {
+  background: #171717;
+
+  color: #ffffff;
+
+  transform: translateY(-3px);
+
+  z-index: 2;
+}
+
+.forma-home-navigation__item:hover
+.forma-home-navigation__number {
+  color:
+    rgba(255, 255, 255, 0.46);
+}
+
+.forma-home-navigation__item:hover
+.forma-home-navigation__description {
+  color:
+    rgba(255, 255, 255, 0.52);
+}
+
+.forma-home-navigation__item:hover
+.forma-home-navigation__arrow {
+  color: #ffffff;
+
+  transform:
+    translate(5px, -5px);
+}
+
+
+/* ==========================================================
+   ACTIVE ITEM
+   ========================================================== */
+
+.forma-home-navigation__item.is-active {
+  background: #171717;
+
+  color: #ffffff;
+}
+
+.forma-home-navigation__item.is-active
+.forma-home-navigation__number {
+  color:
+    rgba(255, 255, 255, 0.46);
+}
+
+.forma-home-navigation__item.is-active
+.forma-home-navigation__description {
+  color:
+    rgba(255, 255, 255, 0.52);
+}
+
+.forma-home-navigation__item.is-active
+.forma-home-navigation__arrow {
+  color: #ffffff;
+}
+
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media (max-width: 749px) {
+
+  .forma-home-navigation {
+    margin-top: 42px;
+  }
+
+  .forma-home-navigation__title {
+    font-size: clamp(42px, 12vw, 64px);
+  }
+
+  .forma-home-navigation__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .forma-home-navigation__item {
+    min-height: 170px;
+  }
+
+}
+
+/* ==========================================================
+   FORMA — PERSONAL STATUS / FINAL
+   ========================================================== */
+
+.forma-dashboard__overview {
+  margin-top: -28px !important;
+}
+
+
+.forma-dashboard__overview-item {
+  min-height: 82px !important;
+  height: 82px !important;
+
+  padding: 14px 24px !important;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  border-right:
+    1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-dashboard__overview-item:last-child {
+  border-right: none;
+}
+
+
+.forma-dashboard__overview-value {
+  font-size: 32px !important;
+
+  font-weight: 400;
+
+  line-height: 1;
+
+  letter-spacing: -0.04em !important;
+}
+
+
+.forma-dashboard__overview-label {
+  margin-top: 6px !important;
+
+  color: rgba(23, 23, 23, 0.42);
+
+  font-size: 8px !important;
+
+  line-height: 1;
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+}

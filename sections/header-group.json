@@ -1,0 +1,112 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "header": {
+      "type": "header",
+      "blocks": {
+        "mega_menu_p3gXnc": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Wardrobe",
+            "images_position": "right",
+            "image_1_heading": "",
+            "image_1_text": "",
+            "image_1_link": "",
+            "image_2_heading": "",
+            "image_2_text": "",
+            "image_2_link": "",
+            "group_image_1": "shopify://shop_images/Ikke-navngivet-1_ae811463-a4fd-45c9-8a6a-aa5784161975.png",
+            "group_link_1": "shopify://collections/les-deux",
+            "group_image_2": "shopify://shop_images/Ikke-navngivet-1_90ffc77d-b7c1-4f53-8ce0-3a2be42e2b02.png",
+            "group_link_2": "shopify://collections/sofie-schnoor"
+          }
+        },
+        "mega_menu_cqn3wf": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "The Lifestyle",
+            "images_position": "right",
+            "image_1_heading": "",
+            "image_1_text": "",
+            "image_1_link": "",
+            "image_2_heading": "",
+            "image_2_text": "",
+            "image_2_link": ""
+          }
+        },
+        "mega_menu_qbnQKq": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "The Home",
+            "images_position": "right",
+            "image_1_heading": "",
+            "image_1_text": "",
+            "image_1_link": "",
+            "image_2_heading": "",
+            "image_2_text": "",
+            "image_2_link": ""
+          }
+        },
+        "mega_menu_ztHrVJ": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "The Form",
+            "images_position": "right",
+            "image_1_heading": "",
+            "image_1_text": "",
+            "image_1_link": "",
+            "image_2_heading": "",
+            "image_2_text": "",
+            "image_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "mega_menu_p3gXnc",
+        "mega_menu_cqn3wf",
+        "mega_menu_qbnQKq",
+        "mega_menu_ztHrVJ"
+      ],
+      "settings": {
+        "color_scheme": "schema-2",
+        "enable_sticky": true,
+        "hide_on_scroll": false,
+        "show_separation_border": false,
+        "reduce_padding": true,
+        "logo": "shopify://shop_images/FORMA-logo-transparent_white.png",
+        "logo_max_width": 140,
+        "logo_mobile_max_width": 120,
+        "menu": "mega-menu",
+        "sidebar_menu": "",
+        "customer_account_menu": "customer-account-main-menu",
+        "menu_open_trigger": "hover",
+        "menu_text_font": "heading",
+        "enable_search": true,
+        "sidebar_color_scheme": "schema-2",
+        "sidebar_text_font": "heading",
+        "sidebar_show_dividers": false,
+        "sidebar_open_second_level_menus": false,
+        "layout": "logo_left_navigation_center",
+        "show_icons": true,
+        "show_country_selector": true,
+        "show_country_name": true,
+        "show_country_flag": true,
+        "show_locale_selector": true,
+        "transparent_header_text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

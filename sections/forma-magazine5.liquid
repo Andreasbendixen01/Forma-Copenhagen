@@ -1,0 +1,755 @@
+{{ 'forma-magazine.css' | asset_url | stylesheet_tag }}
+<style>
+  /* FORMA MAGAZINE 5: brands-page look — sans type, centred sticky pill menu, 6 featured stories */
+  .fm5 { --fm5-title-font: inherit; --fm5-side: var(--fm5-pad-side, 10px); }
+  .fm5-wrap { max-width: none; margin: 0 auto; padding: 0 var(--fm5-side) var(--fm5-pad-bottom, 96px); }
+
+  .fm5-mast { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: var(--fm5-pad-top, 56px) 0 0; margin-bottom: 14px; }
+  .fm5-mast__title { margin: 0; font-family: var(--fm5-display); font-weight: var(--fm5-display-weight, 400); font-size: clamp(48px, 6.6vw, 104px); line-height: 1; letter-spacing: -.02em; color: inherit; }
+  .fm5-mast__tagline { display: flex; align-items: center; justify-content: center; gap: 24px; margin: 0; font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: #6f6c68; }
+  .fm5-mast__tagline::before, .fm5-mast__tagline::after { content: ""; width: 64px; height: 1px; background: #b9b5ae; }
+  .fm5-mast__text { margin: 0; max-width: 520px; font-size: 14px; line-height: 1.6; color: #777; }
+
+  .fm5-body { display: block; }
+
+  /* Sticky centred pill menu (same style as Discover / Brands A–Z) */
+  .fm5-side {
+    position: sticky;
+    top: var(--sticky-area-height, 0px);
+    z-index: 5;
+    margin: 0 calc(-1 * var(--fm5-side)) 45px;
+    padding: 12px var(--fm5-side);
+    background: color-mix(in srgb, var(--fm-bg, #fff) 72%, transparent);
+    backdrop-filter: blur(22px) saturate(120%);
+    -webkit-backdrop-filter: blur(22px) saturate(120%);
+  }
+  .fm5-side__label { display: none; }
+  .fm5 .fm-nav { position: static; }
+  .fm5 .fm-nav__list { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .fm5 .fm-nav__list > li { flex: none; border: 0; }
+  .fm5 .fm-nav__list > .fm-nav__item--brands { display: contents; }
+  .fm5 .fm-nav__list > li > .fm-nav__link,
+  .fm5 .fm-nav__item--brands > .fm-nav__link {
+    display: inline-flex; align-items: center; width: auto; padding: 13px 27px;
+    border: 1px solid #d9d5ce; border-radius: 50px; background: transparent; color: #111;
+    font-size: 12px; font-weight: 400; line-height: 1; white-space: nowrap; text-decoration: none;
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .fm5 .fm-nav__list > li > .fm-nav__link:hover,
+  .fm5 .fm-nav__item--brands > .fm-nav__link:hover { border-color: #111; color: #111; }
+  .fm5 .fm-nav__list > li > .fm-nav__link.is-active,
+  .fm5 .fm-nav__item--brands > .fm-nav__link.is-active { background: #111; border-color: #111; color: #fff; font-weight: 400; }
+  .fm5 .fm-nav__list > li > .fm-nav__link.is-active::after { display: none; }
+  .fm5 .fm-nav__brands {
+    flex: 0 0 100%; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px;
+    margin: 12px calc(-1 * var(--fm5-side)) 0; padding: 12px var(--fm5-side) 0; border-top: 1px solid var(--fm-line, #e3e0db); border-left: 0; list-style: none;
+  }
+  .fm5 .fm-nav__brands[hidden] { display: none; }
+  .fm5 .fm-nav__brands > li { flex: none; }
+  .fm5 .fm-nav__brands .fm-nav__link {
+    display: inline-flex; align-items: center; padding: 9px 18px; border: 1px solid #e3e3e3; border-radius: 50px;
+    background: transparent; color: #111; font-size: 11px; line-height: 1; white-space: nowrap; text-decoration: none;
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .fm5 .fm-nav__brands .fm-nav__link:hover { border-color: #111; color: #111; }
+  .fm5 .fm-nav__brands .fm-nav__link.is-active { background: #111; border-color: #111; color: #fff; }
+
+  .fm5-head { display: flex; align-items: center; gap: 20px; margin-bottom: clamp(24px, 3vw, 36px); scroll-margin-top: calc(var(--sticky-area-height, 0px) + 100px); }
+  .fm5-head .fm-head__title { font-family: inherit; font-weight: 400; font-size: 19px; letter-spacing: -.025em; }
+  .fm5-head .fm-head__text { margin-top: 6px; font-size: 14px; line-height: 1.6; color: #777; }
+
+  .fm5-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--fm5-gap-y, 48px) var(--fm5-gap-x, 24px); align-items: start; scroll-margin-top: calc(var(--sticky-area-height, 0px) + 100px); }
+  .fm5-card { grid-column: span 3; order: 1; }
+  .fm5-card[hidden], .fm5-divider[hidden], .fm5-more[hidden], .fm5-head[hidden] { display: none; }
+  /* Featured rows of three: one wider story + two regular, second row mirrored */
+  .fm5-card.is-lead { grid-column: 1 / span 6; grid-row: 1; order: -1; }
+  .fm5-card.is-side { grid-column: 7 / span 3; grid-row: 1; order: -1; }
+  .fm5-card.is-side.is-r2 { grid-column: 10 / span 3; }
+  .fm5-card.is-side.is-alt { grid-column: 1 / span 3; grid-row: 2; }
+  .fm5-card.is-side.is-r2.is-alt { grid-column: 4 / span 3; }
+  .fm5-card.is-lead.is-alt { grid-column: 7 / span 6; grid-row: 2; }
+  .fm5-divider { grid-column: 1 / -1; order: 0; display: flex; align-items: baseline; gap: 16px; margin: 8px 0 -16px; padding-top: 40px; border-top: 1px solid var(--fm-line, #e3e0db); }
+  .fm5-divider__title { margin: 0; font-family: inherit; font-weight: 400; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.1; letter-spacing: -.04em; }
+
+  .fm5-card__link { display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: inherit; }
+  .fm5-card__media { display: block; overflow: hidden; aspect-ratio: 4 / 5; background: var(--fm-card, #f4f3f0); }
+  .fm5-card.is-lead .fm5-card__media { aspect-ratio: 3 / 2; }
+  .fm5-card.is-side .fm5-card__media { aspect-ratio: 3 / 4; }
+  /* Dynamic small cards: tall portrait + square, tops aligned (mirrored on row 2) */
+  .fm5-card.is-side.is-r2 .fm5-card__media { aspect-ratio: 1 / 1; }
+  .fm5-card.is-side.is-alt .fm5-card__media { aspect-ratio: 1 / 1; }
+  .fm5-card.is-side.is-r2.is-alt .fm5-card__media { aspect-ratio: 3 / 4; }
+  .fm5-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
+  .fm5-card__link:hover .fm5-card__media img { transform: scale(1.025); }
+  .fm5-card__kicker { margin-top: 6px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--fm-muted, #5e5e5e); }
+  .fm5-card__title { font-family: inherit; font-weight: 400; font-size: 17px; line-height: 1.3; letter-spacing: -.01em; }
+  .fm5-card__link:hover .fm5-card__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .fm5-card.is-side .fm5-card__title { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.2; letter-spacing: -.015em; }
+  .fm5-card.is-lead .fm5-card__title { font-size: clamp(24px, 2.3vw, 36px); line-height: 1.08; letter-spacing: -.035em; }
+  .fm5-card__excerpt, .fm5-card__more { display: none; }
+  .fm5-card.is-lead .fm5-card__excerpt { display: block; max-width: 560px; font-size: 14px; line-height: 1.6; color: #777; }
+  .fm5-card.is-lead .fm5-card__more { display: inline-block; margin-top: 2px; font-size: 13px; font-weight: 500; }
+
+  .fm5-more { display: flex; justify-content: center; padding-top: clamp(40px, 5vw, 64px); }
+  .fm5-more__button { padding: 13px 27px; border: 1px solid #e3e3e3; border-radius: 50px; background: #fff; color: #111; font-size: 12px; cursor: pointer; transition: background .25s ease, color .25s ease, border-color .25s ease; }
+  .fm5-more__button:hover { background: #111; border-color: #111; color: #fff; }
+  .fm5 button:focus-visible, .fm5 .fm-nav__link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+  @media (max-width: 1199px) {
+    .fm5-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .fm5-card { grid-column: span 2; }
+    .fm5-card.is-lead, .fm5-card.is-lead.is-alt { grid-column: 1 / -1; grid-row: auto; }
+    .fm5-card.is-side, .fm5-card.is-side.is-r2, .fm5-card.is-side.is-alt, .fm5-card.is-side.is-r2.is-alt { grid-column: span 3; grid-row: auto; }
+    .fm5-card.is-side, .fm5-card.is-side.is-r2, .fm5-card.is-side.is-alt, .fm5-card.is-side.is-r2.is-alt { margin-top: 0; }
+  }
+  @media (max-width: 749px) {
+    .fm5 { --fm5-side: var(--fm5-pad-side-mobile, 10px); }
+    .fm5-wrap { padding-bottom: var(--fm5-pad-bottom-mobile, 64px); }
+    .fm5-mast { padding-top: var(--fm5-pad-top-mobile, 24px); margin-bottom: 20px; }
+    .fm5-mast__title { font-size: 44px; }
+    .fm5-mast__tagline { gap: 14px; font-size: 11px; letter-spacing: .2em; }
+    .fm5-mast__tagline::before, .fm5-mast__tagline::after { width: 28px; }
+    .fm5-side { margin-bottom: 24px; padding: 10px var(--fm5-side); border-bottom: 1px solid var(--fm-line, #e3e0db); }
+    .fm5 .fm-nav__list { flex-wrap: nowrap; justify-content: flex-start; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .fm5 .fm-nav__list::-webkit-scrollbar { display: none; }
+    .fm5 .fm-nav__list > li > .fm-nav__link, .fm5 .fm-nav__item--brands > .fm-nav__link { padding: 11px 20px; }
+    .fm5 .fm-nav__brands { flex: none; flex-wrap: nowrap; align-items: center; margin: 0; padding: 0 0 0 8px; border-top: 0; border-left: 1px solid var(--fm-line, #e3e0db); }
+    .fm5 .fm-nav__brands .fm-nav__link { white-space: nowrap; }
+    .fm5-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--fm5-gap-y, 48px) * .66) calc(var(--fm5-gap-x, 24px) * .5); }
+    .fm5-card { grid-column: span 1; }
+    .fm5-card.is-lead, .fm5-card.is-lead.is-alt { grid-column: 1 / -1; grid-row: auto; }
+    .fm5-card.is-side, .fm5-card.is-side.is-r2, .fm5-card.is-side.is-alt, .fm5-card.is-side.is-r2.is-alt { grid-column: span 1; grid-row: auto; }
+    .fm5-card__title { font-size: 15px; }
+    .fm5-divider { margin-bottom: -8px; padding-top: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fm5-card__media img, .fm5 .fm-nav__link { transition: none; }
+  }
+
+  /* Brands view: 16:9 brand cards instead of articles */
+  .fm5-brands { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--fm5-gap-x, 24px); }
+  .fm5[data-fm5-brands-mode] .fm5-brands { display: grid; }
+  .fm5[data-fm5-brands-mode] .fm5-grid,
+  .fm5[data-fm5-brands-mode] .fm5-more,
+  .fm5[data-fm5-brands-mode] .fm-empty,
+  .fm5[data-fm5-brands-mode] [data-fm5-head] { display: none !important; }
+  .fm5 .fm-nav__brands { display: none !important; }
+  .fm5-brand-card { position: relative; display: block; aspect-ratio: var(--fm5-brand-ratio, 3 / 2); overflow: hidden; background: #cfc6b8; color: #fff; text-decoration: none; }
+  .fm5-brand-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+  .fm5-brand-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.42)); transition: background .4s ease; }
+  .fm5-brand-card:hover .fm5-brand-card__img { transform: scale(1.04); }
+  .fm5-brand-card:hover::after { background: linear-gradient(180deg, rgba(0,0,0,.24), rgba(0,0,0,.52)); }
+  .fm5 .fm5-brand-card, .fm5 .fm5-brand-card__content, .fm5 .fm5-brand-card__content * { color: #fff !important; }
+  .fm5-brand-card__content { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center; }
+  .fm5-brand-card__name { font-family: var(--fm5-display); font-weight: var(--fm5-display-weight, 400); font-size: clamp(28px, 2.7vw, 46px); line-height: 1; letter-spacing: -.02em; text-shadow: 0 1px 18px rgba(0,0,0,.18); }
+  .fm5-brand-card__category { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; }
+  .fm5-brand-card__button { margin-top: 6px; padding: 10px 24px; border: 1px solid rgba(255,255,255,.85); border-radius: 50px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; transition: background .25s ease, color .25s ease; }
+  .fm5 .fm5-brand-card:hover .fm5-brand-card__button, .fm5 .fm5-brand-card:focus-visible .fm5-brand-card__button { background: #fff; color: #111 !important; }
+  .fm5-brand-card:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+  @media (max-width: 999px) { .fm5-brands { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+  @media (max-width: 599px) { .fm5-brands { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+  @media (prefers-reduced-motion: reduce) { .fm5-brand-card__img, .fm5-brand-card::after { transition: none; } }
+</style>
+{%- liquid
+  assign brand_entries = shop.metaobjects.forma_brand.values
+  assign mag_view = 'all'
+  if template.name == 'blog'
+    assign mag_view = 'blog'
+  elsif section.settings.view == 'brand'
+    assign mag_view = 'brand'
+  endif
+  assign magazine_url = request.path
+  if section.settings.magazine_page != blank and mag_view != 'all'
+    assign magazine_url = section.settings.magazine_page.url
+  endif
+  assign active_topic = 'all'
+  assign active_brand = ''
+  assign current_brand = nil
+  assign head_title = section.settings.all_label
+  assign head_text = section.settings.all_description
+  assign head_logo = nil
+
+  comment
+    Blogs to read: every category's blog plus the extra blogs in the section settings
+  endcomment
+  assign blog_handles = ''
+  for block in section.blocks
+    if block.type == 'topic' and block.settings.blog != blank
+      assign blog_handles = blog_handles | append: block.settings.blog.handle | append: ','
+    endif
+  endfor
+  if section.settings.blog_1 != blank
+    assign blog_handles = blog_handles | append: section.settings.blog_1.handle | append: ','
+  endif
+  if section.settings.blog_2 != blank
+    assign blog_handles = blog_handles | append: section.settings.blog_2.handle | append: ','
+  endif
+  if section.settings.blog_3 != blank
+    assign blog_handles = blog_handles | append: section.settings.blog_3.handle | append: ','
+  endif
+  assign blog_list = blog_handles | split: ',' | uniq
+  assign more_only_handle = section.settings.more_only_blog.handle | default: ''
+
+  assign all_articles = '' | split: ''
+  if mag_view == 'blog'
+    assign all_articles = all_articles | concat: blog.articles
+    for block in section.blocks
+      if block.type == 'topic' and block.settings.blog != blank and block.settings.blog.handle == blog.handle
+        assign active_topic = block.settings.tag | default: block.settings.label | handleize
+        assign head_title = block.settings.label
+        assign head_text = block.settings.description
+      endif
+    endfor
+    if active_topic == 'all'
+      assign active_topic = blog.handle
+      assign head_title = blog.title
+      assign head_text = ''
+    endif
+  else
+    for blog_handle in blog_list
+      if blogs[blog_handle] != blank
+        assign all_articles = all_articles | concat: blogs[blog_handle].articles
+      endif
+    endfor
+    assign all_articles = all_articles | sort: 'published_at' | reverse
+  endif
+
+  assign current_brand_tag = ''
+  if mag_view == 'brand'
+    assign active_topic = ''
+    assign brand_key = page.handle | remove_first: 'magazine-'
+    for brand in brand_entries
+      if brand.system.handle == brand_key and brand.brand_name.value != blank
+        assign current_brand = brand
+      endif
+    endfor
+    if current_brand != blank
+      assign current_brand_tag = current_brand.brand_name.value | handleize
+      assign active_brand = current_brand_tag
+      assign head_title = current_brand.brand_name.value
+      assign head_text = current_brand.description.value
+      assign head_logo = current_brand.logo.value
+    else
+      assign head_title = page.title
+      assign head_text = ''
+    endif
+  endif
+-%}
+<style>
+  {{ section.settings.title_font | font_face: font_display: 'swap' }}
+  #fm-{{ section.id }} { --fm5-pad-side: {{ section.settings.pad_side | default: 10 }}px; --fm5-pad-side-mobile: {{ section.settings.pad_side_mobile | default: 10 }}px; --fm5-pad-top: {{ section.settings.pad_top | default: 56 }}px; --fm5-pad-top-mobile: {{ section.settings.pad_top_mobile | default: 24 }}px; --fm5-pad-bottom: {{ section.settings.pad_bottom | default: 96 }}px; --fm5-pad-bottom-mobile: {{ section.settings.pad_bottom_mobile | default: 64 }}px; --fm5-gap-x: {{ section.settings.gap_x | default: 24 }}px; --fm5-gap-y: {{ section.settings.gap_y | default: 48 }}px; --fm5-brand-ratio: {{ section.settings.brand_card_ratio | default: '3 / 2' }}; --fm5-display: {{ section.settings.title_font.family }}, {{ section.settings.title_font.fallback_families }}; --fm5-display-weight: {{ section.settings.title_font.weight }}; background: var(--fm-bg, #fff); }
+</style>
+<div
+  id="fm-{{ section.id }}"
+  class="fm fm5"
+  data-fm5
+  data-fm5-view="{{ mag_view }}"
+  data-per-page="{{ section.settings.per_page }}"
+  style="--fm-bg: {{ section.settings.background }}; --fm-text: {{ section.settings.text }}; --fm-muted: {{ section.settings.muted }}; --fm-line: {{ section.settings.line }}; --fm-card: {{ section.settings.card_background }}; --fm-max: {{ section.settings.max_width }}px;"
+>
+  <div class="fm5-wrap">
+    <header class="fm5-mast">
+      {%- if section.settings.heading != blank -%}
+        <h1 class="fm5-mast__title">{{ section.settings.heading | escape }}</h1>
+      {%- endif -%}
+      {%- if section.settings.tagline != blank -%}
+        <p class="fm5-mast__tagline">{{ section.settings.tagline | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.intro != blank -%}
+        <p class="fm5-mast__text">{{ section.settings.intro | escape }}</p>
+      {%- endif -%}
+    </header>
+
+    <div class="fm5-body">
+      <aside class="fm5-side">
+        {%- if section.settings.sections_label != blank -%}
+          <p class="fm5-side__label">{{ section.settings.sections_label | escape }}</p>
+        {%- endif -%}
+        {%- render 'forma-magazine-nav',
+          blocks: section.blocks,
+          all_label: section.settings.all_label,
+          all_description: section.settings.all_description,
+          magazine_url: magazine_url,
+          active_topic: active_topic,
+          active_brand: active_brand
+        -%}
+      </aside>
+
+      <div class="fm5-main">
+        <div class="fm5-head" data-fm5-head{% unless section.settings.show_intro %} hidden{% endunless %}>
+          <div class="fm-head__logo" data-mag-logo {% if head_logo == blank %}hidden{% endif %}>{% if head_logo != blank %}<img src="{{ head_logo | image_url: width: 200 }}" alt="">{% endif %}</div>
+          <div>
+            <h2 class="fm-head__title" data-mag-heading>{{ head_title | escape }}</h2>
+            <p class="fm-head__text" data-mag-description {% if head_text == blank %}hidden{% endif %}>{{ head_text | escape }}</p>
+          </div>
+        </div>
+
+        {%- comment -%} Brand cards: shown instead of articles when "Brands" is selected {%- endcomment -%}
+        <div class="fm5-brands" data-fm5-brands>
+          {%- for brand in brand_entries -%}
+            {%- assign brand_name = brand.brand_name.value -%}
+            {%- if brand_name == blank -%}{%- continue -%}{%- endif -%}
+            {%- liquid
+              assign brand_handle = brand_name | handleize
+              assign brand_page_handle = 'magazine-' | append: brand.system.handle
+              assign brand_page = pages[brand_page_handle]
+              if brand_page.url != blank
+                assign brand_url = brand_page.url
+              else
+                assign brand_url = magazine_url | append: '?brand=' | append: brand_handle
+              endif
+              assign brand_image = brand.image.value
+              if brand_image == blank
+                for a in all_articles
+                  if a.image != blank
+                    for t in a.tags
+                      assign th = t | handleize
+                      if th == brand_handle
+                        assign brand_image = a.image
+                        break
+                      endif
+                    endfor
+                    if brand_image != blank
+                      break
+                    endif
+                  endif
+                endfor
+              endif
+            -%}
+            <a class="fm5-brand-card" href="{{ brand_url }}">
+              {%- if brand_image != blank -%}
+                {{ brand_image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '500, 800, 1100, 1400', sizes: '(min-width: 1000px) 33vw, (min-width: 700px) 50vw, 100vw', alt: '', class: 'fm5-brand-card__img' }}
+              {%- endif -%}
+              <span class="fm5-brand-card__content">
+                <span class="fm5-brand-card__name">{{ brand_name | escape }}</span>
+                {%- if brand.category.value != blank -%}
+                  <span class="fm5-brand-card__category">{{ brand.category.value | escape }}</span>
+                {%- endif -%}
+                <span class="fm5-brand-card__button">{{ section.settings.discover_label | default: 'Discover' | escape }}</span>
+              </span>
+            </a>
+          {%- endfor -%}
+        </div>
+
+        <div class="fm5-grid">
+          <div class="fm5-divider" data-fm5-divider {% if all_articles.size <= 3 %}hidden{% endif %}>
+            <h3 class="fm5-divider__title">{{ section.settings.more_heading | escape }}</h3>
+          </div>
+          {%- for article in all_articles -%}
+            {%- liquid
+              assign tag_handles = ' '
+              for tag in article.tags
+                assign tag_handle = tag | handleize
+                assign tag_handles = tag_handles | append: tag_handle | append: ' '
+              endfor
+
+              comment
+                An article tagged with a brand also gets that brand's category (e.g. Les Deux -> Wardrobe)
+              endcomment
+              for brand in brand_entries
+                if brand.brand_name.value != blank and brand.category.value != blank
+                  assign brand_handle = brand.brand_name.value | handleize
+                  assign needle = ' ' | append: brand_handle | append: ' '
+                  if tag_handles contains needle
+                    assign category_handle = brand.category.value | handleize
+                    assign category_needle = ' ' | append: category_handle | append: ' '
+                    unless tag_handles contains category_needle
+                      assign tag_handles = tag_handles | append: category_handle | append: ' '
+                    endunless
+                  endif
+                endif
+              endfor
+
+              comment
+                Articles in a category's blog belong to that category
+              endcomment
+              assign url_blog = article.url | split: '/blogs/' | last | split: '/' | first
+              for block in section.blocks
+                if block.type == 'topic' and block.settings.blog != blank and block.settings.blog.handle == url_blog
+                  assign blog_topic = block.settings.tag | default: block.settings.label | handleize
+                  assign blog_needle = ' ' | append: blog_topic | append: ' '
+                  unless tag_handles contains blog_needle
+                    assign tag_handles = tag_handles | append: blog_topic | append: ' '
+                  endunless
+                endif
+              endfor
+
+              assign show_card = true
+              if mag_view == 'brand'
+                assign brand_needle = ' ' | append: current_brand_tag | append: ' '
+                if current_brand_tag == blank
+                  assign show_card = false
+                else
+                  unless tag_handles contains brand_needle
+                    assign show_card = false
+                  endunless
+                endif
+              endif
+
+              assign badge = ''
+              for brand in brand_entries
+                if badge == '' and brand.brand_name.value != blank
+                  assign brand_handle = brand.brand_name.value | handleize
+                  assign needle = ' ' | append: brand_handle | append: ' '
+                  if tag_handles contains needle
+                    assign badge = brand.brand_name.value
+                  endif
+                endif
+              endfor
+              if badge == ''
+                for block in section.blocks
+                  if block.type == 'topic' and badge == ''
+                    assign topic_handle = block.settings.tag | default: block.settings.label | handleize
+                    assign needle = ' ' | append: topic_handle | append: ' '
+                    if tag_handles contains needle
+                      assign badge = block.settings.label
+                    endif
+                  endif
+                endfor
+              endif
+              if badge == '' and article.tags.size > 0
+                assign badge = article.tags.first
+              endif
+
+              assign excerpt = article.excerpt | strip_html | strip
+              if excerpt == blank
+                assign excerpt = article.content | strip_html | strip | truncatewords: 30
+              endif
+            -%}
+            {%- if show_card -%}
+            <article class="fm5-card" data-fm5-card data-tags="{{ tag_handles }}"{% if more_only_handle != blank and url_blog == more_only_handle %} data-fm5-more-only{% endif %}>
+              <a class="fm5-card__link" href="{{ article.url }}">
+                <span class="fm5-card__media">
+                  {%- if article.image != blank -%}
+                    {{ article.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1100, 1400, 1600', sizes: '(min-width: 750px) 50vw, 100vw', alt: article.image.alt | default: '' }}
+                  {%- endif -%}
+                </span>
+                {%- if badge != blank -%}
+                  <span class="fm5-card__kicker">{{ badge | escape }}</span>
+                {%- endif -%}
+                <span class="fm5-card__title">{{ article.title | escape }}</span>
+                {%- if excerpt != blank -%}
+                  <span class="fm5-card__excerpt">{{ excerpt | escape }}</span>
+                {%- endif -%}
+                <span class="fm5-card__more" aria-hidden="true">{{ section.settings.read_label | escape }} →</span>
+              </a>
+            </article>
+            {%- endif -%}
+          {%- endfor -%}
+          {%- comment -%} Placeholder stories: preview only. Set "Placeholder articles" to 0 to remove them. {%- endcomment -%}
+          {%- if section.settings.placeholder_count > 0 -%}
+            {%- liquid
+              assign ph_data = 'Skaermbillede_2026-10-05_kl._14.36.21.png~Wardrobe~~The New Uniform: Ten Pieces That Carry a Whole Season|FRAMA_SCULPTURE_GARDEN_CONTEXT_ESCALIER_HAND_WASH_3_800x_37fd3d2f-7cc6-4e29-b320-232bd6c6d58a.webp~The Lifestyle~~Slow Mornings: Rituals Worth Keeping|1123257_1104269015_10_jpg.webp~The Home~~Living With Less, But Better|LES_DEUX_AW.png~Wardrobe~Les Deux~Inside the Les Deux Autumn Collection|noora-eida-acorn-funo-grove-falda-classic-cushion_aw25_jpg.avif~The Home~~Soft Textures for the Darker Months|VINNYs_PENNY_LOAFER_LEE_05_jpg.webp~Wardrobe~~The Penny Loafer Is Back, and It Never Really Left|Private_back.jpg~The Lifestyle~~A Weekend in Copenhagen, the Forma Way|Skaermbillede_2026-10-07_kl._18.28.26.png~The Home~~The Studio Apartment That Feels Twice Its Size|Ikke-navngivet-1_ae811463-a4fd-45c9-8a6a-aa5784161975.png~Wardrobe~NN07~How NN07 Builds a Wardrobe That Lasts|Selskaber-esmee.jpg~The Lifestyle~~Long Tables and Late Dinners|Skaermbillede_2026-10-07_kl._18.34.27.png~The Home~~Five Lamps That Change a Room|Ikke-navngivet-1_604616bf-4754-405a-9e64-cd5a2c25dd64.png~Wardrobe~Norse Projects~Norse Projects and the Everyday Jacket|Skaermbillede_2026-10-05_kl._10.01.50.png~The Lifestyle~~What We Are Reading This Month|DSC06851-Edit-1-1024x683.jpg~The Lifestyle~~The Best New Tables in Copenhagen|Ikke-navngivet-1_bb0cda98-d247-4361-a2c6-fd0ad2705e3a.png~Wardrobe~~Layering 101: Knitwear Under Outerwear|Skaermbillede_2026-11-21_kl._16.24.02.png~The Lifestyle~~A Gift Guide for People Who Have Everything'
+              assign ph_items = ph_data | split: '|'
+            -%}
+            {%- for ph_item in ph_items limit: section.settings.placeholder_count -%}
+              {%- liquid
+                assign ph = ph_item | split: '~'
+                assign ph_image = images[ph[0]]
+                assign ph_topic = ph[1] | handleize
+                assign ph_tags = ' ' | append: ph_topic | append: ' '
+                assign ph_badge = ph[1]
+                if ph[2] != blank
+                  assign ph_brand = ph[2] | handleize
+                  assign ph_tags = ph_tags | append: ph_brand | append: ' '
+                  assign ph_badge = ph[2]
+                endif
+              -%}
+              <article class="fm5-card" data-fm5-card data-fm5-placeholder data-tags="{{ ph_tags }}">
+                <a class="fm5-card__link" href="#" onclick="return false;">
+                  <span class="fm5-card__media">
+                    {%- if ph_image != blank -%}
+                      {{ ph_image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1100, 1400, 1600', sizes: '(min-width: 750px) 50vw, 100vw', alt: '' }}
+                    {%- endif -%}
+                  </span>
+                  <span class="fm5-card__kicker">{{ ph_badge | escape }}</span>
+                  <span class="fm5-card__title">{{ ph[3] | escape }}</span>
+                  <span class="fm5-card__excerpt">A placeholder story that shows how this category looks with more articles. Replace it with a real article.</span>
+                  <span class="fm5-card__more" aria-hidden="true">{{ section.settings.read_label | escape }} →</span>
+                </a>
+              </article>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+
+        <p class="fm-empty" data-mag-empty {% if all_articles.size > 0 %}hidden{% endif %}>{{ section.settings.empty_text | escape }}</p>
+
+        <div class="fm5-more" data-fm5-more hidden>
+          <button type="button" class="fm5-more__button">{{ section.settings.load_more_label | escape }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* FORMA MAGAZINE 5: category filter, lead story and "load more" */
+  (function () {
+    if (window.FormaMagazine5) {
+      window.FormaMagazine5.initAll();
+      return;
+    }
+
+    function init(root) {
+      if (!root || root.hasAttribute('data-fm5-ready')) return;
+      root.setAttribute('data-fm5-ready', '');
+
+      var cards = Array.prototype.slice.call(root.querySelectorAll('[data-fm5-card]'));
+      var links = root.querySelectorAll('[data-mag-topic], [data-mag-brand]');
+      var heading = root.querySelector('[data-mag-heading]');
+      var description = root.querySelector('[data-mag-description]');
+      var logo = root.querySelector('[data-mag-logo]');
+      var empty = root.querySelector('[data-mag-empty]');
+      var brandList = root.querySelector('[data-mag-brands]');
+      var head = root.querySelector('[data-fm5-head]');
+      if (head && head.hidden) head = root.querySelector('.fm5-grid');
+      var divider = root.querySelector('[data-fm5-divider]');
+      var more = root.querySelector('[data-fm5-more]');
+      var moreButton = more ? more.querySelector('button') : null;
+      var perPage = parseInt(root.getAttribute('data-per-page'), 10) || 15;
+      var brandHandles = Array.prototype.map.call(root.querySelectorAll('[data-mag-brand]'), function (link) {
+        return link.getAttribute('data-mag-brand');
+      });
+      var visible = cards.slice();
+      var shown = perPage;
+      var view = root.getAttribute("data-fm5-view") || "all";
+
+      function draw() {
+        cards.forEach(function (card) {
+          card.hidden = true;
+          card.classList.remove('is-lead', 'is-side', 'is-r2', 'is-r3', 'is-alt');
+        });
+        var eligible = visible.filter(function (c) { return !c.hasAttribute('data-fm5-more-only'); });
+        var featuredCount = eligible.length >= 7 ? 6 : Math.min(3, eligible.length);
+        var lead = eligible.slice(0, featuredCount);
+        var ordered = lead.concat(visible.filter(function (c) { return lead.indexOf(c) === -1; }));
+        var limit = Math.max(shown, featuredCount);
+        ordered.forEach(function (card, i) {
+          if (i >= limit) return;
+          card.hidden = false;
+          if (i >= featuredCount) return;
+          var pos = i % 3;
+          card.classList.add(pos === 0 ? 'is-lead' : 'is-side');
+          if (pos === 2) card.classList.add('is-r2');
+          if (i >= 3) card.classList.add('is-alt');
+        });
+        if (divider) divider.hidden = Math.min(limit, visible.length) <= featuredCount;
+        if (more) more.hidden = visible.length <= shown;
+        if (empty) empty.hidden = visible.length > 0;
+      }
+
+      function find(attr, value) {
+        if (!value) return null;
+        var safe = window.CSS && CSS.escape ? CSS.escape(value) : value.replace(/[^a-z0-9_-]/gi, '');
+        return root.querySelector('[' + attr + '="' + safe + '"]');
+      }
+
+      function apply(kind, value, push) {
+        var link = kind === 'brand' ? find('data-mag-brand', value) : find('data-mag-topic', value);
+        if (!link) {
+          kind = 'topic';
+          value = 'all';
+          link = find('data-mag-topic', 'all');
+        }
+        Array.prototype.forEach.call(links, function (item) {
+          item.classList.remove('is-active');
+          item.removeAttribute('aria-current');
+        });
+        if (link) {
+          link.classList.add('is-active');
+          link.setAttribute('aria-current', 'page');
+        }
+        if (brandList) brandList.hidden = true;
+        root.toggleAttribute('data-fm5-brands-mode', kind === 'topic' && value === 'brands');
+
+        visible = cards.filter(function (card) {
+          var tags = card.getAttribute('data-tags') || ' ';
+          if (value !== 'all' && card.hasAttribute('data-fm5-more-only')) return false;
+          if (value === 'all') return true;
+          if (kind === 'topic' && value === 'brands') {
+            return brandHandles.some(function (handle) { return tags.indexOf(' ' + handle + ' ') > -1; });
+          }
+          return tags.indexOf(' ' + value + ' ') > -1;
+        });
+        shown = perPage;
+
+        if (link && heading) heading.textContent = link.getAttribute('data-title') || link.textContent;
+        if (link && description) {
+          var text = link.getAttribute('data-description') || '';
+          description.textContent = text;
+          description.hidden = text === '';
+        }
+        if (logo) {
+          var logoUrl = kind === 'brand' && link ? link.getAttribute('data-logo') : null;
+          logo.innerHTML = '';
+          if (logoUrl) {
+            var img = document.createElement('img');
+            img.src = logoUrl;
+            img.alt = '';
+            logo.appendChild(img);
+          }
+          logo.hidden = !logoUrl;
+        }
+
+        draw();
+
+        if (push) {
+          var url = new URL(window.location.href);
+          url.searchParams.delete('topic');
+          url.searchParams.delete('brand');
+          if (value !== 'all') url.searchParams.set(kind === 'brand' ? 'brand' : 'topic', value);
+          window.history.pushState({}, '', url);
+          if (head && head.getBoundingClientRect().top < 0) {
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            head.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+          }
+        }
+      }
+
+      Array.prototype.forEach.call(links, function (link) {
+        link.addEventListener('click', function (event) {
+          if (view !== "all" || link.hasAttribute("data-mag-go")) return;
+          event.preventDefault();
+          var brand = link.getAttribute('data-mag-brand');
+          if (brand) {
+            apply('brand', brand, true);
+          } else {
+            apply('topic', link.getAttribute('data-mag-topic'), true);
+          }
+        });
+      });
+
+      if (moreButton) {
+        moreButton.addEventListener('click', function () {
+          var first = visible[shown];
+          shown += perPage;
+          draw();
+          if (first) {
+            var target = first.querySelector('a');
+            if (target) target.focus({ preventScroll: true });
+          }
+        });
+      }
+
+      function fromUrl() {
+        var params = new URLSearchParams(window.location.search);
+        if (view !== 'all') {
+          visible = cards.slice();
+          shown = perPage;
+          draw();
+          return;
+        }
+        var goLink = params.get('brand') ? find('data-mag-brand', params.get('brand')) : find('data-mag-topic', params.get('topic'));
+        if (goLink && goLink.hasAttribute('data-mag-go')) {
+          window.location.replace(goLink.href);
+          return;
+        }
+        if (params.get('brand')) {
+          apply('brand', params.get('brand'), false);
+        } else {
+          apply('topic', params.get('topic') || 'all', false);
+        }
+      }
+
+      window.addEventListener('popstate', fromUrl);
+      fromUrl();
+    }
+
+    function initAll(scope) {
+      Array.prototype.forEach.call((scope || document).querySelectorAll('[data-fm5]'), init);
+    }
+
+    window.FormaMagazine5 = { init: init, initAll: initAll };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { initAll(); });
+    } else {
+      initAll();
+    }
+    document.addEventListener('shopify:section:load', function (event) { initAll(event.target); });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Forma Magazine 5",
+  "tag": "section",
+  "class": "shopify-section--forma-magazine",
+  "max_blocks": 16,
+  "settings": [
+    { "type": "header", "content": "Top" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Forma Magazine" },
+    { "type": "font_picker", "id": "title_font", "label": "Title font", "default": "playfair_display_n4" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Fashion. Design. Lifestyle." },
+    { "type": "text", "id": "intro", "label": "Text", "default": "Stories on wardrobe, lifestyle, home and the brands we love." },
+    { "type": "header", "content": "Articles" },
+    { "type": "blog", "id": "blog_1", "label": "Blog 1" },
+    { "type": "blog", "id": "blog_2", "label": "Blog 2" },
+    { "type": "blog", "id": "blog_3", "label": "Blog 3" },
+    { "type": "blog", "id": "more_only_blog", "label": "Blog only under \"More stories\"", "info": "Articles from this blog never appear in the top stories or in a category, only under \"More stories\" on All articles." },
+    { "type": "select", "id": "view", "label": "Page type", "options": [ { "value": "all", "label": "All articles" }, { "value": "brand", "label": "One brand (page name = brand)" } ], "default": "all", "info": "On blog templates the blog's own articles are shown automatically." },
+    { "type": "page", "id": "magazine_page", "label": "Magazine page", "info": "Where \"All articles\" links to from blogs and brand pages." },
+    { "type": "paragraph", "content": "The newest article is shown large, the next two beside it. Each category shows the articles in its blog. All articles shows every category's blog plus the blogs above. Brand articles need the brand's name as a tag, e.g. Les Deux." },
+    { "type": "text", "id": "sections_label", "label": "Category menu label", "default": "Sections" },
+    { "type": "text", "id": "all_label", "label": "All articles label", "default": "All articles" },
+    { "type": "textarea", "id": "all_description", "label": "All articles intro", "default": "Everything from Forma, from wardrobe staples and the way we live to the homes and brands behind it, in one place." },
+    { "type": "text", "id": "more_heading", "label": "Heading above the other articles", "default": "More stories" },
+    { "type": "select", "id": "brand_card_ratio", "label": "Brand card format", "options": [ { "value": "16 / 9", "label": "16:9" }, { "value": "3 / 2", "label": "3:2" }, { "value": "4 / 3", "label": "4:3" } ], "default": "3 / 2" },
+    { "type": "text", "id": "discover_label", "label": "Brand card button label", "default": "Discover" },
+    { "type": "text", "id": "read_label", "label": "Read link label", "default": "Read the article" },
+    { "type": "range", "id": "per_page", "label": "Articles before \"Load more\"", "min": 7, "max": 31, "step": 4, "default": 15 },
+    { "type": "range", "id": "placeholder_count", "label": "Placeholder articles", "info": "Preview only. Set to 0 to hide them.", "min": 0, "max": 16, "step": 1, "default": 16 },
+    { "type": "text", "id": "load_more_label", "label": "Load more label", "default": "Load more articles" },
+    { "type": "checkbox", "id": "show_intro", "label": "Show category title and intro above the articles", "default": false },
+    { "type": "text", "id": "empty_text", "label": "No articles text", "default": "No articles here yet. Check back soon." },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "pad_side", "label": "Side padding (desktop)", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 10 },
+    { "type": "range", "id": "pad_side_mobile", "label": "Side padding (mobile)", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 10 },
+    { "type": "range", "id": "pad_top", "label": "Top padding (desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "pad_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "pad_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "pad_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "gap_x", "label": "Space between cards (horizontal)", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "gap_y", "label": "Space between rows", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "max_width", "label": "Max width", "min": 1200, "max": 2400, "step": 40, "unit": "px", "default": 1600 },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "text", "label": "Text", "default": "#111111" },
+    { "type": "color", "id": "muted", "label": "Muted text", "default": "#5e5e5e" },
+    { "type": "color", "id": "line", "label": "Lines", "default": "#e3e0db" },
+    { "type": "color", "id": "card_background", "label": "Image background", "default": "#f4f3f0" }
+  ],
+  "blocks": [
+    {
+      "type": "topic",
+      "name": "Category",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Wardrobe" },
+        { "type": "blog", "id": "blog", "label": "Blog", "info": "The menu links to this blog, and its articles show here." },
+        { "type": "text", "id": "tag", "label": "Article tag", "info": "Articles with this tag show up here. Uses the label if empty." },
+        { "type": "textarea", "id": "description", "label": "Intro" }
+      ]
+    },
+    {
+      "type": "brands",
+      "name": "Brands",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Lists every brand from the Forma Brand entries. Tag an article with a brand's name to show it under that brand." },
+        { "type": "text", "id": "label", "label": "Label", "default": "Brands" },
+        { "type": "textarea", "id": "description", "label": "Intro" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Forma Magazine 5",
+      "blocks": [
+        { "type": "topic", "settings": { "label": "Wardrobe", "tag": "Wardrobe", "description": "Wardrobe staples, new arrivals and how to wear them." } },
+        { "type": "topic", "settings": { "label": "The Lifestyle", "tag": "The Lifestyle", "description": "Skincare, grooming, fragrance and the small rituals of everyday life." } },
+        { "type": "topic", "settings": { "label": "The Home", "tag": "The Home", "description": "Furniture, lighting and objects for a home with form." } },
+        { "type": "brands", "settings": { "label": "Brands", "description": "Stories from the brands we carry. Pick a brand to read more about it." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

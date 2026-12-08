@@ -1,0 +1,686 @@
+{% comment %}
+  ============================================================
+  FORMA JOURNAL Editorial Blog Slider
+  Editorial layout: centered heading, thin rule, staggered image
+  heights, tight serif titles with a letter-spaced subtitle and a
+  centered pill button.
+  ============================================================
+{% endcomment %}
+
+<section
+  id="forma-journal-{{ section.id }}"
+  class="forma-journal"
+>
+
+  <div class="forma-journal__inner">
+
+    <!-- HEADER -->
+    <div class="forma-journal__header">
+
+      <h2 class="forma-journal__title">
+        {{ section.settings.heading }}
+      </h2>
+
+      {% if section.settings.subheading != blank %}
+        <p class="forma-journal__subheading">
+          {{ section.settings.subheading }}
+        </p>
+      {% endif %}
+
+    </div>
+
+
+    <!-- CAROUSEL -->
+    {% if section.settings.blog != blank %}
+
+      <div class="forma-journal__carousel">
+
+        <!-- PREVIOUS -->
+        <button
+          type="button"
+          class="forma-journal__arrow forma-journal__arrow--prev"
+          aria-label="Previous articles"
+        >
+          <span aria-hidden="true">&larr;</span>
+        </button>
+
+
+        <!-- TRACK -->
+        <div
+          class="forma-journal__track"
+          data-forma-journal-track
+        >
+
+          {% for article in section.settings.blog.articles limit: section.settings.articles_count %}
+
+            <article class="forma-journal__card">
+
+              <a
+                href="{{ article.url }}"
+                class="forma-journal__card-link"
+              >
+
+                <!-- IMAGE -->
+                <div class="forma-journal__image">
+
+                  {% if article.image != blank %}
+
+                    {{
+                      article.image
+                      | image_url: width: 1400
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '400, 600, 800, 1000, 1200, 1400',
+                        sizes: '(min-width: 1200px) 28vw, (min-width: 700px) 45vw, 85vw',
+                        alt: article.image.alt | default: article.title
+                    }}
+
+                  {% else %}
+
+                    <div class="forma-journal__image-placeholder"></div>
+
+                  {% endif %}
+
+                </div>
+
+
+                <!-- CONTENT -->
+                <div class="forma-journal__content">
+
+                  <h3 class="forma-journal__article-title">
+                    {{ article.title }}
+                  </h3>
+
+                  {% if section.settings.show_category and article.tags.first != blank %}
+                    <div class="forma-journal__category">
+                      {{ article.tags.first }}
+                    </div>
+                  {% endif %}
+
+                  {% if section.settings.show_excerpt and article.excerpt != blank %}
+                    <div class="forma-journal__excerpt">
+                      {{ article.excerpt | strip_html | truncate: 110 }}
+                    </div>
+                  {% endif %}
+
+                  {% if section.settings.show_read_more %}
+                    <span class="forma-journal__read-more">
+                      {{ section.settings.read_more_text }}
+                      <span aria-hidden="true">&rarr;</span>
+                    </span>
+                  {% endif %}
+
+                </div>
+
+              </a>
+
+            </article>
+
+          {% endfor %}
+
+        </div>
+
+
+        <!-- NEXT -->
+        <button
+          type="button"
+          class="forma-journal__arrow forma-journal__arrow--next"
+          aria-label="Next articles"
+        >
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+
+      </div>
+
+
+      <!-- VIEW ALL BUTTON -->
+      {% if section.settings.show_view_all %}
+        <div class="forma-journal__footer">
+          <a
+            href="{{ section.settings.blog.url }}"
+            class="forma-journal__button"
+          >
+            <span>{{ section.settings.view_all_text }}</span>
+            <svg class="forma-journal__button-arrow" viewBox="0 0 40 10" width="34" height="9" aria-hidden="true" focusable="false">
+              <path d="M0 5h38M33 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1"/>
+            </svg>
+          </a>
+        </div>
+      {% endif %}
+
+    {% else %}
+
+      <div class="forma-journal__empty">
+        Select a blog in the theme editor.
+      </div>
+
+    {% endif %}
+
+  </div>
+
+</section>
+
+
+<style>
+
+#shopify-section-{{ section.id }} {
+    --fm-ink: #111111;
+    --fm-muted: #6b6b6b;
+    --fm-line: #e2e2e2;
+    --fm-serif: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+    --fm-gap: clamp(28px, 4vw, 56px);
+    --fm-pad: clamp(16px, 2.2vw, 32px);
+    --fm-sticky-top: var(--sticky-area-height, 0px);
+    --fj-gap: 24px;
+    margin-left: 5px !important;
+    margin-right: 5px !important;
+    width: auto !important;
+  }
+
+  #forma-journal-{{ section.id }} {
+    width: 100%;
+    background: {{ section.settings.background }};
+    color: #111;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__inner {
+    width: 100%;
+    margin: 0;
+    padding: clamp(40px, 6vw, 88px) 0 clamp(40px, 5vw, 72px);
+  }
+
+
+  /* =========================================================
+     HEADER centered, with a thin rule underneath
+     ========================================================= */
+
+  #forma-journal-{{ section.id }} .forma-journal__header {
+    width: 100%;
+    margin: 0 0 clamp(28px, 3.4vw, 48px);
+    padding: 0 5px clamp(24px, 3vw, 40px);
+    border-bottom: 1px solid rgba(17, 17, 17, 0.28);
+    text-align: center;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__title {
+    margin: 0;
+    padding: 0;
+    font-family: var(--fm-serif);
+    font-size: clamp(44px, 6.4vw, 96px);
+    line-height: 0.98;
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    text-transform: none;
+    color: #111;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__subheading {
+    margin: 14px 0 0;
+    font-size: clamp(13px, 1.1vw, 16px);
+    line-height: 1.5;
+    letter-spacing: 0.1em;
+    color: #111;
+  }
+
+
+  /* =========================================================
+     CAROUSEL
+     ========================================================= */
+
+  #forma-journal-{{ section.id }} .forma-journal__carousel {
+    position: relative;
+    width: 100%;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__track {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--fj-gap);
+
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__track::-webkit-scrollbar {
+    display: none;
+  }
+
+
+  /* =========================================================
+     CARD
+     ========================================================= */
+
+  #forma-journal-{{ section.id }} .forma-journal__card {
+    flex: 0 0 calc((100% - (var(--fj-gap) * 3)) / 3.5);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+
+  /* =========================================================
+     IMAGE staggered heights for an editorial rhythm
+     ========================================================= */
+
+  #forma-journal-{{ section.id }} .forma-journal__image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #f2f2f2;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__card:nth-child(3n + 2) .forma-journal__image {
+    aspect-ratio: 1 / 1;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__card:nth-child(3n) .forma-journal__image {
+    aspect-ratio: 4 / 5.6;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__card-link:hover .forma-journal__image img {
+    transform: scale(1.025);
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #f2f2f2;
+  }
+
+
+  /* =========================================================
+     CONTENT tight serif title, letter-spaced subtitle
+     ========================================================= */
+
+  #forma-journal-{{ section.id }} .forma-journal__content {
+    padding-top: 14px;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__article-title {
+    margin: 0 !important;
+    font-family: var(--fm-serif) !important;
+    font-size: 24px !important;
+    line-height: 1.08 !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.035em !important;
+    text-transform: none !important;
+    color: #111 !important;
+    text-wrap: balance;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__category {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: 0.09em;
+    text-transform: none;
+    color: #111;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__excerpt {
+    margin-top: 8px;
+    max-width: 46ch;
+    font-size: 13px;
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+    color: rgba(17, 17, 17, 0.62);
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__read-more {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: 0.09em;
+    color: #111;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 3px;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__read-more span {
+    margin-left: 4px;
+  }
+
+
+  /* =========================================================
+     BUTTON centered pill
+     ========================================================= */
+
+  #forma-journal-{{ section.id }} .forma-journal__footer {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(36px, 4.4vw, 64px);
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    padding: 19px 44px;
+    border-radius: 999px;
+    background: #1e3a34;
+    color: #fff;
+    font-size: 13px;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 6px 0 #111;
+    transition: transform 0.2s ease-in, box-shadow 0.2s ease-in;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__button:hover {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #111;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__button:active {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 #111;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__button:focus-visible {
+    outline: 2px solid #111;
+    outline-offset: 4px;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__button-arrow {
+    display: block;
+    transition: transform 0.25s ease-in;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__button:hover .forma-journal__button-arrow {
+    transform: translateX(4px);
+  }
+
+
+  /* =========================================================
+     ARROWS
+     ========================================================= */
+
+  #forma-journal-{{ section.id }} .forma-journal__arrow {
+    position: absolute;
+    top: 40%;
+    transform: translateY(-50%);
+    z-index: 5;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.88);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 16px;
+    line-height: 1;
+    color: #111;
+    cursor: pointer;
+    opacity: 0.9;
+    transition: opacity 0.2s ease;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__arrow:hover {
+    opacity: 0.6;
+  }
+
+  #forma-journal-{{ section.id }} .forma-journal__arrow--prev { left: 12px; }
+  #forma-journal-{{ section.id }} .forma-journal__arrow--next { right: 12px; }
+
+
+  /* =========================================================
+     EMPTY
+     ========================================================= */
+
+  #forma-journal-{{ section.id }} .forma-journal__empty {
+    padding: 40px 10px;
+    font-size: 12px;
+    color: rgba(17, 17, 17, 0.5);
+  }
+
+
+  @media (prefers-reduced-motion: reduce) {
+    #forma-journal-{{ section.id }} .forma-journal__track { scroll-behavior: auto; }
+    #forma-journal-{{ section.id }} .forma-journal__image img,
+    #forma-journal-{{ section.id }} .forma-journal__button,
+    #forma-journal-{{ section.id }} .forma-journal__button-arrow { transition: none; }
+  }
+
+
+  /* =========================================================
+     MOBILE
+     ========================================================= */
+
+  @media screen and (max-width: 699px) {
+
+    #shopify-section-{{ section.id }} { --fj-gap: 12px; }
+
+    #forma-journal-{{ section.id }} .forma-journal__track {
+      padding-left: 6px;
+      padding-right: 6px;
+    }
+
+    #forma-journal-{{ section.id }} .forma-journal__card {
+      flex: 0 0 78vw;
+    }
+
+    #forma-journal-{{ section.id }} .forma-journal__article-title {
+      font-size: 22px !important;
+    }
+
+    #forma-journal-{{ section.id }} .forma-journal__arrow {
+      display: none;
+    }
+
+    #forma-journal-{{ section.id }} .forma-journal__button {
+      padding: 17px 32px;
+    }
+
+  }
+
+</style>
+
+
+<script>
+
+  (function() {
+
+    const section = document.getElementById(
+      'forma-journal-{{ section.id }}'
+    );
+
+    if (!section) return;
+
+    const track = section.querySelector(
+      '[data-forma-journal-track]'
+    );
+
+    if (!track) return;
+
+    const prevButton = section.querySelector(
+      '.forma-journal__arrow--prev'
+    );
+
+    const nextButton = section.querySelector(
+      '.forma-journal__arrow--next'
+    );
+
+    const getScrollAmount = function() {
+
+      const card = track.querySelector(
+        '.forma-journal__card'
+      );
+
+      if (!card) return 0;
+
+      const gap = parseFloat(
+        getComputedStyle(track).columnGap
+      ) || 0;
+
+      return card.getBoundingClientRect().width + gap;
+    };
+
+
+    if (prevButton) {
+
+      prevButton.addEventListener(
+        'click',
+        function() {
+
+          track.scrollBy({
+            left: -getScrollAmount(),
+            behavior: 'smooth'
+          });
+
+        }
+      );
+
+    }
+
+
+    if (nextButton) {
+
+      nextButton.addEventListener(
+        'click',
+        function() {
+
+          track.scrollBy({
+            left: getScrollAmount(),
+            behavior: 'smooth'
+          });
+
+        }
+      );
+
+    }
+
+  })();
+
+</script>
+
+
+{% schema %}
+
+{
+  "name": "Forma Journal",
+  "tag": "section",
+  "class": "section-forma-journal",
+  "settings": [
+
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Forma Journal"
+    },
+
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Discover stories, ideas and places."
+    },
+
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    },
+
+    {
+      "type": "range",
+      "id": "articles_count",
+      "label": "Number of articles",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show View all button",
+      "default": true
+    },
+
+    {
+      "type": "text",
+      "id": "view_all_text",
+      "label": "View all text",
+      "default": "View all"
+    },
+
+    {
+      "type": "checkbox",
+      "id": "show_category",
+      "label": "Show category",
+      "default": true
+    },
+
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpt",
+      "default": false
+    },
+
+    {
+      "type": "checkbox",
+      "id": "show_read_more",
+      "label": "Show read more",
+      "default": false
+    },
+
+    {
+      "type": "text",
+      "id": "read_more_text",
+      "label": "Read more text",
+      "default": "Read story"
+    }
+
+  ],
+
+  "presets": [
+    {
+      "name": "Forma Journal"
+    }
+  ]
+
+}
+
+{% endschema %}
+

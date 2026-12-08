@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "your-forma",
+      "settings": {}
+    },
+    "forma_onboarding": {
+      "type": "forma-onboarding",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "forma_onboarding"
+  ]
+}

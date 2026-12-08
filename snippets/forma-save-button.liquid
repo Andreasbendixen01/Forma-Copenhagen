@@ -1,0 +1,81 @@
+
+<style>
+  .forma-save-button--card {
+    position: absolute !important;
+    top: 14px !important;
+    right: 14px !important;
+    left: auto !important;
+    transform: none !important;
+    z-index: 20 !important;
+
+    /* FORMA: transparent heart, no white badge */
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    width: 24px !important;
+    height: 24px !important;
+    color: #333 !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+  }
+
+  .forma-save-button--card::before,
+  .forma-save-button--card::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .forma-save-button--card .forma-save-button__icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 24px !important;
+    height: 24px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .forma-save-button--card svg {
+    display: block !important;
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .forma-save-button--card:hover {
+    background: transparent !important;
+    box-shadow: none !important;
+    opacity: 0.7;
+  }
+</style>
+
+<button
+  class="forma-save-button {% if style == 'card' %}forma-save-button--card{% else %}forma-save-button--product{% endif %}"
+  type="button"
+  data-forma-save
+  data-product-id="{{ product.id }}"
+  data-product-handle="{{ product.handle }}"
+  data-product-title="{{ product.title | escape }}"
+  data-product-brand="{{ product.vendor | escape }}"
+  aria-pressed="false"
+>
+  <span class="forma-save-button__icon">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M12 21s-7-4.35-9.5-8C.5 9.5 2.4 5 6.8 5c2.1 0 3.5 1.2 5.2 3 1.7-1.8 3.1-3 5.2-3C21.6 5 23.5 9.5 21.5 13 19 16.65 12 21 12 21z"/>
+    </svg>
+  </span>
+</button>

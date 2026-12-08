@@ -1,0 +1,85 @@
+{
+  "sections": {
+    "magazine": {
+      "type": "forma-magazine5",
+      "blocks": {
+        "wardrobe": {
+          "type": "topic",
+          "settings": {
+            "label": "Wardrobe",
+            "tag": "Wardrobe",
+            "description": "Wardrobe staples, new arrivals and how to wear them.",
+            "blog": "wardrobe"
+          }
+        },
+        "lifestyle": {
+          "type": "topic",
+          "settings": {
+            "label": "The Lifestyle",
+            "tag": "The Lifestyle",
+            "description": "Skincare, grooming, fragrance and the small rituals of everyday life.",
+            "blog": "lifestyle"
+          }
+        },
+        "home": {
+          "type": "topic",
+          "settings": {
+            "label": "The Home",
+            "tag": "The Home",
+            "description": "Furniture, lighting and objects for a home with form.",
+            "blog": "home"
+          }
+        },
+        "brands": {
+          "type": "brands",
+          "settings": {
+            "label": "Brands",
+            "description": "Stories from the brands we carry. Pick a brand to read more about it."
+          }
+        },
+        "the_form": {
+          "type": "topic",
+          "settings": {
+            "label": "The Form",
+            "tag": "The Form",
+            "description": "Restaurants, places and the people behind them.",
+            "blog": "forma-places-1"
+          }
+        }
+      },
+      "block_order": [
+        "wardrobe",
+        "lifestyle",
+        "home",
+        "the_form",
+        "brands"
+      ],
+      "settings": {
+        "heading": "Forma Magazine",
+        "intro": "",
+        "blog_1": "forma-journal",
+        "sections_label": "Sections",
+        "all_label": "All articles",
+        "all_description": "Everything from Forma, from wardrobe staples and the way we live to the homes and brands behind it, in one place.",
+        "more_heading": "More stories",
+        "read_label": "Read the article",
+        "per_page": 15,
+        "placeholder_count": 0,
+        "load_more_label": "Load more articles",
+        "empty_text": "No articles here yet. Check back soon.",
+        "max_width": 1600,
+        "background": "#f7f5f1",
+        "text": "#111111",
+        "muted": "#5e5e5e",
+        "line": "#e3e0db",
+        "card_background": "#efece6",
+        "magazine_page": "magazine",
+        "view": "brand",
+        "show_intro": true
+      }
+    }
+  },
+  "order": [
+    "magazine"
+  ]
+}

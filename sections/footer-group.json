@@ -1,0 +1,33 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "information_desktop_menu": "footer",
+        "forma_desktop_menu": "kundeservice",
+        "social_desktop_menu": "socials",
+        "information_mobile_menu": "footer",
+        "forma_mobile_menu": "kundeservice",
+        "social_mobile_menu": "socials",
+        "information_heading": "Information",
+        "forma_heading": "Forma",
+        "social_heading": "Social",
+        "show_payment_icons": false,
+        "show_powered_by_shopify": false,
+        "bottom_link_1_label": "Blogs",
+        "bottom_link_1_url": "shopify://pages/blogs",
+        "bottom_link_2_label": "Collections",
+        "bottom_link_2_url": "shopify://collections",
+        "show_country_selector": true,
+        "show_country_name": true,
+        "show_country_flag": true,
+        "show_locale_selector": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

@@ -1,0 +1,34 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "color_scheme": "",
+        "show_blog_title": false,
+        "show_rss_feed": false,
+        "show_tags": true,
+        "posts_per_page": 50,
+        "feature_first_blog_post": false,
+        "featured_blog_post_color_scheme": "",
+        "show_category": true,
+        "show_date": false,
+        "show_excerpt": false,
+        "show_read_more": true,
+        "all_posts_label": "Show all",
+        "navigation_tags": "Forma Originals, Lifestyle, Home, Fashion, Hotels, Restaurants,"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

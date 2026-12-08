@@ -1,0 +1,1092 @@
+<style>
+  #shopify-section-{{ section.id }} {
+    --forma-footer-bg: #f4f4f1;
+    --forma-footer-text: #171717;
+    --forma-footer-muted: rgba(23, 23, 23, 0.52);
+    --forma-footer-border: rgba(23, 23, 23, 0.10);
+    --forma-footer-max: 1480px;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--forma-footer-bg);
+    color: var(--forma-footer-text);
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__inner {
+    width: 100%;
+    max-width: var(--forma-footer-max);
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* BRAND */
+
+  #shopify-section-{{ section.id }} .forma-footer__brand {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 72px 0 54px;
+    border-bottom: 1px solid var(--forma-footer-border);
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__brand-mark {
+    margin: 0;
+    font-size: clamp(72px, 11vw, 170px);
+    line-height: 0.78;
+    font-weight: 400;
+    letter-spacing: -0.075em;
+    text-transform: uppercase;
+    color: var(--forma-footer-text);
+    user-select: none;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__brand-note {
+    max-width: 300px;
+    margin: 0 0 4px;
+    font-size: 11px;
+    line-height: 1.6;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--forma-footer-muted);
+    text-align: right;
+  }
+
+  /* MAIN TWO-COLUMN LAYOUT */
+
+  #shopify-section-{{ section.id }} .forma-footer__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+    align-items: start;
+    gap: 72px;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__navigation {
+    min-width: 0;
+  }
+
+  /* DESKTOP NAVIGATION */
+
+  #shopify-section-{{ section.id }} .forma-footer__desktop-navigation {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 40px;
+    padding: 58px 0 62px;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__desktop-column {
+    min-width: 0;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__desktop-heading {
+    display: block;
+    margin: 0 0 22px;
+    font-size: 9px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--forma-footer-muted);
+  }
+
+  /* LINKS */
+
+  #shopify-section-{{ section.id }} .forma-footer__links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__links li {
+    margin: 0;
+    padding: 0;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__links a {
+    position: relative;
+    display: inline-block;
+    font-size: 13px;
+    line-height: 1.45;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    color: rgba(23,23,23,0.72);
+    transition: color 0.25s ease, transform 0.25s ease;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.3s cubic-bezier(.22,.61,.36,1);
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__links a:hover {
+    color: var(--forma-footer-text);
+    transform: translateX(3px);
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__links a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  /* MOBILE NAVIGATION */
+
+  #shopify-section-{{ section.id }} .forma-footer__mobile-navigation {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__accordion {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__accordion summary {
+    list-style: none;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 60px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__heading {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    font-size: 10px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--forma-footer-text);
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__accordion-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    font-size: 17px;
+    line-height: 1;
+    font-weight: 300;
+    color: var(--forma-footer-text);
+    transition: transform 0.25s ease;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__accordion[open] .forma-footer__accordion-icon {
+    font-size: 0;
+    transform: rotate(180deg);
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__accordion[open] .forma-footer__accordion-icon::after {
+    content: "−";
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 300;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__accordion-content {
+    padding: 0 0 20px;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__accordion-content .forma-footer__links {
+    gap: 10px;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__accordion-content .forma-footer__links a {
+    font-size: 13px;
+    color: rgba(23,23,23,0.62);
+    transform: none;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__accordion-content .forma-footer__links a::after {
+    display: none;
+  }
+
+  /* THE FORMA LETTER */
+
+  #shopify-section-{{ section.id }} .forma-footer__letter {
+    position: relative;
+    min-width: 0;
+    margin: 58px 0 62px;
+    padding: 0 0 0 48px;
+    border-left: 1px solid var(--forma-footer-border);
+    text-align: left;
+    container-type: inline-size; /* lets the title scale with the column (cqw) */
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__letter::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 36px;
+    background: var(--forma-footer-border);
+    transform: translateX(-50%);
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__letter-eyebrow {
+    margin: 0 0 24px;
+    font-size: 9px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--forma-footer-muted);
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__letter-title {
+    margin: 0;
+    font-family: var(--font-heading-family, inherit);
+    font-size: clamp(36px, 4vw, 76px);   /* fallback for older browsers */
+    font-size: clamp(36px, 13cqw, 76px); /* scales with the column width */
+    line-height: 0.98;
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__letter-description {
+    max-width: 520px;
+    margin: 22px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--forma-footer-muted);
+  }
+
+  /* NEWSLETTER FORM */
+
+  #shopify-section-{{ section.id }} .forma-footer__form {
+    width: min(720px, 100%);
+    margin: 54px 0 0;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__input-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border-bottom: 1px solid rgba(23,23,23,0.55);
+    transition: border-color 0.25s ease;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__input-row:focus-within {
+    border-color: var(--forma-footer-text);
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__input {
+    flex: 1;
+    min-width: 0;
+    height: 58px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--forma-footer-text);
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__input::placeholder {
+    color: rgba(23,23,23,0.40);
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 58px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: var(--forma-footer-text);
+    cursor: pointer;
+    font-size: 24px;
+    line-height: 1;
+    transition: transform 0.25s ease;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__submit:hover {
+    transform: translateX(5px);
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__letter-signature {
+    margin: 22px 0 0;
+    font-size: 9px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: rgba(23,23,23,0.35);
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__message {
+    margin: 22px 0 0;
+    font-size: 12px;
+    color: var(--forma-footer-muted);
+  }
+
+  /* FOOTER BOTTOM */
+
+  #shopify-section-{{ section.id }} .forma-footer__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 24px 0 28px;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__bottom-left {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__copyright {
+    margin: 0;
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: rgba(23,23,23,0.42);
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__bottom-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__bottom-link {
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: rgba(23,23,23,0.42);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__bottom-link:hover,
+  #shopify-section-{{ section.id }} .forma-footer__bottom-link:focus-visible {
+    color: rgba(23,23,23,0.85);
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__shopify {
+    font-size: 9px;
+    color: rgba(23,23,23,0.35);
+  }
+
+  /* LOCALIZATION */
+
+  #shopify-section-{{ section.id }} .forma-footer__localization,
+  #shopify-section-{{ section.id }} .forma-footer__localization .localization-selectors {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__localization button,
+  #shopify-section-{{ section.id }} .forma-footer__localization select {
+    font-size: 10px !important;
+    letter-spacing: 0.05em;
+  }
+
+  /* PAYMENT METHODS */
+
+  #shopify-section-{{ section.id }} .forma-footer__payments {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-left: auto;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__payments-list {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__payments-list li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 22px;
+    padding: 3px 5px;
+    border: 1px solid rgba(23,23,23,0.10);
+    border-radius: 3px;
+    background: rgba(255,255,255,0.40);
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__payments-list svg {
+    width: auto;
+    max-width: 30px;
+    height: 15px;
+  }
+
+  /* SIGNATURE */
+
+  #shopify-section-{{ section.id }} .forma-footer__signature {
+    padding: 0 0 20px;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__signature p {
+    margin: 0;
+    font-size: 8px;
+    line-height: 1;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(23,23,23,0.25);
+  }
+
+  /* MOBILE */
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .forma-footer__inner {
+      padding: 0 18px;
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__brand {
+      display: block;
+      padding: 48px 0 36px;
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__brand-mark {
+      font-size: 76px;
+      line-height: 0.8;
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__brand-note {
+      margin-top: 26px;
+      max-width: 260px;
+      font-size: 9px;
+      text-align: left;
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__main {
+      display: block;
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__desktop-navigation {
+      display: none;
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__mobile-navigation {
+      display: block;
+      padding: 0;
+      border-bottom: 1px solid var(--forma-footer-border);
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__mobile-column {
+      border-top: 1px solid var(--forma-footer-border);
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__mobile-column:first-child {
+      border-top: 0;
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__letter {
+      margin: 0;
+      padding: 70px 0 76px;
+      border-top: 1px solid var(--forma-footer-border);
+      border-bottom: 1px solid var(--forma-footer-border);
+      border-left: 0;
+      text-align: center;
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__letter::before {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__letter-title {
+      font-size: 43px;                     /* fallback for older browsers */
+      font-size: clamp(32px, 13cqw, 43px); /* shrinks on very narrow phones */
+      letter-spacing: -0.045em;
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__letter-description {
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 12px;
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__form {
+      margin: 42px auto 0;
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__input {
+      height: 54px;
+      font-size: 14px;
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__submit {
+      height: 54px;
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+      padding: 24px 0;
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__bottom-left {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__payments {
+      width: 100%;
+      margin-left: 0;
+      justify-content: flex-start;
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__payments-list {
+      justify-content: flex-start;
+    }
+
+    #shopify-section-{{ section.id }} .forma-footer__signature {
+      padding-bottom: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} *,
+    #shopify-section-{{ section.id }} *::before,
+    #shopify-section-{{ section.id }} *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+
+<footer class="forma-footer" aria-label="FORMA footer">
+  <div class="forma-footer__inner">
+
+    <div class="forma-footer__brand">
+      <p class="forma-footer__brand-mark">FORMA</p>
+      <p class="forma-footer__brand-note">
+        A curated world of brands,<br>
+        places, stories and ideas.
+      </p>
+    </div>
+
+    <!-- NAVIGATION LEFT + NEWSLETTER RIGHT -->
+
+    <div class="forma-footer__main">
+
+      <div class="forma-footer__navigation">
+
+        <!-- DESKTOP NAVIGATION -->
+
+        <div class="forma-footer__desktop-navigation">
+
+          <div class="forma-footer__desktop-column">
+            <p class="forma-footer__desktop-heading">
+              {{ section.settings.information_heading }}
+            </p>
+
+            {% assign information_desktop_menu = section.settings.information_desktop_menu %}
+            {% if information_desktop_menu != blank %}
+              {% assign menu = linklists[information_desktop_menu] %}
+              {% if menu != blank and menu.links.size > 0 %}
+                <ul class="forma-footer__links">
+                  {% for link in menu.links %}
+                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            {% endif %}
+          </div>
+
+          <div class="forma-footer__desktop-column">
+            <p class="forma-footer__desktop-heading">
+              {{ section.settings.forma_heading }}
+            </p>
+
+            {% assign forma_desktop_menu = section.settings.forma_desktop_menu %}
+            {% if forma_desktop_menu != blank %}
+              {% assign menu = linklists[forma_desktop_menu] %}
+              {% if menu != blank and menu.links.size > 0 %}
+                <ul class="forma-footer__links">
+                  {% for link in menu.links %}
+                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            {% endif %}
+          </div>
+
+          <div class="forma-footer__desktop-column">
+            <p class="forma-footer__desktop-heading">
+              {{ section.settings.social_heading }}
+            </p>
+
+            {% assign social_desktop_menu = section.settings.social_desktop_menu %}
+            {% if social_desktop_menu != blank %}
+              {% assign menu = linklists[social_desktop_menu] %}
+              {% if menu != blank and menu.links.size > 0 %}
+                <ul class="forma-footer__links">
+                  {% for link in menu.links %}
+                    <li>
+                      <a
+                        href="{{ link.url }}"
+                        {% if link.url contains 'instagram.com'
+                          or link.url contains 'facebook.com'
+                          or link.url contains 'linkedin.com'
+                          or link.url contains 'tiktok.com'
+                        %}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        {% endif %}
+                      >{{ link.title }}</a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            {% endif %}
+          </div>
+
+        </div>
+
+        <!-- MOBILE ACCORDION NAVIGATION -->
+
+        <div class="forma-footer__mobile-navigation">
+
+          <div class="forma-footer__mobile-column">
+            <details class="forma-footer__accordion">
+              <summary class="forma-footer__heading-row">
+                <span class="forma-footer__heading">
+                  {{ section.settings.information_heading }}
+                </span>
+                <span class="forma-footer__accordion-icon" aria-hidden="true">+</span>
+              </summary>
+
+              <div class="forma-footer__accordion-content">
+                {% assign information_mobile_menu = section.settings.information_mobile_menu %}
+                {% if information_mobile_menu != blank %}
+                  {% assign menu = linklists[information_mobile_menu] %}
+                  {% if menu != blank and menu.links.size > 0 %}
+                    <ul class="forma-footer__links">
+                      {% for link in menu.links %}
+                        <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                {% endif %}
+              </div>
+            </details>
+          </div>
+
+          <div class="forma-footer__mobile-column">
+            <details class="forma-footer__accordion">
+              <summary class="forma-footer__heading-row">
+                <span class="forma-footer__heading">
+                  {{ section.settings.forma_heading }}
+                </span>
+                <span class="forma-footer__accordion-icon" aria-hidden="true">+</span>
+              </summary>
+
+              <div class="forma-footer__accordion-content">
+                {% assign forma_mobile_menu = section.settings.forma_mobile_menu %}
+                {% if forma_mobile_menu != blank %}
+                  {% assign menu = linklists[forma_mobile_menu] %}
+                  {% if menu != blank and menu.links.size > 0 %}
+                    <ul class="forma-footer__links">
+                      {% for link in menu.links %}
+                        <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                {% endif %}
+              </div>
+            </details>
+          </div>
+
+          <div class="forma-footer__mobile-column">
+            <details class="forma-footer__accordion">
+              <summary class="forma-footer__heading-row">
+                <span class="forma-footer__heading">
+                  {{ section.settings.social_heading }}
+                </span>
+                <span class="forma-footer__accordion-icon" aria-hidden="true">+</span>
+              </summary>
+
+              <div class="forma-footer__accordion-content">
+                {% assign social_mobile_menu = section.settings.social_mobile_menu %}
+                {% if social_mobile_menu != blank %}
+                  {% assign menu = linklists[social_mobile_menu] %}
+                  {% if menu != blank and menu.links.size > 0 %}
+                    <ul class="forma-footer__links">
+                      {% for link in menu.links %}
+                        <li>
+                          <a
+                            href="{{ link.url }}"
+                            {% if link.url contains 'instagram.com'
+                              or link.url contains 'facebook.com'
+                              or link.url contains 'linkedin.com'
+                              or link.url contains 'tiktok.com'
+                            %}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            {% endif %}
+                          >{{ link.title }}</a>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                {% endif %}
+              </div>
+            </details>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- THE FORMA LETTER RIGHT -->
+
+      <section class="forma-footer__letter">
+        <p class="forma-footer__letter-eyebrow">From Forma</p>
+
+        <h2 class="forma-footer__letter-title">The FORMA Letter</h2>
+
+        <p class="forma-footer__letter-description">
+          Stories, places, brands and ideas worth knowing.
+        </p>
+
+        {% assign newsletter_form_id = 'forma-letter-' | append: section.id %}
+
+        {% form 'customer',
+          id: newsletter_form_id,
+          class: 'forma-footer__form'
+        %}
+
+          {% if form.posted_successfully? %}
+            <p class="forma-footer__message">
+              You're in. Welcome to Forma.
+            </p>
+          {% else %}
+
+            {% if form.errors %}
+              <p class="forma-footer__message">
+                {{ form.errors.translated_fields['email'] }}
+                {{ form.errors.messages['email'] }}
+              </p>
+            {% endif %}
+
+            <input type="hidden" name="contact[tags]" value="newsletter">
+
+            <div class="forma-footer__input-row">
+              <input
+                class="forma-footer__input"
+                type="email"
+                name="contact[email]"
+                value="{{ form.email }}"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="off"
+                placeholder="Your email"
+                aria-label="Your email"
+                required
+              >
+
+              <button
+                type="submit"
+                class="forma-footer__submit"
+                aria-label="Subscribe"
+              >→</button>
+            </div>
+
+          {% endif %}
+        {% endform %}
+
+        <p class="forma-footer__letter-signature">
+          Stories. Places. Brands. Ideas.
+        </p>
+      </section>
+
+    </div>
+
+    <!-- FOOTER BOTTOM -->
+
+    <div class="forma-footer__bottom">
+
+      <div class="forma-footer__bottom-left">
+        <p class="forma-footer__copyright">
+          © {{ 'now' | date: '%Y' }} — {{ shop.name }}
+        </p>
+
+        {% if section.settings.bottom_link_1_label != blank or section.settings.bottom_link_2_label != blank %}
+          <nav class="forma-footer__bottom-links" aria-label="Footer">
+            {% if section.settings.bottom_link_1_label != blank %}
+              <a class="forma-footer__bottom-link" href="{{ section.settings.bottom_link_1_url | default: '/pages/magazine' }}">{{ section.settings.bottom_link_1_label | escape }}</a>
+            {% endif %}
+            {% if section.settings.bottom_link_2_label != blank %}
+              <a class="forma-footer__bottom-link" href="{{ section.settings.bottom_link_2_url | default: '#' }}">{{ section.settings.bottom_link_2_label | escape }}</a>
+            {% endif %}
+          </nav>
+        {% endif %}
+
+        {% if section.settings.show_powered_by_shopify %}
+          <span class="forma-footer__shopify">
+            {{ powered_by_link }}
+          </span>
+        {% endif %}
+      </div>
+
+      {% assign show_country_selector = false %}
+      {% assign show_locale_selector = false %}
+
+      {% if section.settings.show_country_selector
+        and localization.available_countries.size > 1
+      %}
+        {% assign show_country_selector = true %}
+      {% endif %}
+
+      {% if section.settings.show_locale_selector
+        and localization.available_languages.size > 1
+      %}
+        {% assign show_locale_selector = true %}
+      {% endif %}
+
+      {% if show_country_selector or show_locale_selector %}
+        <div class="forma-footer__localization">
+          <div class="localization-selectors">
+
+            {% if show_country_selector %}
+              {% render 'localization-selector',
+                type: 'country',
+                placement: 'top-start',
+                show_country_name: section.settings.show_country_name,
+                show_country_flag: section.settings.show_country_flag
+              %}
+            {% endif %}
+
+            {% if show_locale_selector %}
+              {% render 'localization-selector',
+                type: 'locale',
+                placement: 'top-start'
+              %}
+            {% endif %}
+
+          </div>
+        </div>
+      {% endif %}
+
+      {% if section.settings.show_payment_icons
+        and shop.enabled_payment_types.size > 0
+      %}
+        <div class="forma-footer__payments">
+          <ul class="forma-footer__payments-list">
+            {% for type in shop.enabled_payment_types %}
+              <li>{{ type | payment_type_svg_tag }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+    </div>
+
+    <div class="forma-footer__signature">
+      <p>Copenhagen · Scandinavia · Everywhere</p>
+    </div>
+
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "FORMA Footer",
+  "class": "shopify-section--footer",
+  "tag": "footer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Desktop menuer"
+    },
+    {
+      "type": "link_list",
+      "id": "information_desktop_menu",
+      "label": "Information — desktop menu"
+    },
+    {
+      "type": "link_list",
+      "id": "forma_desktop_menu",
+      "label": "Forma — desktop menu"
+    },
+    {
+      "type": "link_list",
+      "id": "social_desktop_menu",
+      "label": "Social — desktop menu"
+    },
+    {
+      "type": "header",
+      "content": "Mobile menuer"
+    },
+    {
+      "type": "link_list",
+      "id": "information_mobile_menu",
+      "label": "Information — mobil menu"
+    },
+    {
+      "type": "link_list",
+      "id": "forma_mobile_menu",
+      "label": "Forma — mobil menu"
+    },
+    {
+      "type": "link_list",
+      "id": "social_mobile_menu",
+      "label": "Social — mobil menu"
+    },
+    {
+      "type": "header",
+      "content": "Menu overskrifter"
+    },
+    {
+      "type": "text",
+      "id": "information_heading",
+      "label": "Information heading",
+      "default": "Information"
+    },
+    {
+      "type": "text",
+      "id": "forma_heading",
+      "label": "Forma heading",
+      "default": "Forma"
+    },
+    {
+      "type": "text",
+      "id": "social_heading",
+      "label": "Social heading",
+      "default": "Social"
+    },
+    {
+      "type": "header",
+      "content": "Footer"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_powered_by_shopify",
+      "label": "Show powered by Shopify",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "bottom_link_1_label",
+      "label": "Bundlink 1 tekst",
+      "default": "Blogs"
+    },
+    {
+      "type": "url",
+      "id": "bottom_link_1_url",
+      "label": "Bundlink 1 link"
+    },
+    {
+      "type": "text",
+      "id": "bottom_link_2_label",
+      "label": "Bundlink 2 tekst",
+      "default": "Collections"
+    },
+    {
+      "type": "url",
+      "id": "bottom_link_2_url",
+      "label": "Bundlink 2 link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "header",
+      "content": "Country & language"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country_selector",
+      "label": "Show country selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country_name",
+      "label": "Show country name",
+      "default": true,
+      "visible_if": "{{ section.settings.show_country_selector }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country_flag",
+      "label": "Show country flag",
+      "default": true,
+      "visible_if": "{{ section.settings.show_country_selector }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_locale_selector",
+      "label": "Show language selector",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "FORMA Footer"
+    }
+  ]
+}
+{% endschema %}
