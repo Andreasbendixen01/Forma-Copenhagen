@@ -10837,13 +10837,32 @@ header cart-count,
   display: none !important;
 }
 
-/* Move the whole header icon group to the right, where the cart used to be */
-.header__secondary-nav,
-header [class*="secondary-nav"],
-header [class*="header__icons"],
-header [class*="header-icons"],
-header [class*="header__actions"] {
-  transform: translateX(34px) !important;
+/* Move the header icon group to the right, where the cart used to be - desktop only */
+@media screen and (min-width: 1000px) {
+  .header__secondary-nav,
+  header [class*="secondary-nav"],
+  header [class*="header__icons"],
+  header [class*="header-icons"],
+  header [class*="header__actions"] {
+    transform: translateX(34px) !important;
+  }
+}
+
+/* Make sure nothing is shifted on tablet and mobile */
+@media screen and (max-width: 999px) {
+  .header__secondary-nav,
+  header [class*="secondary-nav"],
+  header [class*="header__icons"],
+  header [class*="header-icons"],
+  header [class*="header__actions"],
+  header a[href*="/account"],
+  header a[href*="/search"],
+  header [href*="wishlist" i],
+  header [aria-label*="account" i],
+  header [aria-label*="search" i],
+  header [aria-label*="wishlist" i] {
+    transform: none !important;
+  }
 }
 
 

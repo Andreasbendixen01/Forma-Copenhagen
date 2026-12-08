@@ -167,3 +167,77 @@
     grid-template-columns: 260px 240px 400px clamp(220px, 22vw, 300px) !important;
   }
 }
+
+/* Billedet må ikke gøre menuen højere: det tilpasser sig højden af de andre kolonner */
+.fm-mm .mega-menu__linklist > li.fm-mm-images {
+  position: relative !important;
+  align-self: stretch !important;
+}
+
+.fm-mm .fm-mm-gimg.is-active {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 20px;
+  right: 0;
+}
+
+.fm-mm .fm-mm-gimg__link {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.fm-mm .fm-mm-gimg img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left top;
+}
+
+/* Større billede uden at menuen bliver højere: billedet fylder kolonnens bredde og
+   må gå ned i den tomme luft under kolonnerne (det påvirker ikke menuens højde) */
+.fm-mm .fm-mm-gimg.is-active {
+  bottom: auto;
+  height: auto;
+}
+
+.fm-mm .fm-mm-gimg__link {
+  height: auto !important;
+}
+
+.fm-mm .fm-mm-gimg img {
+  width: 100%;
+  height: auto;
+  max-height: calc(100% + 20vh);
+  object-fit: cover;
+}
+
+.fm-mm .mega-menu__linklist,
+.fm-mm .mega-menu__linklist > li.fm-mm-images {
+  overflow: visible !important;
+}
+
+/* Større brandbillede, skubbet ud mod højre kant – uden at gøre menuen højere */
+.fm-mm .mega-menu__top .mega-menu__linklist.fm-mm-linklist--images {
+  width: 100% !important;
+  grid-template-columns: 300px 240px 400px minmax(0, 1fr) !important;
+}
+@media screen and (max-width: 1399px) {
+  .fm-mm .mega-menu__top .mega-menu__linklist.fm-mm-linklist--images {
+    grid-template-columns: 260px 220px 400px minmax(0, 1fr) !important;
+  }
+}
+.fm-mm .mega-menu__linklist > li.fm-mm-images .fm-mm-gimg.is-active {
+  left: auto !important;
+  right: 0 !important;
+  width: min(calc(100% - 20px), 440px, calc(20vh + 200px)) !important;
+}
+
+/* Centrér billedet mellem stregen og menuens højre kant */
+.fm-mm .mega-menu__linklist > li.fm-mm-images .fm-mm-gimg.is-active {
+  left: 0 !important;
+  right: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}

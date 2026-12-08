@@ -88,7 +88,7 @@ Supported variables
                 <div class="fm-mm-gimg{% if forloop.first %} is-active{% endif %}" data-fm-panel="{{ forloop.index }}">
                   {%- if fm_img != blank -%}
                     <a href="{{ block.settings[fm_link_key] | default: sub_link.url }}" class="fm-mm-gimg__link">
-                      {{- fm_img | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '340px', widths: '340,680,1000', alt: fm_alt -}}
+                      {{- fm_img | image_url: width: 1320 | image_tag: loading: 'lazy', sizes: '440px', widths: '440,880,1320', alt: fm_alt -}}
                     </a>
                   {%- endif -%}
                 </div>

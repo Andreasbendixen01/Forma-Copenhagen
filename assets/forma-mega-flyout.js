@@ -11,8 +11,8 @@
   var COLUMN_DURATION = 300;   /* samme som når menuen åbner */
   var COLUMN_STAGGER = 100;
   var PANEL_DURATION = 250;
-  var LEAVE_TOLERANCE = 250;   /* tid til at flytte musen fra menupunktet ned i menuen */
-  var RESET_DELAY = 500;       /* kategorier bliver hvide igen, hvis man ikke går til underpunkterne */
+  var LEAVE_TOLERANCE = 40;   /* tid til at flytte musen fra menupunktet ned i menuen */
+  var RESET_DELAY = 0;         /* kategorier bliver hvide igen med det samme, hvis man ikke går til underpunkterne */
 
   function parts(menu) {
     var details = menu.closest('details');
@@ -55,7 +55,7 @@
     menu.__fmClosing = false;
     menu.__fmFinishing = false;
     clearTimeout(menu.__fmCloseTimer);
-    clearTimeout(menu.__fmLeaveTimer);
+    clearTimeout(menu.__fmLeaveTimer); menu.__fmLeaveTimer = null;
     cancelAnimations(menu);
     menu.classList.remove('fm-closing', 'fm-closed');
   }
@@ -143,28 +143,109 @@
       if (menu.__fmFinishing) event.stopPropagation();
     }, true);
 
-    details.addEventListener('mouseenter', function () {
+    /* Menuen lukker kun, når musen forlader selve menuen – ud af bunden, ud til siden,
+       over på et andet menupunkt/ikon i toppen eller helt ud af vinduet.
+       Det tomme stykke af headeren omkring fx WARDROBE tæller som en del af menuen. */
+    function scheduleClose() {
+      if (menu.__fmLeaveTimer) return;
+      menu.__fmLeaveTimer = setTimeout(function () { menu.__fmLeaveTimer = null; closeMenu(menu); }, LEAVE_TOLERANCE);
+    }
+    function cancelClose() {
       clearTimeout(menu.__fmLeaveTimer);
+      menu.__fmLeaveTimer = null;
+    }
+    function shouldClose(x, y, target) {
+      if (target && details.contains(target)) return false;
+      var box = menu.getBoundingClientRect();
+      if (y > box.bottom) return true;
+      if (y >= box.top) return x < box.left || x > box.right;
+      /* Oppe i headeren: luk kun, hvis musen er på et andet link/knap end vores eget menupunkt */
+      var hit = target && target.closest ? target.closest('a, button, summary, details, input, [role="button"]') : null;
+      return !!hit && !details.contains(hit);
+    }
+    function evaluate(event, target) {
+      if (!details.open || menu.__fmClosing) return;
+      if (shouldClose(event.clientX, event.clientY, target)) scheduleClose();
+      else cancelClose();
+    }
+
+    details.addEventListener('mouseenter', function () {
+      cancelClose();
       if (menu.__fmClosing && !menu.__fmFinishing) resetClosing(menu);
     });
 
-    details.addEventListener('mouseleave', function () {
-      clearTimeout(menu.__fmLeaveTimer);
-      menu.__fmLeaveTimer = setTimeout(function () { closeMenu(menu); }, LEAVE_TOLERANCE);
+    details.addEventListener('mouseleave', function (event) {
+      evaluate(event, event.relatedTarget);
+    });
+
+    document.addEventListener('mousemove', function (event) {
+      if (!details.open || details.contains(event.target)) return;
+      evaluate(event, event.target);
+    }, { passive: true });
+
+    /* Musen helt ud af browservinduet */
+    document.documentElement.addEventListener('mouseleave', function () {
+      if (details.open && !menu.__fmClosing) scheduleClose();
     });
 
     /* Forlader man Men/Women/Accessories uden at gå over til underpunkterne eller billedet,
-       bliver kategorierne hvide igen efter et halvt sekund */
+       bliver kategorierne hvide igen med det samme (ligesom venstre kolonne) */
     var zones = menu.querySelectorAll('.fm-mm-groups, .fm-mm-panels, .fm-mm-images');
     function inZones(node) {
       if (!node) return false;
       for (var i = 0; i < zones.length; i++) { if (zones[i].contains(node)) return true; }
       return false;
     }
+    /* I Men/Women/Accessories-kolonnen: er musen ikke på et ord, nulstilles markeringen med det samme
+       (ligesom venstre kolonne) – medmindre musen er på vej til højre mod underpunkterne */
+    var groupsColumn = menu.querySelector('.fm-mm-groups');
+    var panelsColumn = menu.querySelector('.fm-mm-panels');
+    var leavePoint = null;
+
+    function sign(p1, p2, p3) {
+      return (p1.x - p3.x) * (p2.y - p3.y) - (p2.x - p3.x) * (p1.y - p3.y);
+    }
+    function inTriangle(p, a, b, c) {
+      var d1 = sign(p, a, b), d2 = sign(p, b, c), d3 = sign(p, c, a);
+      var hasNeg = d1 < 0 || d2 < 0 || d3 < 0;
+      var hasPos = d1 > 0 || d2 > 0 || d3 > 0;
+      return !(hasNeg && hasPos);
+    }
+
+    /* Husk hvor musen sidst var på ordet – så kan vi se, om den er på vej mod underpunkterne */
+    menu.querySelectorAll('[data-fm-group]').forEach(function (group) {
+      group.addEventListener('mousemove', function (event) {
+        leavePoint = { x: event.clientX, y: event.clientY };
+      });
+    });
+
+    if (groupsColumn) {
+      groupsColumn.addEventListener('mousemove', function (event) {
+        if (event.target.closest('[data-fm-group]')) return;
+        if (!menu.classList.contains('fm-has-sel')) return;
+        var point = { x: event.clientX, y: event.clientY };
+        if (leavePoint && panelsColumn) {
+          var target = panelsColumn.getBoundingClientRect();
+          /* Musen er inden for "trekanten" fra ordet hen mod underpunkterne: den er på vej derover */
+          if (inTriangle(point,
+                { x: leavePoint.x - 4, y: leavePoint.y },
+                { x: target.left + 20, y: target.top - 40 },
+                { x: target.left + 20, y: target.bottom + 40 })) return;
+        }
+        activate(menu, menu.__fmCurrent || '1', false);
+      });
+    }
+
     zones.forEach(function (zone) {
-      zone.addEventListener('mouseenter', function () { clearTimeout(menu.__fmResetTimer); });
+      zone.addEventListener('mouseenter', function () {
+        clearTimeout(menu.__fmResetTimer);
+        /* Tilbage på underpunkter/billede: fold den senest valgte kategori ud igen */
+        if (!zone.classList.contains('fm-mm-groups') && menu.__fmCurrent) activate(menu, menu.__fmCurrent, true);
+      });
       zone.addEventListener('mouseleave', function (event) {
         if (inZones(event.relatedTarget)) return;
+        /* Mellemrummet mellem kolonnerne tæller ikke som at forlade menuen */
+        if (event.relatedTarget && event.relatedTarget.classList && event.relatedTarget.classList.contains('mega-menu__linklist')) return;
         clearTimeout(menu.__fmResetTimer);
         menu.__fmResetTimer = setTimeout(function () {
           if (menu.classList.contains('fm-has-sel')) activate(menu, menu.__fmCurrent || '1', false);
