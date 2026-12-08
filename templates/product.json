@@ -124,10 +124,19 @@
         "subheading": "",
         "title": ""
       }
+    },
+    "forma_product_anatomy_HG8qDJ": {
+      "type": "forma-product-anatomy",
+      "name": "Forma product anatomy",
+      "settings": {
+        "heading": "The piece",
+        "show_brand_credit": true
+      }
     }
   },
   "order": [
     "main",
+    "forma_product_anatomy_HG8qDJ",
     "related-products"
   ]
 }
