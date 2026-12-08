@@ -1,0 +1,145 @@
+
+{% comment %}
+  ==========================================================
+  FORMA — WISH COLLECTION DETAIL PAGE
+  ==========================================================
+{% endcomment %}
+
+<section
+  class="forma-standalone-page forma-wish-detail"
+  data-forma-wish-detail
+>
+  <div class="forma-dashboard__container">
+
+    <!-- Back navigation -->
+    <nav class="forma-wish-detail__navigation">
+      <a
+        href="/pages/your-forma"
+        class="forma-wish-detail__back"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Back to Your Forma</span>
+      </a>
+    </nav>
+
+    <!-- Collection header -->
+    <header class="forma-wish-detail__header">
+
+      <div class="forma-wish-detail__heading">
+        <p
+          class="forma-dashboard-section__eyebrow"
+          data-wish-detail-occasion
+        >
+          COLLECTION
+        </p>
+
+        <h1
+          class="forma-wish-detail__title"
+          data-wish-detail-title
+        >
+          Your collection
+        </h1>
+
+        <p
+          class="forma-wish-detail__description"
+          data-wish-detail-description
+        ></p>
+      </div>
+
+      <div class="forma-wish-detail__actions">
+
+        <button
+          type="button"
+          class="forma-wish-detail__action"
+          data-wish-detail-edit
+        >
+          Edit collection
+        </button>
+
+        <button
+          type="button"
+          class="forma-wish-detail__action"
+          data-wish-detail-share
+        >
+          Share collection
+        </button>
+
+      </div>
+
+    </header>
+
+    <!-- Collection information -->
+    <div class="forma-wish-detail__information">
+
+      <div class="forma-wish-detail__information-item">
+        <span>Products</span>
+        <strong data-wish-detail-count>0</strong>
+      </div>
+
+      <div class="forma-wish-detail__information-item">
+        <span>Visibility</span>
+        <strong data-wish-detail-visibility>Private</strong>
+      </div>
+
+      <div class="forma-wish-detail__information-item">
+        <span>Created</span>
+        <strong data-wish-detail-created></strong>
+      </div>
+
+    </div>
+
+    <!-- Product grid -->
+    <div
+      class="forma-wish-detail__products"
+      data-wish-detail-products
+      hidden
+    ></div>
+
+    <!-- Empty state -->
+    <div
+      class="forma-wish-detail__empty"
+      data-wish-detail-empty
+      hidden
+    >
+      <p class="forma-wish-detail__empty-eyebrow">
+        A world waiting to be filled
+      </p>
+
+      <h2>
+        Nothing here just yet.
+      </h2>
+
+      <p>
+        Discover something you love and add it to this collection.
+      </p>
+
+      <a href="/collections/all">
+        Explore Forma
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <!-- Error state -->
+    <div
+      class="forma-wish-detail__error"
+      data-wish-detail-error
+      hidden
+    >
+      <p>
+        This collection could not be found.
+      </p>
+
+      <a href="/pages/your-forma">
+        Return to Your Forma
+      </a>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Forma — Wish Collection",
+  "settings": []
+}
+{% endschema %}
