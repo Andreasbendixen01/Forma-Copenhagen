@@ -12,6 +12,8 @@
 
   if (!section) return;
 
+  const wishlist = () => window.Forma?.wishlists;
+
   const titleElement = section.querySelector(
     "[data-wish-detail-title]"
   );
@@ -56,7 +58,58 @@
     "[data-wish-detail-share]"
   );
 
+  const deleteButton = section.querySelector(
+    "[data-wish-detail-delete]"
+  );
+
+  /* ----------------------------------------------------------
+     MODALS
+  ---------------------------------------------------------- */
+
+  const editModal = section.querySelector(
+    "[data-wish-detail-edit-modal]"
+  );
+
+  const deleteModal = section.querySelector(
+    "[data-wish-detail-delete-modal]"
+  );
+
+  const editForm = section.querySelector(
+    "[data-wish-detail-edit-form]"
+  );
+
+  const editTitle = section.querySelector(
+    "[data-wish-edit-title]"
+  );
+
+  const editDescription = section.querySelector(
+    "[data-wish-edit-description]"
+  );
+
+  const editOccasion = section.querySelector(
+    "[data-wish-edit-occasion]"
+  );
+
+  const editVisibility = Array.from(
+    section.querySelectorAll(
+      "[data-wish-edit-visibility]"
+    )
+  );
+
+  const editError = section.querySelector(
+    "[data-wish-edit-error]"
+  );
+
+  const deleteName = section.querySelector(
+    "[data-wish-delete-name]"
+  );
+
+  const confirmDeleteButton = section.querySelector(
+    "[data-wish-detail-confirm-delete]"
+  );
+
   let currentCollection = null;
+  let activeModal = null;
 
   /* ----------------------------------------------------------
      HELPERS
@@ -114,7 +167,9 @@
   function formatPrice(value) {
     const price = Number(value);
 
-    if (!Number.isFinite(price)) return "";
+    if (!Number.isFinite(price) || price <= 0) {
+      return "";
+    }
 
     return new Intl.NumberFormat(
       "da-DK",
@@ -125,6 +180,81 @@
       }
     ).format(price);
   }
+
+  function notifySuccess(message) {
+    window.Forma?.toast?.success?.(message);
+  }
+
+  function showEditError(message) {
+    if (!editError) return;
+
+    editError.textContent = message;
+    editError.hidden = false;
+  }
+
+  /* ----------------------------------------------------------
+     MODAL HANDLING
+  ---------------------------------------------------------- */
+
+  function openModal(modal) {
+    if (!modal) return;
+
+    closeModal();
+
+    activeModal = modal;
+
+    modal.hidden = false;
+    modal.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+    const firstInput = modal.querySelector(
+      "input:not([type='radio']), textarea, select, button"
+    );
+
+    firstInput?.focus();
+  }
+
+  function closeModal() {
+    if (!activeModal) return;
+
+    activeModal.hidden = true;
+    activeModal.setAttribute("aria-hidden", "true");
+
+    activeModal = null;
+
+    document.body.style.overflow = "";
+  }
+
+  section.querySelectorAll(
+    "[data-wish-edit-close]"
+  ).forEach(button => {
+    button.addEventListener(
+      "click",
+      closeModal
+    );
+  });
+
+  section.querySelectorAll(
+    "[data-wish-delete-close]"
+  ).forEach(button => {
+    button.addEventListener(
+      "click",
+      closeModal
+    );
+  });
+
+  document.addEventListener(
+    "keydown",
+    function (event) {
+      if (
+        event.key === "Escape" &&
+        activeModal
+      ) {
+        closeModal();
+      }
+    }
+  );
 
   /* ----------------------------------------------------------
      PRODUCT CARD
@@ -144,6 +274,8 @@
           <span>FORMA</span>
         </div>
       `;
+
+    const price = formatPrice(product.price);
 
     return `
       <article
@@ -171,9 +303,15 @@
               </a>
             </h3>
 
-            <p class="forma-wish-detail__product-price">
-              ${formatPrice(product.price)}
-            </p>
+            ${
+              price
+                ? `
+                  <p class="forma-wish-detail__product-price">
+                    ${price}
+                  </p>
+                `
+                : ""
+            }
           </div>
 
           <button
@@ -197,16 +335,15 @@
 
   function render() {
     const collectionId = getCollectionId();
+    const service = wishlist();
 
-    if (!collectionId || !window.Forma?.wishlists) {
+    if (!collectionId || !service) {
       showError();
       return;
     }
 
     currentCollection =
-      window.Forma.wishlists.getById(
-        collectionId
-      );
+      service.getById(collectionId);
 
     if (!currentCollection) {
       showError();
@@ -255,9 +392,17 @@
   function showError() {
     currentCollection = null;
 
-    productsGrid.hidden = true;
-    emptyState.hidden = true;
-    errorState.hidden = false;
+    if (productsGrid) {
+      productsGrid.hidden = true;
+    }
+
+    if (emptyState) {
+      emptyState.hidden = true;
+    }
+
+    if (errorState) {
+      errorState.hidden = false;
+    }
   }
 
   /* ----------------------------------------------------------
@@ -278,14 +423,14 @@
       const productHandle =
         button.dataset.wishProductRemove;
 
-      window.Forma.wishlists.removeProduct(
+      wishlist().removeProduct(
         currentCollection.id,
         productHandle
       );
 
       render();
 
-      window.Forma?.toast?.success?.(
+      notifySuccess(
         "Product removed from collection"
       );
     }
@@ -298,32 +443,129 @@
   editButton?.addEventListener(
     "click",
     function () {
-      if (!currentCollection) return;
-
-      const newTitle = window.prompt(
-        "Collection name",
-        currentCollection.title
-      );
-
-      if (newTitle === null) return;
-
-      const trimmedTitle = newTitle.trim();
-
-      if (!trimmedTitle) {
-        window.alert(
-          "Please enter a collection name."
-        );
+      if (!currentCollection || !editModal) {
         return;
       }
 
-      window.Forma.wishlists.update(
-        currentCollection.id,
-        {
-          title: trimmedTitle
-        }
+      editTitle.value =
+        currentCollection.title || "";
+
+      editDescription.value =
+        currentCollection.description || "";
+
+      editOccasion.value =
+        currentCollection.occasion || "other";
+
+      editVisibility.forEach(radio => {
+        radio.checked =
+          radio.value === currentCollection.visibility;
+      });
+
+      if (editError) {
+        editError.hidden = true;
+        editError.textContent = "";
+      }
+
+      openModal(editModal);
+    }
+  );
+
+  editForm?.addEventListener(
+    "submit",
+    function (event) {
+      event.preventDefault();
+
+      if (!currentCollection) return;
+
+      const title = editTitle.value.trim();
+
+      const description =
+        editDescription.value.trim();
+
+      const occasion =
+        editOccasion.value;
+
+      const selectedVisibility =
+        editVisibility.find(
+          radio => radio.checked
+        );
+
+      const visibility =
+        selectedVisibility?.value || "private";
+
+      if (!title) {
+        showEditError(
+          "Please enter a collection name."
+        );
+
+        editTitle.focus();
+        return;
+      }
+
+      const updatedCollection =
+        wishlist().update(
+          currentCollection.id,
+          {
+            title,
+            description,
+            occasion,
+            visibility
+          }
+        );
+
+      if (!updatedCollection) {
+        showEditError(
+          "The collection could not be updated. Please try again."
+        );
+
+        return;
+      }
+
+      closeModal();
+      render();
+
+      notifySuccess(
+        "Collection updated"
+      );
+    }
+  );
+
+  /* ----------------------------------------------------------
+     DELETE COLLECTION
+  ---------------------------------------------------------- */
+
+  deleteButton?.addEventListener(
+    "click",
+    function () {
+      if (!currentCollection || !deleteModal) {
+        return;
+      }
+
+      deleteName.textContent =
+        currentCollection.title;
+
+      openModal(deleteModal);
+    }
+  );
+
+  confirmDeleteButton?.addEventListener(
+    "click",
+    function () {
+      if (!currentCollection) return;
+
+      const collectionId =
+        currentCollection.id;
+
+      wishlist().remove(collectionId);
+
+      closeModal();
+
+      notifySuccess(
+        "Collection deleted"
       );
 
-      render();
+      window.location.href =
+        "/pages/your-forma-collections";
     }
   );
 
@@ -337,9 +579,10 @@
       if (!currentCollection) return;
 
       if (currentCollection.visibility !== "shared") {
-        window.alert(
-          "This collection is private. Change its visibility before sharing."
+        notifySuccess(
+          "Change the collection visibility to Shareable before sharing."
         );
+
         return;
       }
 
@@ -351,7 +594,7 @@
           shareUrl
         );
 
-        window.Forma?.toast?.success?.(
+        notifySuccess(
           "Collection link copied"
         );
       } catch (error) {

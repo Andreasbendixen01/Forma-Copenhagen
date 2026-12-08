@@ -47,24 +47,30 @@
       </div>
 
       <div class="forma-wish-detail__actions">
+  <button
+    type="button"
+    class="forma-wish-detail__action"
+    data-wish-detail-edit
+  >
+    Edit collection
+  </button>
 
-        <button
-          type="button"
-          class="forma-wish-detail__action"
-          data-wish-detail-edit
-        >
-          Edit collection
-        </button>
+  <button
+    type="button"
+    class="forma-wish-detail__action"
+    data-wish-detail-share
+  >
+    Share collection
+  </button>
 
-        <button
-          type="button"
-          class="forma-wish-detail__action"
-          data-wish-detail-share
-        >
-          Share collection
-        </button>
-
-      </div>
+  <button
+    type="button"
+    class="forma-wish-detail__action forma-wish-detail__action--delete"
+    data-wish-detail-delete
+  >
+    Delete collection
+  </button>
+</div>
 
     </header>
 
@@ -135,6 +141,155 @@
     </div>
 
   </div>
+
+
+    <!-- EDIT COLLECTION MODAL -->
+    <div
+      class="forma-wish-modal"
+      data-wish-detail-edit-modal
+      hidden
+      aria-hidden="true"
+    >
+      <div class="forma-wish-modal__backdrop" data-wish-edit-close></div>
+
+      <div
+        class="forma-wish-modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="wish-detail-edit-title"
+      >
+        <div class="forma-wish-modal__header">
+          <div>
+            <p class="forma-dashboard-section__eyebrow">YOUR COLLECTION</p>
+            <h2 id="wish-detail-edit-title">Edit collection</h2>
+          </div>
+
+          <button
+            type="button"
+            data-wish-edit-close
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+
+        <form data-wish-detail-edit-form>
+          <div class="forma-wish-modal__field">
+            <label for="wish-detail-title">Collection name</label>
+            <input
+              id="wish-detail-title"
+              type="text"
+              data-wish-edit-title
+              maxlength="60"
+              required
+            >
+          </div>
+
+          <div class="forma-wish-modal__field">
+            <label for="wish-detail-description">Description</label>
+            <textarea
+              id="wish-detail-description"
+              data-wish-edit-description
+              rows="3"
+              maxlength="300"
+            ></textarea>
+          </div>
+
+          <div class="forma-wish-modal__field">
+            <label for="wish-detail-occasion">Occasion</label>
+            <select
+              id="wish-detail-occasion"
+              data-wish-edit-occasion
+            >
+              <option value="birthday">Birthday</option>
+              <option value="christmas">Christmas</option>
+              <option value="wedding">Wedding</option>
+              <option value="home">Home</option>
+              <option value="travel">Travel</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="forma-wish-modal__field">
+            <label>Visibility</label>
+
+            <div class="forma-wish-modal__visibility">
+              <label>
+                <input
+                  type="radio"
+                  name="wish-detail-visibility"
+                  value="private"
+                  data-wish-edit-visibility
+                >
+                Private
+              </label>
+
+              <label>
+                <input
+                  type="radio"
+                  name="wish-detail-visibility"
+                  value="shared"
+                  data-wish-edit-visibility
+                >
+                Shareable
+              </label>
+            </div>
+          </div>
+
+          <p data-wish-edit-error hidden></p>
+
+          <div class="forma-wish-modal__actions">
+            <button type="button" data-wish-edit-close>
+              Cancel
+            </button>
+
+            <button type="submit">
+              Save changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- DELETE COLLECTION MODAL -->
+    <div
+      class="forma-wish-modal"
+      data-wish-detail-delete-modal
+      hidden
+      aria-hidden="true"
+    >
+      <div class="forma-wish-modal__backdrop" data-wish-delete-close></div>
+
+      <div
+        class="forma-wish-modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="wish-detail-delete-title"
+      >
+        <div class="forma-wish-modal__header">
+          <div>
+            <p class="forma-dashboard-section__eyebrow">YOUR COLLECTION</p>
+            <h2 id="wish-detail-delete-title">Delete collection?</h2>
+          </div>
+
+          <button type="button" data-wish-delete-close aria-label="Close">×</button>
+        </div>
+
+        <p>
+          Are you sure you want to delete
+          <strong data-wish-delete-name></strong>?
+          This action cannot be undone.
+        </p>
+
+        <div class="forma-wish-modal__actions">
+          <button type="button" data-wish-delete-close>Cancel</button>
+          <button type="button" data-wish-detail-confirm-delete>
+            Delete collection
+          </button>
+        </div>
+      </div>
+    </div>
+
 </section>
 
 {% schema %}

@@ -3969,6 +3969,378 @@ html.forma-wish-modal-is-open {
 }
 }
 
+
+/* ==========================================================
+   FORMA — WISH COLLECTION DETAIL PAGE
+   ========================================================== */
+
+.forma-wish-detail__navigation {
+  margin-bottom: 65px;
+}
+
+.forma-wish-detail__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: rgba(23, 23, 23, 0.55);
+  font-size: 10px;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.forma-wish-detail__back:hover {
+  color: #171717;
+}
+
+.forma-wish-detail__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-wish-detail__heading {
+  max-width: 760px;
+}
+
+.forma-wish-detail__title {
+  margin: 20px 0 0;
+  font-size: clamp(48px, 7vw, 100px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+}
+
+.forma-wish-detail__description {
+  max-width: 520px;
+  margin: 26px 0 0;
+  color: rgba(23, 23, 23, 0.52);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.forma-wish-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+}
+
+.forma-wish-detail__action {
+  padding: 0 0 7px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: #171717;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.forma-wish-detail__action--delete {
+  color: #8a3030;
+}
+
+.forma-wish-detail__information {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 65px;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-wish-detail__information-item {
+  padding: 24px 20px 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-right: 1px solid rgba(23, 23, 23, 0.12);
+}
+
+.forma-wish-detail__information-item:last-child {
+  border-right: 0;
+  padding-left: 20px;
+}
+
+.forma-wish-detail__information-item:nth-child(2) {
+  padding-left: 20px;
+}
+
+.forma-wish-detail__information-item span {
+  color: rgba(23, 23, 23, 0.45);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.forma-wish-detail__information-item strong {
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.forma-wish-detail__products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 22px;
+}
+
+.forma-wish-detail__product {
+  min-width: 0;
+}
+
+.forma-wish-detail__product-image {
+  position: relative;
+  aspect-ratio: 0.82 / 1;
+  display: block;
+  overflow: hidden;
+  background: #e8e6e0;
+}
+
+.forma-wish-detail__product-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.forma-wish-detail__product:hover .forma-wish-detail__product-image img {
+  transform: scale(1.035);
+}
+
+.forma-wish-detail__product-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8e6e0;
+  color: rgba(23, 23, 23, 0.4);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+.forma-wish-detail__product-information {
+  padding-top: 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.forma-wish-detail__product-brand {
+  margin: 0 0 8px;
+  color: rgba(23, 23, 23, 0.45);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.forma-wish-detail__product-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.forma-wish-detail__product-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.forma-wish-detail__product-price {
+  margin: 10px 0 0;
+  font-size: 11px;
+}
+
+.forma-wish-detail__remove {
+  flex: 0 0 auto;
+  padding: 0 0 5px;
+  border: 0;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.35);
+  background: transparent;
+  color: rgba(23, 23, 23, 0.55);
+  font: inherit;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.forma-wish-detail__empty {
+  padding: 65px 0;
+  border-top: 1px solid rgba(23, 23, 23, 0.14);
+  border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-wish-detail__empty-eyebrow {
+  margin: 0 0 35px;
+  color: rgba(23, 23, 23, 0.45);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.forma-wish-detail__empty h2 {
+  max-width: 650px;
+  margin: 0;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+.forma-wish-detail__empty > p:not(.forma-wish-detail__empty-eyebrow) {
+  margin-top: 25px;
+  color: rgba(23, 23, 23, 0.5);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.forma-wish-detail__empty a {
+  margin-top: 35px;
+  padding-bottom: 7px;
+  display: inline-flex;
+  gap: 20px;
+  border-bottom: 1px solid currentColor;
+  color: #171717;
+  font-size: 10px;
+  text-decoration: none;
+}
+
+.forma-wish-detail__error {
+  padding: 65px 0;
+  border-top: 1px solid rgba(23, 23, 23, 0.14);
+}
+
+.forma-wish-detail__error p {
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.forma-wish-detail__error a {
+  color: #171717;
+  font-size: 11px;
+}
+
+/* Detail modal adjustments */
+
+.forma-wish-detail .forma-wish-modal__header h2 {
+  margin: 12px 0 0;
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.forma-wish-detail .forma-wish-modal__header > button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(23, 23, 23, 0.2);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.forma-wish-detail .forma-wish-modal__actions {
+  margin-top: 30px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 18px;
+}
+
+.forma-wish-detail .forma-wish-modal__actions button {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid #171717;
+  background: transparent;
+  color: #171717;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.forma-wish-detail .forma-wish-modal__actions button[type="submit"],
+.forma-wish-detail [data-wish-detail-confirm-delete] {
+  background: #171717;
+  color: #fff;
+}
+
+.forma-wish-detail [data-wish-edit-error] {
+  margin-top: 15px;
+  color: #8a3030;
+  font-size: 11px;
+}
+
+@media screen and (max-width: 989px) {
+  .forma-wish-detail__products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .forma-wish-detail__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .forma-wish-detail__navigation {
+    margin-bottom: 40px;
+  }
+
+  .forma-wish-detail__header {
+    padding-bottom: 32px;
+  }
+
+  .forma-wish-detail__title {
+    font-size: clamp(46px, 12vw, 68px);
+  }
+
+  .forma-wish-detail__actions {
+    gap: 18px;
+  }
+
+  .forma-wish-detail__information {
+    margin-bottom: 40px;
+  }
+
+  .forma-wish-detail__information-item {
+    padding: 18px 10px 18px 0;
+  }
+
+  .forma-wish-detail__information-item:nth-child(2),
+  .forma-wish-detail__information-item:last-child {
+    padding-left: 10px;
+  }
+
+  .forma-wish-detail__information-item strong {
+    font-size: 14px;
+  }
+
+  .forma-wish-detail__products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 12px;
+  }
+
+  .forma-wish-detail__product-information {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .forma-wish-detail__empty {
+    padding: 45px 0;
+  }
+
+  .forma-wish-detail .forma-wish-modal__actions {
+    flex-direction: column-reverse;
+  }
+
+  .forma-wish-detail .forma-wish-modal__actions button {
+    width: 100%;
+  }
+}
+
+
 /* ==========================================================
    FORMA — HERO QUICK ACTIONS
    ========================================================== */

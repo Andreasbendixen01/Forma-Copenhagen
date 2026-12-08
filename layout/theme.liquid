@@ -150,6 +150,10 @@
 {{ 'forma-recently-viewed.js' | asset_url | script_tag }}
 {{ 'forma-wishlists.js' | asset_url | script_tag }}
 
+{% if template.suffix == 'wish-collection' %}
+  {{ 'forma-wish-collection-page.js' | asset_url | script_tag }}
+{% endif %}
+
 {{ 'forma-followed-brands.js' | asset_url | script_tag }}
 {{ 'forma-followed-brands-ui.js' | asset_url | script_tag }}
 
