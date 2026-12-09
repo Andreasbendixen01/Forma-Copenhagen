@@ -1074,6 +1074,11 @@
   border-top: 0 !important;
 }
 
+/* Save has a bottom line, so Add to Collection drops its top line => one thin line between them */
+#shopify-section-{{ section.id }} .forma-add-collection__button {
+  border-top: 0 !important;
+}
+
 /* Keep the three elements visually connected */
 #shopify-section-{{ section.id }} .forma-save-destination__button {
   border-bottom: 0 !important;
