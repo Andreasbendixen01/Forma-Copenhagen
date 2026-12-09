@@ -1,4 +1,90 @@
-<section class="forma-standalone-page">
+{%- comment -%}
+  Compact layout for the Collections page only: same texts and buttons, less empty space,
+  so the collections themselves are visible without scrolling far.
+{%- endcomment -%}
+<style>
+  /* Page header: no tall empty block above the title */
+  .forma-standalone-page--collections .forma-member-page-header {
+    min-height: 0;
+    padding-top: clamp(40px, 5vw, 80px);
+    padding-bottom: clamp(32px, 3.5vw, 52px);
+  }
+
+  .forma-standalone-page--collections .forma-member-page-header__title {
+    max-width: 900px;
+    font-size: clamp(40px, 5vw, 76px);
+  }
+
+  .forma-standalone-page--collections .forma-member-page-header__description {
+    margin-top: 18px;
+  }
+
+  /* Collections section: sits right under the header instead of far below it */
+  .forma-standalone-page--collections .forma-wish-collections {
+    margin-top: 0;
+    padding: clamp(28px, 3vw, 44px) 0 clamp(56px, 6vw, 96px);
+  }
+
+  .forma-standalone-page--collections .forma-wish-collections .forma-dashboard-section__header {
+    margin-bottom: clamp(24px, 2.5vw, 36px);
+    align-items: flex-end;
+  }
+
+  .forma-standalone-page--collections .forma-wish-collections .forma-dashboard-section__eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .forma-standalone-page--collections .forma-wish-collections .forma-dashboard-section__title {
+    font-size: clamp(28px, 2.6vw, 40px);
+  }
+
+  .forma-standalone-page--collections .forma-wish-collections .forma-dashboard-section__description {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  /* Cards: four per row on wide screens so each card is less tall */
+  @media screen and (min-width: 1200px) {
+    .forma-standalone-page--collections .forma-wish-collections__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .forma-standalone-page--collections .forma-wish-card__content {
+    padding-top: 16px;
+  }
+
+  .forma-standalone-page--collections .forma-wish-card__occasion {
+    margin-bottom: 8px;
+  }
+
+  .forma-standalone-page--collections .forma-wish-card__title {
+    font-size: clamp(24px, 2vw, 32px);
+  }
+
+  .forma-standalone-page--collections .forma-wish-card__meta {
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+
+  /* Empty state: not a tall empty block either */
+  .forma-standalone-page--collections .forma-wish-collections__empty {
+    min-height: 0;
+    padding: 40px 0;
+  }
+
+  .forma-standalone-page--collections .forma-wish-collections__empty-index {
+    margin-bottom: 24px;
+  }
+
+  @media screen and (max-width: 899px) {
+    .forma-standalone-page--collections .forma-member-page-header {
+      min-height: 0;
+    }
+  }
+</style>
+
+<section class="forma-standalone-page forma-standalone-page--collections">
 
   <div class="forma-dashboard__container">
 
