@@ -66,8 +66,13 @@
 
 #shopify-section-{{ section.id }} .product-gallery {
   position: relative !important;
-  width: 100% !important;
+  width: auto !important;
   max-width: none !important;
+  /* Full bleed: the gallery runs all the way to the edges of the window */
+  margin-inline: calc(50% - 50vw) !important;
+}
+#shopify-section-{{ section.id }} {
+  overflow-x: clip;
 }
 
 #shopify-section-{{ section.id }} .product-info {
@@ -307,8 +312,8 @@
 #shopify-section-{{ section.id }} .product-info .product-title {
   font-family: "Cormorant Garamond", "Times New Roman", Georgia, serif !important;
   font-weight: 400 !important;
-  font-size: clamp(32px, 3vw, 44px) !important;
-  line-height: 1.05 !important;
+  font-size: clamp(26px, 2.2vw, 34px) !important;
+  line-height: 1.1 !important;
   letter-spacing: -0.015em !important;
   text-transform: none !important;
   color: #1c1b18 !important;
@@ -323,8 +328,9 @@
 }
 #shopify-section-{{ section.id }} .forma-brand-buy__link {
   border-color: #1e3a34 !important;
-  letter-spacing: 0.18em !important;
-  padding: 19px 24px !important;
+  letter-spacing: 0.16em !important;
+  padding: 14px 22px !important;
+  font-size: 11px !important;
 }
 
 /* ---------- Middle column: short descriptions get a larger lead text so the column feels filled ---------- */
