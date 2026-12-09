@@ -35,6 +35,7 @@
               </h1>
               <p class="fh-hero__context" data-fh-context></p>
               <p class="fh-hero__lead" data-fh-lead>Your Forma, shaped by everything you love.</p>
+              <p class="fh-style" data-fh-taste aria-label="Your style"></p>
             </div>
 
             <a class="fh-pass" href="/pages/your-forma-passport" data-fh-pass data-tier="{{ customer.metafields.forma.tier.value | default: 'member' }}">
@@ -51,26 +52,7 @@
             </a>
           </header>
 
-          {%- comment -%} SINCE YOUR LAST VISIT {%- endcomment -%}
-          <section class="fh-news" data-fh-news aria-label="Since your last visit" aria-live="polite"></section>
-
-          {%- comment -%} YOUR STYLE IN WORDS {%- endcomment -%}
-          <section class="fh-taste" data-fh-taste aria-label="Your style"></section>
-
-          {%- comment -%} TODAY'S EDIT {%- endcomment -%}
-          <section class="fh-edit" data-fh-edit aria-label="Today's edit">
-            <div class="fy-skeleton" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </div>
-          </section>
-
-          {%- comment -%} YOUR DESIRES {%- endcomment -%}
-          <section class="fh-desires" data-fh-desires aria-label="Your desires"></section>
-
-          {%- comment -%} NEW FROM YOUR BRANDS {%- endcomment -%}
-          <section class="fh-brands" data-fh-brands aria-label="New from your brands"></section>
-
-          {%- comment -%} EVERYTHING IN YOUR FORMA {%- endcomment -%}
+          {%- comment -%} YOUR FORMA MENU: the main way around {%- endcomment -%}
           <nav class="fh-nav" aria-label="Your Forma">
             <a class="fh-nav__item" href="/pages/your-forma-for-you">
               <span class="fh-nav__label">For You</span>
@@ -97,6 +79,23 @@
               <span class="fh-nav__meta">Profile, taste and sizes</span>
             </a>
           </nav>
+
+          {%- comment -%} SINCE YOUR LAST VISIT {%- endcomment -%}
+          <section class="fh-news" data-fh-news aria-label="Since your last visit" aria-live="polite"></section>
+
+          {%- comment -%} TODAY'S EDIT {%- endcomment -%}
+          <section class="fh-edit" data-fh-edit aria-label="Today's edit">
+            <div class="fy-skeleton" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </section>
+
+          {%- comment -%} YOUR DESIRES {%- endcomment -%}
+          <section class="fh-desires" data-fh-desires aria-label="Your desires"></section>
+
+          {%- comment -%} NEW FROM YOUR BRANDS {%- endcomment -%}
+          <section class="fh-brands" data-fh-brands aria-label="New from your brands"></section>
+
 
         </div>
 

@@ -359,44 +359,32 @@
 
   function renderTaste(taste) {
     const element = root.querySelector("[data-fh-taste]");
+    if (!element) return;
+
     if (!taste || taste.isNew) {
-      element.innerHTML = `
-        <div class="fh-taste__inner">
-          <p class="fy-eyebrow">Your style</p>
-          <p class="fh-taste__sentence">We are still getting to know you. Save a few pieces or follow a brand you love, and this page becomes yours.</p>
-          <div class="fh-taste__actions">
-            <a class="fh-link" href="/pages/brands">Discover brands →</a>
-            <a class="fh-link" href="/pages/your-membership#preferences">Tell us your taste →</a>
-          </div>
-        </div>`;
+      element.innerHTML = `<span class="fh-style__label">Your style</span> Still getting to know you. <a href="/pages/your-membership#preferences">Tell us your taste</a>`;
       return;
     }
 
-    const brands = asArray(taste.brands).slice(0, 3);
-    const types = asArray(taste.types).slice(0, 3).map(lower);
+    const brands = asArray(taste.brands).slice(0, 2);
+    const types = asArray(taste.types).slice(0, 2).map(lower);
     const range = asArray(taste.priceRange);
     const middle = range.length === 2 ? (range[0] + range[1]) / 2 : 0;
 
-    const parts = [];
-    if (brands.length) parts.push(`You are drawn to <em>${escapeHTML(listWords(brands))}</em>`);
-    if (types.length) parts.push(`${parts.length ? "mostly" : "You love"} <em>${escapeHTML(listWords(types))}</em>`);
-    if (middle) parts.push(`usually around <em>${escapeHTML(formatPrice(Math.round(middle / 50) * 50))}</em>`);
-    const sentence = parts.length ? `${parts.join(", ")}.` : "Your taste is taking shape.";
+    const parts = [
+      listWords(brands),
+      listWords(types),
+      middle ? `around ${formatPrice(Math.round(middle / 50) * 50)}` : ""
+    ].filter(Boolean);
+    if (!parts.length) {
+      element.hidden = true;
+      return;
+    }
 
-    const strength = Number(taste.strength) || 0;
-    const label = strength >= 85 ? "Finely tuned" : strength >= 60 ? "Well defined" : strength >= 30 ? "Taking shape" : "Learning";
-    const signals = taste.signals || {};
-
-    element.innerHTML = `
-      <div class="fh-taste__inner">
-        <p class="fy-eyebrow">Your style</p>
-        <p class="fh-taste__sentence">${sentence}</p>
-        <div class="fh-taste__meta">
-          <span class="fh-taste__strength"><span style="width:${strength}%"></span></span>
-          <span>${label} · based on ${plural(signals.saved, "saved piece", "saved pieces")}, ${plural(signals.followed, "brand", "brands")} and ${plural(signals.viewed, "piece you explored", "pieces you explored")}</span>
-          <a class="fh-link" href="/pages/your-membership#preferences">Adjust your taste →</a>
-        </div>
-      </div>`;
+    element.hidden = false;
+    element.innerHTML = `<span class="fh-style__label">Your style</span> ${parts
+      .map((part) => `<span>${escapeHTML(part)}</span>`)
+      .join('<span class="fh-style__dot" aria-hidden="true">·</span>')} <a href="/pages/your-membership#preferences">Adjust</a>`;
   }
 
   /* ========================================================

@@ -12,8 +12,7 @@
 }
 
 .fh > section + section,
-.fh > header + section,
-.fh > section + nav {
+.fh > header + section {
   margin-top: clamp(56px, 6.5vw, 104px);
 }
 
@@ -277,62 +276,41 @@
   }
 }
 
-/* ---------- 3. Your style ---------- */
-.fh-taste__inner {
-  padding: clamp(28px, 3.6vw, 52px) clamp(24px, 3.6vw, 56px);
-  background: var(--fh-ink);
-  color: #f5f4ef;
-}
-
-.fh-taste__inner .fy-eyebrow {
-  color: rgba(245, 244, 239, 0.55);
-}
-
-.fh-taste__sentence {
-  max-width: 980px;
-  margin: 0;
-  font-size: clamp(24px, 2.8vw, 42px);
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-}
-
-.fh-taste__sentence em {
-  font-family: var(--heading-font-family, Georgia, serif);
-  font-style: italic;
-  letter-spacing: -0.01em;
-}
-
-.fh-taste__meta,
-.fh-taste__actions {
+/* ---------- Your style: one quiet line in the hero ---------- */
+.fh-style {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 22px;
-  margin-top: 28px;
-  color: rgba(245, 244, 239, 0.6);
-  font-size: 12px;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 18px 0 0;
+  color: var(--fh-ink);
+  font-size: 13px;
 }
 
-.fh-taste__inner .fh-link {
-  margin-left: auto;
-  color: #f5f4ef;
+.fh-style:empty {
+  display: none;
 }
 
-.fh-taste__actions .fh-link {
-  margin-left: 0;
+.fh-style__label {
+  margin-right: 6px;
+  color: var(--fh-muted);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.fh-taste__strength {
-  display: block;
-  width: 90px;
-  height: 2px;
-  background: rgba(245, 244, 239, 0.18);
+.fh-style__dot {
+  color: var(--fh-muted);
 }
 
-.fh-taste__strength span {
-  display: block;
-  height: 100%;
-  background: #f5f4ef;
+.fh-style a {
+  margin-left: 6px;
+  color: var(--fh-muted);
+  text-underline-offset: 3px;
+}
+
+.fh-style a:hover {
+  color: var(--fh-ink);
 }
 
 /* ---------- 4–6. Grids ---------- */
@@ -357,45 +335,74 @@
   opacity: 0.55;
 }
 
-/* ---------- Navigation ---------- */
+/* ---------- Your Forma menu: the main way around ---------- */
+.fh > header + nav {
+  margin-top: clamp(36px, 4vw, 56px);
+}
+
+.fh-nav + section {
+  margin-top: clamp(48px, 5vw, 80px) !important;
+}
+
 .fh-nav {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  border-top: 1px solid var(--fh-line);
-  border-bottom: 1px solid var(--fh-line);
+  gap: 10px;
 }
 
 .fh-nav__item {
-  display: grid;
-  gap: 8px;
-  padding: 24px 20px 24px 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 26px;
+  min-height: 132px;
+  padding: 20px 20px 18px;
+  border: 1px solid var(--fh-line);
+  border-radius: 14px;
+  background: #fff;
   color: var(--fh-ink);
   text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.35s var(--fh-ease);
 }
 
-.fh-nav__item + .fh-nav__item {
-  padding-left: 20px;
-  border-left: 1px solid var(--fh-line);
+.fh-nav__item::after {
+  content: "→";
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font-size: 15px;
+  opacity: 0.35;
+  transition: opacity 0.2s ease, transform 0.3s var(--fh-ease);
+}
+
+.fh-nav__item:hover {
+  border-color: var(--fh-ink);
+  background: var(--fh-ink);
+  color: #f5f4ef;
+  transform: translateY(-2px);
+}
+
+.fh-nav__item:hover::after {
+  opacity: 1;
+  transform: translateX(3px);
 }
 
 .fh-nav__label {
-  font-size: 17px;
-  letter-spacing: -0.02em;
-}
-
-.fh-nav__label::after {
-  content: " →";
-  opacity: 0;
-  transition: opacity 0.2s ease, margin 0.25s var(--fh-ease);
-}
-
-.fh-nav__item:hover .fh-nav__label::after {
-  opacity: 1;
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .fh-nav__meta {
   color: var(--fh-muted);
   font-size: 12px;
+  line-height: 1.35;
+  transition: color 0.25s ease;
+}
+
+.fh-nav__item:hover .fh-nav__meta {
+  color: rgba(245, 244, 239, 0.65);
 }
 
 /* ---------- Guest ---------- */
@@ -473,8 +480,6 @@
 @media screen and (max-width: 1099px) {
   .fh-news__grid { --fh-cols: 2 !important; }
   .fh-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .fh-nav__item:nth-child(4) { padding-left: 0; border-left: 0; }
-  .fh-nav__item:nth-child(n + 4) { border-top: 1px solid var(--fh-line); }
 }
 
 @media screen and (max-width: 899px) {
@@ -495,17 +500,12 @@
     gap: 14px;
   }
 
-  .fh-taste__inner .fh-link {
-    margin-left: 0;
-  }
 }
 
 @media screen and (max-width: 599px) {
   .fh-news__grid { --fh-cols: 1 !important; }
-  .fh-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fh-nav__item:nth-child(n) { padding-left: 0; border-left: 0; padding-right: 12px; }
-  .fh-nav__item:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--fh-line); }
-  .fh-nav__item:nth-child(n + 3) { border-top: 1px solid var(--fh-line); }
+  .fh-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fh-nav__item { min-height: 104px; padding: 16px; }
   .fh-guest__list li { grid-template-columns: 30px minmax(0, 1fr); }
   .fh-guest__list li strong { grid-column: 2; }
   .fh-guest__list li { row-gap: 2px; }
