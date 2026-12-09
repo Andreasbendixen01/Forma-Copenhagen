@@ -931,20 +931,24 @@
 }
 
 #shopify-section-{{ section.id }} .forma-details-accordion {
-  width: 100%;
-  margin: 0;
-  border-top: 1px solid #e2e2e2;
-  border-bottom: 1px solid #e2e2e2;
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid #e2e2e2 !important;
+  border-bottom: 1px solid #e2e2e2 !important;
 }
 
 /* Clickable heading */
 #shopify-section-{{ section.id }} .forma-details-accordion__trigger {
-  display: flex;
+  display: flex !important;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 18px 0;
+  padding: 18px 0 !important;
   margin: 0;
+  border: 0 !important;
   cursor: pointer;
   list-style: none;
   -webkit-tap-highlight-color: transparent;
@@ -968,34 +972,42 @@
   color: #6b6b6b;
 }
 
-/* Plus / minus icon */
+/* Plus / minus icon: two CSS lines, the vertical one is hidden when open => minus */
 #shopify-section-{{ section.id }} .forma-details-accordion__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
+  position: relative !important;
+  display: block !important;
+  width: 12px !important;
+  height: 12px !important;
   flex-shrink: 0;
-  color: #222;
+  transform: none !important;
 }
 
-#shopify-section-{{ section.id }} .forma-details-accordion__icon svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-}
-
-/* Den lodrette streg skjules når åben => minus */
-#shopify-section-{{ section.id }} .forma-details-accordion__icon .icon-v {
-  transform-origin: center;
+#shopify-section-{{ section.id }} .forma-details-accordion__icon::before,
+#shopify-section-{{ section.id }} .forma-details-accordion__icon::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  background: #222 !important;
+  transform: translate(-50%, -50%) !important;
   transition: opacity 0.15s ease;
 }
 
-#shopify-section-{{ section.id }} .forma-details-accordion[open] .forma-details-accordion__icon .icon-v {
-  opacity: 0;
+/* Horizontal line */
+#shopify-section-{{ section.id }} .forma-details-accordion__icon::before {
+  width: 12px !important;
+  height: 1.5px !important;
+}
+
+/* Vertical line */
+#shopify-section-{{ section.id }} .forma-details-accordion__icon::after {
+  width: 1.5px !important;
+  height: 12px !important;
+  opacity: 1;
+}
+
+#shopify-section-{{ section.id }} .forma-details-accordion[open] .forma-details-accordion__icon::after {
+  opacity: 0 !important;
 }
 
 /* Description content */
@@ -1239,12 +1251,6 @@
   const icon = document.createElement('span');
 icon.className = 'forma-details-accordion__icon';
 icon.setAttribute('aria-hidden', 'true');
-icon.innerHTML = `
-  <svg viewBox="0 0 24 24">
-    <path d="M5 12h14"/>
-    <path class="icon-v" d="M12 5v14"/>
-  </svg>
-`;
 
   summary.append(title, icon);
 
