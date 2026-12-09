@@ -159,13 +159,18 @@
     "forma_collection_mix": {
       "type": "forma-collection-mix",
       "settings": {
+        "collections": [],
+        "tags": "",
         "sort_mode": "mixed",
         "mixed_label": "Anbefalet",
         "show_sort_by": true,
         "show_grid_mode_selector": true,
+        "max_products": 250,
         "show_breadcrumb": true,
         "show_intro": true,
-        "show_description": true
+        "show_description": true,
+        "hide_product_information": false,
+        "color_scheme": ""
       }
     }
   },
