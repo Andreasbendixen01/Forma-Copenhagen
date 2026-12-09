@@ -25,7 +25,7 @@
           {%- comment -%} GREETING + PASSPORT {%- endcomment -%}
           <header class="fh-hero">
             <div class="fh-hero__intro">
-              <p class="fy-eyebrow">Your Forma</p>
+              <p class="fy-eyebrow fh-hero__eyebrow"><span>Your Forma</span><span data-fh-date></span></p>
               <h1 class="fh-hero__title" data-fh-greeting>
                 {%- if customer.first_name != blank -%}
                   Welcome back, {{ customer.first_name | escape }}.
@@ -38,43 +38,64 @@
               <p class="fh-style" data-fh-taste aria-label="Your style"></p>
             </div>
 
-            <a class="fh-pass" href="/pages/your-forma-passport" data-fh-pass data-tier="{{ customer.metafields.forma.tier.value | default: 'member' }}">
-              <span class="fh-pass__top">
-                <span class="fh-pass__mark" style="--pp-logo: url('{{ 'forma-logo-mark.png' | asset_url }}')" aria-hidden="true"></span>
-                <span class="fh-pass__tier" data-fh-pass-tier>Forma Member</span>
-              </span>
-              <span class="fh-pass__points">
-                <strong data-fh-pass-points>{{ customer.metafields.forma.points.value | default: '—' }}</strong>
-                <span>points</span>
-              </span>
-              <span class="fh-pass__bar" aria-hidden="true"><span data-fh-pass-bar></span></span>
-              <span class="fh-pass__next" data-fh-pass-next>Your Passport</span>
-            </a>
+            <div class="fh-hero__stage">
+              <a class="fh-cover" href="/pages/your-forma-for-you" data-fh-cover>
+                <span class="fh-cover__media"><img data-fh-cover-img alt="" hidden></span>
+                <span class="fh-cover__caption">
+                  <span class="fh-cover__eyebrow">Today's cover</span>
+                  <span class="fh-cover__title" data-fh-cover-title>Chosen for you</span>
+                </span>
+              </a>
+              <a class="fh-pass" href="/pages/your-forma-passport" data-fh-pass data-tier="{{ customer.metafields.forma.tier.value | default: 'member' }}">
+                <span class="fh-pass__top">
+                  <span class="fh-pass__mark" style="--pp-logo: url('{{ 'forma-logo-mark.png' | asset_url }}')" aria-hidden="true"></span>
+                  <span class="fh-pass__tier" data-fh-pass-tier>Forma Member</span>
+                </span>
+                <span class="fh-pass__points">
+                  <strong data-fh-pass-points>{{ customer.metafields.forma.points.value | default: '—' }}</strong>
+                  <span>points</span>
+                </span>
+                <span class="fh-pass__bar" aria-hidden="true"><span data-fh-pass-bar></span></span>
+                <span class="fh-pass__next" data-fh-pass-next>Your Passport</span>
+              </a>
+            </div>
           </header>
 
           {%- comment -%} YOUR FORMA MENU: the main way around {%- endcomment -%}
           <nav class="fh-nav" aria-label="Your Forma">
             <a class="fh-nav__item" href="/pages/your-forma-for-you">
+              <span class="fh-nav__media" data-fh-nav-media="edit" aria-hidden="true"></span>
+              <span class="fh-nav__index">01</span>
               <span class="fh-nav__label">For You</span>
               <span class="fh-nav__meta" data-fh-count="edit">Your daily edit</span>
             </a>
             <a class="fh-nav__item" href="/pages/your-forma-my-desires">
+              <span class="fh-nav__media" data-fh-nav-media="saved" aria-hidden="true"></span>
+              <span class="fh-nav__index">02</span>
               <span class="fh-nav__label">My Desires</span>
               <span class="fh-nav__meta" data-fh-count="saved">Saved pieces</span>
             </a>
             <a class="fh-nav__item" href="/pages/your-forma-collections">
+              <span class="fh-nav__media" data-fh-nav-media="collections" aria-hidden="true"></span>
+              <span class="fh-nav__index">03</span>
               <span class="fh-nav__label">Collections</span>
               <span class="fh-nav__meta" data-fh-count="collections">Your own worlds</span>
             </a>
             <a class="fh-nav__item" href="/pages/your-forma-passport">
+              <span class="fh-nav__media" data-fh-nav-media="passport" aria-hidden="true"></span>
+              <span class="fh-nav__index">04</span>
               <span class="fh-nav__label">Passport</span>
               <span class="fh-nav__meta" data-fh-count="passport">Level and benefits</span>
             </a>
             <a class="fh-nav__item" href="/pages/your-forma-activity">
+              <span class="fh-nav__media" data-fh-nav-media="activity" aria-hidden="true"></span>
+              <span class="fh-nav__index">05</span>
               <span class="fh-nav__label">Activity</span>
               <span class="fh-nav__meta">Your journey</span>
             </a>
             <a class="fh-nav__item" href="/pages/your-membership">
+              <span class="fh-nav__media" data-fh-nav-media="membership" aria-hidden="true"></span>
+              <span class="fh-nav__index">06</span>
               <span class="fh-nav__label">Membership</span>
               <span class="fh-nav__meta">Profile, taste and sizes</span>
             </a>
@@ -131,6 +152,21 @@
 </section>
 
 {%- if customer -%}
+  {%- comment -%} Brand collections, so the cover can show the member's favourite brand {%- endcomment -%}
+  <script type="application/json" data-fh-brand-directory>
+    [
+      {%- paginate collections by 250 -%}
+        {%- for brand_collection in collections -%}
+          {
+            "handle": {{ brand_collection.handle | json }},
+            "title": {{ brand_collection.title | json }},
+            "url": {{ brand_collection.url | json }},
+            "image": {% if brand_collection.image %}{{ brand_collection.image | image_url: width: 1600 | json }}{% else %}null{% endif %}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      {%- endpaginate -%}
+    ]
+  </script>
   <script src="{{ 'forma-for-you-engine.js' | asset_url }}" defer></script>
   <script src="{{ 'forma-home.js' | asset_url }}" defer></script>
 {%- endif -%}

@@ -93,6 +93,31 @@
 
   const lower = (value) => String(value || "").toLowerCase();
   const plural = (n, one, many) => `${Number(n) || 0} ${Number(n) === 1 ? one : many}`;
+  const slug = (value) =>
+    String(value || "")
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+
+  /* Brand collections from Liquid, for brand imagery */
+  const brandDirectory = (() => {
+    try {
+      return asArray(JSON.parse(document.querySelector("[data-fh-brand-directory]")?.textContent || "[]"));
+    } catch (error) {
+      return [];
+    }
+  })();
+
+  function findBrand(name) {
+    const key = slug(name);
+    if (!key) return null;
+    return brandDirectory.find((brand) => slug(brand.handle) === key || slug(brand.title) === key) || null;
+  }
+
+  /* Changes once a day, the same all day */
+  const dayIndex = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / DAY);
 
   /* ========================================================
      MEMBER
@@ -159,6 +184,8 @@
     const part = hour < 5 ? "Good night" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
     const name = person.firstName ? `, ${person.firstName}` : "";
     root.querySelector("[data-fh-greeting]").textContent = `${part}${name}.`;
+    const date = root.querySelector("[data-fh-date]");
+    if (date) date.textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
 
     const day = new Date().toLocaleDateString("en-GB", { weekday: "long" });
     const context = [
@@ -329,7 +356,7 @@
     }
     element.hidden = false;
     element.innerHTML = `
-      <div class="fh-head">
+      <div class="fh-head fh-head--count">
         <p class="fy-eyebrow">${news.some((item) => item.sinceVisit) ? "Since your last visit" : "Worth knowing"}</p>
       </div>
       <div class="fh-news__grid fh-news__grid--${Math.min(news.length, 4)}">
@@ -409,7 +436,7 @@
 
   const CLOSE = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`;
 
-  function card(product, { index = 0, dismissable = true, reason = "", status = "" } = {}) {
+  function card(product, { index = 0, dismissable = true, reason = "", status = "", size = "md" } = {}) {
     const info = product.forYou || {};
     const onSale = product.compareAt > product.price;
     const url = `/products/${encodeURIComponent(product.handle)}`;
@@ -417,10 +444,10 @@
     const why = reason || info.reason || "";
 
     return `
-      <article class="fy-card fy-card--md${product.available === false ? " is-sold-out" : ""}" data-fh-card="${escapeHTML(product.handle)}" style="--fy-index:${index}">
+      <article class="fy-card fy-card--${size}${product.available === false ? " is-sold-out" : ""}" data-fh-card="${escapeHTML(product.handle)}" style="--fy-index:${index}">
         <a class="fy-card__media${product.image2 ? " fy-card__media--swap" : ""}" href="${url}">
-          ${product.image ? `<img class="fy-card__img" src="${sizedImage(product.image, 600)}" alt="${escapeHTML(product.title)}" loading="lazy">` : ""}
-          ${product.image2 ? `<img class="fy-card__img fy-card__img--hover" src="${sizedImage(product.image2, 600)}" alt="" loading="lazy" aria-hidden="true">` : ""}
+          ${product.image ? `<img class="fy-card__img" src="${sizedImage(product.image, size === "lg" ? 1100 : 600)}" alt="${escapeHTML(product.title)}" loading="lazy">` : ""}
+          ${product.image2 ? `<img class="fy-card__img fy-card__img--hover" src="${sizedImage(product.image2, size === "lg" ? 1100 : 600)}" alt="" loading="lazy" aria-hidden="true">` : ""}
           ${badges.length ? `<span class="fy-card__badges">${badges.map((badge) => `<span>${escapeHTML(badge)}</span>`).join("")}</span>` : ""}
         </a>
         ${saveButton(product)}
@@ -439,7 +466,7 @@
 
   function sectionHead(eyebrow, title, link) {
     return `
-      <div class="fh-head fh-head--row">
+      <div class="fh-head fh-head--row fh-head--count">
         <div>
           <p class="fy-eyebrow">${escapeHTML(eyebrow)}</p>
           <h2 class="fh-head__title">${title}</h2>
@@ -453,7 +480,7 @@
      ======================================================== */
 
   let edit = null;
-  const EDIT_SIZE = 6;
+  const EDIT_SIZE = 5;
 
   function editProducts() {
     const seen = new Set();
@@ -485,7 +512,10 @@
         `${escapeHTML(day)}'s picks${person.firstName ? `, chosen for ${escapeHTML(person.firstName)}` : ""}.`,
         { label: "See your full edit", href: "/pages/your-forma-for-you" }
       )}
-      <div class="fy-grid fh-grid">${products.map((product, index) => card(product, { index })).join("")}</div>
+      <div class="fy-today__grid fh-edit__grid">
+        ${card(products[0], { size: "lg" })}
+        <div class="fy-today__rest">${products.slice(1).map((product, index) => card(product, { index: index + 1 })).join("")}</div>
+      </div>
       <p class="fh-note">Every pick says why it is here. Tap × on anything that is not you, and your edit learns from it.</p>
     `;
   }
@@ -568,6 +598,108 @@
   }
 
   /* ========================================================
+     COVER: an editorial image chosen for the member today
+     ======================================================== */
+
+  function renderCover() {
+    const cover = root.querySelector("[data-fh-cover]");
+    if (!cover) return;
+    const img = cover.querySelector("[data-fh-cover-img]");
+    const title = cover.querySelector("[data-fh-cover-title]");
+
+    /* 1. One of the member's favourite brands, rotating daily */
+    const brands = asArray(edit?.taste?.brands)
+      .map((name) => ({ name, brand: findBrand(name) }))
+      .filter((item) => item.brand?.image);
+    const followed = asArray(safe(() => Forma.followedBrands?.getAll?.(), []))
+      .map((item) => ({ name: item.name, brand: findBrand(item.handle || item.name) }))
+      .filter((item) => item.brand?.image && !brands.some((known) => known.brand === item.brand));
+    const candidates = [...brands, ...followed];
+
+    let image = "";
+    let label = "";
+    let href = "/pages/your-forma-for-you";
+
+    if (candidates.length) {
+      const pick = candidates[dayIndex % candidates.length];
+      image = pick.brand.image;
+      label = pick.brand.title || pick.name;
+      href = pick.brand.url || href;
+    } else {
+      /* 2. Otherwise the top pick of today's edit */
+      const top = editProducts()[0];
+      if (top?.image) {
+        image = sizedImage(top.image2 || top.image, 1400);
+        label = `${top.vendor} — ${top.title}`;
+        href = `/products/${encodeURIComponent(top.handle)}`;
+      }
+    }
+
+    if (!image) {
+      cover.classList.add("is-empty");
+      return;
+    }
+
+    cover.classList.remove("is-empty");
+    cover.href = href;
+    title.textContent = label;
+    if (img.getAttribute("src") !== image) {
+      img.onload = () => cover.classList.add("is-loaded");
+      img.src = image;
+      img.alt = label;
+    }
+    img.hidden = false;
+  }
+
+  function renderNavMedia(person) {
+    const set = (key, src) => {
+      const node = root.querySelector(`[data-fh-nav-media="${key}"]`);
+      if (!node) return;
+      const tile = node.closest(".fh-nav__item");
+      if (src) {
+        node.style.backgroundImage = `url("${String(src).replace(/"/g, "%22")}")`;
+        tile?.classList.add("has-media");
+      } else {
+        node.style.backgroundImage = "";
+        tile?.classList.remove("has-media");
+      }
+    };
+
+    const top = editProducts()[0];
+    set("edit", top?.image ? sizedImage(top.image, 700) : "");
+
+    const desire = desires.find((product) => !product.missing && product.image);
+    set("saved", desire ? sizedImage(desire.image, 700) : "");
+
+    const collection = person.collections.find((item) => item?.coverImage || asArray(item?.products).some((product) => product?.image));
+    const collectionImage = collection?.coverImage || asArray(collection?.products).find((product) => product?.image)?.image;
+    set("collections", collectionImage ? sizedImage(collectionImage, 700) : "");
+  }
+
+  /* ========================================================
+     REVEAL: sections ease in as they come into view
+     ======================================================== */
+
+  function setupReveal() {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+    root.querySelectorAll(".fh > section, .fh-nav").forEach((node) => {
+      node.classList.add("fh-reveal");
+      observer.observe(node);
+    });
+  }
+
+  /* ========================================================
      NAVIGATION COUNTS
      ======================================================== */
 
@@ -638,6 +770,8 @@
     renderDesires(person, desires);
     renderBrands(person);
     renderCounts(person, pass);
+    renderCover();
+    renderNavMedia(person);
   }
 
   /* ========================================================
@@ -678,6 +812,8 @@
   document.addEventListener("forma:profile-updated", () => renderAll());
   document.addEventListener("forma:passport-updated", () => renderAll());
   window.addEventListener("forma:wishlists-updated", () => renderAll());
+
+  setupReveal();
 
   load().catch((error) => {
     console.warn("[Forma Home] Could not load", error);
