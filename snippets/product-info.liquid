@@ -216,22 +216,29 @@
             <hr>
 
           {%- when 'description' -%}
-            {%- if product == blank -%}
-              {%- assign product_description = 'general.on_boarding.product_description' | t -%}
-            {%- else -%}
-              {%- assign product_description = product.description -%}
-            {%- endif -%}
+          {%- if product == blank -%}
+            {%- assign product_description = 'general.on_boarding.product_description' | t -%}
+          {%- else -%}
+            {%- assign product_description = product.description -%}
+          {%- endif -%}
 
-            {%- if product_description != blank -%}
-              {%- if block.settings.collapse_content -%}
-                {%- assign accordion_title = 'product.general.description' | t -%}
-                {%- render 'accordion', title: accordion_title, content: product_description, prose_content: true, block: block -%}
-              {%- else -%}
-                <div class="prose">
-                  {{- product_description -}}
-                </div>
-              {%- endif -%}
-            {%- endif -%}
+          {%- if product_description != blank -%}
+            <details class="forma-product-description">
+              <summary class="forma-product-description__trigger">
+                <span class="forma-product-description__title">Beskrivelse</span>
+
+                <span class="forma-product-description__icon" aria-hidden="true">
+                  <svg class="forma-product-description__plus" viewBox="0 0 24 24">
+                    <path d="M12 5v14M5 12h14"/>
+                  </svg>
+                </span>
+              </summary>
+
+              <div class="forma-product-description__content prose">
+                {{- product_description -}}
+              </div>
+            </details>
+          {%- endif -%} 
 
           {%- when 'variant_picker' -%}
             {%- if product != blank -%}
@@ -1127,41 +1134,67 @@
   }
 
   function build(col) {
-    col.dataset.formaRows = '1';
+  col.dataset.formaRows = '1';
 
-    const prose = col.querySelector('.prose');
-    if (!prose) return;
+  const prose = col.querySelector('.prose');
+  if (!prose) return;
 
-    const lines = linesFrom(prose.innerHTML);
-    if (!lines.length) return;
+  const lines = linesFrom(prose.innerHTML);
+  if (!lines.length) return;
 
-    const title = document.createElement('p');
-    title.className = 'forma-details-title';
-    title.textContent = 'Details';
+  // Accordion wrapper
+  const details = document.createElement('details');
+  details.className = 'forma-details-accordion';
 
-    const list = document.createElement('div');
-    list.className = 'forma-details-list';
+  // Clickable heading
+  const summary = document.createElement('summary');
+  summary.className = 'forma-details-accordion__trigger';
 
-    lines.forEach((line) => {
-      const row = document.createElement('div');
-      row.className = 'forma-details-row';
+  const title = document.createElement('span');
+  title.className = 'forma-details-title';
+  title.textContent = 'Beskrivelse';
 
-      const colon = line.indexOf(':');
-      const value = colon > 0 ? line.slice(colon + 1).trim() : '';
+  const icon = document.createElement('span');
+  icon.className = 'forma-details-accordion__icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.innerHTML = `
+    <svg viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </svg>
+  `;
 
-      if (colon > 0 && colon <= 28 && value) {
-        row.appendChild(span('forma-details-row__label', line.slice(0, colon).trim()));
-        row.appendChild(span('forma-details-row__value', value));
-      } else {
-        row.classList.add('is-single');
-        row.appendChild(span('forma-details-row__value', line));
-      }
+  summary.append(title, icon);
 
-      list.appendChild(row);
-    });
+  // Description content
+  const content = document.createElement('div');
+  content.className = 'forma-details-accordion__content';
 
-    col.replaceChildren(title, list);
-  }
+  const list = document.createElement('div');
+  list.className = 'forma-details-list';
+
+  lines.forEach((line) => {
+    const row = document.createElement('div');
+    row.className = 'forma-details-row';
+
+    const colon = line.indexOf(':');
+    const value = colon > 0 ? line.slice(colon + 1).trim() : '';
+
+    if (colon > 0 && colon <= 28 && value) {
+      row.appendChild(span('forma-details-row__label', line.slice(0, colon).trim()));
+      row.appendChild(span('forma-details-row__value', value));
+    } else {
+      row.classList.add('is-single');
+      row.appendChild(span('forma-details-row__value', line));
+    }
+
+    list.appendChild(row);
+  });
+
+  content.appendChild(list);
+  details.append(summary, content);
+
+  col.replaceChildren(details);
+}
 
   function run() {
     scheduled = false;

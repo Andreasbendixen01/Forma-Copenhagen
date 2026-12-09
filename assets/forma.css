@@ -1247,3 +1247,63 @@
 .forma-product-description__content > *:first-child {
   margin-top: 0;
 }
+
+/* FORMA – Product description accordion */
+
+.forma-details-accordion {
+  width: 100%;
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.forma-details-accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 18px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.forma-details-accordion__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.forma-details-title {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.forma-details-accordion__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.forma-details-accordion__icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  transition: transform 0.25s ease;
+}
+
+.forma-details-accordion[open] .forma-details-accordion__icon svg {
+  transform: rotate(45deg);
+}
+
+.forma-details-accordion__content {
+  padding: 0 0 20px;
+}
+
+.forma-details-accordion__content .forma-details-list {
+  border: 0;
+}
