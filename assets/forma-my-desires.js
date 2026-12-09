@@ -16,6 +16,20 @@
   let products = [];          // saved products, newest first
   let filter = null;          // { kind: "brand" | "type" | "status", value }
   let sort = "recent";
+  let density = (() => {
+    try {
+      return localStorage.getItem("forma_my_desires_density") === "compact" ? "compact" : "comfort";
+    } catch (error) {
+      return "comfort";
+    }
+  })();
+
+  const SORTS = [
+    ["recent", "Recently saved"],
+    ["price-asc", "Price: low to high"],
+    ["price-desc", "Price: high to low"],
+    ["brand", "Brand A–Z"]
+  ];
   let ignoreSignalsUntil = 0;
   let catalog = [];
   const firstName = root.dataset.firstName || "";
@@ -152,27 +166,27 @@
         <div class="fy-card__body">
           <div class="fy-card__top">
             <p class="fy-card__brand">${escapeHTML(product.vendor)}</p>
+            <button
+              class="md-collect"
+              type="button"
+              data-forma-add-collection-open
+              data-product-id="${escapeHTML(product.id)}"
+              data-product-handle="${escapeHTML(product.handle)}"
+              data-product-title="${escapeHTML(product.title)}"
+              data-product-vendor="${escapeHTML(product.vendor)}"
+              data-product-url="${url}"
+              data-product-image="${escapeHTML(sizedImage(product.image, 700))}"
+              data-product-price="${product.price}"
+            >
+              <span class="md-collect__add">+ Add to collection</span>
+              <span class="md-collect__done">✓ In a collection</span>
+            </button>
           </div>
           <h3 class="fy-card__title"><a href="${url}">${escapeHTML(product.title)}</a></h3>
           <p class="fy-card__price">${reduced ? `<s>${formatPrice(product.compareAt)}</s> ` : ""}${formatPrice(product.price)}</p>
           ${reduced ? `<p class="fy-card__reason">Now ${Math.round((1 - product.price / product.compareAt) * 100)}% off</p>` : ""}
           ${soldOut ? `<button class="md-similar" type="button" data-md-similar>See similar pieces <span aria-hidden="true">→</span></button>` : ""}
 
-          <button
-            class="md-collect"
-            type="button"
-            data-forma-add-collection-open
-            data-product-id="${escapeHTML(product.id)}"
-            data-product-handle="${escapeHTML(product.handle)}"
-            data-product-title="${escapeHTML(product.title)}"
-            data-product-vendor="${escapeHTML(product.vendor)}"
-            data-product-url="${url}"
-            data-product-image="${escapeHTML(sizedImage(product.image, 700))}"
-            data-product-price="${product.price}"
-          >
-            <span class="md-collect__add">+ Add to collection</span>
-            <span class="md-collect__done">✓ In a collection</span>
-          </button>
         </div>
       </article>`;
   }
@@ -286,9 +300,12 @@
   }
 
   function chip(kind, value, count) {
-    const active = filter && filter.kind === kind && norm(filter.value) === norm(value);
-    return `<button class="fy-chip${active ? " is-active" : ""}" type="button" data-md-filter="${kind}" data-md-value="${escapeHTML(value)}" aria-pressed="${Boolean(active)}">${escapeHTML(value)}<span class="md-chip-count">${count}</span></button>`;
+    const active = Boolean(filter) && filter.kind === kind && norm(filter.value) === norm(value);
+    return `<button class="md-chip${active ? " is-active" : ""}" type="button" data-md-filter="${kind}" data-md-value="${escapeHTML(value)}" aria-pressed="${active}">${escapeHTML(value)}<span class="md-chip__count">${count}</span></button>`;
   }
+
+  const ICON_GRID_COMFORT = `<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1"/><rect x="11" y="2" width="7" height="7" rx="1"/><rect x="2" y="11" width="7" height="7" rx="1"/><rect x="11" y="11" width="7" height="7" rx="1"/></svg>`;
+  const ICON_GRID_COMPACT = `<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">${[2, 7.5, 13].map((y) => [2, 7.5, 13].map((x) => `<rect x="${x}" y="${y}" width="4.5" height="4.5" rx="0.8"/>`).join("")).join("")}</svg>`;
 
   function renderToolbar() {
     const target = root.querySelector("[data-md-toolbar]");
@@ -296,22 +313,54 @@
 
     const brands = counts("vendor");
     const types = counts("type");
+    const total = products.filter((product) => !product.missing).length;
+    const shown = visibleProducts().length;
+    const sortLabel = (SORTS.find(([value]) => value === sort) || SORTS[0])[1];
+    const menuWasOpen = target.querySelector("[data-md-sort-menu]")?.hidden === false;
 
     target.innerHTML = `
-      <div class="md-toolbar__chips">
-        <button class="fy-chip${filter ? "" : " is-active"}" type="button" data-md-filter="" aria-pressed="${!filter}">All<span class="md-chip-count">${products.filter((product) => !product.missing).length}</span></button>
-        ${brands.length > 1 ? brands.map(([value, count]) => chip("brand", value, count)).join("") : ""}
-        ${types.length > 1 ? `<span class="md-toolbar__divider" aria-hidden="true"></span>${types.map(([value, count]) => chip("type", value, count)).join("")}` : ""}
-      </div>
-      <label class="md-sort">
-        <span>Sort</span>
-        <select data-md-sort>
-          <option value="recent"${sort === "recent" ? " selected" : ""}>Recently saved</option>
-          <option value="price-asc"${sort === "price-asc" ? " selected" : ""}>Price: low to high</option>
-          <option value="price-desc"${sort === "price-desc" ? " selected" : ""}>Price: high to low</option>
-          <option value="brand"${sort === "brand" ? " selected" : ""}>Brand A–Z</option>
-        </select>
-      </label>`;
+      <div class="md-toolbar__inner">
+        <div class="md-toolbar__filters" role="group" aria-label="Filter your desires">
+          <button class="md-chip md-chip--all${filter ? "" : " is-active"}" type="button" data-md-filter="" aria-pressed="${!filter}">All<span class="md-chip__count">${total}</span></button>
+          ${brands.length ? `<span class="md-toolbar__group">Brand</span>${brands.map(([value, count]) => chip("brand", value, count)).join("")}` : ""}
+          ${types.length ? `<span class="md-toolbar__group">Category</span>${types.map(([value, count]) => chip("type", value, count)).join("")}` : ""}
+        </div>
+
+        <div class="md-toolbar__actions">
+          <p class="md-toolbar__result" aria-live="polite">${filter ? `${shown} of ${total}` : `${total} ${total === 1 ? "piece" : "pieces"}`}</p>
+
+          <div class="md-density" role="group" aria-label="Layout">
+            <button type="button" class="${density === "comfort" ? "is-active" : ""}" data-md-density="comfort" aria-pressed="${density === "comfort"}" aria-label="Large cards">${ICON_GRID_COMFORT}</button>
+            <button type="button" class="${density === "compact" ? "is-active" : ""}" data-md-density="compact" aria-pressed="${density === "compact"}" aria-label="Compact grid">${ICON_GRID_COMPACT}</button>
+          </div>
+
+          <div class="md-sort">
+            <button class="md-sort__button" type="button" data-md-sort-toggle aria-haspopup="listbox" aria-expanded="${menuWasOpen}">
+              <span class="md-sort__label">Sort</span>
+              <span>${sortLabel}</span>
+              <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="md-sort__menu" role="listbox" data-md-sort-menu ${menuWasOpen ? "" : "hidden"}>
+              ${SORTS.map(([value, label]) => `
+                <li role="option" aria-selected="${value === sort}">
+                  <button type="button" data-md-sort="${value}" class="${value === sort ? "is-active" : ""}">${label}</button>
+                </li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function setSortMenu(open) {
+    const menu = root.querySelector("[data-md-sort-menu]");
+    const toggle = root.querySelector("[data-md-sort-toggle]");
+    if (!menu || !toggle) return;
+    menu.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+
+  function applyDensity() {
+    root.querySelector("[data-md-grid]")?.classList.toggle("md-grid--compact", density === "compact");
   }
 
   function renderGrid() {
@@ -319,6 +368,7 @@
     if (!target) return;
     const list = visibleProducts();
 
+    applyDensity();
     target.innerHTML = list.length
       ? list.map(card).join("")
       : `<p class="fy-section-text">Nothing here with this filter. <button class="fy-link fy-link--button" type="button" data-md-filter="">Show all</button></p>`;
@@ -477,6 +527,33 @@
       return;
     }
 
+    if (target.closest("[data-md-sort-toggle]")) {
+      setSortMenu(root.querySelector("[data-md-sort-menu]")?.hidden !== false);
+      return;
+    }
+
+    const sortOption = target.closest("[data-md-sort]");
+    if (sortOption) {
+      sort = sortOption.dataset.mdSort;
+      setSortMenu(false);
+      renderToolbar();
+      renderGrid();
+      return;
+    }
+
+    const densityButton = target.closest("[data-md-density]");
+    if (densityButton) {
+      density = densityButton.dataset.mdDensity;
+      try {
+        localStorage.setItem("forma_my_desires_density", density);
+      } catch (error) {
+        /* not important */
+      }
+      renderToolbar();
+      applyDensity();
+      return;
+    }
+
     const filterButton = target.closest("[data-md-filter]");
     if (filterButton) {
       setFilter(filterButton.dataset.mdFilter, filterButton.dataset.mdValue);
@@ -489,11 +566,12 @@
     }
   });
 
-  root.addEventListener("change", (event) => {
-    if (event.target.matches("[data-md-sort]")) {
-      sort = event.target.value;
-      renderGrid();
-    }
+  /* Close the sort menu when clicking elsewhere or pressing Escape */
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".md-sort")) setSortMenu(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setSortMenu(false);
   });
 
   /* Saved somewhere else (product page, another tab): refresh */
