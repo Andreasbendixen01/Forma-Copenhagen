@@ -1,7 +1,7 @@
 {
   "sections": {
     "main": {
-      "type": "your-forma",
+      "type": "forma-home",
       "settings": {}
     },
     "forma_onboarding": {

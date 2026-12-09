@@ -229,72 +229,11 @@ Loads on both Your Forma and Create Membership
 {%- comment -%}
   ==========================================================
 YOUR FORMA PAGE
+  The home page now runs on sections/forma-home.liquid, which loads
+  its own scripts (forma-for-you-engine.js + forma-home.js).
+  The old dashboard modules are no longer loaded here.
   ==========================================================
 {%- endcomment -%}
-
-{%- if template.suffix == 'your-forma' -%}
-
-  {%- comment -%}
-    ==========================================================
-  Member data and page modules
-    ==========================================================
-  {%- endcomment -%}
-
-  {{ 'forma-saved-products.js' | asset_url | script_tag }}
-  {{ 'forma-recently-viewed-page.js' | asset_url | script_tag }}
-  {{ 'forma-followed-brands-page.js' | asset_url | script_tag }}
-  {{ 'forma-wish-collections-page.js' | asset_url | script_tag }}
-
-  {%- comment -%}
-    ==========================================================
-  Passport
-    ==========================================================
-  {%- endcomment -%}
-
-  {{ 'forma-passport.js' | asset_url | script_tag }}
-  {{ 'forma-passport-benefits.js' | asset_url | script_tag }}
-
-  {%- comment -%}
-    ==========================================================
-  Ranking and recommendation engines
-    ==========================================================
-  {%- endcomment -%}
-
-  {{ 'forma-ranking.js' | asset_url | script_tag }}
-  {{ 'forma-recommended-products.js' | asset_url | script_tag }}
-  {{ 'forma-recommendation-engine.js' | asset_url | script_tag }}
-
-  {%- comment -%}
-    ==========================================================
-  Daily discovery modules
-    ==========================================================
-  {%- endcomment -%}
-
-  {{ 'forma-daily-edit.js' | asset_url | script_tag }}
-  {{ 'forma-daily-edit-engine.js' | asset_url | script_tag }}
-
-  {{ 'forma-new-arrivals.js' | asset_url | script_tag }}
-  {{ 'forma-new-arrivals-engine.js' | asset_url | script_tag }}
-
-  {{ 'forma-continue-exploring.js' | asset_url | script_tag }}
-  {{ 'forma-discover-again.js' | asset_url | script_tag }}
-
-  {%- comment -%}
-    ==========================================================
-  Dashboard UI and orchestration
-  These load last because they depend on the modules above
-    ==========================================================
-  {%- endcomment -%}
-
-  {{ 'forma-dashboard.js' | asset_url | script_tag }}
-  {{ 'forma-dashboard-hero.js' | asset_url | script_tag }}
-  {{ 'forma-page-transitions.js' | asset_url | script_tag }}
-  {{ 'forma-dashboard-navigation.js' | asset_url | script_tag }}
-  {{ 'forma-activity-feed.js' | asset_url | script_tag }}
-  {{ 'forma-dashboard-polish.js' | asset_url | script_tag }}
-  {{ 'forma-dashboard-manager.js' | asset_url | script_tag }}
-
-{%- endif -%}
 
   </body>
 </html>

@@ -1636,6 +1636,12 @@ document.addEventListener(
     hydrateNotifications();
     hydratePrivacy();
 
+  /* Deep links such as /pages/your-membership#preferences open that tab */
+  const linkedTab = Array.from(tabs).find(
+    tab => tab.dataset.membershipTab === window.location.hash.slice(1)
+  );
+  linkedTab?.click();
+
   console.info(
     "[Forma Membership Center] Ready"
   );

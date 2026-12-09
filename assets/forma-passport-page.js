@@ -504,12 +504,18 @@
      RENDER: WAYS TO EARN
      ======================================================== */
 
+  const EARN_VISIBLE = 4;
+  const HISTORY_VISIBLE = 5;
+  let showAllEarn = false;
+
   function renderEarn(member, state) {
     const element = root.querySelector("[data-pp-earn]");
     if (!element) return;
 
-    /* Open actions first, completed ones last */
-    const rules = [...state.rules].sort((a, b) => Number(a.complete) - Number(b.complete));
+    /* Open actions first, completed ones last. Only the first few are shown until expanded. */
+    const sorted = [...state.rules].sort((a, b) => Number(a.complete) - Number(b.complete));
+    const rules = showAllEarn ? sorted : sorted.filter((rule) => !rule.complete).slice(0, EARN_VISIBLE);
+    const hidden = sorted.length - rules.length;
 
     const rows = rules
       .map((rule) => {
@@ -549,6 +555,13 @@
         <h2 class="pp-section-head__title">Every step counts.</h2>
       </div>
       <ul class="pp-earn__list">${rows}</ul>
+      ${
+        hidden > 0 || showAllEarn
+          ? `<button type="button" class="pp-link pp-more" data-pp-earn-toggle>${
+              showAllEarn ? "Show less" : `Show all ways to earn (${sorted.length})`
+            } <span aria-hidden="true">${showAllEarn ? "↑" : "↓"}</span></button>`
+          : ""
+      }
     `;
   }
 
@@ -568,7 +581,7 @@
             label: String(entry.l || ""),
             points: Number(entry.p) || 0
           }))
-          .slice(0, 8)
+          .slice(0, HISTORY_VISIBLE)
       : localHistory(member);
 
     const rows = entries
@@ -605,7 +618,7 @@
       .filter((entry) => HISTORY_POINTS[entry.type])
       .map((entry) => ({ entry, time: Date.parse(entry.createdAt) || 0 }))
       .sort((a, b) => b.time - a.time)
-      .slice(0, 8)
+      .slice(0, HISTORY_VISIBLE)
       .map(({ entry, time }) => ({
         time,
         label: HISTORY_POINTS[entry.type].label(entry),
@@ -941,6 +954,12 @@
     }
     if (event.target.closest("[data-pp-drawer-close]")) {
       closeDrawer();
+      return;
+    }
+
+    if (event.target.closest("[data-pp-earn-toggle]")) {
+      showAllEarn = !showAllEarn;
+      render();
       return;
     }
 

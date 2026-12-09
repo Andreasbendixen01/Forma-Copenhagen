@@ -262,11 +262,14 @@
   align-items: flex-start;
 }
 
+/* The real FORMA logo, coloured by the card (white, dark or champagne) */
 .pp-card__mark {
+  width: clamp(104px, 10vw, 150px);
+  aspect-ratio: 976 / 200;
   margin: 0;
-  font-family: var(--heading-font-family, Georgia, serif);
-  font-size: clamp(18px, 1.8vw, 26px);
-  letter-spacing: 0.14em;
+  background: currentColor;
+  -webkit-mask: var(--pp-logo) center / contain no-repeat;
+  mask: var(--pp-logo) center / contain no-repeat;
 }
 
 .pp-card__tier {
@@ -466,7 +469,7 @@
   grid-template-columns: 26px minmax(0, 1fr) auto;
   align-items: start;
   gap: 16px;
-  padding: 20px 0;
+  padding: 15px 0;
   border-bottom: 1px solid var(--pp-line);
 }
 
@@ -506,7 +509,7 @@
   display: block;
   max-width: 260px;
   height: 2px;
-  margin-top: 12px;
+  margin-top: 10px;
   background: var(--pp-line);
 }
 
@@ -551,7 +554,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 18px 0;
+  padding: 14px 0;
   border-bottom: 1px solid var(--pp-line);
 }
 
@@ -1256,4 +1259,14 @@
   .pp-present__card .pp-card__sheen {
     animation: none;
   }
+}
+
+/* "Show all ways to earn" */
+.pp-more {
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
 }
