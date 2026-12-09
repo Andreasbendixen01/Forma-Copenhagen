@@ -242,5 +242,5 @@
   margin-right: auto !important;
 }
 
-/* FORMA – alle menuer i headeren får samme højde (indsæt nederst i assets/forma-mega-flyout.css) */
-.fm-mm .mega-menu__linklist{min-height:max(190px,var(--fm-mm-list-h,0px))!important;align-content:start}
+/* FORMA – alle menuer i headeren får samme højde som Wardrobe (indsæt nederst i assets/forma-mega-flyout.css) */
+.fm-mm .mega-menu__linklist{min-height:190px!important;align-content:start}
