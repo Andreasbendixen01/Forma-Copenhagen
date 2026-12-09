@@ -15,6 +15,39 @@
   let edit = null;
   let moreShown = PAGE_SIZE;
   let ignoreSignalsUntil = 0;
+  let activeFilter = null; // { kind: "brand" | "type", value }
+
+  const norm = (value) =>
+    String(value || "")
+      .trim()
+      .toLowerCase()
+      .replace(/&/g, "and")
+      .replace(/['’]/g, "")
+      .replace(/[^a-z0-9æøåäöü]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+
+  /* Brand collections rendered by Liquid: { handle, title, url, image } */
+  const brandDirectory = (() => {
+    try {
+      const node = document.querySelector("[data-fy-brand-directory]");
+      return node ? JSON.parse(node.textContent) : [];
+    } catch (error) {
+      return [];
+    }
+  })();
+
+  function findBrand(key, name) {
+    const wanted = [norm(key), norm(name)];
+    return brandDirectory.find((brand) => wanted.includes(norm(brand.handle)) || wanted.includes(norm(brand.title))) || null;
+  }
+
+  const isFollowing = (handle) => {
+    try {
+      return Boolean(Forma.followedBrands?.isFollowing?.(handle));
+    } catch (error) {
+      return false;
+    }
+  };
 
   /* ========================================================
      HELPERS
@@ -62,7 +95,8 @@
       ...newFromFollowed,
       ...discoverAgain,
       ...newBrands,
-      ...more
+      ...more,
+      ...(edit.ranked || [])
     ].find((product) => product.handle === handle);
   }
 
@@ -109,8 +143,41 @@
       </article>`;
   }
 
-  function rail({ id, eyebrow, title, description, products, link }) {
-    if (!products?.length) return "";
+  function brandCard(brand, index) {
+    const directory = findBrand(brand.key, brand.name);
+    const handle = directory?.handle || brand.key;
+    const url = directory?.url || `/collections/vendors?q=${encodeURIComponent(brand.name)}`;
+    const image = directory?.image || brand.image;
+    const following = isFollowing(handle);
+
+    return `
+      <article class="fy-brand" data-fy-brand="${escapeHTML(handle)}" data-fy-brand-name="${escapeHTML(brand.name)}" style="--fy-index:${index}">
+        <a class="fy-brand__media" href="${url}" data-fy-brand-link>
+          ${image ? `<img src="${directory?.image ? image : sizedImage(image, 900)}" alt="${escapeHTML(brand.name)}" loading="lazy">` : ""}
+          <span class="fy-brand__shade" aria-hidden="true"></span>
+          <span class="fy-brand__overlay">
+            ${brand.match ? `<span class="fy-brand__match">${brand.match}% match</span>` : ""}
+            <span class="fy-brand__name">${escapeHTML(brand.name)}</span>
+            <span class="fy-brand__meta">${brand.count} ${brand.count === 1 ? "piece" : "pieces"}${brand.minPrice ? ` · from ${formatPrice(brand.minPrice)}` : ""}</span>
+            <span class="fy-brand__cta">Explore the brand <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <div class="fy-brand__foot">
+          <p class="fy-brand__reason">${escapeHTML(brand.reason)}</p>
+          <button class="fy-brand__follow${following ? " is-following" : ""}" type="button" data-fy-follow aria-pressed="${following}">${following ? "Following" : "+ Follow"}</button>
+        </div>
+        ${brand.products.length ? `
+          <div class="fy-brand__picks">
+            ${brand.products.map((product) => `
+              <a class="fy-brand__pick" href="/products/${encodeURIComponent(product.handle)}" data-fy-link data-fy-rail="new-brands" title="${escapeHTML(product.title)}">
+                ${product.image ? `<img src="${sizedImage(product.image, 300)}" alt="${escapeHTML(product.title)}" loading="lazy">` : ""}
+              </a>`).join("")}
+          </div>` : ""}
+      </article>`;
+  }
+
+  function rail({ id, eyebrow, title, description, products, link, brands }) {
+    if (!products?.length && !brands?.length) return "";
     return `
       <section class="fy-rail" data-fy-rail-section="${id}">
         <header class="fy-section-head">
@@ -126,7 +193,9 @@
           </div>
         </header>
         <div class="fy-rail__track" data-fy-track>
-          ${products.map((product, index) => card(product, { rail: id, index })).join("")}
+          ${brands
+            ? brands.map((brand, index) => brandCard(brand, index)).join("")
+            : products.map((product, index) => card(product, { rail: id, index })).join("")}
         </div>
       </section>`;
   }
@@ -135,16 +204,37 @@
      SECTIONS
      ======================================================== */
 
+  function ring(percent) {
+    const radius = 26;
+    const circumference = 2 * Math.PI * radius;
+    const filled = circumference * Math.max(percent, 3) / 100;
+    return `
+      <svg class="fy-ring" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="${radius}" class="fy-ring__track"/>
+        <circle cx="32" cy="32" r="${radius}" class="fy-ring__value" stroke-dasharray="${filled} ${circumference}"/>
+      </svg>`;
+  }
+
+  function chip(kind, value) {
+    const active = activeFilter && activeFilter.kind === kind && norm(activeFilter.value) === norm(value);
+    return `<button class="fy-chip${active ? " is-active" : ""}" type="button" data-fy-filter="${kind}" data-fy-value="${escapeHTML(value)}" aria-pressed="${active}">${escapeHTML(value)}</button>`;
+  }
+
   function renderTaste(taste) {
     const target = root.querySelector("[data-fy-taste]");
     if (!target) return;
 
     if (taste.isNew) {
       target.innerHTML = `
-        <p class="fy-eyebrow">Your taste profile</p>
-        <p class="fy-taste__empty">Your edit learns from what you save, follow and explore. The more you use Forma, the more personal it becomes.</p>
-        <div class="fy-taste__meter" aria-hidden="true"><span style="width:4%"></span></div>
-        <a class="fy-link" href="/pages/brands">Start by following brands<span aria-hidden="true">→</span></a>`;
+        <div class="fy-taste__score">
+          ${ring(0)}
+          <div>
+            <p class="fy-taste__label">Your taste profile</p>
+            <p class="fy-taste__value">Just getting started</p>
+          </div>
+        </div>
+        <p class="fy-taste__intro">Save pieces, follow brands and explore. Every action teaches your edit what you love, and it gets sharper with each visit.</p>
+        <a class="fy-taste__cta" href="/pages/brands">Follow your first brands<span aria-hidden="true">→</span></a>`;
       return;
     }
 
@@ -154,12 +244,6 @@
         : `${formatPrice(taste.priceRange[0])} – ${formatPrice(taste.priceRange[1])}`
       : "";
 
-    const rows = [
-      taste.brands.length && ["Brands", taste.brands.join(", ")],
-      taste.types.length && ["Categories", taste.types.join(", ")],
-      range && ["Price range", range]
-    ].filter(Boolean);
-
     const signals = [
       taste.signals.saved && `${taste.signals.saved} saved`,
       taste.signals.collections && `${taste.signals.collections} in collections`,
@@ -167,16 +251,28 @@
       taste.signals.viewed && `${taste.signals.viewed} viewed`
     ].filter(Boolean);
 
+    const label =
+      taste.strength >= 80 ? "Finely tuned" : taste.strength >= 50 ? "Well defined" : taste.strength >= 25 ? "Taking shape" : "Learning";
+
     target.innerHTML = `
-      <div class="fy-taste__head">
-        <p class="fy-eyebrow">Your taste profile</p>
-        <p class="fy-taste__strength">${taste.strength}%</p>
+      <div class="fy-taste__score">
+        ${ring(taste.strength)}
+        <div>
+          <p class="fy-taste__label">Your taste profile</p>
+          <p class="fy-taste__value">${taste.strength}% · ${label}</p>
+        </div>
       </div>
-      <div class="fy-taste__meter" aria-hidden="true"><span style="width:${Math.max(taste.strength, 4)}%"></span></div>
-      <dl class="fy-taste__rows">
-        ${rows.map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeHTML(value)}</dd></div>`).join("")}
-      </dl>
-      <p class="fy-taste__signals">Built from ${signals.join(" · ")}</p>`;
+
+      <div class="fy-taste__groups">
+        ${taste.brands.length ? `<div class="fy-taste__group"><p class="fy-taste__label">Brands</p><div class="fy-taste__chips">${taste.brands.map((brand) => chip("brand", brand)).join("")}</div></div>` : ""}
+        ${taste.types.length ? `<div class="fy-taste__group"><p class="fy-taste__label">Categories</p><div class="fy-taste__chips">${taste.types.map((type) => chip("type", type)).join("")}</div></div>` : ""}
+        ${range ? `<div class="fy-taste__group"><p class="fy-taste__label">Price range</p><p class="fy-taste__price">${range}</p></div>` : ""}
+      </div>
+
+      <details class="fy-taste__how">
+        <summary>How it works</summary>
+        <p>Built from ${signals.join(", ")}. Recent actions count more than old ones, and “Not for me” teaches the edit what to leave out. Tap a brand or category to shape your edit.</p>
+      </details>`;
   }
 
   function renderTodaysEdit(products) {
@@ -249,17 +345,26 @@
       description: taste.isNew
         ? "A first look at the brands on Forma."
         : "Brands you have not met yet, chosen from what you already like.",
-      products: rails.newBrands,
+      brands: rails.newBrands,
       link: { href: "/pages/brands", label: "All brands" }
     }));
 
     target.innerHTML = parts.join("");
   }
 
-  function renderMore(products) {
+  function filteredProducts() {
+    if (!activeFilter) return edit.rails.more;
+    const wanted = norm(activeFilter.value);
+    return edit.ranked.filter((product) =>
+      norm(activeFilter.kind === "brand" ? product.vendor : product.type) === wanted
+    );
+  }
+
+  function renderMore() {
     const target = root.querySelector("[data-fy-more]");
     if (!target) return;
-    if (!products.length) {
+    const products = filteredProducts();
+    if (!products.length && !activeFilter) {
       target.hidden = true;
       return;
     }
@@ -269,16 +374,37 @@
     target.innerHTML = `
       <header class="fy-section-head">
         <div>
-          <p class="fy-eyebrow">Your full edit</p>
-          <h2 class="fy-section-title">More for you</h2>
-          <p class="fy-section-text">Everything on Forma, ranked by how well it matches you.</p>
+          <p class="fy-eyebrow">${activeFilter ? "Shaped by you" : "Your full edit"}</p>
+          <h2 class="fy-section-title">${activeFilter ? `More ${escapeHTML(activeFilter.kind === "type" ? activeFilter.value.toLowerCase() : `from ${activeFilter.value}`)} for you` : "More for you"}</h2>
+          <p class="fy-section-text">${activeFilter ? "Ranked by how well each piece matches you." : "Everything on Forma, ranked by how well it matches you."}</p>
         </div>
-        <p class="fy-count">${products.length} pieces</p>
+        <div class="fy-rail__controls">
+          ${activeFilter ? `<button class="fy-chip is-active" type="button" data-fy-clear-filter>${escapeHTML(activeFilter.value)} <span aria-hidden="true">×</span></button>` : ""}
+          <p class="fy-count">${products.length} ${products.length === 1 ? "piece" : "pieces"}</p>
+        </div>
       </header>
-      <div class="fy-grid">
-        ${visible.map((product, index) => card(product, { rail: "more", index: index % PAGE_SIZE })).join("")}
-      </div>
+      ${products.length ? `<div class="fy-grid">
+        ${visible.map((product, index) => card(product, { rail: activeFilter ? `more:${activeFilter.kind}` : "more", index: index % PAGE_SIZE })).join("")}
+      </div>` : `<p class="fy-section-text">Nothing new here right now. You have already saved everything that matches.</p>`}
       ${moreShown < products.length ? `<div class="fy-more__actions"><button class="fy-button" type="button" data-fy-load-more>Show more <span>${Math.min(PAGE_SIZE, products.length - moreShown)} of ${products.length - moreShown}</span></button></div>` : ""}`;
+  }
+
+  function setFilter(kind, value) {
+    const same = activeFilter && activeFilter.kind === kind && norm(activeFilter.value) === norm(value);
+    activeFilter = same || !kind ? null : { kind, value };
+    moreShown = PAGE_SIZE;
+
+    root.querySelectorAll("[data-fy-filter]").forEach((node) => {
+      const active = Boolean(activeFilter) && node.dataset.fyFilter === activeFilter.kind && norm(node.dataset.fyValue) === norm(activeFilter.value);
+      node.classList.toggle("is-active", active);
+      node.setAttribute("aria-pressed", String(active));
+    });
+
+    renderMore();
+    if (activeFilter) {
+      Forma.activity?.add?.("taste_filter_used", { entityType: kind, entityId: norm(value), source: "for-you", metadata: { value } });
+      root.querySelector("[data-fy-more]")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   function render() {
@@ -289,7 +415,7 @@
     renderTaste(taste);
     renderTodaysEdit(rails.todaysEdit);
     renderRails(rails, taste);
-    renderMore(rails.more);
+    renderMore();
     updateArrows();
 
     const empty = root.querySelector("[data-fy-empty]");
@@ -352,6 +478,25 @@
     }
 
     Forma.toast?.[saved ? "success" : "info"]?.(saved ? "Saved to Your Forma" : "Removed from Your Forma");
+  }
+
+  function toggleFollow(button) {
+    const brandNode = button.closest("[data-fy-brand]");
+    if (!brandNode || !Forma.followedBrands?.toggle) return;
+
+    const name = brandNode.dataset.fyBrandName;
+    ignoreSignalsUntil = Date.now() + 1500; // keep the page still; the edit updates on the next visit
+    const following = Forma.followedBrands.toggle({
+      name,
+      handle: brandNode.dataset.fyBrand,
+      url: brandNode.querySelector("[data-fy-brand-link]")?.getAttribute("href"),
+      source: "for-you"
+    });
+
+    button.classList.toggle("is-following", following);
+    button.setAttribute("aria-pressed", String(following));
+    button.textContent = following ? "Following" : "+ Follow";
+    Forma.toast?.[following ? "success" : "info"]?.(following ? `You are now following ${name}` : `You unfollowed ${name}`);
   }
 
   function dismissCard(button) {
@@ -419,6 +564,36 @@
       return;
     }
 
+    const filter = target.closest("[data-fy-filter]");
+    if (filter) {
+      setFilter(filter.dataset.fyFilter, filter.dataset.fyValue);
+      return;
+    }
+
+    if (target.closest("[data-fy-clear-filter]")) {
+      setFilter(null);
+      return;
+    }
+
+    const follow = target.closest("[data-fy-follow]");
+    if (follow) {
+      toggleFollow(follow);
+      return;
+    }
+
+    const brandLink = target.closest("[data-fy-brand-link]");
+    if (brandLink) {
+      const brandNode = brandLink.closest("[data-fy-brand]");
+      Forma.activity?.add?.("recommendation_clicked", {
+        entityType: "brand",
+        entityId: brandNode?.dataset.fyBrand,
+        handle: brandNode?.dataset.fyBrand,
+        source: "for-you:new-brands",
+        metadata: { name: brandNode?.dataset.fyBrandName }
+      });
+      return;
+    }
+
     const scroll = target.closest("[data-fy-scroll]");
     if (scroll) {
       const track = scroll.closest("[data-fy-rail-section]")?.querySelector("[data-fy-track]");
@@ -430,7 +605,7 @@
 
     if (target.closest("[data-fy-load-more]")) {
       moreShown += PAGE_SIZE;
-      renderMore(edit.rails.more);
+      renderMore();
       return;
     }
 

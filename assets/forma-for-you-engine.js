@@ -703,23 +703,51 @@
         .slice(0, 4)
     );
 
-    /* 5. New brands for you: one strong product from each brand the member has not met yet */
-    const seenBrands = new Set();
-    const newBrands = take(
-      unused(ranked)
-        .filter((product) => !product.forYou.knownBrand)
-        .filter((product) => {
-          const key = norm(product.vendor);
-          if (!key || seenBrands.has(key)) return false;
-          seenBrands.add(key);
-          return true;
-        })
-        .slice(0, 8)
-        .map((product) => ({
-          ...product,
-          forYou: { ...product.forYou, reason: taste.isNew ? "A brand to discover on Forma" : `A new brand for you: ${product.vendor}` }
-        }))
-    );
+    /* 5. New brands for you: whole brands the member has not met yet, ranked by how well
+          their best pieces fit the member. Products are previews only, they stay in the edit. */
+    const brandGroups = new Map();
+    ranked
+      .filter((product) => !product.forYou.knownBrand && product.vendor)
+      .forEach((product) => {
+        const key = norm(product.vendor);
+        if (!brandGroups.has(key)) brandGroups.set(key, { key, name: product.vendor, products: [], count: 0, minPrice: 0, types: new Map() });
+        const group = brandGroups.get(key);
+        group.products.push(product);
+        group.count += 1;
+        if (product.price && (!group.minPrice || product.price < group.minPrice)) group.minPrice = product.price;
+        const typeKey = norm(product.type);
+        if (typeKey) group.types.set(typeKey, (group.types.get(typeKey) || 0) + 1);
+      });
+
+    const tasteTypes = [...taste.type.entries()].filter(([, value]) => value > 0.3).map(([key]) => key);
+
+    const newBrands = [...brandGroups.values()]
+      .map((group) => {
+        const top = group.products.slice(0, 3);
+        const score = top.reduce((sum, product) => sum + product.forYou.score, 0) / top.length;
+        const sharedType = top.find((product) => tasteTypes.includes(norm(product.type)));
+        const newest = Math.max(...group.products.map((product) => product.publishedAt || 0));
+        const reason = taste.isNew
+          ? "A brand to discover on Forma"
+          : sharedType
+            ? `Strong in ${describeType(sharedType.type)}, like you`
+            : now - newest < 21 * DAY
+              ? "New on Forma"
+              : "Fits your price range and style";
+        return {
+          key: group.key,
+          name: group.name,
+          count: group.count,
+          minPrice: group.minPrice,
+          score,
+          match: taste.isNew ? null : Math.round(top.reduce((sum, product) => sum + product.forYou.match, 0) / top.length),
+          reason,
+          products: top,
+          image: top.find((product) => product.image2)?.image2 || top[0]?.image || ""
+        };
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8);
 
     /* 6. More for you: everything else, best first, with variety */
     const more = diversify(unused(ranked), 240, { perBrand: 4, perType: 6 });
@@ -731,7 +759,8 @@
       generatedAt: now,
       catalogSize: catalog.length,
       taste: summarizeTaste(taste, byHandle),
-      rails: { todaysEdit, because, newFromFollowed, discoverAgain, newBrands, more }
+      rails: { todaysEdit, because, newFromFollowed, discoverAgain, newBrands, more },
+      ranked
     };
   }
 
@@ -757,8 +786,8 @@
     return {
       isNew: taste.isNew,
       firstName: taste.firstName,
-      brands: top(taste.brand, "b:", 3),
-      types: top(taste.type, "t:", 3),
+      brands: top(taste.brand, "b:", 5),
+      types: top(taste.type, "t:", 4),
       priceRange: taste.priceRange,
       strength,
       signals: {
