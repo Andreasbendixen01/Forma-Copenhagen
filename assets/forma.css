@@ -1307,3 +1307,35 @@
 .forma-details-accordion__content .forma-details-list {
   border: 0;
 }
+
+/* FORMA – Description accordion border fix */
+
+.forma-details-accordion {
+  border-bottom: 0 !important;
+}
+
+.forma-details-accordion__content {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.forma-details-accordion__content .forma-details-list {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Center description heading vertically */
+
+.forma-details-accordion__trigger {
+  min-height: 66px;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.forma-details-title {
+  display: block;
+  margin: 0 !important;
+  line-height: 1;
+}
