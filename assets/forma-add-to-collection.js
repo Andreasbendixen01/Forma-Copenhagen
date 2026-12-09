@@ -167,6 +167,26 @@
         border-radius: 50%;
       }
 
+      .forma-add-collection__icon {
+        transition: background-color .25s ease, border-color .25s ease, color .25s ease;
+      }
+
+      .forma-add-collection__button.is-added .forma-add-collection__icon {
+        background: #22221f;
+        border-color: #22221f;
+        color: #fff;
+      }
+
+      .forma-add-collection__button.is-just-added .forma-add-collection__icon {
+        animation: forma-add-collection-pop .35s ease;
+      }
+
+      @keyframes forma-add-collection-pop {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.12); }
+        100% { transform: scale(1); }
+      }
+
       .forma-add-collection__copy {
         display: flex;
         flex: 1;
@@ -554,6 +574,7 @@
       feedback.textContent = "Product added to your new collection.";
 
       renderCollections();
+      updateButtons();
       modal.querySelector("[data-forma-create-form]").hidden = true;
       input.value = "";
     } catch (error) {
@@ -597,6 +618,59 @@
       : "This product is already in the selected collections.";
 
     renderCollections();
+    updateButtons();
+    closeModal();
+  }
+
+  const PLUS_ICON = '<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+  const CHECK_ICON = '<path d="M5.5 12.5l4.2 4.2 8.8-9.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
+
+  // Show on the button whether this product is already in one of the user's collections
+  function updateButtons() {
+    const collections = getCollections();
+
+    document.querySelectorAll(SELECTOR).forEach((button) => {
+      const handle = button.dataset.productHandle;
+      const names = collections
+        .filter((collection) => (collection.products || []).some((product) => product.handle === handle))
+        .map((collection) => collection.title);
+
+      const added = names.length > 0;
+      const wasAdded = button.classList.contains("is-added");
+
+      const svg = button.querySelector(".forma-add-collection__icon svg");
+      const title = button.querySelector(".forma-add-collection__title");
+      const subtitle = button.querySelector(".forma-add-collection__subtitle");
+
+      if (subtitle && !subtitle.dataset.defaultText) {
+        subtitle.dataset.defaultText = subtitle.textContent;
+      }
+
+      button.classList.toggle("is-added", added);
+      if (svg) svg.innerHTML = added ? CHECK_ICON : PLUS_ICON;
+      if (title) title.textContent = added ? "Added to Collection" : "Add to Collection";
+      if (subtitle) {
+        subtitle.textContent = added
+          ? "Saved in " + names.join(", ")
+          : subtitle.dataset.defaultText;
+      }
+
+      // Small pop on the icon the moment the product is added
+      if (added && !wasAdded && button.dataset.formaAddedReady) {
+        button.classList.remove("is-just-added");
+        void button.offsetWidth;
+        button.classList.add("is-just-added");
+      }
+      button.dataset.formaAddedReady = "1";
+    });
+  }
+
+  window.addEventListener("forma:wishlists-updated", updateButtons);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", updateButtons);
+  } else {
+    updateButtons();
   }
 
   document.addEventListener("click", (event) => {
