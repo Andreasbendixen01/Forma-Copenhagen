@@ -93,6 +93,7 @@
   }
 
   const lower = (value) => String(value || "").toLowerCase();
+  const plural = (n, one, many) => `${formatNumber(Number(n) || 0)} ${Number(n) === 1 ? one : many}`;
 
   /* ========================================================
      MEMBER
@@ -691,7 +692,17 @@
       }
       <p class="fh-slide__word fh-slide__word--sm">${escapeHTML(styleTitle(edition))}</p>
       <p class="fh-slide__text">Your next edition arrives ${escapeHTML(nextDay)}. Everything you save and follow until then shapes it.</p>
-      <a class="fh-button fh-button--light" href="/pages/your-forma-for-you"><span>See your edit</span><span aria-hidden="true">→</span></a>`);
+      <div class="fh-slide__actions">
+        <button class="fh-button fh-button--light" type="button" data-fh-share>
+          <span data-fh-share-label>${canShareFiles ? "Share to Instagram" : "Save for Instagram"}</span><span aria-hidden="true">↗</span>
+        </button>
+        <a class="fh-slide__link" href="/pages/your-forma-for-you">See your edit →</a>
+      </div>
+      <p class="fh-slide__hint">${
+        canShareFiles
+          ? "Opens your share menu. Choose Instagram to add it to your story."
+          : "Saves a story-sized image you can post to Instagram."
+      }</p>`);
 
     return slides;
   }
@@ -716,6 +727,7 @@
     story.hidden = false;
     document.documentElement.classList.add("fh-story-open");
     showSlide(0);
+    prepareShare();
     story.querySelector("[data-fh-story-close]").focus();
     safe(() => Forma.activity?.add?.("style_edition_opened", { entityType: "edition", entityId: reading.edition.week, source: "your-forma" }));
   }
@@ -779,23 +791,66 @@
       </article>`;
   }
 
-  function sectionHead(eyebrow, title, link) {
+  const ARROWS = `
+    <span class="fh-arrows">
+      <button type="button" data-fh-rail-dir="-1" aria-label="Previous" disabled>←</button>
+      <button type="button" data-fh-rail-dir="1" aria-label="Next">→</button>
+    </span>`;
+
+  function sectionHead(eyebrow, title, link, { arrows = false } = {}) {
     return `
       <div class="fh-head fh-head--row fh-head--count">
         <div>
           <p class="fy-eyebrow">${escapeHTML(eyebrow)}</p>
           <h2 class="fh-head__title">${title}</h2>
         </div>
-        ${link ? `<a class="fh-link" href="${escapeHTML(link.href)}">${escapeHTML(link.label)} →</a>` : ""}
+        <div class="fh-head__actions">
+          ${link ? `<a class="fh-link" href="${escapeHTML(link.href)}">${escapeHTML(link.label)} →</a>` : ""}
+          ${arrows ? ARROWS : ""}
+        </div>
       </div>`;
   }
+
+  /* A horizontal rail: a few cards in view, the rest a swipe away */
+  const rail = (cards, visible) =>
+    `<div class="fh-rail" style="--fh-visible:${visible}"><div class="fh-rail__track" data-fh-rail-track>${cards}</div></div>`;
+
+  /* An editorial split: words on the left, pieces on the right */
+  function split({ eyebrow, title, meta, link, body, arrows }) {
+    return `
+      <div class="fh-split">
+        <div class="fh-split__intro">
+          <p class="fy-eyebrow fh-count">${escapeHTML(eyebrow)}</p>
+          <h2 class="fh-split__title">${title}</h2>
+          ${meta ? `<p class="fh-split__meta">${meta}</p>` : ""}
+          <div class="fh-split__actions">
+            ${link ? `<a class="fh-link" href="${escapeHTML(link.href)}">${escapeHTML(link.label)} →</a>` : ""}
+            ${arrows ? ARROWS : ""}
+          </div>
+        </div>
+        <div class="fh-split__body">${body}</div>
+      </div>`;
+  }
+
+  function updateArrows(track) {
+    const scope = track.closest("section");
+    if (!scope) return;
+    const max = track.scrollWidth - track.clientWidth - 2;
+    const prev = scope.querySelector('[data-fh-rail-dir="-1"]');
+    const next = scope.querySelector('[data-fh-rail-dir="1"]');
+    if (prev) prev.disabled = track.scrollLeft <= 2;
+    if (next) next.disabled = track.scrollLeft >= max;
+    scope.querySelector(".fh-arrows")?.classList.toggle("is-static", max <= 0);
+  }
+
+  const refreshRails = () => root.querySelectorAll("[data-fh-rail-track]").forEach(updateArrows);
 
   /* ========================================================
      5. TODAY'S EDIT
      ======================================================== */
 
   let edit = null;
-  const EDIT_SIZE = 6;
+  const EDIT_SIZE = 8;
 
   function editProducts() {
     const seen = new Set();
@@ -825,9 +880,10 @@
       ${sectionHead(
         "Today's edit",
         `${escapeHTML(day)}'s picks${person.firstName ? `, chosen for ${escapeHTML(person.firstName)}` : ""}.`,
-        { label: "See your full edit", href: "/pages/your-forma-for-you" }
+        { label: "See your full edit", href: "/pages/your-forma-for-you" },
+        { arrows: products.length > 4 }
       )}
-      <div class="fh-row fh-row--6">${products.map((product, index) => card(product, { index, size: "sm" })).join("")}</div>
+      ${rail(products.map((product, index) => card(product, { index })).join(""), 4)}
       <p class="fh-note">Every pick says why it is here. Tap × on anything that is not you, and your edit learns from it.</p>
     `;
   }
@@ -844,12 +900,16 @@
 
   function renderDesires(person, desires) {
     const element = root.querySelector("[data-fh-desires]");
-    const live = desires.filter((product) => !product.missing).slice(0, 3);
+    const live = desires.filter((product) => !product.missing);
 
     if (!live.length) {
-      element.innerHTML = `
-        ${sectionHead("My Desires", "Nothing saved yet.", null)}
-        <p class="fh-empty">Tap the heart on anything you love. It lands here, and we let you know when the price drops.</p>`;
+      element.innerHTML = split({
+        eyebrow: "My Desires",
+        title: "Nothing saved yet.",
+        meta: "Tap the heart on anything you love. It lands here, and we let you know when the price drops.",
+        link: { label: "Start with your edit", href: "/pages/your-forma-for-you" },
+        body: `<div class="fh-split__empty" aria-hidden="true"><span>♡</span></div>`
+      });
       return;
     }
 
@@ -867,18 +927,33 @@
       return days < 1 ? "Saved today" : days === 1 ? "Saved yesterday" : `Saved ${days} days ago`;
     };
 
-    element.innerHTML = `
-      ${sectionHead(
-        "My Desires",
-        "What you keep coming back to.",
-        { label: `All ${person.saved.length} desires`, href: "/pages/your-forma-my-desires" }
-      )}
-      <div class="fh-row fh-row--3">${live
-        .map((product, index) =>
-          card(product, { index, dismissable: false, reason: reason(product), status: desireStatus(product), size: "sm" })
-        )
-        .join("")}</div>
-    `;
+    const reduced = live.filter((product) => product.compareAt > product.price).length;
+    const soldOut = live.filter((product) => product.available === false).length;
+    const meta = [
+      `${formatNumber(person.saved.length)} saved`,
+      reduced ? `${reduced} reduced` : "",
+      soldOut ? `${soldOut} sold out` : ""
+    ]
+      .filter(Boolean)
+      .map((part) => `<span>${escapeHTML(part)}</span>`)
+      .join("");
+
+    const shown = live.slice(0, 8);
+    element.innerHTML = split({
+      eyebrow: "My Desires",
+      title: "What you keep coming back to.",
+      meta,
+      link: { label: `All ${person.saved.length} desires`, href: "/pages/your-forma-my-desires" },
+      arrows: shown.length > 3,
+      body: rail(
+        shown
+          .map((product, index) =>
+            card(product, { index, dismissable: false, reason: reason(product), status: desireStatus(product) })
+          )
+          .join(""),
+        3
+      )
+    });
   }
 
   /* ========================================================
@@ -888,12 +963,17 @@
   function renderBrands(person) {
     const element = root.querySelector("[data-fh-brands]");
     element.id = "fh-brands";
-    const products = asArray(edit?.rails?.newFromFollowed).slice(0, 3);
+    const products = asArray(edit?.rails?.newFromFollowed).slice(0, 8);
 
     if (!person.followed.length) {
-      element.innerHTML = `
-        ${sectionHead("Your brands", "Follow the brands you love.", { label: "Discover brands", href: "/pages/brands" })}
-        <p class="fh-empty">When you follow a brand, everything new from it shows up here first.</p>`;
+      element.hidden = false;
+      element.innerHTML = split({
+        eyebrow: "Your brands",
+        title: "Follow the brands you love.",
+        meta: "When you follow a brand, everything new from it shows up here first.",
+        link: { label: "Discover brands", href: "/pages/brands" },
+        body: `<div class="fh-split__empty" aria-hidden="true"><span>✦</span></div>`
+      });
       return;
     }
     if (!products.length) {
@@ -903,10 +983,14 @@
 
     const names = [...new Set(products.map((product) => product.vendor))].slice(0, 3);
     element.hidden = false;
-    element.innerHTML = `
-      ${sectionHead("Your brands", `New from ${escapeHTML(listWords(names))}.`, { label: "See all", href: "/pages/your-forma-for-you" })}
-      <div class="fh-row fh-row--3">${products.map((product, index) => card(product, { index, size: "sm" })).join("")}</div>
-    `;
+    element.innerHTML = split({
+      eyebrow: "Your brands",
+      title: `New from ${escapeHTML(listWords(names))}.`,
+      meta: `<span>${escapeHTML(plural(person.followed.length, "brand followed", "brands followed"))}</span>`,
+      link: { label: "See all", href: "/pages/your-forma-for-you" },
+      arrows: products.length > 3,
+      body: rail(products.map((product, index) => card(product, { index })).join(""), 3)
+    });
   }
 
   /* ========================================================
@@ -926,7 +1010,7 @@
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
     );
-    root.querySelectorAll(".fh > section, .fh-nav, .fh-pair").forEach((node) => {
+    root.querySelectorAll(".fh > section, .fh-nav").forEach((node) => {
       node.classList.add("fh-reveal");
       observer.observe(node);
     });
@@ -936,16 +1020,312 @@
      NAVIGATION COUNTS
      ======================================================== */
 
+  function profileCompleteness() {
+    const profile = safe(() => Forma.profile?.get?.(), null);
+    if (!profile) return null;
+    const identity = profile.identity || {};
+    const preferences = profile.preferences || {};
+    const checks = [
+      identity.firstName,
+      identity.lastName,
+      identity.birthday,
+      identity.city,
+      asArray(preferences.categories).length,
+      asArray(preferences.brands).length,
+      asArray(preferences.styles).length,
+      Object.values(preferences.sizes || {}).some((value) => (Array.isArray(value) ? value.length : value))
+    ];
+    return Math.round((checks.filter(Boolean).length / checks.length) * 100);
+  }
+
   function renderCounts(person, pass) {
     const set = (key, text) => {
       const node = root.querySelector(`[data-fh-count="${key}"]`);
       if (node && text) node.textContent = text;
     };
-    if (person.saved.length) set("saved", `${person.saved.length} saved ${person.saved.length === 1 ? "piece" : "pieces"}`);
-    if (person.collections.length) set("collections", `${person.collections.length} ${person.collections.length === 1 ? "collection" : "collections"}`);
-    if (pass) set("passport", `${pass.tier?.name || "Forma Member"} · ${formatNumber(pass.points)} points`);
-    const picks = asArray(edit?.rails?.todaysEdit).length;
-    if (picks) set("edit", `${picks} new picks today`);
+    const figure = (key, value) => {
+      const node = root.querySelector(`[data-fh-figure="${key}"]`);
+      if (!node) return;
+      node.textContent = value ?? "";
+      node.classList.toggle("is-empty", value == null || value === "");
+    };
+
+    const picks = editProducts().length;
+    figure("edit", picks ? String(picks).padStart(2, "0") : null);
+    if (picks) set("edit", "New picks today");
+
+    figure("saved", String(person.saved.length).padStart(2, "0"));
+    if (person.saved.length) {
+      const reduced = desires.filter((product) => !product.missing && product.compareAt > product.price).length;
+      set("saved", reduced ? `${reduced} reduced right now` : person.saved.length === 1 ? "Saved piece" : "Saved pieces");
+    }
+
+    figure("collections", String(person.collections.length).padStart(2, "0"));
+    if (person.collections.length) set("collections", person.collections.length === 1 ? "Collection" : "Collections");
+
+    figure("passport", pass ? formatNumber(pass.points) : null);
+    if (pass) set("passport", `${pass.tier?.name || "Forma Member"} · points`);
+
+    const { monday } = weekRange();
+    const thisWeek = asArray(safe(() => Forma.activity?.get?.(), [])).filter(
+      (entry) => (Date.parse(entry?.createdAt) || 0) >= monday.getTime()
+    ).length;
+    figure("activity", String(thisWeek).padStart(2, "0"));
+    set("activity", thisWeek === 1 ? "Moment this week" : "Moments this week");
+
+    const complete = profileCompleteness();
+    figure("membership", complete == null ? null : `${complete}%`);
+    if (complete != null) set("membership", complete >= 100 ? "Profile complete" : "Profile, taste and sizes");
+  }
+
+  /* ========================================================
+     DOCK: the menu stays at hand once it scrolls away
+     ======================================================== */
+
+  function setupDock() {
+    const nav = root.querySelector("[data-fh-nav]");
+    const dock = root.querySelector("[data-fh-dock]");
+    if (!nav || !dock || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(
+      ([entry]) => {
+        const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        dock.classList.toggle("is-shown", show);
+        dock.inert = !show;
+      },
+      { threshold: 0 }
+    ).observe(nav);
+  }
+
+  /* ========================================================
+     SHARE: the edition as an Instagram story image (1080×1920)
+     ======================================================== */
+
+  const canShareFiles = (() => {
+    try {
+      return Boolean(
+        navigator.canShare?.({ files: [new File([""], "edition.png", { type: "image/png" })] })
+      );
+    } catch (error) {
+      return false;
+    }
+  })();
+
+  function loadLogo() {
+    return new Promise((resolve) => {
+      const src = root.dataset.logo;
+      if (!src) return resolve(null);
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  function fitFont(ctx, text, family, max, width, weight = 400) {
+    let size = max;
+    do {
+      ctx.font = `${weight} ${size}px ${family}`;
+      size -= 4;
+    } while (ctx.measureText(text).width > width && size > 40);
+    return size + 4;
+  }
+
+  function spaced(ctx, text, x, y, spacing, align = "left") {
+    const chars = [...text];
+    const width = chars.reduce((sum, char) => sum + ctx.measureText(char).width + spacing, -spacing);
+    let cursor = align === "right" ? x - width : x;
+    ctx.textAlign = "left";
+    chars.forEach((char) => {
+      ctx.fillText(char, cursor, y);
+      cursor += ctx.measureText(char).width + spacing;
+    });
+  }
+
+  function wrap(ctx, text, x, y, width, lineHeight) {
+    const wordsList = text.split(" ");
+    let line = "";
+    wordsList.forEach((word) => {
+      const test = line ? `${line} ${word}` : word;
+      if (ctx.measureText(test).width > width && line) {
+        ctx.fillText(line, x, y);
+        line = word;
+        y += lineHeight;
+      } else {
+        line = test;
+      }
+    });
+    if (line) ctx.fillText(line, x, y);
+    return y + lineHeight;
+  }
+
+  async function drawEdition(withLogo = true) {
+    const { edition, number, week } = reading;
+    const style = STYLES[edition.style];
+    const W = 1080;
+    const H = 1920;
+    const M = 96;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    const family = getComputedStyle(root).fontFamily || "Helvetica, Arial, sans-serif";
+    const ink = "#f5f4ef";
+    const muted = "rgba(245, 244, 239, 0.56)";
+    const line = "rgba(245, 244, 239, 0.18)";
+
+    ctx.fillStyle = "#151514";
+    ctx.fillRect(0, 0, W, H);
+    const glow = ctx.createRadialGradient(W, 0, 0, W, 0, W * 1.1);
+    glow.addColorStop(0, "rgba(245, 244, 239, 0.10)");
+    glow.addColorStop(1, "rgba(245, 244, 239, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+    ctx.textBaseline = "alphabetic";
+
+    /* Top: edition and week */
+    ctx.fillStyle = ink;
+    ctx.font = `400 26px ${family}`;
+    spaced(ctx, `STYLE EDITION NO. ${number}`, M, 170, 5);
+    ctx.fillStyle = muted;
+    spaced(ctx, `WEEK ${week.week} · ${rangeLabel(weekRange()).toUpperCase()}`, W - M, 170, 5, "right");
+    ctx.fillStyle = line;
+    ctx.fillRect(M, 210, W - M * 2, 2);
+
+    /* The word */
+    ctx.fillStyle = muted;
+    ctx.font = `400 44px ${family}`;
+    ctx.fillText("This week, I am", M, 700);
+    ctx.fillStyle = ink;
+    const size = fitFont(ctx, style.name, family, 250, W - M * 2);
+    ctx.font = `400 ${size}px ${family}`;
+    ctx.fillText(style.name, M - size * 0.04, 700 + size * 0.95);
+    let y = 700 + size * 0.95 + 96;
+    ctx.font = `400 50px ${family}`;
+    ctx.fillText(style.words.join(" · "), M, y);
+    if (edition.second) {
+      y += 70;
+      ctx.fillStyle = muted;
+      ctx.font = `italic 400 40px ${family}`;
+      ctx.fillText(`with a ${styleName(edition.second)} edge`, M, y);
+    }
+
+    /* What defined it */
+    y = Math.max(y + 130, 1240);
+    ctx.fillStyle = line;
+    ctx.fillRect(M, y - 70, W - M * 2, 2);
+    const rows = [
+      ["BRANDS", listWords(asArray(edition.brands))],
+      ["MATERIALS", listWords(asArray(edition.materials).map(capitalise))],
+      ["COLOURS", listWords(asArray(edition.colours).map(capitalise))]
+    ].filter(([, value]) => value);
+    rows.forEach(([label, value]) => {
+      if (y > H - 330) return;
+      ctx.fillStyle = muted;
+      ctx.font = `400 24px ${family}`;
+      spaced(ctx, label, M, y, 4);
+      ctx.fillStyle = ink;
+      ctx.font = `400 40px ${family}`;
+      y = wrap(ctx, value, M, y + 56, W - M * 2, 50) + 40;
+    });
+
+    /* Signature */
+    ctx.fillStyle = line;
+    ctx.fillRect(M, H - 230, W - M * 2, 2);
+    const logo = withLogo ? await loadLogo() : null;
+    if (logo) {
+      const lw = 260;
+      const lh = (lw * (logo.naturalHeight || 200)) / (logo.naturalWidth || 976);
+      const mark = document.createElement("canvas");
+      mark.width = lw;
+      mark.height = lh;
+      const mctx = mark.getContext("2d");
+      mctx.drawImage(logo, 0, 0, lw, lh);
+      mctx.globalCompositeOperation = "source-in";
+      mctx.fillStyle = ink;
+      mctx.fillRect(0, 0, lw, lh);
+      ctx.drawImage(mark, M, H - 170 - lh / 2);
+    } else {
+      ctx.fillStyle = ink;
+      ctx.font = `500 52px ${family}`;
+      spaced(ctx, "FORMA", M, H - 150, 14);
+    }
+    ctx.fillStyle = muted;
+    ctx.font = `400 28px ${family}`;
+    ctx.textAlign = "right";
+    ctx.fillText(location.hostname.replace(/^www\./, ""), W - M, H - 182);
+    ctx.fillText("A new edition every Monday", W - M, H - 136);
+
+    return new Promise((resolve, reject) => {
+      try {
+        canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("empty"))), "image/png");
+      } catch (error) {
+        reject(error);
+      }
+    });
+  }
+
+  /* Drawn ahead, when the story opens: Safari only allows sharing straight from the tap */
+  let shareFile = null;
+  let sharePending = null;
+
+  function prepareShare() {
+    shareFile = null;
+    if (!reading || reading.isNew) return (sharePending = null);
+    const name = `forma-style-edition-week-${reading.week.week}.png`;
+    sharePending = drawEdition(true)
+      .catch(() => drawEdition(false)) /* a logo from another origin blocks the export */
+      .then((blob) => (shareFile = new File([blob], name, { type: "image/png" })))
+      .catch(() => null);
+    return sharePending;
+  }
+
+  function download(file) {
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = file.name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    Forma.toast?.info?.("Image saved. Add it to your Instagram story.");
+  }
+
+  async function shareEdition(button) {
+    if (!reading || reading.isNew || button.disabled) return;
+    const label = button.querySelector("[data-fh-share-label]");
+    const original = label?.textContent;
+
+    if (!shareFile) {
+      button.disabled = true;
+      if (label) label.textContent = "Preparing…";
+      await (sharePending || prepareShare());
+      button.disabled = false;
+      if (label) label.textContent = original;
+    }
+    const file = shareFile;
+    if (!file) {
+      Forma.toast?.info?.("We could not create the image. Please try again.");
+      return;
+    }
+
+    try {
+      if (canShareFiles && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: "My Forma Style Edition",
+          text: `This week, I am ${styleName(reading.edition.style)}.`
+        });
+      } else {
+        download(file);
+      }
+      safe(() => Forma.activity?.add?.("style_edition_shared", { entityType: "edition", entityId: reading.edition.week, source: "your-forma" }));
+    } catch (error) {
+      if (error?.name === "AbortError") return;
+      /* Sharing refused (e.g. the tap expired while drawing): save the image instead */
+      download(file);
+    }
   }
 
   /* ========================================================
@@ -1002,6 +1382,7 @@
     renderDesires(person, desires);
     renderBrands(person);
     renderCounts(person, pass);
+    requestAnimationFrame(refreshRails);
   }
 
   /* ========================================================
@@ -1009,6 +1390,14 @@
      ======================================================== */
 
   root.addEventListener("click", (event) => {
+    const share = event.target.closest("[data-fh-share]");
+    if (share) return shareEdition(share);
+    const dir = event.target.closest("[data-fh-rail-dir]");
+    if (dir) {
+      const track = dir.closest("section")?.querySelector("[data-fh-rail-track]");
+      track?.scrollBy({ left: Number(dir.dataset.fhRailDir) * track.clientWidth * 0.85, behavior: "smooth" });
+      return;
+    }
     const opener = event.target.closest("[data-fh-story-open]");
     if (opener) return openStory(opener);
     if (event.target.closest("[data-fh-story-close]") || event.target.matches("[data-fh-story]")) return closeStory();
@@ -1071,6 +1460,11 @@
   window.addEventListener("forma:wishlists-updated", () => renderAll());
 
   setupReveal();
+  setupDock();
+  root.addEventListener("scroll", (event) => {
+    if (event.target.matches?.("[data-fh-rail-track]")) updateArrows(event.target);
+  }, true);
+  window.addEventListener("resize", () => refreshRails());
 
   load().catch((error) => {
     console.warn("[Forma Home] Could not load", error);
