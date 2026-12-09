@@ -49,7 +49,7 @@
       id: "plus",
       name: "Forma Plus",
       short: "Plus",
-      points: Number(config.tiers?.plus) || 1000,
+      points: 1000,
       intro: "For the ones who are always first.",
       perks: [
         { label: "Early access to selected launches", live: false },
@@ -62,7 +62,7 @@
       id: "prive",
       name: "Forma Privé",
       short: "Privé",
-      points: Number(config.tiers?.prive) || 3000,
+      points: 3000,
       intro: "The inner circle of Forma.",
       perks: [
         { label: "Private previews and members-only evenings", live: false },
@@ -186,6 +186,45 @@
   }
 
   /* ========================================================
+     ACCOUNT STATE
+     Points and level saved on the Shopify customer by the
+     Forma app (see assets/forma-passport-sync.js). The local
+     calculation below is only a fallback when the app cannot
+     be reached.
+     ======================================================== */
+
+  function accountState() {
+    const synced = safe(() => Forma.passportSync?.state?.(), null);
+    if (synced && Number.isFinite(Number(synced.points))) {
+      return {
+        source: "account",
+        points: Number(synced.points),
+        tierId: synced.tier?.id,
+        tiers: asArray(synced.tiers),
+        counts: Object.fromEntries(asArray(synced.rules).map((rule) => [rule.id, Number(rule.count) || 0])),
+        log: asArray(synced.log)
+      };
+    }
+
+    /* First paint: what Liquid read from the customer's metafields */
+    const account = config.account || {};
+    const ledger = account.ledger && typeof account.ledger === "object" ? account.ledger : null;
+    if (!ledger) return null;
+
+    const counts = Object.fromEntries(
+      Object.entries(ledger.earned || {}).map(([id, keys]) => [id, asArray(keys).length])
+    );
+    return {
+      source: "account",
+      points: Number(account.points) || 0,
+      tierId: account.tier,
+      tiers: [],
+      counts,
+      log: asArray(ledger.log)
+    };
+  }
+
+  /* ========================================================
      POINTS
      ======================================================== */
 
@@ -280,8 +319,19 @@
   };
 
   function calculate(member) {
+    const account = accountState();
+
+    /* Thresholds come from the app when it has answered */
+    asArray(account?.tiers).forEach((serverTier) => {
+      const tier = TIERS.find((item) => item.id === serverTier.id);
+      if (tier && Number.isFinite(Number(serverTier.points))) tier.points = Number(serverTier.points);
+    });
+
     const rules = POINT_RULES.map((rule) => {
-      const count = Math.max(0, Number(rule.count(member)) || 0);
+      const count = Math.max(
+        0,
+        Number(account ? account.counts[rule.id] ?? 0 : rule.count(member)) || 0
+      );
       const counted = Math.min(count, rule.max);
       return {
         ...rule,
@@ -292,18 +342,30 @@
       };
     });
 
-    const points = rules.reduce((total, rule) => total + rule.earned, 0);
+    const points = account ? account.points : rules.reduce((total, rule) => total + rule.earned, 0);
 
     let tierIndex = 0;
     TIERS.forEach((tier, index) => {
       if (points >= tier.points) tierIndex = index;
     });
+    /* A level reached on the account is kept */
+    const accountTier = account ? TIERS.findIndex((tier) => tier.id === account.tierId) : -1;
+    if (accountTier > tierIndex) tierIndex = accountTier;
 
     const tier = TIERS[tierIndex];
     const next = TIERS[tierIndex + 1] || null;
     const progress = next ? (points - tier.points) / (next.points - tier.points) : 1;
 
-    return { rules, points, tier, tierIndex, next, progress: Math.max(0, Math.min(1, progress)) };
+    return {
+      rules,
+      points,
+      tier,
+      tierIndex,
+      next,
+      progress: Math.max(0, Math.min(1, progress)),
+      source: account ? "account" : "device",
+      log: account ? account.log : null
+    };
   }
 
   /* ========================================================
@@ -399,6 +461,11 @@
             ? `${formatNumber(remaining)} points to ${escapeHTML(state.next.name)}`
             : "You have reached the highest level"
         }</p>
+        <p class="pp-level__source">${
+          state.source === "account"
+            ? "Saved to your Forma account"
+            : "Syncing with your Forma account…"
+        }</p>
       </div>
 
       <div class="pp-level__ladder">
@@ -489,27 +556,31 @@
      RENDER: HISTORY
      ======================================================== */
 
-  function renderHistory(member) {
+  function renderHistory(member, state) {
     const element = root.querySelector("[data-pp-history]");
     if (!element) return;
 
-    const entries = member.activity
-      .filter((entry) => HISTORY_POINTS[entry.type])
-      .map((entry) => ({ entry, time: Date.parse(entry.createdAt) || 0 }))
-      .sort((a, b) => b.time - a.time)
-      .slice(0, 8);
+    const entries = state.log
+      ? state.log
+          .map((entry) => ({
+            entry,
+            time: Date.parse(entry.t) || 0,
+            label: String(entry.l || ""),
+            points: Number(entry.p) || 0
+          }))
+          .slice(0, 8)
+      : localHistory(member);
 
     const rows = entries
-      .map(({ entry, time }) => {
-        const rule = HISTORY_POINTS[entry.type];
-        const positive = rule.points > 0;
+      .map(({ time, label, points }) => {
+        const positive = points >= 0;
         return `
           <li class="pp-history__row">
             <div>
-              <p class="pp-history__label">${escapeHTML(rule.label(entry))}</p>
+              <p class="pp-history__label">${escapeHTML(label)}</p>
               <p class="pp-history__time">${escapeHTML(relativeTime(time))}</p>
             </div>
-            <p class="pp-history__points${positive ? "" : " is-negative"}">${positive ? "+" : "−"}${Math.abs(rule.points)}</p>
+            <p class="pp-history__points${positive ? "" : " is-negative"}">${positive ? "+" : "−"}${formatNumber(Math.abs(points))}</p>
           </li>`;
       })
       .join("");
@@ -526,6 +597,20 @@
       }
       <a class="pp-link" href="/pages/your-forma-activity">See all activity <span aria-hidden="true">→</span></a>
     `;
+  }
+
+  /* Fallback while the account has not answered yet */
+  function localHistory(member) {
+    return member.activity
+      .filter((entry) => HISTORY_POINTS[entry.type])
+      .map((entry) => ({ entry, time: Date.parse(entry.createdAt) || 0 }))
+      .sort((a, b) => b.time - a.time)
+      .slice(0, 8)
+      .map(({ entry, time }) => ({
+        time,
+        label: HISTORY_POINTS[entry.type].label(entry),
+        points: HISTORY_POINTS[entry.type].points
+      }));
   }
 
   /* ========================================================
@@ -908,7 +993,7 @@
     renderCard(member, state);
     renderLevel(member, state);
     renderEarn(member, state);
-    renderHistory(member);
+    renderHistory(member, state);
     renderTiers(member, state);
     renderBenefits(member, state);
     renderUniverse(member);
@@ -925,7 +1010,8 @@
     "forma:followed-brands-updated",
     "forma:profile-updated",
     "forma:activity-updated",
-    "forma:onboarding-completed"
+    "forma:onboarding-completed",
+    "forma:passport-updated"
   ].forEach((name) => document.addEventListener(name, scheduleRender));
 
   window.addEventListener("forma:wishlists-updated", scheduleRender);
@@ -940,4 +1026,9 @@
 
   render();
   setupTilt();
+
+  /* Fetch the latest from the account when the Passport opens */
+  const syncNow = () => Forma.passportSync?.sync?.({ force: true });
+  if (Forma.passportSync) syncNow();
+  else window.addEventListener("load", syncNow, { once: true });
 })();

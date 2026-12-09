@@ -8,9 +8,10 @@
 
   - The card and page frame are rendered here; levels, points, ways to earn,
     history and benefits are rendered by assets/forma-passport-page.js.
-  - Points are calculated from the member's real activity on Forma
-    (profile, followed brands, saved pieces, collections, discovery).
-    The rules live in one place in the script so a backend can take over.
+  - Points and level live on the customer as metafields, written by the
+    Forma app (Desktop/Forma-Passport-App) through the app proxy
+    /apps/forma/passport. assets/forma-passport-sync.js keeps them in sync.
+    If the app cannot be reached, the page falls back to a local estimate.
   - Partner benefits are blocks in the theme editor. Without blocks the
     page shows the partner categories as "opening soon".
 {%- endcomment -%}
@@ -154,9 +155,10 @@
                 "firstName": {{ first_name | json }},
                 "lastName": {{ last_name | json }}
               },
-              "tiers": {
-                "plus": {{ section.settings.plus_points | default: 1000 | json }},
-                "prive": {{ section.settings.prive_points | default: 3000 | json }}
+              "account": {
+                "points": {{ customer.metafields.forma.points.value | json }},
+                "tier": {{ customer.metafields.forma.tier.value | json }},
+                "ledger": {{ customer.metafields.forma.ledger.value | json }}
               },
               "benefits": [
                 {%- for block in section.blocks -%}
@@ -210,20 +212,8 @@
   "name": "Forma — Passport",
   "settings": [
     {
-      "type": "header",
-      "content": "Membership levels"
-    },
-    {
-      "type": "number",
-      "id": "plus_points",
-      "label": "Points for Forma Plus",
-      "default": 1000
-    },
-    {
-      "type": "number",
-      "id": "prive_points",
-      "label": "Points for Forma Privé",
-      "default": 3000
+      "type": "paragraph",
+      "content": "Points and levels are calculated by the Forma app and saved on each customer (forma.points, forma.tier). Levels and point rules are changed in the app."
     }
   ],
   "blocks": [

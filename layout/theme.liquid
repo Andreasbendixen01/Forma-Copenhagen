@@ -161,6 +161,13 @@
 {{ 'forma-followed-brands.js' | asset_url | script_tag }}
 {{ 'forma-followed-brands-ui.js' | asset_url | script_tag }}
 
+{%- comment -%}
+  Forma Passport: saves points and level on the customer through the Forma app
+{%- endcomment -%}
+{%- if customer -%}
+  <script src="{{ 'forma-passport-sync.js' | asset_url }}" data-customer-id="{{ customer.id }}" defer></script>
+{%- endif -%}
+
 
 {%- comment -%}
   ==========================================================

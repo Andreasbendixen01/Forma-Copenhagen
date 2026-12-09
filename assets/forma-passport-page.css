@@ -371,6 +371,13 @@
   font-size: 13px;
 }
 
+.pp-level__source {
+  margin: 14px 0 0;
+  color: rgba(245, 244, 239, 0.4);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
 .pp-level__track {
   position: relative;
   height: 2px;
