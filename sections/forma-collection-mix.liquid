@@ -1,0 +1,358 @@
+{%- comment -%}
+  FORMA – Collection mix
+  Viser produkter fra de collections og/eller tags, der vælges i temaeditoren, samlet i ét gitter.
+  - Collections: vælg op til 12 collections. Produkterne vises i den rækkefølge, collections er valgt.
+  - Tags: skriv tags adskilt af komma. Tags hentes fra produkterne i den collection, siden viser
+    (fx Wardrobe, som har alle produkter).
+  - Vælges hverken collections eller tags, vises produkterne i den collection, siden viser.
+  Et produkt vises kun én gang, selv om det findes i flere valgte collections/tags.
+{%- endcomment -%}
+
+{%- liquid
+  assign max_products = section.settings.max_products
+  assign seen = ','
+  assign shown = 0
+  assign vendor_json = ''
+
+  assign tag_list = section.settings.tags | downcase | split: ','
+  assign clean_tags = ''
+  for t in tag_list
+    assign tt = t | strip
+    if tt != blank
+      assign clean_tags = clean_tags | append: tt | append: '|'
+    endif
+  endfor
+  assign wanted_tags = clean_tags | split: '|'
+
+  assign has_collections = false
+  if section.settings.collections.size > 0
+    assign has_collections = true
+  endif
+  assign has_tags = false
+  if wanted_tags.size > 0
+    assign has_tags = true
+  endif
+
+  assign heading = section.settings.heading
+  if heading == blank and section.settings.show_collection_title
+    assign heading = collection.title
+  endif
+-%}
+
+{%- capture cards -%}
+  {%- if has_collections -%}
+    {%- for source in section.settings.collections -%}
+      {%- for product in source.products limit: 250 -%}
+        {%- if shown >= max_products -%}{%- break -%}{%- endif -%}
+        {%- assign key = ',' | append: product.id | append: ',' -%}
+        {%- unless seen contains key -%}
+          {%- assign seen = seen | append: product.id | append: ',' -%}
+          {%- assign shown = shown | plus: 1 -%}
+          {%- render 'product-card', product: product, reveal: false, position: shown, hide_product_information: section.settings.hide_product_information -%}
+          {%- assign vendor_item = product.vendor | json -%}
+          {%- assign vendor_json = vendor_json | append: ',' | append: vendor_item -%}
+        {%- endunless -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- if collection != blank -%}
+    {%- if has_tags or has_collections == false -%}
+      {%- paginate collection.products by 250 -%}
+        {%- for product in collection.products -%}
+          {%- if shown >= max_products -%}{%- break -%}{%- endif -%}
+          {%- assign include = false -%}
+          {%- if has_tags -%}
+            {%- for pt in product.tags -%}
+              {%- assign ptl = pt | downcase -%}
+              {%- if wanted_tags contains ptl -%}
+                {%- assign include = true -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- elsif has_collections == false -%}
+            {%- assign include = true -%}
+          {%- endif -%}
+          {%- if include -%}
+            {%- assign key = ',' | append: product.id | append: ',' -%}
+            {%- unless seen contains key -%}
+              {%- assign seen = seen | append: product.id | append: ',' -%}
+              {%- assign shown = shown | plus: 1 -%}
+              {%- render 'product-card', product: product, reveal: false, position: shown, hide_product_information: section.settings.hide_product_information -%}
+          {%- assign vendor_item = product.vendor | json -%}
+          {%- assign vendor_json = vendor_json | append: ',' | append: vendor_item -%}
+            {%- endunless -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+<div class="fcm color-scheme color-scheme--{{ section.settings.color_scheme.id }}" id="fcm-{{ section.id }}">
+  <div class="fcm__inner">
+    {%- if heading != blank -%}
+      <h1 class="fcm__heading h2">{{ heading | escape }}</h1>
+    {%- endif -%}
+    {%- if section.settings.show_count and shown > 0 -%}
+      <p class="fcm__count">{{ shown }} {{ section.settings.count_label | escape }}</p>
+    {%- endif -%}
+
+    {%- if shown > 0 -%}
+      <product-list class="product-list fcm__grid" data-fcm-sort="{{ section.settings.sort_mode }}">
+        {{ cards }}
+      </product-list>
+      <script type="application/json" data-fcm-vendors>[{{ vendor_json | remove_first: ',' }}]</script>
+    {%- else -%}
+      <p class="fcm__empty">{{ section.settings.empty_text | escape }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+  #fcm-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  #fcm-{{ section.id }} .fcm__inner {
+    width: 100%;
+    padding-inline: 5px;
+  }
+  #fcm-{{ section.id }} .fcm__heading {
+    margin: 0 0 8px;
+    padding-inline: 2vw;
+  }
+  #fcm-{{ section.id }} .fcm__count {
+    margin: 0 0 24px;
+    padding-inline: 2vw;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    opacity: .6;
+  }
+  #fcm-{{ section.id }} .fcm__grid {
+    --product-list-max-items-per-row-allowed: 99;
+    --product-list-items-per-row: {{ section.settings.columns_mobile }};
+    --product-list-horizontal-spacing-factor: 0.2;
+    --product-list-vertical-spacing-factor: 0.4;
+  }
+  @media screen and (min-width: 700px) {
+    #fcm-{{ section.id }} .fcm__grid {
+      --product-list-items-per-row: {{ section.settings.columns_desktop }};
+    }
+  }
+  /* Produktbilleder: samme kortformat som på de andre collection-sider */
+  #fcm-{{ section.id }} .product-card__figure {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    aspect-ratio: 4 / 5 !important;
+    overflow: hidden !important;
+    background: #f5f5f5 !important;
+  }
+  #fcm-{{ section.id }} .product-card__figure .forma-product-carousel__viewport {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+  #fcm-{{ section.id }} .product-card__figure .forma-product-carousel__slides,
+  #fcm-{{ section.id }} .product-card__figure .forma-product-carousel__slide {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  #fcm-{{ section.id }} .product-card__figure .forma-product-carousel__slide img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  #fcm-{{ section.id }} .fcm__empty {
+    padding: 60px 2vw;
+    text-align: center;
+    opacity: .7;
+  }
+</style>
+
+<script>
+  (function () {
+    var root = document.getElementById('fcm-{{ section.id }}');
+    if (!root) return;
+    var grid = root.querySelector('.fcm__grid');
+    if (!grid || grid.getAttribute('data-fcm-sort') !== 'mixed') return;
+
+    var vendors = [];
+    try { vendors = JSON.parse(root.querySelector('[data-fcm-vendors]').textContent); } catch (e) {}
+    var cards = Array.prototype.slice.call(grid.children);
+
+    /* Blander tilfældigt ved hver sidevisning, og undgår så vidt muligt
+       at det samme brand står to gange i træk. Intet fast mønster. */
+    var items = cards.map(function (card, i) { return { card: card, vendor: vendors[i] || '' }; });
+    for (var i = items.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = items[i]; items[i] = items[j]; items[j] = tmp;
+    }
+    /* Brands med mange produkter vælges lidt oftere, så de spredes ud over hele siden
+       i stedet for at samle sig til sidst. */
+    var left = {};
+    items.forEach(function (item) { left[item.vendor] = (left[item.vendor] || 0) + 1; });
+    var result = [];
+    while (items.length) {
+      var last = result.length ? result[result.length - 1].vendor : null;
+      var options = [];
+      var total = 0;
+      for (var k = 0; k < items.length; k++) {
+        if (items[k].vendor !== last) { options.push(k); total += left[items[k].vendor]; }
+      }
+      var pick = 0;
+      if (options.length) {
+        var r = Math.random() * total;
+        pick = options[options.length - 1];
+        for (var m = 0; m < options.length; m++) {
+          r -= left[items[options[m]].vendor];
+          if (r <= 0) { pick = options[m]; break; }
+        }
+      }
+      var chosen = items.splice(pick, 1)[0];
+      left[chosen.vendor] -= 1;
+      result.push(chosen);
+    }
+    result.forEach(function (item) { grid.appendChild(item.card); });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Forma collection mix",
+  "class": "shopify-section--forma-collection-mix",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Vælg collections og/eller skriv tags. Tags findes blandt produkterne i den collection, siden viser. Vælges intet, vises collectionens egne produkter."
+    },
+    {
+      "type": "collection_list",
+      "id": "collections",
+      "label": "Collections",
+      "limit": 12
+    },
+    {
+      "type": "text",
+      "id": "tags",
+      "label": "Tags",
+      "info": "Adskil med komma, fx: Mens T-Shirt, Womens Knitwear"
+    },
+    {
+      "type": "select",
+      "id": "sort_mode",
+      "label": "Sortering",
+      "options": [
+        { "value": "collection", "label": "Som collection" },
+        { "value": "mixed", "label": "Blandede brands (tilfældig)" }
+      ],
+      "default": "mixed"
+    },
+    {
+      "type": "header",
+      "content": "Indhold"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Overskrift",
+      "info": "Tom = collectionens navn (hvis slået til herunder)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_title",
+      "label": "Vis collectionens navn som overskrift",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "Vis antal produkter",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "count_label",
+      "label": "Tekst efter antal",
+      "default": "products"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Tekst når der ingen produkter er",
+      "default": "No products found."
+    },
+    {
+      "type": "range",
+      "id": "max_products",
+      "label": "Maks. antal produkter",
+      "min": 10,
+      "max": 250,
+      "step": 5,
+      "default": 250
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Produkter pr. række (computer)",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Produkter pr. række (mobil)",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_product_information",
+      "label": "Skjul produktinformation",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:global.colors.scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Afstand top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Afstand bund",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 60
+    }
+  ],
+  "presets": [
+    { "name": "Forma collection mix" }
+  ]
+}
+{% endschema %}
