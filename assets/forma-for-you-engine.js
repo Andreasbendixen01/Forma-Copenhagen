@@ -1,0 +1,785 @@
+/* ==========================================================
+   FORMA — FOR YOU ENGINE
+   One engine that turns everything a member does on Forma
+   into a personal edit.
+
+   Signals (all stored on the device):
+   - saved products            (strong, explicit)
+   - products in collections   (strongest, explicit + intent)
+   - followed brands           (strong, explicit)
+   - recently viewed products  (implicit, weighted by repeat views)
+   - onboarding preferences    (cold start: brands, categories, styles)
+   - "Not for me" feedback     (negative)
+
+   Every signal decays over time (half-life 21 days), so the edit
+   follows the member's taste as it changes.
+
+   The engine builds a taste profile (brand, product type, detail
+   and price affinity), scores the whole catalogue, re-ranks for
+   variety and returns ready-to-render rails, each product with a
+   match score and a human reason.
+
+   Public API: window.Forma.forYou
+   ========================================================== */
+
+(() => {
+  "use strict";
+
+  window.Forma = window.Forma || {};
+  if (window.Forma.forYou) return;
+
+  const Forma = window.Forma;
+
+  const VERSION = "1.0.0";
+  const DAY = 24 * 60 * 60 * 1000;
+
+  const CATALOG_KEY = "forma_for_you_catalog_v1";
+  const CATALOG_TTL = 30 * 60 * 1000;
+  const CATALOG_PAGE_SIZE = 250;
+  const CATALOG_MAX_PAGES = 8; // up to 2,000 products
+
+  const FEEDBACK_KEY = "forma_for_you_feedback_v1";
+  const VISIT_KEY = "forma_for_you_last_visit_v1";
+
+  const HALF_LIFE_DAYS = 21;
+
+  /* How much each kind of signal teaches the taste profile */
+  const SIGNAL_WEIGHTS = {
+    collection: 6,
+    saved: 5,
+    followedBrand: 5,
+    viewed: 1.6,
+    preferenceBrand: 3,
+    dismissed: -2.5
+  };
+
+  /* How the final score is put together (sums to ~1) */
+  const SCORE_WEIGHTS = {
+    brand: 0.30,
+    type: 0.24,
+    detail: 0.14,
+    preference: 0.08,
+    price: 0.12,
+    freshness: 0.12
+  };
+
+  /* ========================================================
+     HELPERS
+     ======================================================== */
+
+  const norm = (value) =>
+    String(value || "")
+      .trim()
+      .toLowerCase()
+      .replace(/&/g, "and")
+      .replace(/['’]/g, "")
+      .replace(/[^a-z0-9æøåäöü]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+
+  const asArray = (value) => (Array.isArray(value) ? value : []);
+
+  const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+  const readJSON = (key, fallback) => {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return value ?? fallback;
+    } catch (error) {
+      return fallback;
+    }
+  };
+
+  const writeJSON = (key, value) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (error) {
+      return false;
+    }
+  };
+
+  /* Deterministic random numbers, so "Today's Edit" is stable for a whole day */
+  function seededRandom(seedText) {
+    let seed = 2166136261;
+    for (let i = 0; i < seedText.length; i++) {
+      seed ^= seedText.charCodeAt(i);
+      seed = Math.imul(seed, 16777619);
+    }
+    return () => {
+      seed += 0x6d2b79f5;
+      let t = seed;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function todayKey() {
+    const date = new Date();
+    return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+  }
+
+  function handleFrom(item) {
+    if (!item) return "";
+    if (typeof item === "string") return norm(item.split("/products/").pop());
+    if (item.handle) return norm(item.handle);
+    const url = item.url || item.productUrl || "";
+    return url.includes("/products/")
+      ? norm(url.split("/products/")[1].split(/[?#]/)[0])
+      : "";
+  }
+
+  /* ========================================================
+     CATALOGUE
+     ======================================================== */
+
+  function slimProduct(product) {
+    const variants = asArray(product.variants);
+    const prices = variants
+      .map((variant) => parseFloat(variant.price))
+      .filter((price) => !Number.isNaN(price));
+    const cheapest = variants.reduce(
+      (best, variant) =>
+        !best || parseFloat(variant.price) < parseFloat(best.price) ? variant : best,
+      null
+    );
+
+    const tags = Array.isArray(product.tags)
+      ? product.tags
+      : String(product.tags || "").split(",");
+
+    return {
+      id: String(product.id),
+      handle: norm(product.handle),
+      title: String(product.title || ""),
+      vendor: String(product.vendor || ""),
+      type: String(product.product_type || ""),
+      tags: tags.map((tag) => String(tag).trim()).filter(Boolean),
+      price: prices.length ? Math.min(...prices) : 0,
+      compareAt: cheapest ? parseFloat(cheapest.compare_at_price) || 0 : 0,
+      available: variants.length ? variants.some((variant) => variant.available !== false) : true,
+      image: product.images?.[0]?.src || "",
+      image2: product.images?.[1]?.src || "",
+      publishedAt: Date.parse(product.published_at || product.created_at) || 0
+    };
+  }
+
+  let catalogPromise = null;
+
+  async function fetchCatalog({ force = false } = {}) {
+    if (!force) {
+      const cached = readJSON(CATALOG_KEY, null);
+      if (cached && Array.isArray(cached.products) && Date.now() - cached.timestamp < CATALOG_TTL) {
+        return cached.products;
+      }
+    }
+
+    if (catalogPromise && !force) return catalogPromise;
+
+    catalogPromise = (async () => {
+      const products = [];
+
+      for (let page = 1; page <= CATALOG_MAX_PAGES; page++) {
+        const response = await fetch(
+          `/collections/all/products.json?limit=${CATALOG_PAGE_SIZE}&page=${page}`,
+          { headers: { Accept: "application/json" } }
+        );
+        if (!response.ok) {
+          if (page === 1) throw new Error(`Catalogue request failed: ${response.status}`);
+          break;
+        }
+
+        const data = await response.json();
+        const batch = asArray(data?.products);
+        products.push(...batch.map(slimProduct));
+
+        if (batch.length < CATALOG_PAGE_SIZE) break;
+      }
+
+      writeJSON(CATALOG_KEY, { timestamp: Date.now(), products });
+      return products;
+    })();
+
+    try {
+      return await catalogPromise;
+    } catch (error) {
+      console.error("[Forma For You] Could not load the catalogue.", error);
+      const stale = readJSON(CATALOG_KEY, null);
+      return asArray(stale?.products);
+    } finally {
+      catalogPromise = null;
+    }
+  }
+
+  /* ========================================================
+     FEEDBACK  ("Not for me")
+     ======================================================== */
+
+  function getFeedback() {
+    const feedback = readJSON(FEEDBACK_KEY, {});
+    return { dismissed: asArray(feedback.dismissed) };
+  }
+
+  function dismiss(product) {
+    const feedback = getFeedback();
+    const handle = handleFrom(product);
+    if (!handle || feedback.dismissed.some((item) => item.handle === handle)) return;
+
+    feedback.dismissed.unshift({
+      handle,
+      vendor: product.vendor || "",
+      type: product.type || "",
+      at: Date.now()
+    });
+    feedback.dismissed = feedback.dismissed.slice(0, 200);
+    writeJSON(FEEDBACK_KEY, feedback);
+
+    Forma.activity?.add?.("recommendation_dismissed", {
+      entityType: "product",
+      entityId: product.id,
+      handle,
+      source: "for-you",
+      metadata: { title: product.title, brand: product.vendor }
+    });
+  }
+
+  function undoDismiss(product) {
+    const feedback = getFeedback();
+    const handle = handleFrom(product);
+    feedback.dismissed = feedback.dismissed.filter((item) => item.handle !== handle);
+    writeJSON(FEEDBACK_KEY, feedback);
+  }
+
+  /* ========================================================
+     LAST VISIT  (for "new since your last visit")
+     ======================================================== */
+
+  const previousVisit = Number(readJSON(VISIT_KEY, 0)) || 0;
+
+  function markVisit() {
+    writeJSON(VISIT_KEY, Date.now());
+  }
+
+  /* ========================================================
+     TASTE PROFILE
+     ======================================================== */
+
+  function readMemberData() {
+    const safe = (fn) => {
+      try {
+        return fn() || [];
+      } catch (error) {
+        return [];
+      }
+    };
+
+    return {
+      saved: asArray(safe(() => Forma.savedProducts?.getAll?.())),
+      viewed: asArray(safe(() => Forma.recentlyViewed?.getAll?.())),
+      followed: asArray(safe(() => Forma.followedBrands?.getAll?.())),
+      collections: asArray(safe(() => Forma.wishlists?.getAll?.())),
+      activity: asArray(safe(() => Forma.activity?.get?.())),
+      profile: (() => {
+        try {
+          return Forma.profile?.get?.() || {};
+        } catch (error) {
+          return {};
+        }
+      })()
+    };
+  }
+
+  function buildTaste(catalog) {
+    const now = Date.now();
+    const member = readMemberData();
+    const feedback = getFeedback();
+
+    const byHandle = new Map(catalog.map((product) => [product.handle, product]));
+    const byId = new Map(catalog.map((product) => [product.id, product]));
+    const resolve = (item) =>
+      byHandle.get(handleFrom(item)) || byId.get(String(item?.id || item?.productId || ""));
+
+    /* When was each product last touched, and how often was it viewed */
+    const lastTouched = new Map();
+    const viewCounts = new Map();
+    member.activity.forEach((entry) => {
+      const handle = norm(entry.handle);
+      if (!handle) return;
+      const time = Date.parse(entry.createdAt) || now;
+      if ((lastTouched.get(handle) || 0) < time) lastTouched.set(handle, time);
+      if (entry.type === "product_viewed") viewCounts.set(handle, (viewCounts.get(handle) || 0) + 1);
+    });
+
+    const decay = (handle, fallbackDays = 7) => {
+      const time = lastTouched.get(handle);
+      const days = time ? (now - time) / DAY : fallbackDays;
+      return Math.pow(0.5, days / HALF_LIFE_DAYS);
+    };
+
+    const brand = new Map();
+    const type = new Map();
+    const detail = new Map();
+    const prices = [];
+    const anchors = [];
+
+    const bump = (map, key, weight) => {
+      const k = norm(key);
+      if (!k) return;
+      map.set(k, (map.get(k) || 0) + weight);
+    };
+
+    function learn(product, weight, kind) {
+      bump(brand, product.vendor, weight);
+      bump(type, product.type, weight);
+      const tagWeight = weight / Math.sqrt(Math.max(product.tags.length, 1));
+      product.tags.forEach((tag) => bump(detail, tag, tagWeight));
+      if (product.price && weight > 0) prices.push({ value: product.price, weight });
+      if (weight > 0) anchors.push({ product, weight, kind, touchedAt: lastTouched.get(product.handle) || 0 });
+    }
+
+    const savedHandles = new Set();
+    const viewedHandles = new Set();
+    const collectionHandles = new Set();
+
+    member.collections.forEach((collection) => {
+      asArray(collection.products).forEach((item) => {
+        const product = resolve(item);
+        if (!product || collectionHandles.has(product.handle)) return;
+        collectionHandles.add(product.handle);
+        learn(product, SIGNAL_WEIGHTS.collection * decay(product.handle, 3), "collection");
+      });
+    });
+
+    member.saved.forEach((item) => {
+      const product = resolve(item);
+      if (!product) return;
+      savedHandles.add(product.handle);
+      if (collectionHandles.has(product.handle)) return; // already learned, stronger
+      learn(product, SIGNAL_WEIGHTS.saved * decay(product.handle, 3), "saved");
+    });
+
+    member.viewed.forEach((item, index) => {
+      const product = resolve(item);
+      if (!product) return;
+      viewedHandles.add(product.handle);
+      if (savedHandles.has(product.handle) || collectionHandles.has(product.handle)) return;
+      const repeat = 1 + Math.log2(Math.max(viewCounts.get(product.handle) || 1, 1));
+      const recency = 1 / (1 + index * 0.08); // list is newest first
+      learn(product, SIGNAL_WEIGHTS.viewed * repeat * recency * decay(product.handle, 1), "viewed");
+    });
+
+    const followed = new Set();
+    member.followed.forEach((item) => {
+      const key = norm(item?.name || item?.handle || item);
+      const keyFromHandle = norm(item?.handle);
+      [key, keyFromHandle].filter(Boolean).forEach((k) => followed.add(k));
+      bump(brand, key || keyFromHandle, SIGNAL_WEIGHTS.followedBrand);
+    });
+
+    const preferences = member.profile?.preferences || {};
+    asArray(preferences.brands).forEach((name) => bump(brand, name, SIGNAL_WEIGHTS.preferenceBrand));
+    const keywords = [...asArray(preferences.categories), ...asArray(preferences.styles)]
+      .map((value) => norm(value?.name || value?.title || value))
+      .filter(Boolean);
+
+    const dismissed = new Set();
+    feedback.dismissed.forEach((item) => {
+      dismissed.add(item.handle);
+      const ageFactor = Math.pow(0.5, (now - (item.at || now)) / DAY / HALF_LIFE_DAYS);
+      bump(brand, item.vendor, (SIGNAL_WEIGHTS.dismissed / 2) * ageFactor);
+      bump(type, item.type, SIGNAL_WEIGHTS.dismissed * ageFactor);
+    });
+
+    /* Scale every affinity to -1..1 so the score weights stay meaningful */
+    const scale = (map) => {
+      const max = Math.max(...[...map.values()].map(Math.abs), 0);
+      if (!max) return map;
+      map.forEach((value, key) => map.set(key, value / max));
+      return map;
+    };
+
+    /* Weighted median price and spread */
+    let priceCenter = 0;
+    if (prices.length) {
+      const sorted = [...prices].sort((a, b) => a.value - b.value);
+      const half = sorted.reduce((sum, item) => sum + item.weight, 0) / 2;
+      let running = 0;
+      for (const item of sorted) {
+        running += item.weight;
+        if (running >= half) {
+          priceCenter = item.value;
+          break;
+        }
+      }
+    }
+
+    const signalCount =
+      collectionHandles.size + savedHandles.size + viewedHandles.size + member.followed.length + keywords.length;
+
+    anchors.sort((a, b) => b.weight - a.weight);
+
+    return {
+      brand: scale(brand),
+      type: scale(type),
+      detail: scale(detail),
+      keywords,
+      followed,
+      followedCount: member.followed.length,
+      priceCenter,
+      priceRange: prices.length
+        ? [Math.min(...prices.map((p) => p.value)), Math.max(...prices.map((p) => p.value))]
+        : null,
+      anchors,
+      savedHandles,
+      viewedHandles,
+      collectionHandles,
+      dismissed,
+      viewCounts,
+      lastTouched,
+      signalCount,
+      isNew: signalCount === 0,
+      firstName: member.profile?.identity?.firstName || ""
+    };
+  }
+
+  /* ========================================================
+     SCORING
+     ======================================================== */
+
+  function similarity(a, b) {
+    let value = 0;
+    if (a.type && norm(a.type) === norm(b.type)) value += 0.45;
+    if (a.vendor && norm(a.vendor) === norm(b.vendor)) value += 0.2;
+
+    const tagsA = new Set(a.tags.map(norm));
+    const tagsB = b.tags.map(norm);
+    const shared = tagsB.filter((tag) => tagsA.has(tag)).length;
+    const union = new Set([...tagsA, ...tagsB]).size;
+    if (union) value += 0.25 * (shared / union);
+
+    if (a.price && b.price) {
+      const ratio = Math.abs(Math.log(a.price / b.price));
+      value += 0.1 * Math.exp(-ratio * 2);
+    }
+    return value;
+  }
+
+  function describeLikeness(anchor, product) {
+    const parts = [];
+    if (anchor.type && norm(anchor.type) === norm(product.type)) parts.push(`Also ${describeType(product.type)}`);
+    if (anchor.vendor && norm(anchor.vendor) === norm(product.vendor)) parts.push("same brand");
+    const anchorTags = new Set(anchor.tags.map(norm));
+    const shared = product.tags.filter((tag) => anchorTags.has(norm(tag))).slice(0, 2);
+    shared.forEach((tag) => parts.push(tag.toLowerCase()));
+    if (anchor.price && product.price && Math.abs(Math.log(anchor.price / product.price)) < 0.35) parts.push("similar price");
+    if (!parts.length) return "Shares its look";
+    const text = parts.join(" · ");
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  }
+
+  function describeAdded(publishedAt, now) {
+    if (!publishedAt) return "";
+    const days = Math.floor((now - publishedAt) / DAY);
+    if (days <= 0) return "Added today";
+    if (days === 1) return "Added yesterday";
+    if (days < 14) return `Added ${days} days ago`;
+    if (days < 60) return `Added ${Math.round(days / 7)} weeks ago`;
+    return "";
+  }
+
+  const TYPE_PLURALS = { knit: "knitwear", knitwear: "knitwear", shirt: "shirts", "t-shirt": "t-shirts" };
+
+  function describeType(type) {
+    const key = norm(type);
+    if (!key) return "";
+    if (TYPE_PLURALS[key]) return TYPE_PLURALS[key];
+    const lower = String(type).toLowerCase();
+    return /s$/.test(lower) ? lower : `${lower}s`;
+  }
+
+  function scoreProduct(product, taste, now) {
+    const brandKey = norm(product.vendor);
+    const typeKey = norm(product.type);
+
+    const brand = taste.brand.get(brandKey) || 0;
+    const type = taste.type.get(typeKey) || 0;
+
+    let detail = 0;
+    product.tags.forEach((tag) => {
+      detail += taste.detail.get(norm(tag)) || 0;
+    });
+    detail = clamp(detail / 1.5, -1, 1);
+
+    const text = norm(`${product.title} ${product.type} ${product.tags.join(" ")}`);
+    const preference = taste.keywords.some((keyword) => text.includes(keyword)) ? 1 : 0;
+
+    const price = taste.priceCenter && product.price
+      ? Math.exp(-Math.pow(Math.log(product.price / taste.priceCenter), 2) / 0.5)
+      : 0.4;
+
+    const ageDays = product.publishedAt ? Math.max((now - product.publishedAt) / DAY, 0) : 365;
+    const freshness = Math.exp(-ageDays / 30);
+
+    const raw =
+      SCORE_WEIGHTS.brand * brand +
+      SCORE_WEIGHTS.type * type +
+      SCORE_WEIGHTS.detail * detail +
+      SCORE_WEIGHTS.preference * preference +
+      SCORE_WEIGHTS.price * price +
+      SCORE_WEIGHTS.freshness * freshness;
+
+    /* The product this one is most like, among the products the member loves */
+    let anchor = null;
+    let anchorSimilarity = 0;
+    taste.anchors.slice(0, 40).forEach((candidate) => {
+      if (candidate.product.handle === product.handle) return;
+      const value = similarity(candidate.product, product) * (0.6 + 0.4 * Math.min(candidate.weight / 5, 1));
+      if (value > anchorSimilarity) {
+        anchorSimilarity = value;
+        anchor = candidate;
+      }
+    });
+
+    const followed = taste.followed.has(brandKey);
+    const isFresh = ageDays <= 14;
+    const knownBrand = brand > 0.05 || followed;
+
+    /* No match score before we know anything about the member: it would be made up */
+    const match = taste.isNew
+      ? null
+      : clamp(Math.round(52 + 46 * clamp(raw + anchorSimilarity * 0.25, 0, 1)), 40, 98);
+
+    return {
+      ...product,
+      forYou: {
+        score: raw + anchorSimilarity * 0.25,
+        match,
+        reason: buildReason({ product, followed, isFresh, brand, type, preference, anchor, anchorSimilarity, knownBrand, taste }),
+        isFresh,
+        isNewSinceVisit: previousVisit > 0 && product.publishedAt > previousVisit,
+        followed,
+        knownBrand,
+        anchorHandle: anchor?.product.handle || ""
+      }
+    };
+  }
+
+  function buildReason({ product, followed, isFresh, brand, type, preference, anchor, anchorSimilarity, knownBrand, taste }) {
+    if (followed && isFresh) return `New from ${product.vendor}, a brand you follow`;
+    if (anchor && anchorSimilarity >= 0.55) {
+      const verb = anchor.kind === "viewed" ? "viewed" : "saved";
+      return `Similar to ${anchor.product.title}, which you ${verb}`;
+    }
+    if (followed) return `Because you follow ${product.vendor}`;
+    if (type >= 0.5 && product.type) return `Matches your taste in ${describeType(product.type)}`;
+    if (brand >= 0.4) return `More from ${product.vendor}, a brand you return to`;
+    if (preference) return "Picked from the styles you told us you like";
+    if (!knownBrand && !taste.isNew) return `A new brand for you: ${product.vendor}`;
+    if (isFresh) return "Just landed on Forma";
+    return "Selected for your Forma";
+  }
+
+  /* ========================================================
+     RE-RANKING  (variety, so the edit never feels repetitive)
+     ======================================================== */
+
+  function diversify(products, limit, { perBrand = 2, perType = 3 } = {}) {
+    const picked = [];
+    const brandCount = new Map();
+    const typeCount = new Map();
+
+    for (const product of products) {
+      if (picked.length >= limit) break;
+      const b = norm(product.vendor) || "unknown";
+      const t = norm(product.type) || "unknown";
+      if ((brandCount.get(b) || 0) >= perBrand || (typeCount.get(t) || 0) >= perType) continue;
+      picked.push(product);
+      brandCount.set(b, (brandCount.get(b) || 0) + 1);
+      typeCount.set(t, (typeCount.get(t) || 0) + 1);
+    }
+
+    /* Fill up if the variety rules left gaps */
+    for (const product of products) {
+      if (picked.length >= limit) break;
+      if (!picked.includes(product)) picked.push(product);
+    }
+    return picked;
+  }
+
+  /* ========================================================
+     THE EDIT
+     ======================================================== */
+
+  async function build({ force = false } = {}) {
+    const catalog = await fetchCatalog({ force });
+    const taste = buildTaste(catalog);
+    const now = Date.now();
+    const random = seededRandom(`${todayKey()}|${taste.signalCount}`);
+
+    const scored = catalog
+      .filter((product) => product.handle && product.available && !taste.dismissed.has(product.handle))
+      .map((product) => scoreProduct(product, taste, now));
+
+    const byHandle = new Map(scored.map((product) => [product.handle, product]));
+    const owned = (product) =>
+      taste.savedHandles.has(product.handle) || taste.collectionHandles.has(product.handle);
+
+    /* Candidates for new recommendations: not saved, not already in a collection */
+    const ranked = scored
+      .filter((product) => !owned(product))
+      .sort((a, b) => b.forYou.score - a.forYou.score);
+
+    const used = new Set();
+    const take = (list) => {
+      list.forEach((product) => used.add(product.handle));
+      return list;
+    };
+    const unused = (list) => list.filter((product) => !used.has(product.handle));
+
+    /* 1. Today's Edit: the strongest matches, reshuffled a little every day */
+    const pool = unused(ranked.filter((product) => !taste.viewedHandles.has(product.handle))).slice(0, 40);
+    const jittered = pool
+      .map((product) => ({ product, key: product.forYou.score * (0.85 + random() * 0.3) }))
+      .sort((a, b) => b.key - a.key)
+      .map((entry) => entry.product);
+    const todaysEdit = take(diversify(jittered, 5, { perBrand: 1, perType: 2 }));
+
+    /* 2. Because you saved / viewed X */
+    let because = null;
+    const anchor =
+      taste.anchors.find((item) => item.kind !== "viewed") || taste.anchors[0] || null;
+    if (anchor) {
+      const items = unused(ranked)
+        .filter((product) => product.handle !== anchor.product.handle)
+        .map((product) => ({ product, value: similarity(anchor.product, product) }))
+        .filter((entry) => entry.value >= 0.3)
+        .sort((a, b) => b.value - a.value)
+        .map((entry) => ({
+          ...entry.product,
+          forYou: { ...entry.product.forYou, reason: describeLikeness(anchor.product, entry.product) }
+        }));
+      if (items.length >= 3) {
+        because = {
+          anchor: byHandle.get(anchor.product.handle) || anchor.product,
+          verb: anchor.kind === "viewed" ? "viewed" : "saved",
+          products: take(diversify(items, 8, { perBrand: 3, perType: 8 }))
+        };
+      }
+    }
+
+    /* 3. New from the brands you follow */
+    const fromFollowed = unused(ranked)
+      .filter((product) => product.forYou.followed)
+      .sort((a, b) => b.publishedAt - a.publishedAt);
+    const newFromFollowed = take(
+      fromFollowed.slice(0, 8).map((product) => ({
+        ...product,
+        forYou: {
+          ...product.forYou,
+          reason: product.forYou.isNewSinceVisit
+            ? `New since your last visit`
+            : describeAdded(product.publishedAt, now) || `From ${product.vendor}`
+        }
+      }))
+    );
+
+    /* 4. Discover again: viewed, not saved, still available */
+    const discoverAgain = take(
+      scored
+        .filter((product) => taste.viewedHandles.has(product.handle) && !owned(product))
+        .map((product) => {
+          const views = taste.viewCounts.get(product.handle) || 1;
+          const lastSeen = taste.lastTouched.get(product.handle) || 0;
+          const daysAgo = lastSeen ? Math.floor((now - lastSeen) / DAY) : null;
+          const reason =
+            views > 1
+              ? `You looked at this ${views} times`
+              : daysAgo !== null && daysAgo >= 1
+                ? `You viewed this ${daysAgo === 1 ? "yesterday" : `${daysAgo} days ago`}`
+                : "Still on your mind?";
+          return { ...product, forYou: { ...product.forYou, reason }, _rank: views * 2 + product.forYou.score };
+        })
+        .sort((a, b) => b._rank - a._rank)
+        .slice(0, 4)
+    );
+
+    /* 5. New brands for you: one strong product from each brand the member has not met yet */
+    const seenBrands = new Set();
+    const newBrands = take(
+      unused(ranked)
+        .filter((product) => !product.forYou.knownBrand)
+        .filter((product) => {
+          const key = norm(product.vendor);
+          if (!key || seenBrands.has(key)) return false;
+          seenBrands.add(key);
+          return true;
+        })
+        .slice(0, 8)
+        .map((product) => ({
+          ...product,
+          forYou: { ...product.forYou, reason: taste.isNew ? "A brand to discover on Forma" : `A new brand for you: ${product.vendor}` }
+        }))
+    );
+
+    /* 6. More for you: everything else, best first, with variety */
+    const more = diversify(unused(ranked), 240, { perBrand: 4, perType: 6 });
+
+    markVisit();
+
+    return {
+      version: VERSION,
+      generatedAt: now,
+      catalogSize: catalog.length,
+      taste: summarizeTaste(taste, byHandle),
+      rails: { todaysEdit, because, newFromFollowed, discoverAgain, newBrands, more }
+    };
+  }
+
+  /* A readable summary of the taste profile, so members can see why they get what they get */
+  function summarizeTaste(taste, byHandle) {
+    const display = new Map();
+    byHandle.forEach((product) => {
+      display.set(`b:${norm(product.vendor)}`, product.vendor);
+      display.set(`t:${norm(product.type)}`, product.type);
+    });
+
+    const top = (map, prefix, count) =>
+      [...map.entries()]
+        .filter(([, value]) => value > 0.15)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, count)
+        .map(([key]) => display.get(`${prefix}${key}`))
+        .filter(Boolean);
+
+    /* Profile strength grows with the number of signals, and saturates */
+    const strength = Math.round(100 * (1 - Math.exp(-taste.signalCount / 12)));
+
+    return {
+      isNew: taste.isNew,
+      firstName: taste.firstName,
+      brands: top(taste.brand, "b:", 3),
+      types: top(taste.type, "t:", 3),
+      priceRange: taste.priceRange,
+      strength,
+      signals: {
+        saved: taste.savedHandles.size,
+        collections: taste.collectionHandles.size,
+        viewed: taste.viewedHandles.size,
+        followed: taste.followedCount
+      }
+    };
+  }
+
+  /* ========================================================
+     PUBLIC API
+     ======================================================== */
+
+  Forma.forYou = {
+    version: VERSION,
+    build,
+    dismiss,
+    undoDismiss,
+    fetchCatalog,
+    clearCatalog: () => localStorage.removeItem(CATALOG_KEY)
+  };
+})();

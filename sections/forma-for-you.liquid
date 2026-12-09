@@ -1,451 +1,645 @@
 {{ 'forma-dashboard.css' | asset_url | stylesheet_tag }}
 
-<section
-  class="forma-dashboard"
-  data-forma-dashboard
-  data-forma-member-app
->
+{%- comment -%}
+  FORMA — FOR YOU
+  The personal edit. Everything below the header is rendered by
+  assets/forma-for-you.js from the engine in assets/forma-for-you-engine.js.
+{%- endcomment -%}
 
+<style>
+  .fy {
+    --fy-ink: #171717;
+    --fy-muted: rgba(23, 23, 23, 0.54);
+    --fy-faint: rgba(23, 23, 23, 0.38);
+    --fy-line: rgba(23, 23, 23, 0.14);
+    --fy-image-bg: #efeeea;
+    --fy-gap: clamp(12px, 1.4vw, 22px);
+    --fy-section-gap: clamp(56px, 6vw, 96px);
+    color: var(--fy-ink);
+    padding-bottom: var(--fy-section-gap);
+  }
+
+  /* ---------- Header ---------- */
+  .fy-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 400px);
+    gap: clamp(32px, 5vw, 96px);
+    align-items: end;
+    padding: clamp(40px, 5vw, 80px) 0 clamp(32px, 3.5vw, 52px);
+    border-bottom: 1px solid var(--fy-line);
+  }
+
+  .fy-eyebrow {
+    margin: 0 0 14px;
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--fy-ink);
+  }
+
+  .fy-header__title {
+    margin: 0;
+    font-size: clamp(44px, 6vw, 92px);
+    font-weight: 400;
+    line-height: 0.94;
+    letter-spacing: -0.055em;
+  }
+
+  .fy-header__text {
+    max-width: 520px;
+    margin: 20px 0 0;
+    color: var(--fy-muted);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  /* ---------- Taste profile ---------- */
+  .fy-taste {
+    padding: 22px 0 0;
+    border-top: 1px solid var(--fy-ink);
+    font-size: 13px;
+  }
+
+  .fy-taste__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .fy-taste__strength {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .fy-taste__meter {
+    height: 2px;
+    margin: 6px 0 18px;
+    background: var(--fy-line);
+  }
+
+  .fy-taste__meter span {
+    display: block;
+    height: 100%;
+    background: var(--fy-ink);
+    transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .fy-taste__rows {
+    margin: 0;
+  }
+
+  .fy-taste__rows div {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--fy-line);
+  }
+
+  .fy-taste__rows dt {
+    color: var(--fy-faint);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding-top: 2px;
+  }
+
+  .fy-taste__rows dd {
+    margin: 0;
+  }
+
+  .fy-taste__signals,
+  .fy-taste__empty {
+    margin: 14px 0 0;
+    color: var(--fy-muted);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .fy-taste__empty {
+    margin: 0 0 4px;
+    font-size: 13px;
+  }
+
+  .fy-taste .fy-link {
+    margin-top: 16px;
+  }
+
+  /* ---------- Shared section parts ---------- */
+  .fy-section {
+    margin-top: var(--fy-section-gap);
+  }
+
+  .fy-section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: clamp(20px, 2.4vw, 32px);
+  }
+
+  .fy-section-title {
+    margin: 0;
+    font-size: clamp(28px, 3vw, 46px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .fy-section-text {
+    max-width: 460px;
+    margin: 12px 0 0;
+    color: var(--fy-muted);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .fy-count {
+    margin: 0;
+    color: var(--fy-muted);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .fy-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0 0 7px;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+    color: var(--fy-ink);
+    font: inherit;
+    font-size: 12px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: gap 0.2s ease, opacity 0.2s ease;
+  }
+
+  .fy-link:hover {
+    gap: 26px;
+    opacity: 0.6;
+  }
+
+  .fy-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 34px;
+    border: 1px solid var(--fy-ink);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fy-ink);
+    font: inherit;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .fy-button span {
+    color: var(--fy-faint);
+    letter-spacing: 0.08em;
+    text-transform: none;
+  }
+
+  .fy-button:hover {
+    background: var(--fy-ink);
+    color: #fff;
+  }
+
+  .fy-button:hover span {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* ---------- Product card ---------- */
+  .fy-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    animation: fy-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--fy-index, 0) * 45ms);
+  }
+
+  @keyframes fy-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .fy-card__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--fy-image-bg);
+  }
+
+  .fy-card__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.5s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .fy-card__img--hover {
+    opacity: 0;
+  }
+
+  @media (hover: hover) {
+    .fy-card:hover .fy-card__img--hover { opacity: 1; }
+    .fy-card:hover .fy-card__media--swap .fy-card__img:not(.fy-card__img--hover) { opacity: 0; }
+    .fy-card:hover .fy-card__img { transform: scale(1.025); }
+  }
+
+  .fy-card__badges {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    display: flex;
+    gap: 6px;
+  }
+
+  .fy-card__badges span {
+    padding: 6px 9px;
+    background: #fff;
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .fy-card__save,
+  .fy-card__dismiss {
+    position: absolute;
+    top: 10px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--fy-ink);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .fy-card__save { right: 10px; }
+  .fy-card__dismiss { left: 10px; }
+
+  .fy-card__save:hover,
+  .fy-card__dismiss:hover {
+    transform: scale(1.06);
+  }
+
+  .fy-card__save.is-saved {
+    background: var(--fy-ink);
+    color: #fff;
+  }
+
+  .fy-card__save.is-saved path {
+    fill: currentColor;
+  }
+
+  @media (hover: hover) {
+    .fy-card__dismiss { opacity: 0; }
+    .fy-card:hover .fy-card__dismiss,
+    .fy-card__dismiss:focus-visible { opacity: 1; }
+  }
+
+  .fy-card__body {
+    padding-top: 14px;
+  }
+
+  .fy-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .fy-card__brand {
+    margin: 0;
+    color: var(--fy-muted);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .fy-card__match {
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fy-card__title {
+    margin: 7px 0 0;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .fy-card__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .fy-card__price {
+    margin: 5px 0 0;
+    color: var(--fy-muted);
+    font-size: 13px;
+  }
+
+  .fy-card__price s {
+    color: var(--fy-faint);
+  }
+
+  .fy-card__reason {
+    position: relative;
+    margin: 10px 0 0;
+    padding-left: 13px;
+    color: var(--fy-muted);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .fy-card__reason::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--fy-ink);
+  }
+
+  .fy-card.is-dismissed {
+    animation: none;
+  }
+
+  .fy-card__dismissed {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 24px;
+    border: 1px solid var(--fy-line);
+    color: var(--fy-muted);
+    font-size: 13px;
+  }
+
+  .fy-card__dismissed p {
+    margin: 0;
+  }
+
+  /* Large card in Today's Edit */
+  .fy-card--lg .fy-card__media {
+    flex: 1;
+    aspect-ratio: auto;
+    min-height: 420px;
+  }
+
+  .fy-card--lg .fy-card__title {
+    font-size: clamp(20px, 2vw, 28px);
+    letter-spacing: -0.03em;
+  }
+
+  /* ---------- Today's Edit ---------- */
+  .fy-today__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--fy-gap);
+  }
+
+  .fy-today__rest {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--fy-gap);
+  }
+
+  /* ---------- Rails ---------- */
+  .fy-rail {
+    margin-top: var(--fy-section-gap);
+  }
+
+  .fy-rail__controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .fy-rail__controls .fy-link {
+    margin-right: 14px;
+  }
+
+  .fy-arrow {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--fy-line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--fy-ink);
+    font-size: 15px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .fy-arrow:hover:not(:disabled) {
+    border-color: var(--fy-ink);
+  }
+
+  .fy-arrow:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .fy-arrow[hidden] {
+    display: none;
+  }
+
+  .fy-rail__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 3 * var(--fy-gap)) / 4);
+    gap: var(--fy-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .fy-rail__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fy-rail__track > * {
+    scroll-snap-align: start;
+  }
+
+  /* ---------- More for you ---------- */
+  .fy-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(28px, 3vw, 44px) var(--fy-gap);
+  }
+
+  .fy-more__actions {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(36px, 4vw, 56px);
+  }
+
+  /* ---------- Loading ---------- */
+  .fy-skeleton {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--fy-gap);
+    margin-top: var(--fy-section-gap);
+  }
+
+  .fy-skeleton span {
+    aspect-ratio: 4 / 5;
+    background: linear-gradient(100deg, var(--fy-image-bg) 30%, #f7f6f3 50%, var(--fy-image-bg) 70%);
+    background-size: 300% 100%;
+    animation: fy-shimmer 1.4s ease-in-out infinite;
+  }
+
+  @keyframes fy-shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: 0 0; }
+  }
+
+  .fy.is-refreshing [data-fy-today],
+  .fy.is-refreshing [data-fy-rails],
+  .fy.is-refreshing [data-fy-more] {
+    opacity: 0.4;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .fy-empty {
+    margin-top: var(--fy-section-gap);
+    padding: 48px 0;
+    border-top: 1px solid var(--fy-line);
+    border-bottom: 1px solid var(--fy-line);
+  }
+
+  .fy-empty h2 {
+    margin: 0 0 14px;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+  }
+
+  .fy-empty p {
+    margin: 0 0 24px;
+    color: var(--fy-muted);
+    font-size: 14px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media screen and (max-width: 1099px) {
+    .fy-rail__track { grid-auto-columns: calc((100% - 2 * var(--fy-gap)) / 2.6); }
+    .fy-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media screen and (max-width: 899px) {
+    .fy-header { grid-template-columns: 1fr; align-items: start; }
+    .fy-today__grid { grid-template-columns: 1fr; }
+    .fy-card--lg .fy-card__media { min-height: 0; aspect-ratio: 4 / 5; }
+    .fy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fy-skeleton { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fy-arrow { display: none; }
+  }
+
+  @media screen and (max-width: 599px) {
+    .fy-rail__track { grid-auto-columns: 68%; }
+    .fy-section-head { flex-direction: column; align-items: flex-start; gap: 18px; }
+    .fy-card__title { font-size: 14px; }
+    .fy-card__save, .fy-card__dismiss { width: 32px; height: 32px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fy-card, .fy-skeleton span { animation: none; }
+    .fy-card__img { transition: none; }
+  }
+</style>
+
+<section class="forma-dashboard">
   <main class="forma-dashboard__content">
-
     <div class="forma-dashboard__container">
 
-      <section
-        class="forma-member-view"
-        data-forma-view="for-you"
-      >
+      <div class="fy is-loading" data-forma-for-you>
 
-        <header class="forma-member-page-header">
+        <header class="fy-header">
+          <div>
+            <p class="fy-eyebrow">For You</p>
+            <h1 class="fy-header__title">
+              {%- if customer.first_name != blank -%}
+                Made for you, {{ customer.first_name | escape }}.
+              {%- else -%}
+                Made for you.
+              {%- endif -%}
+            </h1>
+            <p class="fy-header__text">
+              A personal edit shaped by what you follow, save, explore and discover. It learns with every visit.
+            </p>
+          </div>
 
-          <p class="forma-dashboard-section__eyebrow">
-            For You
-          </p>
-
-          <h1 class="forma-member-page-header__title">
-            Made for you.
-          </h1>
-
-          <p class="forma-member-page-header__description">
-            A personal edit shaped by what you follow,
-            save, explore and discover.
-          </p>
-
+          <aside class="fy-taste" data-fy-taste aria-live="polite">
+            <p class="fy-eyebrow">Your taste profile</p>
+            <div class="fy-taste__meter" aria-hidden="true"><span style="width:0"></span></div>
+          </aside>
         </header>
 
+        <div class="fy-skeleton" data-fy-skeleton aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
 
-        <!-- ==================================================
-             DISCOVER AGAIN
-             ================================================== -->
+        <section class="fy-section" data-fy-today hidden></section>
 
-        <section
-          class="forma-dashboard-section forma-discover-again"
-          data-forma-discover-again
-          hidden
-        >
+        <div data-fy-rails></div>
 
-          <div class="forma-dashboard-section__header">
+        <section class="fy-section" data-fy-more hidden></section>
 
-            <div class="forma-dashboard-section__heading">
+        <div class="fy-empty" data-fy-empty hidden>
+          <h2>Your edit is on its way.</h2>
+          <p>We could not load the products right now. Please try again in a moment.</p>
+          <a class="fy-link" href="/collections/all">Explore all products<span aria-hidden="true">→</span></a>
+        </div>
 
-              <p class="forma-dashboard-section__eyebrow">
-                Worth another look
-              </p>
-
-              <h2 class="forma-dashboard-section__title">
-                Discover Again
-              </h2>
-
-              <p class="forma-dashboard-section__description">
-                Products from your journey that deserve to be rediscovered.
-              </p>
-
-            </div>
-
-          </div>
-
-
-          <div
-            class="forma-discover-again__layout"
-            data-forma-discover-again-content
-          >
-
-            <article
-              class="forma-discover-again__featured"
-              data-forma-discover-again-featured
-            ></article>
-
-            <div
-              class="forma-discover-again__secondary"
-              data-forma-discover-again-secondary
-            ></div>
-
-          </div>
-
-        </section>
-
-
-        <!-- ==================================================
-             TODAY'S EDIT
-             ================================================== -->
-
-        <section
-          class="forma-dashboard-section forma-daily-edit"
-          data-forma-daily-edit
-          data-forma-section="daily-edit"
-          hidden
-        >
-
-          <div class="forma-dashboard-section__header">
-
-            <div class="forma-dashboard-section__heading">
-
-              <p class="forma-dashboard-section__eyebrow">
-                Curated today
-              </p>
-
-              <h2 class="forma-dashboard-section__title">
-                Today’s Edit
-              </h2>
-
-              <p class="forma-dashboard-section__description">
-                A daily selection shaped by your taste,
-                activity and the brands you follow.
-              </p>
-
-            </div>
-
-            <p
-              class="forma-daily-edit__date"
-              data-forma-daily-edit-date
-            ></p>
-
-          </div>
-
-
-          <div
-            class="forma-daily-edit__layout"
-            data-forma-daily-edit-grid
-          ></div>
-
-        </section>
-
-
-        <!-- ==================================================
-             SINCE YOUR LAST VISIT
-             ================================================== -->
-
-        <section
-          class="forma-dashboard-section forma-new-arrivals"
-          data-forma-new-arrivals
-          data-forma-section="new-arrivals"
-          hidden
-        >
-
-          <div class="forma-dashboard-section__header">
-
-            <div class="forma-dashboard-section__heading">
-
-              <p class="forma-dashboard-section__eyebrow">
-                Your brand updates
-              </p>
-
-              <h2 class="forma-dashboard-section__title">
-                Since Your Last Visit
-              </h2>
-
-              <p class="forma-dashboard-section__description">
-                New arrivals from the brands you follow,
-                gathered in one place.
-              </p>
-
-            </div>
-
-            <p
-              class="forma-new-arrivals__total"
-              data-forma-new-arrivals-total
-            ></p>
-
-          </div>
-
-
-          <div
-            class="forma-new-arrivals__skeleton"
-            data-forma-new-arrivals-skeleton
-            aria-hidden="true"
-          >
-
-            {% for index in (1..3) %}
-
-              <div class="forma-new-arrivals__skeleton-row">
-
-                <span class="forma-new-arrivals__skeleton-index"></span>
-
-                <span class="forma-new-arrivals__skeleton-name"></span>
-
-                <span class="forma-new-arrivals__skeleton-count"></span>
-
-                <span class="forma-new-arrivals__skeleton-icon"></span>
-
-              </div>
-
-            {% endfor %}
-
-          </div>
-
-
-          <div
-            class="forma-new-arrivals__list"
-            data-forma-new-arrivals-list
-          ></div>
-
-
-          <div
-            class="forma-new-arrivals__empty"
-            data-forma-new-arrivals-empty
-            hidden
-          >
-
-            <p class="forma-new-arrivals__empty-index">
-              You’re up to date
-            </p>
-
-            <h3 class="forma-new-arrivals__empty-title">
-              Nothing new since your last visit.
-            </h3>
-
-            <p class="forma-new-arrivals__empty-text">
-              We’ll keep an eye on the brands you follow
-              and collect their newest arrivals here.
-            </p>
-
-            <a
-              href="/pages/brands"
-              class="forma-new-arrivals__empty-link"
-            >
-              <span>
-                Discover more brands
-              </span>
-
-              <span aria-hidden="true">
-                →
-              </span>
-            </a>
-
-          </div>
-
-        </section>
-
-
-        <!-- ==================================================
-             CONTINUE EXPLORING
-             ================================================== -->
-
-        <section
-          class="forma-dashboard-section forma-continue"
-          data-forma-continue
-        >
-
-          <div class="forma-dashboard-section__header">
-
-            <div class="forma-dashboard-section__heading">
-
-              <p class="forma-dashboard-section__eyebrow">
-                Pick up where you left off
-              </p>
-
-              <h2 class="forma-dashboard-section__title">
-                Continue Exploring
-              </h2>
-
-              <p class="forma-dashboard-section__description">
-                A personal selection of products worth another look.
-              </p>
-
-            </div>
-
-            <a
-              href="/collections/all"
-              class="forma-dashboard-section__link"
-            >
-              <span>
-                Explore products
-              </span>
-
-              <span aria-hidden="true">
-                →
-              </span>
-            </a>
-
-          </div>
-
-
-          <div
-            class="forma-continue__content"
-            data-forma-continue-content
-            hidden
-          >
-
-            <article
-              class="forma-continue__featured"
-              data-forma-continue-featured
-            ></article>
-
-            <div
-              class="forma-continue__secondary"
-              data-forma-continue-secondary
-            ></div>
-
-          </div>
-
-
-          <div
-            class="forma-recently-viewed__empty"
-            data-forma-continue-empty
-            hidden
-          >
-
-            <p class="forma-recently-viewed__empty-index">
-              Continue
-            </p>
-
-            <h3 class="forma-recently-viewed__empty-title">
-              Your next discovery starts here.
-            </h3>
-
-            <p class="forma-recently-viewed__empty-text">
-              Explore Forma and the products worth returning to
-              will appear here.
-            </p>
-
-            <a
-              href="/collections/all"
-              class="forma-recently-viewed__empty-link"
-            >
-              <span>
-                Start exploring
-              </span>
-
-              <span aria-hidden="true">
-                →
-              </span>
-            </a>
-
-          </div>
-
-        </section>
-
-
-        <!-- ==================================================
-             RECOMMENDED FOR YOU
-             ================================================== -->
-
-        <section
-          class="forma-dashboard-section forma-recommended"
-          data-forma-recommended
-          hidden
-        >
-
-          <div class="forma-dashboard-section__header">
-
-            <div class="forma-dashboard-section__heading">
-
-              <p class="forma-dashboard-section__eyebrow">
-                Chosen around you
-              </p>
-
-              <h2 class="forma-dashboard-section__title">
-                Recommended for You
-              </h2>
-
-              <p class="forma-dashboard-section__description">
-                A personal edit shaped by the brands,
-                products and details you explore.
-              </p>
-
-            </div>
-
-            <button
-              class="forma-recommended__refresh"
-              type="button"
-              data-forma-recommended-refresh
-            >
-              Refresh selection
-            </button>
-
-          </div>
-
-
-          <div
-            class="forma-recommended__grid"
-            data-forma-recommended-grid
-          ></div>
-
-        </section>
-
-      </section>
+      </div>
 
     </div>
-
   </main>
-
 </section>
 
-<script
-  src="{{ 'forma-signals.js' | asset_url }}"
-  defer
-></script>
+<script src="{{ 'forma-for-you-engine.js' | asset_url }}" defer></script>
+<script src="{{ 'forma-for-you.js' | asset_url }}" defer></script>
 
-<script
-  src="{{ 'forma-entities.js' | asset_url }}"
-  defer
-></script>
-
-<script
-  src="{{ 'forma-persona.js' | asset_url }}"
-  defer
-></script>
-
-<script
-  src="{{ 'forma-products.js' | asset_url }}"
-  defer
-></script>
-
-<script
-  src="{{ 'forma-engine.js' | asset_url }}"
-  defer
-></script>
-
-<script
-  src="{{ 'forma-recommendation-engine.js' | asset_url }}"
-  defer
-></script>
-
-<script
-  src="{{ 'forma-recommendations.js' | asset_url }}"
-  defer
-></script>
-
-<script
-  src="{{ 'forma-daily-edit-service.js' | asset_url }}"
-  defer
-></script>
-
-<script
-  src="{{ 'forma-daily-edit.js' | asset_url }}"
-  defer
-></script>
-
-<script
-  src="{{ 'forma-discover-again.js' | asset_url }}"
-  defer
-></script>
-
-<script
-  src="{{ 'forma-new-arrivals-engine.js' | asset_url }}"
-  defer
-></script>
-
-<script
-  src="{{ 'forma-continue-exploring.js' | asset_url }}"
-  defer
-></script>
+{% schema %}
+{
+  "name": "Forma — For You",
+  "settings": []
+}
+{% endschema %}
