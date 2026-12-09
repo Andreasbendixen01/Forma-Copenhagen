@@ -241,5 +241,3 @@
   margin-left: auto !important;
   margin-right: auto !important;
 }
-/* FORMA – alle menuer i headeren får samme højde (indsæt nederst i assets/forma-mega-flyout.css) */
-.fm-mm .mega-menu__linklist{min-height:var(--fm-mm-list-h,0px)!important;align-content:start}
