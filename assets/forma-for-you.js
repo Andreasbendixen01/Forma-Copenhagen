@@ -100,7 +100,17 @@
     ].find((product) => product.handle === handle);
   }
 
-  const HEART = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M12 20.3s-7.5-4.6-7.5-10.1A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.6c0 5.5-7.5 10.1-7.5 10.1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+  /* The same heart as on collection pages (snippets/forma-save-button.liquid).
+     Clicks are handled by the global forma-saved-products-ui.js. */
+  const saveButton = (product, saved) => `
+    <button class="forma-save-button forma-save-button--card" type="button" data-forma-save
+      data-product-id="${escapeHTML(product.id)}" data-product-handle="${escapeHTML(product.handle)}"
+      data-product-title="${escapeHTML(product.title)}" data-product-brand="${escapeHTML(product.vendor)}"
+      aria-pressed="${saved}" aria-label="${saved ? "Remove from Your Forma" : "Save to Your Forma"}">
+      <span class="forma-save-button__icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.35-9.5-8C.5 9.5 2.4 5 6.8 5c2.1 0 3.5 1.2 5.2 3 1.7-1.8 3.1-3 5.2-3C21.6 5 23.5 9.5 21.5 13 19 16.65 12 21 12 21z"/></svg>
+      </span>
+    </button>`;
   const CLOSE = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`;
 
   /* ========================================================
@@ -126,7 +136,7 @@
           ${badges.length ? `<span class="fy-card__badges">${badges.map((badge) => `<span>${escapeHTML(badge)}</span>`).join("")}</span>` : ""}
         </a>
 
-        <button class="fy-card__save${saved ? " is-saved" : ""}" type="button" data-fy-save aria-pressed="${saved}" aria-label="${saved ? "Remove from saved" : "Save to Your Forma"}">${HEART}</button>
+        ${saveButton(product, saved)}
         ${rail !== "discover-again" ? `<button class="fy-card__dismiss" type="button" data-fy-dismiss aria-label="Not for me">${CLOSE}</button>` : ""}
 
         <div class="fy-card__body">
@@ -454,31 +464,28 @@
     });
   }
 
-  function toggleSave(button) {
-    const product = find(button.closest("[data-fy-card]")?.dataset.fyCard);
-    if (!product || !Forma.savedProducts?.toggle) return;
-
+  /* Saving is handled globally; here we only keep the page still and log where it happened */
+  let lastSaveClick = "";
+  root.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-forma-save]");
+    if (!button) return;
     ignoreSignalsUntil = Date.now() + 1500;
-    const saved = Forma.savedProducts.toggle(product.id, product.handle);
+    lastSaveClick = button.dataset.productHandle || "";
+  }, true);
 
-    root.querySelectorAll(`[data-fy-card="${CSS.escape(product.handle)}"] [data-fy-save]`).forEach((node) => {
-      node.classList.toggle("is-saved", saved);
-      node.setAttribute("aria-pressed", String(saved));
-      node.setAttribute("aria-label", saved ? "Remove from saved" : "Save to Your Forma");
+  document.addEventListener("forma:saved-product-toggled", (event) => {
+    const { handle, saved } = event.detail || {};
+    if (!saved || !handle || handle !== lastSaveClick) return;
+    lastSaveClick = "";
+    const product = find(norm(handle));
+    Forma.activity?.add?.("product_saved", {
+      entityType: "product",
+      entityId: product?.id,
+      handle: norm(handle),
+      source: "for-you",
+      metadata: { title: product?.title, brand: product?.vendor }
     });
-
-    if (saved) {
-      Forma.activity?.add?.("product_saved", {
-        entityType: "product",
-        entityId: product.id,
-        handle: product.handle,
-        source: "for-you",
-        metadata: { title: product.title, brand: product.vendor }
-      });
-    }
-
-    Forma.toast?.[saved ? "success" : "info"]?.(saved ? "Saved to Your Forma" : "Removed from Your Forma");
-  }
+  });
 
   function toggleFollow(button) {
     const brandNode = button.closest("[data-fy-brand]");
@@ -543,13 +550,6 @@
 
   root.addEventListener("click", (event) => {
     const target = event.target;
-
-    const save = target.closest("[data-fy-save]");
-    if (save) {
-      event.preventDefault();
-      toggleSave(save);
-      return;
-    }
 
     const dismiss = target.closest("[data-fy-dismiss]");
     if (dismiss) {
