@@ -800,12 +800,106 @@
   }
 
   /* ========================================================
+     PRODUCTS BY HANDLE  (used by My Desires)
+     ======================================================== */
+
+  /* /products/<handle>.js gives prices in cents; normalise it to the catalogue shape */
+  function slimFromProductJs(product) {
+    const variants = asArray(product.variants);
+    const cents = (value) => (Number(value) || 0) / 100;
+    const cheapest = variants.reduce((best, v) => (!best || v.price < best.price ? v : best), null);
+    const image = (value) => (typeof value === "string" ? value : value?.src || "");
+    return {
+      id: String(product.id),
+      handle: norm(product.handle),
+      title: String(product.title || ""),
+      vendor: String(product.vendor || ""),
+      type: String(product.type || product.product_type || ""),
+      tags: asArray(product.tags),
+      price: cheapest ? cents(cheapest.price) : cents(product.price),
+      compareAt: cheapest ? cents(cheapest.compare_at_price) : 0,
+      available: product.available !== false,
+      image: image(product.images?.[0]) || image(product.featured_image),
+      image2: image(product.images?.[1]),
+      publishedAt: Date.parse(product.published_at || product.created_at) || 0
+    };
+  }
+
+  /* Resolve saved items ({ id, handle }) to full products, in the same order.
+     Products no longer in the shop come back as { handle, missing: true }. */
+  async function resolve(items) {
+    const catalog = await fetchCatalog();
+    const byHandle = new Map(catalog.map((product) => [product.handle, product]));
+    const byId = new Map(catalog.map((product) => [product.id, product]));
+
+    return Promise.all(
+      asArray(items).map(async (item) => {
+        const handle = handleFrom(item);
+        const known = byHandle.get(handle) || byId.get(String(item?.id || ""));
+        if (known) return known;
+        if (!handle) return null;
+        try {
+          const response = await fetch(`/products/${encodeURIComponent(handle)}.js`);
+          if (!response.ok) return { handle, id: String(item?.id || ""), missing: true };
+          return slimFromProductJs(await response.json());
+        } catch (error) {
+          return { handle, id: String(item?.id || ""), missing: true };
+        }
+      })
+    ).then((products) => products.filter(Boolean));
+  }
+
+  /* Products that look like a given set (shape, details, brand, price), scored for this member */
+  async function similarTo(products, { limit = 8, exclude = [] } = {}) {
+    const anchors = asArray(products).filter((product) => product && !product.missing);
+    if (!anchors.length) return [];
+
+    const catalog = await fetchCatalog();
+    const taste = buildTaste(catalog);
+    const now = Date.now();
+    const skip = new Set([...anchors.map((product) => product.handle), ...exclude.map(handleFrom)]);
+
+    const ranked = catalog
+      .filter((product) =>
+        product.available &&
+        !skip.has(product.handle) &&
+        !taste.savedHandles.has(product.handle) &&
+        !taste.dismissed.has(product.handle)
+      )
+      .map((product) => {
+        const scored = scoreProduct(product, taste, now);
+        let best = 0;
+        let anchor = null;
+        anchors.forEach((candidate) => {
+          const value = similarity(candidate, product);
+          if (value > best) {
+            best = value;
+            anchor = candidate;
+          }
+        });
+        return {
+          ...scored,
+          forYou: {
+            ...scored.forYou,
+            reason: anchor && best >= 0.3 ? `Similar to ${anchor.title}` : scored.forYou.reason
+          },
+          _rank: best * 0.7 + scored.forYou.score * 0.3
+        };
+      })
+      .sort((a, b) => b._rank - a._rank);
+
+    return diversify(ranked, limit, { perBrand: 2, perType: 4 });
+  }
+
+  /* ========================================================
      PUBLIC API
      ======================================================== */
 
   Forma.forYou = {
     version: VERSION,
     build,
+    resolve,
+    similarTo,
     dismiss,
     undoDismiss,
     fetchCatalog,

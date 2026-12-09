@@ -1,30 +1,66 @@
-<section class="forma-standalone-page">
+{{ 'forma-dashboard.css' | asset_url | stylesheet_tag }}
+{{ 'forma-for-you.css' | asset_url | stylesheet_tag }}
 
-  <div class="forma-dashboard__container">
+{%- comment -%}
+  FORMA — MY DESIRES
+  The member's saved products. Rendered by assets/forma-my-desires.js,
+  using the catalogue and taste model in assets/forma-for-you-engine.js.
+{%- endcomment -%}
 
-    <header class="forma-member-page-header">
+<section class="forma-dashboard">
+  <main class="forma-dashboard__content">
+    <div class="forma-dashboard__container">
 
-      <p class="forma-dashboard-section__eyebrow">
-        My Desires
-      </p>
+      <div class="fy is-loading" data-forma-my-desires>
 
-      <h1 class="forma-member-page-header__title">
-        Everything you decided to keep.
-      </h1>
+        <header class="fy-header">
+          <a class="fy-back" href="/pages/your-forma">
+            <span aria-hidden="true">←</span>
+            <span>Back to Your Forma</span>
+          </a>
 
-      <p class="forma-member-page-header__description">
-        The products that caught your eye and earned a place
-        in your Forma.
-      </p>
+          <div class="fy-header__intro">
+            <p class="fy-eyebrow">My Desires</p>
+            <h1 class="fy-header__title">Everything you decided to keep.</h1>
+            <p class="fy-header__text">
+              The pieces that caught your eye and earned a place in your Forma, with live prices and availability.
+            </p>
+          </div>
+        </header>
 
-    </header>
+        <div class="fy-skeleton" data-fy-skeleton aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
 
-    {% render 'forma-dashboard-saved' %}
+        <div data-md-content hidden>
+          <section class="md-summary" data-md-summary aria-label="Overview of your desires"></section>
 
-  </div>
+          <div class="md-toolbar" data-md-toolbar></div>
 
+          <div class="fy-grid md-grid" data-md-grid aria-live="polite"></div>
+        </div>
+
+        <div class="fy-empty md-empty" data-md-empty hidden>
+          <p class="fy-eyebrow">Nothing saved yet</p>
+          <h2>Start your collection of desires.</h2>
+          <p>Tap the heart on any piece you love. It lands here, and we keep an eye on its price and stock for you.</p>
+          <div class="md-empty__actions">
+            <a class="fy-button" href="/pages/your-forma-for-you">See your personal edit</a>
+            <a class="fy-link" href="/collections/all">Explore all products<span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <div data-md-inspired hidden></div>
+
+      </div>
+
+    </div>
+  </main>
 </section>
 
+<script src="{{ 'forma-for-you-engine.js' | asset_url }}" defer></script>
+<script src="{{ 'forma-add-to-collection.js' | asset_url }}" defer></script>
+<script src="{{ 'forma-my-desires.js' | asset_url }}" defer></script>
 
 {% schema %}
 {
