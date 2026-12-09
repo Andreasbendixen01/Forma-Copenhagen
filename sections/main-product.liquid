@@ -71,6 +71,12 @@
   /* Full bleed: the gallery runs all the way to the edges of the window */
   margin-inline: calc(50% - 50vw) !important;
 }
+/* The gallery snippet sets width: 100% on the same element; this more specific rule wins,
+   so the gallery stretches to both edges instead of only being shifted left */
+#shopify-section-{{ section.id }} .product product-gallery.product-gallery--forma-auto {
+  width: auto !important;
+  max-width: none !important;
+}
 #shopify-section-{{ section.id }} {
   overflow-x: clip;
 }
