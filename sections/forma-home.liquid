@@ -6,8 +6,9 @@
   FORMA — YOUR FORMA (home)
   The member's personal front page. Everything personal is rendered by
   assets/forma-home.js on the For You engine (assets/forma-for-you-engine.js):
-  greeting, "since your last visit", taste in words, today's edit,
-  desires, new from followed brands and the Passport.
+  greeting, the weekly Style Edition (one Forma word for the member's
+  style, opened as a story), "since your last visit", today's edit,
+  desires and new from followed brands.
 {%- endcomment -%}
 
 <section class="forma-dashboard">
@@ -20,9 +21,11 @@
           class="fy fh is-loading"
           data-forma-home
           data-first-name="{{ customer.first_name | escape }}"
+          data-points="{{ customer.metafields.forma.points.value }}"
+          data-tier="{{ customer.metafields.forma.tier.value | default: 'member' }}"
         >
 
-          {%- comment -%} GREETING + PASSPORT {%- endcomment -%}
+          {%- comment -%} GREETING + THIS WEEK'S STYLE EDITION {%- endcomment -%}
           <header class="fh-hero">
             <div class="fh-hero__intro">
               <p class="fy-eyebrow fh-hero__eyebrow"><span>Your Forma</span><span data-fh-date></span></p>
@@ -35,66 +38,42 @@
               </h1>
               <p class="fh-hero__context" data-fh-context></p>
               <p class="fh-hero__lead" data-fh-lead>Your Forma, shaped by everything you love.</p>
-              <p class="fh-style" data-fh-taste aria-label="Your style"></p>
             </div>
 
-            <div class="fh-hero__stage">
-              <a class="fh-cover" href="/pages/your-forma-for-you" data-fh-cover>
-                <span class="fh-cover__media"><img data-fh-cover-img alt="" hidden></span>
-                <span class="fh-cover__caption">
-                  <span class="fh-cover__eyebrow">Today's cover</span>
-                  <span class="fh-cover__title" data-fh-cover-title>Chosen for you</span>
-                </span>
-              </a>
-              <a class="fh-pass" href="/pages/your-forma-passport" data-fh-pass data-tier="{{ customer.metafields.forma.tier.value | default: 'member' }}">
-                <span class="fh-pass__top">
-                  <span class="fh-pass__mark" style="--pp-logo: url('{{ 'forma-logo-mark.png' | asset_url }}')" aria-hidden="true"></span>
-                  <span class="fh-pass__tier" data-fh-pass-tier>Forma Member</span>
-                </span>
-                <span class="fh-pass__points">
-                  <strong data-fh-pass-points>{{ customer.metafields.forma.points.value | default: '—' }}</strong>
-                  <span>points</span>
-                </span>
-                <span class="fh-pass__bar" aria-hidden="true"><span data-fh-pass-bar></span></span>
-                <span class="fh-pass__next" data-fh-pass-next>Your Passport</span>
-              </a>
+            <div class="fh-edition" data-fh-edition aria-live="polite">
+              <div class="fh-edition__skeleton" aria-hidden="true"></div>
             </div>
           </header>
 
           {%- comment -%} YOUR FORMA MENU: the main way around {%- endcomment -%}
           <nav class="fh-nav" aria-label="Your Forma">
             <a class="fh-nav__item" href="/pages/your-forma-for-you">
-              <span class="fh-nav__media" data-fh-nav-media="edit" aria-hidden="true"></span>
               <span class="fh-nav__index">01</span>
               <span class="fh-nav__label">For You</span>
               <span class="fh-nav__meta" data-fh-count="edit">Your daily edit</span>
             </a>
             <a class="fh-nav__item" href="/pages/your-forma-my-desires">
-              <span class="fh-nav__media" data-fh-nav-media="saved" aria-hidden="true"></span>
               <span class="fh-nav__index">02</span>
               <span class="fh-nav__label">My Desires</span>
               <span class="fh-nav__meta" data-fh-count="saved">Saved pieces</span>
             </a>
             <a class="fh-nav__item" href="/pages/your-forma-collections">
-              <span class="fh-nav__media" data-fh-nav-media="collections" aria-hidden="true"></span>
               <span class="fh-nav__index">03</span>
               <span class="fh-nav__label">Collections</span>
               <span class="fh-nav__meta" data-fh-count="collections">Your own worlds</span>
             </a>
-            <a class="fh-nav__item" href="/pages/your-forma-passport">
-              <span class="fh-nav__media" data-fh-nav-media="passport" aria-hidden="true"></span>
+            <a class="fh-nav__item fh-nav__item--passport" href="/pages/your-forma-passport">
+              <span class="fh-nav__mark" style="--pp-logo: url('{{ 'forma-logo-mark.png' | asset_url }}')" aria-hidden="true"></span>
               <span class="fh-nav__index">04</span>
               <span class="fh-nav__label">Passport</span>
               <span class="fh-nav__meta" data-fh-count="passport">Level and benefits</span>
             </a>
             <a class="fh-nav__item" href="/pages/your-forma-activity">
-              <span class="fh-nav__media" data-fh-nav-media="activity" aria-hidden="true"></span>
               <span class="fh-nav__index">05</span>
               <span class="fh-nav__label">Activity</span>
               <span class="fh-nav__meta">Your journey</span>
             </a>
             <a class="fh-nav__item" href="/pages/your-membership">
-              <span class="fh-nav__media" data-fh-nav-media="membership" aria-hidden="true"></span>
               <span class="fh-nav__index">06</span>
               <span class="fh-nav__label">Membership</span>
               <span class="fh-nav__meta">Profile, taste and sizes</span>
@@ -102,21 +81,36 @@
           </nav>
 
           {%- comment -%} SINCE YOUR LAST VISIT {%- endcomment -%}
-          <section class="fh-news" data-fh-news aria-label="Since your last visit" aria-live="polite"></section>
+          <section class="fh-news" data-fh-news aria-label="Since your last visit" aria-live="polite" hidden></section>
 
           {%- comment -%} TODAY'S EDIT {%- endcomment -%}
           <section class="fh-edit" data-fh-edit aria-label="Today's edit">
             <div class="fy-skeleton" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
             </div>
           </section>
 
-          {%- comment -%} YOUR DESIRES {%- endcomment -%}
-          <section class="fh-desires" data-fh-desires aria-label="Your desires"></section>
+          {%- comment -%} YOUR DESIRES + NEW FROM YOUR BRANDS, side by side {%- endcomment -%}
+          <div class="fh-pair">
+            <section class="fh-desires" data-fh-desires aria-label="Your desires"></section>
+            <section class="fh-brands" data-fh-brands aria-label="New from your brands"></section>
+          </div>
 
-          {%- comment -%} NEW FROM YOUR BRANDS {%- endcomment -%}
-          <section class="fh-brands" data-fh-brands aria-label="New from your brands"></section>
-
+          {%- comment -%} THE STYLE EDITION AS A STORY {%- endcomment -%}
+          <div class="fh-story" data-fh-story hidden>
+            <div class="fh-story__panel" role="dialog" aria-modal="true" aria-label="Your Style Edition">
+              <div class="fh-story__bar">
+                <div class="fh-story__progress" data-fh-story-progress aria-hidden="true"></div>
+                <span class="fh-story__count" data-fh-story-count></span>
+                <button class="fh-story__close" type="button" data-fh-story-close aria-label="Close">×</button>
+              </div>
+              <div class="fh-story__content" data-fh-story-content></div>
+              <div class="fh-story__nav">
+                <button type="button" data-fh-story-prev aria-label="Previous">←</button>
+                <button type="button" data-fh-story-next aria-label="Next">→</button>
+              </div>
+            </div>
+          </div>
 
         </div>
 
@@ -127,8 +121,9 @@
             <p class="fy-eyebrow">Your Forma</p>
             <h1 class="fh-hero__title">A Forma that knows you.</h1>
             <p class="fh-hero__lead">
-              Create your Forma and get a daily edit shaped by your taste, a place for everything you desire,
-              your own collections and a Passport that opens doors at the brands and places we love.
+              Create your Forma and get a daily edit shaped by your taste, a Style Edition that gives your style
+              a name every Monday, a place for everything you desire and a Passport that opens doors at the
+              brands and places we love.
             </p>
             <div class="fh-guest__actions">
               <a class="pp-button pp-button--dark fh-button" href="{{ routes.account_register_url }}">
@@ -138,9 +133,9 @@
             </div>
           </div>
           <ul class="fh-guest__list">
-            <li><span>01</span><strong>For You</strong> A personal edit that learns from what you love.</li>
-            <li><span>02</span><strong>My Desires</strong> Everything you save, with a heads-up when prices drop.</li>
-            <li><span>03</span><strong>Collections</strong> Your own worlds to plan, dream and share.</li>
+            <li><span>01</span><strong>Style Edition</strong> Every Monday, your style in one word. Yours to open like a story.</li>
+            <li><span>02</span><strong>For You</strong> A personal edit that learns from what you love.</li>
+            <li><span>03</span><strong>My Desires</strong> Everything you save, with a heads-up when prices drop.</li>
             <li><span>04</span><strong>Passport</strong> Points, levels and benefits across Forma.</li>
           </ul>
         </section>
@@ -152,21 +147,6 @@
 </section>
 
 {%- if customer -%}
-  {%- comment -%} Brand collections, so the cover can show the member's favourite brand {%- endcomment -%}
-  <script type="application/json" data-fh-brand-directory>
-    [
-      {%- paginate collections by 250 -%}
-        {%- for brand_collection in collections -%}
-          {
-            "handle": {{ brand_collection.handle | json }},
-            "title": {{ brand_collection.title | json }},
-            "url": {{ brand_collection.url | json }},
-            "image": {% if brand_collection.image %}{{ brand_collection.image | image_url: width: 1600 | json }}{% else %}null{% endif %}
-          }{% unless forloop.last %},{% endunless %}
-        {%- endfor -%}
-      {%- endpaginate -%}
-    ]
-  </script>
   <script src="{{ 'forma-for-you-engine.js' | asset_url }}" defer></script>
   <script src="{{ 'forma-home.js' | asset_url }}" defer></script>
 {%- endif -%}

@@ -5,10 +5,11 @@
 
    Layers:
    1. Who you are     greeting, day, city, level, points
-   2. Since last time what changed: price drops on desires,
+   2. Style Edition   one Forma word for your style, published
+                      every Monday, opened as a story
+   3. Since last time what changed: price drops on desires,
                       back in stock, new from your brands,
                       Passport progress, personal moments
-   3. Your style      the taste profile in words
    4. Today's edit    personal picks, each with a reason
    5. Your desires    latest saved, with their status
    6. Your brands     new from the brands you follow
@@ -92,32 +93,6 @@
   }
 
   const lower = (value) => String(value || "").toLowerCase();
-  const plural = (n, one, many) => `${Number(n) || 0} ${Number(n) === 1 ? one : many}`;
-  const slug = (value) =>
-    String(value || "")
-      .toLowerCase()
-      .normalize("NFKD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "");
-
-  /* Brand collections from Liquid, for brand imagery */
-  const brandDirectory = (() => {
-    try {
-      return asArray(JSON.parse(document.querySelector("[data-fh-brand-directory]")?.textContent || "[]"));
-    } catch (error) {
-      return [];
-    }
-  })();
-
-  function findBrand(name) {
-    const key = slug(name);
-    if (!key) return null;
-    return brandDirectory.find((brand) => slug(brand.handle) === key || slug(brand.title) === key) || null;
-  }
-
-  /* Changes once a day, the same all day */
-  const dayIndex = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / DAY);
 
   /* ========================================================
      MEMBER
@@ -142,16 +117,16 @@
     const state = safe(() => Forma.passportSync?.state?.(), null);
     if (state && Number.isFinite(Number(state.points))) return state;
 
-    const pass = root.querySelector("[data-fh-pass]");
-    const points = Number(pass?.querySelector("[data-fh-pass-points]")?.textContent);
-    if (!Number.isFinite(points)) return null;
+    const raw = String(root.dataset.points ?? "").trim();
+    const points = Number(raw);
+    if (!raw || !Number.isFinite(points)) return null;
 
     const tiers = [
       { id: "member", name: "Forma Member", points: 0 },
       { id: "plus", name: "Forma Plus", points: 1000 },
       { id: "prive", name: "Forma Privé", points: 3000 }
     ];
-    const tierId = pass.dataset.tier || "member";
+    const tierId = root.dataset.tier || "member";
     const index = Math.max(0, tiers.findIndex((tier) => tier.id === tierId));
     return { points, tier: tiers[index], next: tiers[index + 1] || null, tiers };
   }
@@ -206,24 +181,8 @@
     }
   }
 
-  function renderPass(pass) {
-    const element = root.querySelector("[data-fh-pass]");
-    if (!element || !pass) return;
-    element.dataset.tier = pass.tier?.id || "member";
-    element.querySelector("[data-fh-pass-tier]").textContent = pass.tier?.name || "Forma Member";
-    element.querySelector("[data-fh-pass-points]").textContent = formatNumber(pass.points);
-
-    const next = pass.next;
-    const tierPoints = asArray(pass.tiers).find((tier) => tier.id === pass.tier?.id)?.points || 0;
-    const share = next ? (pass.points - tierPoints) / Math.max(1, next.points - tierPoints) : 1;
-    element.querySelector("[data-fh-pass-bar]").style.width = `${Math.max(3, Math.min(100, share * 100)).toFixed(1)}%`;
-    element.querySelector("[data-fh-pass-next]").textContent = next
-      ? `${formatNumber(next.points - pass.points)} points to ${next.name}`
-      : "You are at the highest level";
-  }
-
   /* ========================================================
-     2. SINCE YOUR LAST VISIT
+     SINCE YOUR LAST VISIT
      ======================================================== */
 
   function buildNews({ person, pass, desires, edit, memory }) {
@@ -359,20 +318,17 @@
       <div class="fh-head fh-head--count">
         <p class="fy-eyebrow">${news.some((item) => item.sinceVisit) ? "Since your last visit" : "Worth knowing"}</p>
       </div>
-      <div class="fh-news__grid fh-news__grid--${Math.min(news.length, 4)}">
+      <div class="fh-news__grid">
         ${news
           .map(
             (item, index) => `
           <a class="fh-news__item fh-news__item--${item.kind}" href="${escapeHTML(item.href)}" style="--fy-index:${index}">
-            ${
-              item.product?.image
-                ? `<span class="fh-news__media"><img src="${escapeHTML(sizedImage(item.product.image, 300))}" alt="" loading="lazy"></span>`
-                : `<span class="fh-news__icon" aria-hidden="true">${NEWS_ICONS[item.kind] || "•"}</span>`
-            }
+            <span class="fh-news__icon" aria-hidden="true">${NEWS_ICONS[item.kind] || "•"}</span>
             <span class="fh-news__body">
               <span class="fh-news__title">${escapeHTML(item.title)}</span>
               ${item.text ? `<span class="fh-news__text">${escapeHTML(item.text)}</span>` : ""}
             </span>
+            <span class="fh-news__arrow" aria-hidden="true">→</span>
           </a>`
           )
           .join("")}
@@ -381,39 +337,398 @@
   }
 
   /* ========================================================
-     3. YOUR STYLE IN WORDS
+     3. YOUR STYLE, IN FORMA'S OWN WORDS
+     Every member is read as one of seven Forma styles. The word
+     comes from what they love (desires, explicit taste, the edit
+     the engine ranks for them), never from a product name. It is
+     published as a weekly Style Edition every Monday.
      ======================================================== */
 
-  function renderTaste(taste) {
-    const element = root.querySelector("[data-fh-taste]");
-    if (!element) return;
-
-    if (!taste || taste.isNew) {
-      element.innerHTML = `<span class="fh-style__label">Your style</span> Still getting to know you. <a href="/pages/your-membership#preferences">Tell us your taste</a>`;
-      return;
+  const STYLES = {
+    purist: {
+      name: "Purist",
+      words: ["Clean", "Precise", "Quiet"],
+      line: "Less, but better. You choose pieces that outlast the season.",
+      keys: ["black", "white", "grey", "gray", "ecru", "clean", "essential", "basic", "plain", "monochrome", "merino", "minimal", "simple", "tonal"]
+    },
+    romantic: {
+      name: "Romantic",
+      words: ["Soft", "Textured", "Expressive"],
+      line: "Fabric that moves and details that whisper. You dress for a feeling.",
+      keys: ["ruffle", "lace", "floral", "flower", "silk", "satin", "dress", "skirt", "bow", "pleated", "pink", "frill", "sheer", "mesh", "blouse", "romantic", "embroidered"]
+    },
+    utilitarian: {
+      name: "Utilitarian",
+      words: ["Functional", "Robust", "Considered"],
+      line: "Form follows function. Every pocket has a purpose.",
+      keys: ["cargo", "parka", "nylon", "technical", "rain", "outdoor", "workwear", "canvas", "olive", "pocket", "utility", "shell", "waterproof", "fleece", "hiking", "gore"]
+    },
+    classicist: {
+      name: "Classicist",
+      words: ["Tailored", "Timeless", "Refined"],
+      line: "Heritage, done your way. Quality you can feel in the hand.",
+      keys: ["wool", "cashmere", "knit", "knitwear", "oxford", "shirt", "blazer", "loafer", "navy", "camel", "trench", "coat", "tailored", "suit", "cardigan", "polo", "chino"]
+    },
+    naturalist: {
+      name: "Naturalist",
+      words: ["Relaxed", "Organic", "Easy"],
+      line: "Natural fibres and easy shapes. Comfort, without compromise.",
+      keys: ["linen", "relaxed", "oversized", "sweat", "sweatshirt", "jersey", "tee", "wide", "organic", "hemp", "beige", "sand", "brown", "earth", "loose", "hoodie"]
+    },
+    maximalist: {
+      name: "Maximalist",
+      words: ["Bold", "Graphic", "Playful"],
+      line: "Colour, print and character. You are never in the background.",
+      keys: ["print", "printed", "pattern", "snake", "leopard", "sequin", "red", "graphic", "check", "stripe", "striped", "yellow", "orange", "jacquard", "colour", "color", "statement"]
+    },
+    modernist: {
+      name: "Modernist",
+      words: ["Sharp", "Sculptural", "Forward"],
+      line: "Contemporary lines and a sense of what comes next.",
+      keys: ["sculptural", "contemporary", "sneaker", "sneakers", "sport", "asymmetric", "structured", "leather", "boxy", "cropped", "modern", "metallic", "chrome"]
     }
+  };
 
-    const brands = asArray(taste.brands).slice(0, 2);
-    const types = asArray(taste.types).slice(0, 2).map(lower);
-    const range = asArray(taste.priceRange);
-    const middle = range.length === 2 ? (range[0] + range[1]) / 2 : 0;
+  /* Taste chosen at sign-up, translated into Forma styles */
+  const CHOSEN_STYLE = {
+    minimal: "purist",
+    scandinavian: "purist",
+    classic: "classicist",
+    timeless: "classicist",
+    contemporary: "modernist",
+    relaxed: "naturalist",
+    functional: "utilitarian",
+    statement: "maximalist"
+  };
 
-    const parts = [
-      listWords(brands),
-      listWords(types),
-      middle ? `around ${formatPrice(Math.round(middle / 50) * 50)}` : ""
-    ].filter(Boolean);
-    if (!parts.length) {
-      element.hidden = true;
-      return;
-    }
+  const MATERIALS = ["wool", "cashmere", "merino", "linen", "cotton", "silk", "satin", "leather", "suede", "denim", "nylon", "mohair", "alpaca", "corduroy", "jersey", "canvas"];
+  const COLOURS = ["black", "white", "ecru", "cream", "grey", "navy", "blue", "camel", "beige", "sand", "brown", "olive", "green", "red", "pink", "burgundy", "yellow"];
+  const capitalise = (value) => value.charAt(0).toUpperCase() + value.slice(1);
 
-    element.hidden = false;
-    element.innerHTML = `<span class="fh-style__label">Your style</span> ${parts
-      .map((part) => `<span>${escapeHTML(part)}</span>`)
-      .join('<span class="fh-style__dot" aria-hidden="true">·</span>')} <a href="/pages/your-membership#preferences">Adjust</a>`;
+  function tokens(product) {
+    const text = [product.title, product.type, ...asArray(product.tags)].join(" ").toLowerCase();
+    const set = new Set();
+    text.split(/[^a-zæøåé0-9]+/).forEach((token) => {
+      if (!token) return;
+      set.add(token);
+      if (token.endsWith("es")) set.add(token.slice(0, -2));
+      if (token.endsWith("s")) set.add(token.slice(0, -1));
+    });
+    return set;
   }
 
+  function computeStyle(person) {
+    const scores = Object.fromEntries(Object.keys(STYLES).map((id) => [id, 0]));
+    const materials = new Map();
+    const colours = new Map();
+    const brands = new Map();
+    const pieces = [];
+    /* Only what the member did themselves decides if there is enough to read */
+    let signal = 0;
+
+    const read = (product, weight) => {
+      if (!product || product.missing) return;
+      const found = tokens(product);
+      let matched = false;
+      Object.entries(STYLES).forEach(([id, style]) => {
+        const hits = style.keys.filter((key) => found.has(key)).length;
+        if (hits) {
+          scores[id] += Math.min(hits, 2) * weight;
+          matched = true;
+        }
+      });
+      if (product.price >= 2500) scores.modernist += 0.5 * weight;
+      MATERIALS.forEach((key) => found.has(key) && materials.set(key, (materials.get(key) || 0) + weight));
+      COLOURS.forEach((key) => found.has(key) && colours.set(key, (colours.get(key) || 0) + weight));
+      if (product.vendor) brands.set(product.vendor, (brands.get(product.vendor) || 0) + weight);
+      return matched;
+    };
+
+    /* What they keep: the strongest signal */
+    desires.forEach((product) => {
+      if (product.missing) return;
+      read(product, 3);
+      signal += 2;
+      if (product.image && pieces.length < 4 && !product.missing) pieces.push(product);
+    });
+
+    /* What they told us */
+    const chosen = asArray(safe(() => Forma.profile?.get?.()?.preferences?.styles, []));
+    chosen.forEach((value) => {
+      const id = CHOSEN_STYLE[lower(value)];
+      if (id) {
+        scores[id] += 4;
+        signal += 2;
+      }
+    });
+
+    /* Who they follow */
+    signal += Math.min(person.followed.length, 3);
+
+    /* What the engine sees in them */
+    const ranked = asArray(edit?.ranked).slice(0, 20);
+    if (!edit?.taste?.isNew) ranked.forEach((product) => read(product, 1));
+    ranked.forEach((product) => {
+      if (product.image && pieces.length < 4 && !pieces.some((piece) => piece.handle === product.handle)) pieces.push(product);
+    });
+
+    if (signal < 3) return { isNew: true };
+
+    const order = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+    let [primary, primaryScore] = order[0];
+    if (primaryScore <= 0) {
+      /* Nothing to read from the words: let the price level speak */
+      const prices = desires.map((product) => product.price).filter(Boolean);
+      const average = prices.reduce((sum, price) => sum + price, 0) / Math.max(1, prices.length);
+      primary = average >= 2500 ? "modernist" : "purist";
+      primaryScore = 1;
+    }
+    const [secondId, secondScore] = order.find(([id]) => id !== primary) || [];
+    const second = secondScore >= primaryScore * 0.5 && secondScore > 0 ? secondId : null;
+
+    const top = (map, n) => [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, n).map(([key]) => key);
+
+    return {
+      isNew: false,
+      style: primary,
+      second,
+      materials: top(materials, 3),
+      colours: top(colours, 3),
+      brands: top(brands, 3),
+      pieces: pieces.slice(0, 4).map((product) => ({
+        handle: product.handle,
+        title: product.title,
+        vendor: product.vendor,
+        image: product.image
+      }))
+    };
+  }
+
+  /* ---------- The weekly Style Edition ---------- */
+
+  const EDITIONS_KEY = "forma_style_editions_v1";
+
+  function isoWeek(date = new Date()) {
+    const day = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+    const weekday = day.getUTCDay() || 7;
+    day.setUTCDate(day.getUTCDate() + 4 - weekday);
+    const yearStart = new Date(Date.UTC(day.getUTCFullYear(), 0, 1));
+    const week = Math.ceil(((day - yearStart) / DAY + 1) / 7);
+    return { year: day.getUTCFullYear(), week, key: `${day.getUTCFullYear()}-W${String(week).padStart(2, "0")}` };
+  }
+
+  function weekRange(date = new Date()) {
+    const monday = new Date(date.getFullYear(), date.getMonth(), date.getDate() - ((date.getDay() + 6) % 7));
+    const sunday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6);
+    const nextMonday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 7);
+    return { monday, sunday, nextMonday };
+  }
+
+  function rangeLabel({ monday, sunday }) {
+    const month = (date) => date.toLocaleDateString("en-GB", { month: "long" });
+    return monday.getMonth() === sunday.getMonth()
+      ? `${monday.getDate()}–${sunday.getDate()} ${month(sunday)}`
+      : `${monday.getDate()} ${month(monday)} – ${sunday.getDate()} ${month(sunday)}`;
+  }
+
+  /* One edition per week: written on the first visit of the week, then kept */
+  function currentEdition(person) {
+    const week = isoWeek();
+    const store = readJSON(EDITIONS_KEY, {});
+    const editions = asArray(store.editions).filter((item) => item && STYLES[item.style]);
+    let current = editions.find((item) => item.week === week.key);
+
+    if (!current) {
+      const reading = computeStyle(person);
+      if (reading.isNew) return { isNew: true, week, editions };
+      current = { week: week.key, createdAt: new Date().toISOString(), ...reading };
+      delete current.isNew;
+      editions.push(current);
+      writeJSON(EDITIONS_KEY, { editions: editions.slice(-26) });
+    }
+
+    const index = editions.indexOf(current);
+    const previous = editions.slice(0, index).reverse().find((item) => item.week !== current.week) || null;
+    return { isNew: false, week, edition: current, number: index + 1, previous };
+  }
+
+  function weekInNumbers() {
+    const { monday } = weekRange();
+    const since = monday.getTime();
+    const count = { saved: 0, viewed: 0, followed: 0 };
+    asArray(safe(() => Forma.activity?.get?.(), [])).forEach((entry) => {
+      if ((Date.parse(entry?.createdAt) || 0) < since) return;
+      if (entry.type === "product_saved") count.saved += 1;
+      if (entry.type === "product_viewed") count.viewed += 1;
+      if (entry.type === "brand_followed") count.followed += 1;
+    });
+    return count;
+  }
+
+  const styleName = (id) => STYLES[id]?.name || "";
+  const styleTitle = (edition) =>
+    edition.second ? `${styleName(edition.style)}, with a ${styleName(edition.second)} edge` : `The ${styleName(edition.style)}`;
+
+  let reading = null;
+
+  function renderEdition(person) {
+    const element = root.querySelector("[data-fh-edition]");
+    if (!element) return;
+    reading = currentEdition(person);
+    const range = weekRange();
+    const nextDay = range.nextMonday.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+
+    if (reading.isNew) {
+      element.dataset.state = "new";
+      delete element.dataset.style;
+      element.innerHTML = `
+        <div class="fh-edition__top">
+          <span>Style Edition</span>
+          <span>Week ${reading.week.week} · ${escapeHTML(rangeLabel(range))}</span>
+        </div>
+        <p class="fh-edition__kicker">Your first edition</p>
+        <p class="fh-edition__word fh-edition__word--soft">Coming soon</p>
+        <p class="fh-edition__words">Save a few pieces you love and follow your brands. Every Monday we read your taste and give it a name.</p>
+        <div class="fh-edition__foot">
+          <span>A new edition every Monday</span>
+          <a class="fh-edition__open" href="/pages/your-forma-for-you">Start with your edit <span aria-hidden="true">→</span></a>
+        </div>`;
+      return;
+    }
+
+    const { edition, number, previous } = reading;
+    const style = STYLES[edition.style];
+    element.dataset.state = "ready";
+    element.dataset.style = edition.style;
+    element.innerHTML = `
+      <div class="fh-edition__top">
+        <span>Style Edition No. ${number}</span>
+        <span>Week ${reading.week.week} · ${escapeHTML(rangeLabel(range))}</span>
+      </div>
+      <p class="fh-edition__kicker">This week, you are</p>
+      <p class="fh-edition__word">${escapeHTML(style.name)}</p>
+      <p class="fh-edition__words">${style.words.map(escapeHTML).join('<span aria-hidden="true"> · </span>')}${
+        edition.second ? `<span class="fh-edition__edge">with a ${escapeHTML(styleName(edition.second))} edge</span>` : ""
+      }</p>
+      <div class="fh-edition__foot">
+        <span>${previous ? `Last week: ${escapeHTML(styleName(previous.style))}` : "Your first edition"} · Next on ${escapeHTML(nextDay)}</span>
+        <button class="fh-edition__open" type="button" data-fh-story-open>Open your edition <span aria-hidden="true">→</span></button>
+      </div>`;
+  }
+
+  /* ---------- The edition as a story, slide by slide ---------- */
+
+  let storySlides = [];
+  let storyIndex = 0;
+  let storyReturn = null;
+
+  function buildSlides() {
+    if (!reading || reading.isNew) return [];
+    const { edition, number, previous } = reading;
+    const style = STYLES[edition.style];
+    const range = weekRange();
+    const numbers = weekInNumbers();
+    const nextDay = range.nextMonday.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+    const slides = [];
+
+    slides.push(`
+      <p class="fh-slide__kicker">Style Edition No. ${number} · Week ${reading.week.week}</p>
+      <p class="fh-slide__lead">This week, you are</p>
+      <p class="fh-slide__word">${escapeHTML(style.name)}</p>
+      <p class="fh-slide__words">${style.words.map(escapeHTML).join(" · ")}</p>
+      <p class="fh-slide__text">${escapeHTML(style.line)}</p>`);
+
+    const stats = [
+      [numbers.saved, "pieces saved"],
+      [numbers.viewed, "pieces explored"],
+      [numbers.followed, numbers.followed === 1 ? "brand followed" : "brands followed"]
+    ].filter(([value]) => value > 0);
+    slides.push(`
+      <p class="fh-slide__kicker">Your week in numbers</p>
+      ${
+        stats.length
+          ? `<ul class="fh-slide__stats">${stats
+              .map(([value, label]) => `<li><strong>${formatNumber(value)}</strong><span>${escapeHTML(label)}</span></li>`)
+              .join("")}</ul>`
+          : `<p class="fh-slide__lead">A quiet week.</p><p class="fh-slide__text">Your edition draws on everything you have loved so far.</p>`
+      }`);
+
+    if (edition.brands?.length) {
+      slides.push(`
+        <p class="fh-slide__kicker">The brands that defined it</p>
+        <ol class="fh-slide__list">${edition.brands
+          .map((brand, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span>${escapeHTML(brand)}</li>`)
+          .join("")}</ol>`);
+    }
+
+    if (edition.materials?.length || edition.colours?.length) {
+      slides.push(`
+        <p class="fh-slide__kicker">What you reached for</p>
+        ${edition.materials?.length ? `<p class="fh-slide__pair"><span>Materials</span>${escapeHTML(listWords(edition.materials.map(capitalise)))}</p>` : ""}
+        ${edition.colours?.length ? `<p class="fh-slide__pair"><span>Colours</span>${escapeHTML(listWords(edition.colours.map(capitalise)))}</p>` : ""}`);
+    }
+
+    if (edition.pieces?.length) {
+      slides.push(`
+        <p class="fh-slide__kicker">The pieces that said it best</p>
+        <div class="fh-slide__pieces">${edition.pieces
+          .map(
+            (piece) => `
+          <a href="/products/${encodeURIComponent(piece.handle)}">
+            <img src="${escapeHTML(sizedImage(piece.image, 400))}" alt="${escapeHTML(piece.title)}" loading="lazy">
+            <span>${escapeHTML(piece.vendor)}</span>
+          </a>`
+          )
+          .join("")}</div>`);
+    }
+
+    slides.push(`
+      <p class="fh-slide__kicker">Until next week</p>
+      ${
+        previous
+          ? `<p class="fh-slide__lead">Last week you were ${escapeHTML(styleName(previous.style))}.${previous.style === edition.style ? " You stayed true." : ""}</p>`
+          : `<p class="fh-slide__lead">This is your first edition.</p>`
+      }
+      <p class="fh-slide__word fh-slide__word--sm">${escapeHTML(styleTitle(edition))}</p>
+      <p class="fh-slide__text">Your next edition arrives ${escapeHTML(nextDay)}. Everything you save and follow until then shapes it.</p>
+      <a class="fh-button fh-button--light" href="/pages/your-forma-for-you"><span>See your edit</span><span aria-hidden="true">→</span></a>`);
+
+    return slides;
+  }
+
+  function showSlide(index) {
+    const story = root.querySelector("[data-fh-story]");
+    storyIndex = Math.max(0, Math.min(storySlides.length - 1, index));
+    story.querySelector("[data-fh-story-content]").innerHTML = `<div class="fh-slide" data-style="${escapeHTML(reading.edition.style)}">${storySlides[storyIndex]}</div>`;
+    story.querySelector("[data-fh-story-progress]").innerHTML = storySlides
+      .map((_, i) => `<span class="${i < storyIndex ? "is-done" : i === storyIndex ? "is-current" : ""}"></span>`)
+      .join("");
+    story.querySelector("[data-fh-story-prev]").disabled = storyIndex === 0;
+    story.querySelector("[data-fh-story-next]").disabled = storyIndex === storySlides.length - 1;
+    story.querySelector("[data-fh-story-count]").textContent = `${storyIndex + 1} / ${storySlides.length}`;
+  }
+
+  function openStory(trigger) {
+    const story = root.querySelector("[data-fh-story]");
+    storySlides = buildSlides();
+    if (!story || !storySlides.length) return;
+    storyReturn = trigger || document.activeElement;
+    story.hidden = false;
+    document.documentElement.classList.add("fh-story-open");
+    showSlide(0);
+    story.querySelector("[data-fh-story-close]").focus();
+    safe(() => Forma.activity?.add?.("style_edition_opened", { entityType: "edition", entityId: reading.edition.week, source: "your-forma" }));
+  }
+
+  function closeStory() {
+    const story = root.querySelector("[data-fh-story]");
+    if (!story || story.hidden) return;
+    story.hidden = true;
+    document.documentElement.classList.remove("fh-story-open");
+    /* The edition card may have re-rendered meanwhile */
+    const target = storyReturn?.isConnected ? storyReturn : root.querySelector("[data-fh-story-open]");
+    target?.focus?.();
+  }
   /* ========================================================
      4. CARDS
      ======================================================== */
@@ -480,7 +795,7 @@
      ======================================================== */
 
   let edit = null;
-  const EDIT_SIZE = 5;
+  const EDIT_SIZE = 6;
 
   function editProducts() {
     const seen = new Set();
@@ -512,10 +827,7 @@
         `${escapeHTML(day)}'s picks${person.firstName ? `, chosen for ${escapeHTML(person.firstName)}` : ""}.`,
         { label: "See your full edit", href: "/pages/your-forma-for-you" }
       )}
-      <div class="fy-today__grid fh-edit__grid">
-        ${card(products[0], { size: "lg" })}
-        <div class="fy-today__rest">${products.slice(1).map((product, index) => card(product, { index: index + 1 })).join("")}</div>
-      </div>
+      <div class="fh-row fh-row--6">${products.map((product, index) => card(product, { index, size: "sm" })).join("")}</div>
       <p class="fh-note">Every pick says why it is here. Tap × on anything that is not you, and your edit learns from it.</p>
     `;
   }
@@ -532,7 +844,7 @@
 
   function renderDesires(person, desires) {
     const element = root.querySelector("[data-fh-desires]");
-    const live = desires.filter((product) => !product.missing).slice(0, 4);
+    const live = desires.filter((product) => !product.missing).slice(0, 3);
 
     if (!live.length) {
       element.innerHTML = `
@@ -561,9 +873,9 @@
         "What you keep coming back to.",
         { label: `All ${person.saved.length} desires`, href: "/pages/your-forma-my-desires" }
       )}
-      <div class="fy-grid fh-grid fh-grid--4">${live
+      <div class="fh-row fh-row--3">${live
         .map((product, index) =>
-          card(product, { index, dismissable: false, reason: reason(product), status: desireStatus(product) })
+          card(product, { index, dismissable: false, reason: reason(product), status: desireStatus(product), size: "sm" })
         )
         .join("")}</div>
     `;
@@ -576,7 +888,7 @@
   function renderBrands(person) {
     const element = root.querySelector("[data-fh-brands]");
     element.id = "fh-brands";
-    const products = asArray(edit?.rails?.newFromFollowed).slice(0, 4);
+    const products = asArray(edit?.rails?.newFromFollowed).slice(0, 3);
 
     if (!person.followed.length) {
       element.innerHTML = `
@@ -593,87 +905,8 @@
     element.hidden = false;
     element.innerHTML = `
       ${sectionHead("Your brands", `New from ${escapeHTML(listWords(names))}.`, { label: "See all", href: "/pages/your-forma-for-you" })}
-      <div class="fy-grid fh-grid fh-grid--4">${products.map((product, index) => card(product, { index })).join("")}</div>
+      <div class="fh-row fh-row--3">${products.map((product, index) => card(product, { index, size: "sm" })).join("")}</div>
     `;
-  }
-
-  /* ========================================================
-     COVER: an editorial image chosen for the member today
-     ======================================================== */
-
-  function renderCover() {
-    const cover = root.querySelector("[data-fh-cover]");
-    if (!cover) return;
-    const img = cover.querySelector("[data-fh-cover-img]");
-    const title = cover.querySelector("[data-fh-cover-title]");
-
-    /* 1. One of the member's favourite brands, rotating daily */
-    const brands = asArray(edit?.taste?.brands)
-      .map((name) => ({ name, brand: findBrand(name) }))
-      .filter((item) => item.brand?.image);
-    const followed = asArray(safe(() => Forma.followedBrands?.getAll?.(), []))
-      .map((item) => ({ name: item.name, brand: findBrand(item.handle || item.name) }))
-      .filter((item) => item.brand?.image && !brands.some((known) => known.brand === item.brand));
-    const candidates = [...brands, ...followed];
-
-    let image = "";
-    let label = "";
-    let href = "/pages/your-forma-for-you";
-
-    if (candidates.length) {
-      const pick = candidates[dayIndex % candidates.length];
-      image = pick.brand.image;
-      label = pick.brand.title || pick.name;
-      href = pick.brand.url || href;
-    } else {
-      /* 2. Otherwise the top pick of today's edit */
-      const top = editProducts()[0];
-      if (top?.image) {
-        image = sizedImage(top.image2 || top.image, 1400);
-        label = `${top.vendor} — ${top.title}`;
-        href = `/products/${encodeURIComponent(top.handle)}`;
-      }
-    }
-
-    if (!image) {
-      cover.classList.add("is-empty");
-      return;
-    }
-
-    cover.classList.remove("is-empty");
-    cover.href = href;
-    title.textContent = label;
-    if (img.getAttribute("src") !== image) {
-      img.onload = () => cover.classList.add("is-loaded");
-      img.src = image;
-      img.alt = label;
-    }
-    img.hidden = false;
-  }
-
-  function renderNavMedia(person) {
-    const set = (key, src) => {
-      const node = root.querySelector(`[data-fh-nav-media="${key}"]`);
-      if (!node) return;
-      const tile = node.closest(".fh-nav__item");
-      if (src) {
-        node.style.backgroundImage = `url("${String(src).replace(/"/g, "%22")}")`;
-        tile?.classList.add("has-media");
-      } else {
-        node.style.backgroundImage = "";
-        tile?.classList.remove("has-media");
-      }
-    };
-
-    const top = editProducts()[0];
-    set("edit", top?.image ? sizedImage(top.image, 700) : "");
-
-    const desire = desires.find((product) => !product.missing && product.image);
-    set("saved", desire ? sizedImage(desire.image, 700) : "");
-
-    const collection = person.collections.find((item) => item?.coverImage || asArray(item?.products).some((product) => product?.image));
-    const collectionImage = collection?.coverImage || asArray(collection?.products).find((product) => product?.image)?.image;
-    set("collections", collectionImage ? sizedImage(collectionImage, 700) : "");
   }
 
   /* ========================================================
@@ -693,7 +926,7 @@
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
     );
-    root.querySelectorAll(".fh > section, .fh-nav").forEach((node) => {
+    root.querySelectorAll(".fh > section, .fh-nav, .fh-pair").forEach((node) => {
       node.classList.add("fh-reveal");
       observer.observe(node);
     });
@@ -763,15 +996,12 @@
     const news = buildNews({ person, pass, desires, edit, memory: memory || {} });
 
     renderGreeting(person, pass, news);
-    renderPass(pass);
+    renderEdition(person);
     renderNews(news);
-    renderTaste(edit?.taste);
     renderEdit(person);
     renderDesires(person, desires);
     renderBrands(person);
     renderCounts(person, pass);
-    renderCover();
-    renderNavMedia(person);
   }
 
   /* ========================================================
@@ -779,6 +1009,12 @@
      ======================================================== */
 
   root.addEventListener("click", (event) => {
+    const opener = event.target.closest("[data-fh-story-open]");
+    if (opener) return openStory(opener);
+    if (event.target.closest("[data-fh-story-close]") || event.target.matches("[data-fh-story]")) return closeStory();
+    if (event.target.closest("[data-fh-story-next]")) return showSlide(storyIndex + 1);
+    if (event.target.closest("[data-fh-story-prev]")) return showSlide(storyIndex - 1);
+
     const dismiss = event.target.closest("[data-fh-dismiss]");
     if (!dismiss) return;
     event.preventDefault();
@@ -799,6 +1035,27 @@
         renderAll();
       })
       .catch(() => {});
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const story = root.querySelector("[data-fh-story]");
+    if (!story || story.hidden) return;
+    if (event.key === "Escape") closeStory();
+    if (event.key === "ArrowRight") showSlide(storyIndex + 1);
+    if (event.key === "ArrowLeft") showSlide(storyIndex - 1);
+    if (event.key === "Tab") {
+      /* keep focus inside the story */
+      const focusable = [...story.querySelectorAll("a[href], button:not([disabled])")];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
   });
 
   let timer = null;
