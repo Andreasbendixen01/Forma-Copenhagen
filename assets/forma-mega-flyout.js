@@ -264,3 +264,72 @@
     bindAll();
   }
 })();
+
+/* FORMA – menuskift i headeren (indsæt nederst i assets/forma-mega-flyout.js)
+   Når en ny menu åbner, bliver den forrige skjult med det samme, så de ikke ligger ovenpå hinanden
+   (ingen dobbelt kant i bunden). Selve åbning og lukning styres stadig af den eksisterende kode ovenfor.
+   Desuden får alle menuer samme højde. */
+(function () {
+  if (window.__formaMegaSwitchFix2) return;
+  window.__formaMegaSwitchFix2 = true;
+
+  function menuOf(details) {
+    return details && details.querySelector ? details.querySelector(':scope > .fm-mm') : null;
+  }
+
+  /* Skjul alle andre menuer end den, der lige er åbnet. Returnerer true, hvis en anden menu var synlig. */
+  function hideOthers(current) {
+    var hid = false;
+    document.querySelectorAll('.fm-mm').forEach(function (menu) {
+      if (menu === current) return;
+      var details = menu.closest('details');
+      if ((details && details.open) || menu.__fmClosing) {
+        if (!menu.classList.contains('fm-closed')) hid = true;
+        menu.classList.add('fm-closed');
+      }
+    });
+    return hid;
+  }
+
+  /* Ved skift fra en anden menu: baggrunden vises med det samme (intet blink), indholdet toner stadig ind */
+  function keepBackground(menu) {
+    if (typeof menu.getAnimations !== 'function') return;
+    var run = function () {
+      menu.getAnimations().forEach(function (a) {
+        if (typeof CSSAnimation !== 'undefined' && a instanceof CSSAnimation) return;
+        try { a.finish(); } catch (e) {}
+      });
+    };
+    run();
+    requestAnimationFrame(run);
+  }
+
+  /* Samme højde: den højeste menu, der har været åbnet, bestemmer højden */
+  function equalize(menu) {
+    var list = menu.querySelector('.mega-menu__linklist');
+    if (!list) return;
+    var h = Math.ceil(list.scrollHeight);
+    var root = document.documentElement;
+    var current = parseFloat(root.style.getPropertyValue('--fm-mm-list-h')) || 0;
+    if (h > current) root.style.setProperty('--fm-mm-list-h', h + 'px');
+  }
+
+  document.addEventListener('toggle', function (event) {
+    var details = event.target;
+    if (details.tagName !== 'DETAILS') return;
+    var menu = menuOf(details);
+    if (!menu || !details.open) return;
+    /* Den nye menu må aldrig selv være skjult */
+    if (!menu.__fmFinishing) menu.classList.remove('fm-closed');
+    if (hideOthers(menu)) keepBackground(menu);
+    equalize(menu);
+  }, true);
+
+  /* Går man tilbage til et menupunkt, før dets menu er nået at lukke, skal den vises igen */
+  document.addEventListener('mouseover', function (event) {
+    var summary = event.target.closest && event.target.closest('summary');
+    if (!summary) return;
+    var menu = menuOf(summary.parentElement);
+    if (menu && !menu.__fmFinishing && summary.parentElement.open) menu.classList.remove('fm-closed');
+  }, true);
+})();
