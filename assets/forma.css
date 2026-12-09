@@ -1311,6 +1311,7 @@
 /* FORMA – Description accordion border fix */
 
 .forma-details-accordion {
+  border-top: 1px solid #e5e5e5 !important;
   border-bottom: 0 !important;
 }
 
