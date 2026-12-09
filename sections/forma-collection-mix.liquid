@@ -1,9 +1,9 @@
 {%- comment -%}
   FORMA – Collection mix
-  Viser produkter fra de collections og/eller tags, der vælges i temaeditoren, samlet i ét gitter.
-  - Collections: vælg op til 12 collections. Produkterne vises i den rækkefølge, collections er valgt.
-  - Tags: skriv tags adskilt af komma. Tags hentes fra produkterne i den collection, siden viser
-    (fx Wardrobe, som har alle produkter).
+  Samme udseende som de almindelige collection-sider (overskrift, brødkrumme, produktkort og gitter),
+  men produkterne kan vælges fra collections og/eller tags i temaeditoren.
+  - Collections: vælg op til 12 collections.
+  - Tags: skriv tags adskilt af komma. Tags findes blandt produkterne i den collection, siden viser.
   - Vælges hverken collections eller tags, vises produkterne i den collection, siden viser.
   Et produkt vises kun én gang, selv om det findes i flere valgte collections/tags.
 {%- endcomment -%}
@@ -31,11 +31,6 @@
   assign has_tags = false
   if wanted_tags.size > 0
     assign has_tags = true
-  endif
-
-  assign heading = section.settings.heading
-  if heading == blank and section.settings.show_collection_title
-    assign heading = collection.title
   endif
 -%}
 
@@ -79,8 +74,8 @@
               {%- assign seen = seen | append: product.id | append: ',' -%}
               {%- assign shown = shown | plus: 1 -%}
               {%- render 'product-card', product: product, reveal: false, position: shown, hide_product_information: section.settings.hide_product_information -%}
-          {%- assign vendor_item = product.vendor | json -%}
-          {%- assign vendor_json = vendor_json | append: ',' | append: vendor_item -%}
+              {%- assign vendor_item = product.vendor | json -%}
+              {%- assign vendor_json = vendor_json | append: ',' | append: vendor_item -%}
             {%- endunless -%}
           {%- endif -%}
         {%- endfor -%}
@@ -89,112 +84,285 @@
   {%- endif -%}
 {%- endcapture -%}
 
-<div class="fcm color-scheme color-scheme--{{ section.settings.color_scheme.id }}" id="fcm-{{ section.id }}">
-  <div class="fcm__inner">
-    {%- if heading != blank -%}
-      <h1 class="fcm__heading h2">{{ heading | escape }}</h1>
-    {%- endif -%}
-    {%- if section.settings.show_count and shown > 0 -%}
-      <p class="fcm__count">{{ shown }} {{ section.settings.count_label | escape }}</p>
-    {%- endif -%}
-
-    {%- if shown > 0 -%}
-      <product-list class="product-list fcm__grid" data-fcm-sort="{{ section.settings.sort_mode }}">
-        {{ cards }}
-      </product-list>
-      <script type="application/json" data-fcm-vendors>[{{ vendor_json | remove_first: ',' }}]</script>
-    {%- else -%}
-      <p class="fcm__empty">{{ section.settings.empty_text | escape }}</p>
-    {%- endif -%}
-  </div>
-</div>
-
+{%- comment -%} CSS først, så siden aldrig vises uden styling. Samme regler som de andre collection-sider. {%- endcomment -%}
 <style>
-  #fcm-{{ section.id }} {
-    padding-top: {{ section.settings.padding_top }}px;
-    padding-bottom: {{ section.settings.padding_bottom }}px;
+  #shopify-section-{{ section.id }} {
+    --collection-items-per-row-medium: 2;
+    --collection-items-per-row-large: 1;
+    --product-list-horizontal-spacing-factor: 0.35;
+    --product-list-vertical-spacing-factor: 0.65;
   }
-  #fcm-{{ section.id }} .fcm__inner {
-    width: 100%;
-    padding-inline: 5px;
+  #shopify-section-{{ section.id }} .product-list {
+    --product-list-max-items-per-row-allowed: 99 !important;
   }
-  #fcm-{{ section.id }} .fcm__heading {
-    margin: 0 0 8px;
-    padding-inline: 2vw;
+
+  /* Overskrift + brødkrumme (som de andre collection-sider) */
+  #shopify-section-{{ section.id }} .forma-collection-intro {
+    padding-top: clamp(22px, 3vw, 42px);
+    padding-bottom: clamp(16px, 2vw, 28px);
   }
-  #fcm-{{ section.id }} .fcm__count {
-    margin: 0 0 24px;
-    padding-inline: 2vw;
-    font-size: 12px;
+  #shopify-section-{{ section.id }} .forma-collection-breadcrumb {
+    margin: 0 0 22px;
+    padding: 0;
+  }
+  #shopify-section-{{ section.id }} .forma-collection-breadcrumb__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 10px;
     letter-spacing: .08em;
     text-transform: uppercase;
-    opacity: .6;
   }
-  #fcm-{{ section.id }} .fcm__grid {
-    --product-list-max-items-per-row-allowed: 99;
-    --product-list-items-per-row: {{ section.settings.columns_mobile }};
-    --product-list-horizontal-spacing-factor: 0.2;
-    --product-list-vertical-spacing-factor: 0.4;
+  #shopify-section-{{ section.id }} .forma-collection-breadcrumb__list a { text-decoration: none; }
+  #shopify-section-{{ section.id }} .forma-collection-breadcrumb__separator { opacity: .45; }
+  #shopify-section-{{ section.id }} .forma-collection-intro__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, .8fr);
+    align-items: end;
+    gap: clamp(20px, 5vw, 80px);
   }
-  @media screen and (min-width: 700px) {
-    #fcm-{{ section.id }} .fcm__grid {
-      --product-list-items-per-row: {{ section.settings.columns_desktop }};
+  #shopify-section-{{ section.id }} .forma-collection-intro__title {
+    margin: 0;
+    font-size: clamp(32px, 4.2vw, 64px);
+    line-height: .98;
+    letter-spacing: -.045em;
+    font-weight: 400;
+  }
+  #shopify-section-{{ section.id }} .forma-collection-intro__description {
+    max-width: 560px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.75;
+    opacity: .78;
+  }
+  #shopify-section-{{ section.id }} .forma-collection-intro__description > :first-child { margin-top: 0; }
+  #shopify-section-{{ section.id }} .forma-collection-intro__description > :last-child { margin-bottom: 0; }
+  @media screen and (max-width: 699px) {
+    #shopify-section-{{ section.id }} .forma-collection-intro { padding-top: 20px; padding-bottom: 26px; }
+    #shopify-section-{{ section.id }} .forma-collection-breadcrumb { margin-bottom: 18px; }
+    #shopify-section-{{ section.id }} .forma-collection-intro__content {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
     }
+    #shopify-section-{{ section.id }} .forma-collection-intro__title { font-size: clamp(30px, 9vw, 44px); }
+    #shopify-section-{{ section.id }} .forma-collection-intro__description { font-size: 13px; line-height: 1.65; }
   }
-  /* Produktbilleder: samme kortformat som på de andre collection-sider */
-  #fcm-{{ section.id }} .product-card__figure {
+
+  /* Produktbilleder */
+  #shopify-section-{{ section.id }} .product-card__figure {
     display: block !important;
     position: relative !important;
     width: 100% !important;
     aspect-ratio: 4 / 5 !important;
     overflow: hidden !important;
     background: #f5f5f5 !important;
+    margin-inline: 0 !important;
   }
-  #fcm-{{ section.id }} .product-card__figure .forma-product-carousel__viewport {
+  #shopify-section-{{ section.id }} .product-card__figure .forma-product-carousel__viewport {
     position: absolute !important;
     inset: 0 !important;
     width: 100% !important;
     height: 100% !important;
     overflow: hidden !important;
   }
-  #fcm-{{ section.id }} .product-card__figure .forma-product-carousel__slides,
-  #fcm-{{ section.id }} .product-card__figure .forma-product-carousel__slide {
+  #shopify-section-{{ section.id }} .product-card__figure .forma-product-carousel__slides,
+  #shopify-section-{{ section.id }} .product-card__figure .forma-product-carousel__slide {
     width: 100% !important;
     height: 100% !important;
   }
-  #fcm-{{ section.id }} .product-card__figure .forma-product-carousel__slide img {
+  #shopify-section-{{ section.id }} .product-card__figure .forma-product-carousel__slide img {
     display: block !important;
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
   }
-  #fcm-{{ section.id }} .fcm__empty {
-    padding: 60px 2vw;
+
+  /* Gitter: 2 pr. række på mobil, 3 på tablet, 4 kant-til-kant på computer */
+  @media screen and (min-width: 700px) {
+    #shopify-section-{{ section.id }} {
+      --collection-items-per-row-compact: 4;
+      --collection-items-per-row-medium: 3;
+      --collection-items-per-row-large: 2;
+    }
+  }
+  @media screen and (min-width: 1000px) {
+    #shopify-section-{{ section.id }} {
+      --collection-items-per-row-compact: 3 !important;
+      --collection-items-per-row-medium: 3 !important;
+      --collection-items-per-row-large: 3 !important;
+      --product-list-horizontal-spacing-factor: 0.35 !important;
+      --product-list-vertical-spacing-factor: 0.65 !important;
+    }
+    #shopify-section-{{ section.id }} .collection__main .product-list {
+      width: 100vw !important;
+      max-width: 100vw !important;
+      margin-inline: calc(50% - 50vw) !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      box-sizing: border-box !important;
+      padding-inline: 5px !important;
+    }
+    #shopify-section-{{ section.id }} .product-card__info,
+    #shopify-section-{{ section.id }} .product-card__info-wrapper {
+      padding-inline: 6px !important;
+    }
+  }
+  #shopify-section-{{ section.id }} .product-list {
+    column-gap: 3px !important;
+    row-gap: 18px !important;
+  }
+  @media screen and (max-width: 699px) {
+    #shopify-section-{{ section.id }} .product-list {
+      column-gap: 3px !important;
+      row-gap: 16px !important;
+    }
+  }
+  #shopify-section-{{ section.id }} .collection {
+    margin-top: 0 !important;
+  }
+
+  /* Produktinfo */
+  #shopify-section-{{ section.id }} .product-card__info {
+    padding-top: 0.65rem !important;
+    gap: 0.2rem !important;
+    width: 100% !important;
+    text-align: left !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #shopify-section-{{ section.id }} .product-card__info > .v-stack,
+  #shopify-section-{{ section.id }} .product-card__info .v-stack {
+    justify-items: start !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+  #shopify-section-{{ section.id }} .product-card__info > .v-stack {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  #shopify-section-{{ section.id }} .product-card__info > .v-stack > .v-stack {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+  }
+  #shopify-section-{{ section.id }} .product-card__info .product-title,
+  #shopify-section-{{ section.id }} .product-card__info .price-list,
+  #shopify-section-{{ section.id }} .product-card__info .price-list *,
+  #shopify-section-{{ section.id }} .product-card__info .vendor,
+  #shopify-section-{{ section.id }} .product-card__info .smallcaps {
+    text-align: left !important;
+    justify-content: flex-start !important;
+    justify-items: start !important;
+  }
+  #shopify-section-{{ section.id }} .product-card__info .price-list {
+    align-self: flex-start !important;
+    width: 100% !important;
+  }
+  #shopify-section-{{ section.id }} .product-card__info .product-title,
+  #shopify-section-{{ section.id }} .product-card__info .price-list,
+  #shopify-section-{{ section.id }} .product-card__info .smallcaps {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  /* Gennemsigtigt hjerte (ønskeliste) */
+  #shopify-section-{{ section.id }} .product-card__wishlist-button,
+  #shopify-section-{{ section.id }} .wishlist-button,
+  #shopify-section-{{ section.id }} .swym-button,
+  #shopify-section-{{ section.id }} button[aria-label*="wishlist" i],
+  #shopify-section-{{ section.id }} button[aria-label*="wish list" i] {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+    border-radius: 0 !important;
+  }
+
+  /* Blandet rækkefølge: gitteret vises først, når blandingen er færdig.
+     Hvis scriptet af en eller anden grund ikke kører, vises det alligevel efter et øjeblik. */
+  #shopify-section-{{ section.id }} .fcm__grid[data-fcm-sort="mixed"]:not(.is-mixed) {
+    opacity: 0;
+    animation: fcm-show 0s linear 1.2s forwards;
+  }
+  @keyframes fcm-show { to { opacity: 1; } }
+
+  #shopify-section-{{ section.id }} .fcm__empty {
+    padding: 60px 0;
     text-align: center;
     opacity: .7;
   }
 </style>
 
+<div class="color-scheme color-scheme--{{ section.settings.color_scheme.id }}">
+  <div class="container">
+    <div class="forma-collection-intro">
+      {%- if section.settings.show_breadcrumb -%}
+        <nav class="forma-collection-breadcrumb" aria-label="{{ 'general.breadcrumb.label' | t | escape }}">
+          <ol class="forma-collection-breadcrumb__list">
+            <li><a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t }}</a></li>
+            <li class="forma-collection-breadcrumb__separator" aria-hidden="true">/</li>
+            <li><a href="{{ routes.all_products_collection_url }}">{{ 'general.breadcrumb.shop' | t }}</a></li>
+            <li class="forma-collection-breadcrumb__separator" aria-hidden="true">/</li>
+            <li aria-current="page">{{ collection.title | escape }}</li>
+          </ol>
+        </nav>
+      {%- endif -%}
+      {%- if section.settings.show_intro -%}
+        <div class="forma-collection-intro__content">
+          <h1 class="forma-collection-intro__title">{{ collection.title | escape }}</h1>
+          {%- if section.settings.show_description and collection.description != blank -%}
+            <div class="forma-collection-intro__description rte">{{ collection.description }}</div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if shown > 0 -%}
+      <div class="collection">
+        <div class="collection__main">
+          <product-list
+            class="product-list fcm__grid"
+            collection-mobile-layout="medium"
+            collection-desktop-layout="medium"
+            data-fcm-sort="{{ section.settings.sort_mode }}"
+          >
+            {{ cards }}
+          </product-list>
+          <script type="application/json" data-fcm-vendors>[{{ vendor_json | remove_first: ',' }}]</script>
+        </div>
+      </div>
+    {%- else -%}
+      <p class="fcm__empty">{{ 'collection.general.empty_collection' | t }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
 <script>
   (function () {
-    var root = document.getElementById('fcm-{{ section.id }}');
-    if (!root) return;
-    var grid = root.querySelector('.fcm__grid');
+    var section = document.getElementById('shopify-section-{{ section.id }}');
+    if (!section) return;
+    var grid = section.querySelector('.fcm__grid');
     if (!grid || grid.getAttribute('data-fcm-sort') !== 'mixed') return;
 
     var vendors = [];
-    try { vendors = JSON.parse(root.querySelector('[data-fcm-vendors]').textContent); } catch (e) {}
-    var cards = Array.prototype.slice.call(grid.children);
+    try { vendors = JSON.parse(section.querySelector('[data-fcm-vendors]').textContent); } catch (e) {}
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(':scope > product-card'));
 
-    /* Blander tilfældigt ved hver sidevisning, og undgår så vidt muligt
-       at det samme brand står to gange i træk. Intet fast mønster. */
+    /* Tilfældig rækkefølge ved hver sidevisning. Det samme brand står aldrig to gange i træk,
+       og brands med mange produkter spredes ud over hele siden. Intet fast mønster. */
     var items = cards.map(function (card, i) { return { card: card, vendor: vendors[i] || '' }; });
     for (var i = items.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
       var tmp = items[i]; items[i] = items[j]; items[j] = tmp;
     }
-    /* Brands med mange produkter vælges lidt oftere, så de spredes ud over hele siden
-       i stedet for at samle sig til sidst. */
     var left = {};
     items.forEach(function (item) { left[item.vendor] = (left[item.vendor] || 0) + 1; });
     var result = [];
@@ -219,13 +387,14 @@
       result.push(chosen);
     }
     result.forEach(function (item) { grid.appendChild(item.card); });
+    grid.classList.add('is-mixed');
   })();
 </script>
 
 {% schema %}
 {
   "name": "Forma collection mix",
-  "class": "shopify-section--forma-collection-mix",
+  "class": "shopify-section--main-collection",
   "tag": "section",
   "settings": [
     {
@@ -255,40 +424,6 @@
       "default": "mixed"
     },
     {
-      "type": "header",
-      "content": "Indhold"
-    },
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Overskrift",
-      "info": "Tom = collectionens navn (hvis slået til herunder)"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_collection_title",
-      "label": "Vis collectionens navn som overskrift",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_count",
-      "label": "Vis antal produkter",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "count_label",
-      "label": "Tekst efter antal",
-      "default": "products"
-    },
-    {
-      "type": "text",
-      "id": "empty_text",
-      "label": "Tekst når der ingen produkter er",
-      "default": "No products found."
-    },
-    {
       "type": "range",
       "id": "max_products",
       "label": "Maks. antal produkter",
@@ -299,26 +434,29 @@
     },
     {
       "type": "header",
-      "content": "Layout"
+      "content": "Overskrift"
     },
     {
-      "type": "range",
-      "id": "columns_desktop",
-      "label": "Produkter pr. række (computer)",
-      "min": 2,
-      "max": 6,
-      "step": 1,
-      "default": 4
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Vis brødkrumme",
+      "default": true
     },
     {
-      "type": "select",
-      "id": "columns_mobile",
-      "label": "Produkter pr. række (mobil)",
-      "options": [
-        { "value": "1", "label": "1" },
-        { "value": "2", "label": "2" }
-      ],
-      "default": "2"
+      "type": "checkbox",
+      "id": "show_intro",
+      "label": "Vis collectionens navn",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Vis collectionens beskrivelse",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Produktkort"
     },
     {
       "type": "checkbox",
@@ -331,24 +469,6 @@
       "id": "color_scheme",
       "label": "t:global.colors.scheme",
       "default": "scheme-1"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "label": "Afstand top",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "default": 40
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "label": "Afstand bund",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "default": 60
     }
   ],
   "presets": [
