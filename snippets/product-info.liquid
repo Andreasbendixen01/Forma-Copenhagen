@@ -1237,13 +1237,14 @@
   title.textContent = 'Beskrivelse';
 
   const icon = document.createElement('span');
-  icon.className = 'forma-details-accordion__icon';
-  icon.setAttribute('aria-hidden', 'true');
-  icon.innerHTML = `
-    <svg viewBox="0 0 24 24">
-      <path d="M12 5v14M5 12h14"/>
-    </svg>
-  `;
+icon.className = 'forma-details-accordion__icon';
+icon.setAttribute('aria-hidden', 'true');
+icon.innerHTML = `
+  <svg viewBox="0 0 24 24">
+    <path d="M5 12h14"/>
+    <path class="icon-v" d="M12 5v14"/>
+  </svg>
+`;
 
   summary.append(title, icon);
 
