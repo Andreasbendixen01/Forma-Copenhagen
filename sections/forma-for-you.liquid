@@ -21,7 +21,27 @@
 
   /* ---------- Header ---------- */
   .fy-header {
-    padding: clamp(40px, 5vw, 80px) 0 clamp(28px, 3vw, 44px);
+    padding: 0 0 clamp(28px, 3vw, 44px);
+  }
+
+  .fy-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: clamp(32px, 4vw, 56px);
+    padding: 10px 18px 10px 14px;
+    border: 1px solid var(--fy-line);
+    border-radius: 999px;
+    color: var(--fy-ink);
+    font-size: 12px;
+    line-height: 1;
+    text-decoration: none;
+    transition: border-color 0.2s ease, gap 0.2s ease;
+  }
+
+  .fy-back:hover {
+    border-color: var(--fy-ink);
+    gap: 16px;
   }
 
   .fy-eyebrow {
@@ -829,6 +849,11 @@
       <div class="fy is-loading" data-forma-for-you>
 
         <header class="fy-header">
+          <a class="fy-back" href="/pages/your-forma">
+            <span aria-hidden="true">←</span>
+            <span>Back to Your Forma</span>
+          </a>
+
           <div class="fy-header__intro">
             <p class="fy-eyebrow">For You</p>
             <h1 class="fy-header__title">
