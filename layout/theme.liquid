@@ -168,6 +168,13 @@
   <script src="{{ 'forma-passport-sync.js' | asset_url }}" data-customer-id="{{ customer.id }}" defer></script>
 {%- endif -%}
 
+{%- comment -%}
+  Forma member data: profile, desires, brands, collections and settings are kept on the
+  customer through the Forma app, so they follow the member to every device. Also runs
+  for guests, to clear what the last member left on this device after logging out.
+{%- endcomment -%}
+<script src="{{ 'forma-member-sync.js' | asset_url }}" data-customer-id="{{ customer.id }}" defer></script>
+
 
 {%- comment -%}
   ==========================================================
