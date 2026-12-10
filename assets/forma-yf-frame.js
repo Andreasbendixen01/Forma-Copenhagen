@@ -133,7 +133,7 @@
   }
 
   function init() {
-    const frames = [...document.querySelectorAll("[data-yf-frame]")];
+    const frames = [...document.querySelectorAll("[data-yf-frame], [data-yff-next]")];
     if (!frames.length) return;
     const refresh = () => frames.forEach(render);
     frames.forEach((frame) => {
