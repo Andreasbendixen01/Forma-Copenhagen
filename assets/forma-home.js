@@ -166,20 +166,9 @@
     const day = new Date().toLocaleDateString("en-GB", { weekday: "long" });
     const context = [
       person.city ? `${day} in ${person.city}` : day,
-      pass?.tier?.name,
-      pass ? `${formatNumber(pass.points)} points` : ""
+      pass?.tier?.name
     ].filter(Boolean);
     root.querySelector("[data-fh-context]").textContent = context.join(" · ");
-
-    const lead = root.querySelector("[data-fh-lead]");
-    if (news.length && news.some((item) => item.sinceVisit)) {
-      const count = news.filter((item) => item.sinceVisit).length;
-      lead.textContent = `${countWord(count)} ${count === 1 ? "thing has" : "things have"} happened since you were last here.`;
-    } else if (news.length) {
-      lead.textContent = "Here is what is worth your attention today.";
-    } else {
-      lead.textContent = "Your Forma, shaped by everything you love.";
-    }
   }
 
   /* ========================================================
@@ -297,7 +286,7 @@
       }
     }
 
-    return news.slice(0, 4);
+    return news.slice(0, 3);
   }
 
   const NEWS_ICONS = {
@@ -317,7 +306,11 @@
     element.hidden = false;
     element.innerHTML = `
       <div class="fh-head fh-head--count">
-        <p class="fy-eyebrow">${news.some((item) => item.sinceVisit) ? "Since your last visit" : "Worth knowing"}</p>
+        <p class="fy-eyebrow">${
+          news.some((item) => item.sinceVisit)
+            ? `Since your last visit · ${news.filter((item) => item.sinceVisit).length} new`
+            : "Worth knowing today"
+        }</p>
       </div>
       <div class="fh-news__grid">
         ${news
@@ -572,6 +565,43 @@
 
   let reading = null;
 
+  /* ---------- How it works: shown once before the first edition, then on request ---------- */
+
+  const INTRO_KEY = "forma_style_edition_intro_v1";
+  let howOpen = null; /* null: decide by whether the member has seen it */
+
+  function introHTML(isNew) {
+    const steps = [
+      ["We read your week", "Every Monday, Forma looks at what you saved, followed and told us you love."],
+      ["We name your style", "One of seven Forma styles, with three words that describe how you dress."],
+      ["You open it", "Like a story: your brands, materials and pieces of the week. Share it on Instagram if you like."]
+    ];
+    return `
+      <div class="fh-edition__top">
+        <span>Style Edition</span>
+        <span>How it works</span>
+      </div>
+      <p class="fh-edition__intro-title">Your style, named every&nbsp;Monday.</p>
+      <ol class="fh-edition__steps">${steps
+        .map(
+          ([title, text], index) => `
+        <li><span>${String(index + 1).padStart(2, "0")}</span><strong>${title}</strong><em>${text}</em></li>`
+        )
+        .join("")}</ol>
+      <div class="fh-edition__styles">
+        <span>The seven Forma styles</span>
+        <p>${Object.values(STYLES)
+          .map((style) => `<b>${escapeHTML(style.name)}</b>`)
+          .join("")}</p>
+      </div>
+      <div class="fh-edition__foot">
+        <span>A new edition every Monday</span>
+        <button class="fh-edition__open" type="button" data-fh-edition-reveal>${
+          isNew ? "Got it" : "Show my edition"
+        } <span aria-hidden="true">→</span></button>
+      </div>`;
+  }
+
   function renderEdition(person) {
     const element = root.querySelector("[data-fh-edition]");
     if (!element) return;
@@ -579,13 +609,21 @@
     const range = weekRange();
     const nextDay = range.nextMonday.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
 
+    const showIntro = howOpen === true || (howOpen === null && !reading.isNew && !readJSON(INTRO_KEY, null));
+    if (showIntro) {
+      element.dataset.state = "intro";
+      delete element.dataset.style;
+      element.innerHTML = introHTML(reading.isNew);
+      return;
+    }
+
     if (reading.isNew) {
       element.dataset.state = "new";
       delete element.dataset.style;
       element.innerHTML = `
         <div class="fh-edition__top">
-          <span>Style Edition</span>
-          <span>Week ${reading.week.week} · ${escapeHTML(rangeLabel(range))}</span>
+          <span>Style Edition · Week ${reading.week.week}</span>
+          <button class="fh-edition__how" type="button" data-fh-edition-how>How it works</button>
         </div>
         <p class="fh-edition__kicker">Your first edition</p>
         <p class="fh-edition__word fh-edition__word--soft">Coming soon</p>
@@ -603,8 +641,8 @@
     element.dataset.style = edition.style;
     element.innerHTML = `
       <div class="fh-edition__top">
-        <span>Style Edition No. ${number}</span>
-        <span>Week ${reading.week.week} · ${escapeHTML(rangeLabel(range))}</span>
+        <span>Style Edition No. ${number} · Week ${reading.week.week}</span>
+        <button class="fh-edition__how" type="button" data-fh-edition-how>How it works</button>
       </div>
       <p class="fh-edition__kicker">This week, you are</p>
       <p class="fh-edition__word">${escapeHTML(style.name)}</p>
@@ -884,7 +922,6 @@
         { arrows: products.length > 4 }
       )}
       ${rail(products.map((product, index) => card(product, { index })).join(""), 4)}
-      <p class="fh-note">Every pick says why it is here. Tap × on anything that is not you, and your edit learns from it.</p>
     `;
   }
 
@@ -1038,44 +1075,29 @@
     return Math.round((checks.filter(Boolean).length / checks.length) * 100);
   }
 
+  /* The menu shows one live figure per function; the words say what it is for */
   function renderCounts(person, pass) {
-    const set = (key, text) => {
-      const node = root.querySelector(`[data-fh-count="${key}"]`);
-      if (node && text) node.textContent = text;
-    };
     const figure = (key, value) => {
       const node = root.querySelector(`[data-fh-figure="${key}"]`);
       if (!node) return;
       node.textContent = value ?? "";
       node.classList.toggle("is-empty", value == null || value === "");
     };
+    const pad = (n) => String(n).padStart(2, "0");
 
-    const picks = editProducts().length;
-    figure("edit", picks ? String(picks).padStart(2, "0") : null);
-    if (picks) set("edit", "New picks today");
-
-    figure("saved", String(person.saved.length).padStart(2, "0"));
-    if (person.saved.length) {
-      const reduced = desires.filter((product) => !product.missing && product.compareAt > product.price).length;
-      set("saved", reduced ? `${reduced} reduced right now` : person.saved.length === 1 ? "Saved piece" : "Saved pieces");
-    }
-
-    figure("collections", String(person.collections.length).padStart(2, "0"));
-    if (person.collections.length) set("collections", person.collections.length === 1 ? "Collection" : "Collections");
-
+    figure("edit", editProducts().length ? pad(editProducts().length) : null);
+    figure("saved", pad(person.saved.length));
+    figure("collections", pad(person.collections.length));
     figure("passport", pass ? formatNumber(pass.points) : null);
-    if (pass) set("passport", `${pass.tier?.name || "Forma Member"} · points`);
 
     const { monday } = weekRange();
-    const thisWeek = asArray(safe(() => Forma.activity?.get?.(), [])).filter(
-      (entry) => (Date.parse(entry?.createdAt) || 0) >= monday.getTime()
-    ).length;
-    figure("activity", String(thisWeek).padStart(2, "0"));
-    set("activity", thisWeek === 1 ? "Moment this week" : "Moments this week");
+    figure(
+      "activity",
+      pad(asArray(safe(() => Forma.activity?.get?.(), [])).filter((entry) => (Date.parse(entry?.createdAt) || 0) >= monday.getTime()).length)
+    );
 
     const complete = profileCompleteness();
     figure("membership", complete == null ? null : `${complete}%`);
-    if (complete != null) set("membership", complete >= 100 ? "Profile complete" : "Profile, taste and sizes");
   }
 
   /* ========================================================
@@ -1390,6 +1412,21 @@
      ======================================================== */
 
   root.addEventListener("click", (event) => {
+    if (event.target.closest("[data-fh-edition-how]")) {
+      howOpen = true;
+      renderEdition(member());
+      root.querySelector("[data-fh-edition-reveal]")?.focus();
+      return;
+    }
+    if (event.target.closest("[data-fh-edition-reveal]")) {
+      writeJSON(INTRO_KEY, { seenAt: new Date().toISOString() });
+      howOpen = false;
+      renderEdition(member());
+      root.querySelector("[data-fh-edition]")?.classList.add("is-revealed");
+      (root.querySelector("[data-fh-story-open]") || root.querySelector("[data-fh-edition-how]"))?.focus();
+      return;
+    }
+
     const share = event.target.closest("[data-fh-share]");
     if (share) return shareEdition(share);
     const dir = event.target.closest("[data-fh-rail-dir]");

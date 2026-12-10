@@ -38,11 +38,6 @@
   margin-bottom: 10px;
 }
 
-.fh-head--count .fy-eyebrow::before {
-  counter-increment: fh-section;
-  content: counter(fh-section, decimal-leading-zero) "\2003";
-  color: var(--fh-muted);
-}
 
 .fh-head--row {
   display: flex;
@@ -283,6 +278,106 @@
   color: var(--ed-ink);
 }
 
+/* How it works: inside the same card, before the first edition */
+.fh-edition__how {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ed-muted);
+  background: none;
+  color: var(--ed-muted);
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.fh-edition__how:hover,
+.fh-edition__how:focus-visible {
+  border-color: var(--ed-ink);
+  color: var(--ed-ink);
+}
+
+.fh-edition[data-state="intro"] > :not(.fh-edition__top) {
+  animation: fh-in 0.6s var(--fh-ease) both;
+}
+
+.fh-edition__intro-title {
+  position: relative;
+  margin: 26px 0 0;
+  font-size: clamp(28px, 2.6vw, 40px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.fh-edition__steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fh-edition__steps li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ed-line);
+}
+
+.fh-edition__steps span {
+  color: var(--ed-muted);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.fh-edition__steps strong {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.fh-edition__steps em {
+  color: var(--ed-muted);
+  font-size: 12px;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.fh-edition__styles {
+  position: relative;
+  margin-top: 22px;
+}
+
+.fh-edition__styles > span {
+  color: var(--ed-muted);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.fh-edition__styles p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+}
+
+.fh-edition__styles b {
+  padding: 6px 11px;
+  border: 1px solid var(--ed-line);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.fh-edition.is-revealed .fh-edition__word {
+  animation: fh-word 1.4s var(--fh-ease) both;
+}
+
 @keyframes fh-word {
   from {
     opacity: 0;
@@ -356,6 +451,7 @@
 }
 
 .fh-nav__arrow {
+  margin-left: auto;
   font-size: 14px;
   opacity: 0.4;
   transform: translateX(-4px);
@@ -367,8 +463,24 @@
   transform: none;
 }
 
-.fh-nav__figure {
+.fh-nav__stat {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
   margin-top: auto;
+}
+
+.fh-nav__unit {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.5;
+}
+
+.fh-nav__figure.is-empty + .fh-nav__unit {
+  display: none;
+}
+
+.fh-nav__figure {
   font-size: clamp(38px, 3.4vw, 56px);
   font-weight: 300;
   line-height: 1;
@@ -397,10 +509,10 @@
 }
 
 .fh-nav__meta {
-  margin-top: 5px;
+  margin-top: 6px;
   font-size: 12px;
-  line-height: 1.35;
-  opacity: 0.56;
+  line-height: 1.4;
+  opacity: 0.62;
 }
 
 /* Passport carries the card: graphite with the Forma mark */
@@ -707,12 +819,6 @@
   background: var(--fh-paper);
 }
 
-/* Section counters: also on split intros */
-.fy-eyebrow.fh-count::before {
-  counter-increment: fh-section;
-  content: counter(fh-section, decimal-leading-zero) "\2003";
-  color: var(--fh-muted);
-}
 
 /* ---------- The Style Edition story ---------- */
 .fh-story-open {
@@ -1173,8 +1279,10 @@
     gap: 10px;
   }
 
-  .fh-edition__top { flex-direction: column; gap: 6px; }
-  .fh-edition__top span + span { text-align: left; }
+  .fh-edition__top { align-items: center; }
+  .fh-edition__steps { grid-template-columns: 1fr; gap: 12px; }
+  .fh-edition__steps li { grid-template-columns: 26px minmax(0, 1fr); column-gap: 8px; row-gap: 3px; }
+  .fh-edition__steps em { grid-column: 2; }
   .fh-story { padding: 0; }
   .fh-story__panel {
     width: 100%;

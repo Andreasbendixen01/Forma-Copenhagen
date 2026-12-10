@@ -110,6 +110,10 @@
             </div>
           </section>
 
+          {%- comment -%} ON THIS PAGE: everything the Passport holds, at a glance {%- endcomment -%}
+          <nav class="fpi" data-forma-page-index aria-label="On this page" hidden
+            data-items='[["[data-pp-level]","Your level"],["[data-pp-earn]","Ways to earn"],["[data-pp-history]","History"],["[data-pp-tiers]","Levels"],["[data-pp-benefits]","Benefits"]]'></nav>
+
           {%- comment -%} LEVEL + POINTS {%- endcomment -%}
           <section class="pp-level" data-pp-level aria-label="Your membership level" aria-live="polite"></section>
 
@@ -205,6 +209,7 @@
 
 {%- if customer -%}
   <script src="{{ 'forma-passport-page.js' | asset_url }}" defer></script>
+  <script src="{{ 'forma-page-index.js' | asset_url }}" defer></script>
 {%- endif -%}
 
 {% schema %}
