@@ -26,9 +26,9 @@
   gap: 12px;
   margin-bottom: clamp(32px, 4vw, 56px);
   padding: 10px 18px 10px 14px;
-  border: 1px solid var(--fy-line);
+  border: 1px solid var(--fy-line, rgba(23, 23, 23, 0.14));
   border-radius: 999px;
-  color: var(--fy-ink);
+  color: var(--fy-ink, #171717);
   font-size: 12px;
   line-height: 1;
   text-decoration: none;
@@ -36,7 +36,7 @@
 }
 
 .fy-back:hover {
-  border-color: var(--fy-ink);
+  border-color: var(--fy-ink, #171717);
   gap: 16px;
 }
 
@@ -1281,6 +1281,13 @@
   box-shadow: none;
   color: #333;
   transform: none;
+}
+
+/* Same small heart, but a finger-sized tap area (44 × 44) */
+.fy-card .forma-save-button--card::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
 }
 
 .fy-card .forma-save-button--card .forma-save-button__icon {

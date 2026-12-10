@@ -1398,6 +1398,13 @@
       track?.scrollBy({ left: Number(dir.dataset.fhRailDir) * track.clientWidth * 0.85, behavior: "smooth" });
       return;
     }
+    /* Tap the story like on Instagram: left third back, the rest forward */
+    const content = event.target.closest("[data-fh-story-content]");
+    if (content && !event.target.closest("a, button")) {
+      const box = content.getBoundingClientRect();
+      return showSlide(storyIndex + (event.clientX - box.left < box.width * 0.33 ? -1 : 1));
+    }
+
     const opener = event.target.closest("[data-fh-story-open]");
     if (opener) return openStory(opener);
     if (event.target.closest("[data-fh-story-close]") || event.target.matches("[data-fh-story]")) return closeStory();
@@ -1446,6 +1453,21 @@
       }
     }
   });
+
+  /* Swipe: sideways between slides, down to close */
+  let touch = null;
+  root.addEventListener("touchstart", (event) => {
+    if (!event.target.closest("[data-fh-story]") || event.touches.length !== 1) return;
+    touch = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+  }, { passive: true });
+  root.addEventListener("touchend", (event) => {
+    if (!touch) return;
+    const dx = event.changedTouches[0].clientX - touch.x;
+    const dy = event.changedTouches[0].clientY - touch.y;
+    touch = null;
+    if (dy > 90 && Math.abs(dy) > Math.abs(dx)) return closeStory();
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) showSlide(storyIndex + (dx < 0 ? 1 : -1));
+  }, { passive: true });
 
   let timer = null;
   const later = () => {

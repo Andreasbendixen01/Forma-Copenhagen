@@ -188,6 +188,41 @@
 }
 
 @media screen and (max-width: 749px) {
+  /* All six sections visible at once on a phone: a 3 × 2 grid instead of a hidden scroll */
+  .forma-membership-center__navigation {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    border-top: 1px solid rgba(23, 23, 23, 0.14);
+    border-bottom: 0;
+  }
+
+  .forma-membership-center__nav-item {
+    position: relative;
+    min-width: 0;
+    min-height: 52px;
+    padding: 0 8px 0 0;
+    grid-template-columns: 22px minmax(0, 1fr);
+    border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+    font-size: 13px;
+  }
+
+  .forma-membership-center__nav-item span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .forma-membership-center__nav-item.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 8px;
+    bottom: -1px;
+    height: 1px;
+    background: #171717;
+  }
+
   .forma-membership-center__container {
     width: min(100% - 40px, 1440px);
     padding: 72px 0 96px;

@@ -2,7 +2,13 @@
   Compact layout for the Collections page only: same texts and buttons, less empty space,
   so the collections themselves are visible without scrolling far.
 {%- endcomment -%}
+{{ 'forma-for-you.css' | asset_url | stylesheet_tag }}
+
 <style>
+  .forma-standalone-page--collections .forma-member-page-header .fy-back {
+    align-self: flex-start;
+  }
+
   /* Page header: no tall empty block above the title */
   .forma-standalone-page--collections .forma-member-page-header {
     min-height: 0;
@@ -82,6 +88,17 @@
       min-height: 0;
     }
   }
+
+  /* Phones: landscape covers, so two collections fit on one screen */
+  @media screen and (max-width: 599px) {
+    .forma-standalone-page--collections .forma-wish-card__cover {
+      aspect-ratio: 4 / 3;
+    }
+
+    .forma-standalone-page--collections .forma-wish-card__title {
+      font-size: 24px;
+    }
+  }
 </style>
 
 <section class="forma-standalone-page forma-standalone-page--collections">
@@ -89,6 +106,11 @@
   <div class="forma-dashboard__container">
 
     <header class="forma-member-page-header">
+
+      <a class="fy-back" href="/pages/your-forma">
+        <span aria-hidden="true">←</span>
+        <span>Back to Your Forma</span>
+      </a>
 
       <p class="forma-dashboard-section__eyebrow">
         Collections

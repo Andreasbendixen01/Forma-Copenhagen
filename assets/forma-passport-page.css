@@ -1209,23 +1209,56 @@
     min-height: 220px;
   }
 
+  /* The card keeps its proportions on a phone: smaller type, one bottom row */
   .pp-card {
-    padding: 22px;
+    padding: 20px 22px;
+    border-radius: 16px;
+  }
+
+  .pp-card::after {
+    inset: 7px;
+  }
+
+  .pp-card__mark {
+    width: 86px;
+  }
+
+  .pp-card__tier {
+    padding: 5px 9px;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+
+  .pp-card__label {
+    margin-bottom: 5px;
+    font-size: 9px;
+  }
+
+  .pp-card__name {
+    font-size: clamp(22px, 7vw, 28px);
+  }
+
+  .pp-card__city {
+    margin-top: 4px;
+    font-size: 12px;
   }
 
   .pp-card__bottom {
-    flex-wrap: wrap;
-    gap: 14px 24px;
-  }
-
-  .pp-card__number {
-    flex-basis: 100%;
-    margin: 0;
-    font-size: 10px;
+    align-items: flex-end;
+    gap: 22px;
   }
 
   .pp-card__meta span {
     margin-bottom: 4px;
+    font-size: 9px;
+  }
+
+  .pp-card__meta strong {
+    font-size: 13px;
+  }
+
+  .pp-card__number {
+    font-size: 9px;
   }
 
   .pp-level {
