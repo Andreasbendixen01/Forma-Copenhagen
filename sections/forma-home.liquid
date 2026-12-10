@@ -159,6 +159,18 @@
           {%- comment -%} THE HOUSES OF FORMA: the brands on Forma, as a closing signature {%- endcomment -%}
           <section class="fh-houses" data-fh-houses aria-label="The houses of Forma" hidden></section>
 
+          {%- comment -%} YOUR ACCOUNT: who is signed in, settings and log out {%- endcomment -%}
+          <footer class="fh-account">
+            <p class="fh-account__who">
+              <span class="fy-eyebrow">Signed in as</span>
+              <span>{{ customer.name | default: customer.email | escape }}</span>
+            </p>
+            <div class="fh-account__links">
+              <a class="fh-link" href="/pages/your-membership">Account settings →</a>
+              <a class="fh-link" href="{{ routes.account_logout_url }}" data-no-instant>Log out</a>
+            </div>
+          </footer>
+
           {%- comment -%} THE STYLE EDITION AS A STORY {%- endcomment -%}
           <div class="fh-story" data-fh-story hidden>
             <div class="fh-story__panel" role="dialog" aria-modal="true" aria-label="Your Style Edition">

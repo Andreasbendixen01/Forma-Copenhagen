@@ -1119,6 +1119,38 @@
   gap: 36px;
 }
 
+/* ---------- Your account: a quiet line at the end of Your Forma ---------- */
+.fh > footer.fh-account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: clamp(64px, 7vw, 112px);
+  padding-top: 18px;
+  border-top: 1px solid var(--fh-line);
+}
+
+.fh-account__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 15px;
+}
+
+.fh-account__who .fy-eyebrow {
+  margin: 0;
+  color: var(--fh-muted);
+}
+
+.fh-account__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
 /* ---------- Guest: the page that sells the membership ---------- */
 .fh--guest .fh-hero__title {
   margin-bottom: 24px;
