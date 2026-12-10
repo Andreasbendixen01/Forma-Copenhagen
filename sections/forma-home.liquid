@@ -48,50 +48,84 @@
 
           {%- comment -%} YOUR FORMA: the index of everything, like a table of contents {%- endcomment -%}
           <nav class="fh-index" aria-label="Your Forma" data-fh-nav>
-            <p class="fh-meta fh-index__head"><span>Index</span><span>Six ways into your Forma</span></p>
-            <div class="fh-index__rows">
-            <a class="fh-index__row" href="/pages/your-forma-for-you">
-              <span class="fh-index__no">01</span>
-              <span class="fh-index__name">For You</span>
-              <span class="fh-index__line">A daily edit, chosen for your taste</span>
-              <span class="fh-index__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="edit"></span><span class="fh-index__unit">new today</span></span>
-              <span class="fh-index__arrow" aria-hidden="true">→</span>
-            </a>
-            <a class="fh-index__row" href="/pages/your-forma-my-desires">
-              <span class="fh-index__no">02</span>
-              <span class="fh-index__name">My Desires</span>
-              <span class="fh-index__line">Everything you love, in one place</span>
-              <span class="fh-index__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="saved"></span><span class="fh-index__unit">saved</span></span>
-              <span class="fh-index__arrow" aria-hidden="true">→</span>
-            </a>
-            <a class="fh-index__row" href="/pages/your-forma-collections">
-              <span class="fh-index__no">03</span>
-              <span class="fh-index__name">Collections</span>
-              <span class="fh-index__line">Your own worlds to plan and share</span>
-              <span class="fh-index__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="collections"></span><span class="fh-index__unit">collections</span></span>
-              <span class="fh-index__arrow" aria-hidden="true">→</span>
-            </a>
-            <a class="fh-index__row fh-index__row--passport" href="/pages/your-forma-passport">
-              <span class="fh-index__no">04</span>
-              <span class="fh-index__name">Passport</span>
-              <span class="fh-index__line">Points, levels and member benefits</span>
-              <span class="fh-index__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="passport"></span><span class="fh-index__unit">points</span></span>
-              <span class="fh-index__arrow" aria-hidden="true">→</span>
-            </a>
-            <a class="fh-index__row" href="/pages/your-forma-activity">
-              <span class="fh-index__no">05</span>
-              <span class="fh-index__name">Activity</span>
-              <span class="fh-index__line">Your journey across Forma</span>
-              <span class="fh-index__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="activity"></span><span class="fh-index__unit">this week</span></span>
-              <span class="fh-index__arrow" aria-hidden="true">→</span>
-            </a>
-            <a class="fh-index__row" href="/pages/your-membership">
-              <span class="fh-index__no">06</span>
-              <span class="fh-index__name">Membership</span>
-              <span class="fh-index__line">Your profile, taste and sizes</span>
-              <span class="fh-index__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="membership"></span><span class="fh-index__unit">complete</span></span>
-              <span class="fh-index__arrow" aria-hidden="true">→</span>
-            </a>
+            <div class="fh-index__head">
+              <p class="fy-eyebrow">Your Forma</p>
+              <h2 class="fh-index__title">Where would you like to go?</h2>
+              <p class="fh-index__lead">Six parts of your Forma. Each one does something different for you.</p>
+            </div>
+            <div class="fh-choices">
+              <a class="fh-choice" href="/pages/your-forma-for-you">
+                <span class="fh-choice__top">
+                  <span class="fh-choice__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6L4.5 11l5.6-1.9z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+                  <span class="fh-choice__no" aria-hidden="true">01</span>
+                </span>
+                <span class="fh-choice__name">For You</span>
+                <span class="fh-choice__text">A fresh edit every morning: pieces picked for your taste, similar finds and what is new from your brands.</span>
+                <span class="fh-choice__foot">
+                  <span class="fh-choice__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="edit"></span><span class="fh-choice__unit">new today</span></span>
+                  <span class="fh-choice__cta">See today’s edit<span aria-hidden="true">→</span></span>
+                </span>
+              </a>
+              <a class="fh-choice" href="/pages/your-forma-my-desires">
+                <span class="fh-choice__top">
+                  <span class="fh-choice__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10.1A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg></span>
+                  <span class="fh-choice__no" aria-hidden="true">02</span>
+                </span>
+                <span class="fh-choice__name">My Desires</span>
+                <span class="fh-choice__text">Everything you have saved, with live prices. See at a glance what is reduced or about to sell out.</span>
+                <span class="fh-choice__foot">
+                  <span class="fh-choice__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="saved"></span><span class="fh-choice__unit">saved</span></span>
+                  <span class="fh-choice__cta">See your desires<span aria-hidden="true">→</span></span>
+                </span>
+              </a>
+              <a class="fh-choice" href="/pages/your-forma-collections">
+                <span class="fh-choice__top">
+                  <span class="fh-choice__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="8" width="16" height="12" rx="1.5"/><path d="M6.5 5h11M9 2.5h6"/></svg></span>
+                  <span class="fh-choice__no" aria-hidden="true">03</span>
+                </span>
+                <span class="fh-choice__name">Collections</span>
+                <span class="fh-choice__text">Gather pieces into your own worlds, a trip, a season, a wedding, and keep them private or share them.</span>
+                <span class="fh-choice__foot">
+                  <span class="fh-choice__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="collections"></span><span class="fh-choice__unit">collections</span></span>
+                  <span class="fh-choice__cta">Open your collections<span aria-hidden="true">→</span></span>
+                </span>
+              </a>
+              <a class="fh-choice fh-choice--passport" href="/pages/your-forma-passport">
+                <span class="fh-choice__top">
+                  <span class="fh-choice__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 14.5h4"/></svg></span>
+                  <span class="fh-choice__no" aria-hidden="true">04</span>
+                </span>
+                <span class="fh-choice__name">Passport</span>
+                <span class="fh-choice__text">Your member card. Collect points as you explore, reach new levels and unlock member benefits.</span>
+                <span class="fh-choice__foot">
+                  <span class="fh-choice__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="passport"></span><span class="fh-choice__unit">points</span></span>
+                  <span class="fh-choice__cta">Open your Passport<span aria-hidden="true">→</span></span>
+                </span>
+              </a>
+              <a class="fh-choice" href="/pages/your-forma-activity">
+                <span class="fh-choice__top">
+                  <span class="fh-choice__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg></span>
+                  <span class="fh-choice__no" aria-hidden="true">05</span>
+                </span>
+                <span class="fh-choice__name">Activity</span>
+                <span class="fh-choice__text">A timeline of everything you have explored, saved and followed: the story behind your edit.</span>
+                <span class="fh-choice__foot">
+                  <span class="fh-choice__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="activity"></span><span class="fh-choice__unit">this week</span></span>
+                  <span class="fh-choice__cta">See your activity<span aria-hidden="true">→</span></span>
+                </span>
+              </a>
+              <a class="fh-choice" href="/pages/your-membership">
+                <span class="fh-choice__top">
+                  <span class="fh-choice__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span>
+                  <span class="fh-choice__no" aria-hidden="true">06</span>
+                </span>
+                <span class="fh-choice__name">Membership</span>
+                <span class="fh-choice__text">Your profile, sizes and style. The more Forma knows, the better your edit and Style Edition get.</span>
+                <span class="fh-choice__foot">
+                  <span class="fh-choice__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="membership"></span><span class="fh-choice__unit">complete</span></span>
+                  <span class="fh-choice__cta">Update your profile<span aria-hidden="true">→</span></span>
+                </span>
+              </a>
             </div>
           </nav>
 
