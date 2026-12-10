@@ -1,22 +1,6 @@
 {{ 'forma-for-you.css' | asset_url | stylesheet_tag }}
 
 <style>
-  /* Same compact header as Collections: the timeline starts right away */
-  .forma-standalone-page--activity .forma-member-page-header {
-    min-height: 0;
-    padding-top: clamp(32px, 4vw, 64px);
-    padding-bottom: clamp(32px, 3.5vw, 52px);
-  }
-
-  .forma-standalone-page--activity .forma-member-page-header__title {
-    max-width: 900px;
-    font-size: clamp(40px, 5vw, 76px);
-  }
-
-  .forma-standalone-page--activity .forma-member-page-header .fy-back {
-    align-self: flex-start;
-  }
-
   .forma-standalone-page--activity .forma-activity {
     margin-top: 0;
     padding-top: clamp(28px, 3vw, 44px);
@@ -46,27 +30,11 @@
 
   <div class="forma-dashboard__container">
 
-    <header class="forma-member-page-header">
-
-      <a class="fy-back" href="/pages/your-forma">
-        <span aria-hidden="true">←</span>
-        <span>Back to Your Forma</span>
-      </a>
-
-      <p class="forma-dashboard-section__eyebrow">
-        Activity
-      </p>
-
-      <h1 class="forma-member-page-header__title">
-        Your journey across Forma.
-      </h1>
-
-      <p class="forma-member-page-header__description">
-        Everything you have explored, saved and followed, day by day.
-        It is what shapes your edit and your weekly Style Edition.
-      </p>
-
-    </header>
+    {% render 'forma-yf-frame',
+      chapter: 'activity',
+      title: 'Your journey across Forma.',
+      text: 'Everything you have explored, saved and followed, day by day. It is what shapes your edit and your weekly Style Edition.'
+    %}
 
 
     <section
@@ -102,6 +70,8 @@
       </div>
 
     </section>
+
+    {% render 'forma-yf-next', chapter: 'activity' %}
 
   </div>
 

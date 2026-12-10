@@ -5,10 +5,6 @@
 {{ 'forma-for-you.css' | asset_url | stylesheet_tag }}
 
 <style>
-  .forma-standalone-page--collections .forma-member-page-header .fy-back {
-    align-self: flex-start;
-  }
-
   /* The page header already says what Collections are: keep only the action here */
   .forma-standalone-page--collections .forma-wish-collections .forma-dashboard-section__heading {
     display: none;
@@ -16,22 +12,6 @@
 
   .forma-standalone-page--collections .forma-wish-collections .forma-dashboard-section__header {
     justify-content: flex-start;
-  }
-
-  /* Page header: no tall empty block above the title */
-  .forma-standalone-page--collections .forma-member-page-header {
-    min-height: 0;
-    padding-top: clamp(40px, 5vw, 80px);
-    padding-bottom: clamp(32px, 3.5vw, 52px);
-  }
-
-  .forma-standalone-page--collections .forma-member-page-header__title {
-    max-width: 900px;
-    font-size: clamp(40px, 5vw, 76px);
-  }
-
-  .forma-standalone-page--collections .forma-member-page-header__description {
-    margin-top: 18px;
   }
 
   /* Collections section: sits right under the header instead of far below it */
@@ -92,12 +72,6 @@
     margin-bottom: 24px;
   }
 
-  @media screen and (max-width: 899px) {
-    .forma-standalone-page--collections .forma-member-page-header {
-      min-height: 0;
-    }
-  }
-
   /* Phones: landscape covers, so two collections fit on one screen */
   @media screen and (max-width: 599px) {
     .forma-standalone-page--collections .forma-wish-card__cover {
@@ -114,29 +88,15 @@
 
   <div class="forma-dashboard__container">
 
-    <header class="forma-member-page-header">
-
-      <a class="fy-back" href="/pages/your-forma">
-        <span aria-hidden="true">←</span>
-        <span>Back to Your Forma</span>
-      </a>
-
-      <p class="forma-dashboard-section__eyebrow">
-        Collections
-      </p>
-
-      <h1 class="forma-member-page-header__title">
-        Your own worlds within Forma.
-      </h1>
-
-      <p class="forma-member-page-header__description">
-        Gather the pieces you love into your own worlds: a season, a trip,
-        a wedding, a home. Plan them, keep them private or share them.
-      </p>
-
-    </header>
+    {% render 'forma-yf-frame',
+      chapter: 'collections',
+      title: 'Your own worlds within Forma.',
+      text: 'Gather the pieces you love into your own worlds: a season, a trip, a wedding, a home. Plan them, keep them private or share them.'
+    %}
 
     {% render 'forma-wish-collections' %}
+
+    {% render 'forma-yf-next', chapter: 'collections' %}
 
   </div>
 

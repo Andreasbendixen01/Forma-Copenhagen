@@ -396,7 +396,7 @@
       heroText.textContent =
         brands || pieces
           ? `Since ${new Date(member.since).toLocaleDateString("en-GB", { month: "long" })} you have followed ${brands} ${brands === 1 ? "brand" : "brands"} and saved ${pieces} ${pieces === 1 ? "piece" : "pieces"}. Every step brings you closer to ${state.next ? state.next.name : "the inner circle"}.`
-          : "One membership for the brands, places and experiences you discover. The more you explore, the more it opens.";
+          : `Follow brands and save the pieces you love: every step brings you closer to ${state.next ? state.next.name : "the inner circle"}.`;
     }
   }
 

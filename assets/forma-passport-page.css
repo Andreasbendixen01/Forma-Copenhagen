@@ -1303,3 +1303,9 @@
   font-size: 12px;
   cursor: pointer;
 }
+
+
+/* Shared Your Forma frame: room between the Passport actions and "On this page" */
+.pp-hero + .fpi {
+  margin-top: clamp(32px, 4vw, 56px);
+}

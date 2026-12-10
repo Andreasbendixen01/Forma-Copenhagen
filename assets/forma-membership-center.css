@@ -1626,3 +1626,8 @@ html.forma-privacy-modal-is-open {
     grid-template-columns: 1fr;
   }
 }
+
+/* Shared Your Forma frame: the header now comes from snippets/forma-yf-frame.liquid */
+.forma-membership-center .yff + .forma-membership-center__layout {
+  padding-top: 0;
+}

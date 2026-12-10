@@ -13,20 +13,11 @@
 
       <div class="fy is-loading" data-forma-my-desires data-first-name="{{ customer.first_name | escape }}">
 
-        <header class="fy-header">
-          <a class="fy-back" href="/pages/your-forma">
-            <span aria-hidden="true">←</span>
-            <span>Back to Your Forma</span>
-          </a>
-
-          <div class="fy-header__intro">
-            <p class="fy-eyebrow">My Desires</p>
-            <h1 class="fy-header__title">Everything you decided to keep.</h1>
-            <p class="fy-header__text">
-              The pieces that caught your eye and earned a place in your Forma, with live prices and availability.
-            </p>
-          </div>
-        </header>
+        {% render 'forma-yf-frame',
+          chapter: 'my-desires',
+          title: 'Everything you decided to keep.',
+          text: 'The pieces that caught your eye and earned a place in your Forma, with live prices and availability.'
+        %}
 
         <div class="fy-skeleton" data-fy-skeleton aria-hidden="true">
           <span></span><span></span><span></span><span></span>
@@ -51,6 +42,8 @@
         </div>
 
         <div data-md-inspired hidden></div>
+
+        {% render 'forma-yf-next', chapter: 'my-desires' %}
 
       </div>
 

@@ -1,0 +1,40 @@
+{%- comment -%}
+  FORMA — YOUR FORMA FRAME (bottom)
+  Every Your Forma page ends the same way: the next chapter of the journey,
+  and the way back to the overview. Membership, the last chapter, leads
+  back to For You.
+
+  Usage: {% render 'forma-yf-next', chapter: 'my-desires' %}
+{%- endcomment -%}
+
+{%- liquid
+  assign chapters = 'for-you,my-desires,collections,passport,activity,membership' | split: ','
+  assign names = 'For You,My Desires,Collections,Passport,Activity,Membership' | split: ','
+  assign lines = 'A daily edit, chosen for your taste|Everything you love, in one place|Your own worlds to plan and share|Points, levels and member benefits|Your journey across Forma|Your profile, taste and sizes' | split: '|'
+  assign urls = '/pages/your-forma-for-you,/pages/your-forma-my-desires,/pages/your-forma-collections,/pages/your-forma-passport,/pages/your-forma-activity,/pages/your-membership' | split: ','
+
+  assign next = 0
+  for id in chapters
+    if id == chapter
+      assign next = forloop.index
+    endif
+  endfor
+  if next > 5
+    assign next = 0
+  endif
+  assign next_no = next | plus: 1
+-%}
+
+<nav class="yff-next" aria-label="Continue in Your Forma">
+  <p class="yff-eyebrow"><span>Next in Your Forma</span><span>0{{ next_no }} / 06</span></p>
+  <a class="yff-next__row" href="{{ urls[next] }}">
+    <span class="yff-next__no">0{{ next_no }}</span>
+    <span class="yff-next__name">{{ names[next] }}</span>
+    <span class="yff-next__line">{{ lines[next] }}</span>
+    <span class="yff-next__arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="yff-next__home" href="/pages/your-forma">
+    <span aria-hidden="true">←</span>
+    <span>Back to the overview</span>
+  </a>
+</nav>

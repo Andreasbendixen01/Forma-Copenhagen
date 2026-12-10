@@ -14,27 +14,18 @@
 
       <div class="fy is-loading" data-forma-for-you>
 
-        <header class="fy-header">
-          <a class="fy-back" href="/pages/your-forma">
-            <span aria-hidden="true">←</span>
-            <span>Back to Your Forma</span>
-          </a>
-
-          <div class="fy-header__intro">
-            <p class="fy-eyebrow">For You</p>
-            <h1 class="fy-header__title">
-              {%- if customer.first_name != blank -%}
-                Made for you, {{ customer.first_name | escape }}.
-              {%- else -%}
-                Made for you.
-              {%- endif -%}
-            </h1>
-            <p class="fy-header__text">
-              A personal edit shaped by what you follow, save, explore and discover. It learns with every visit.
-            </p>
-          </div>
-
-        </header>
+        {%- liquid
+          if customer.first_name != blank
+            assign yf_title = 'Made for you, ' | append: customer.first_name | escape | append: '.'
+          else
+            assign yf_title = 'Made for you.'
+          endif
+        -%}
+        {% render 'forma-yf-frame',
+          chapter: 'for-you',
+          title: yf_title,
+          text: 'A personal edit shaped by what you follow, save, explore and discover. It learns with every visit.'
+        %}
 
         {%- comment -%} ON THIS PAGE: the whole edit at a glance {%- endcomment -%}
         <nav class="fpi" data-forma-page-index aria-label="On this page" hidden
@@ -65,6 +56,8 @@
           <p>We could not load the products right now. Please try again in a moment.</p>
           <a class="fy-link" href="/collections/all">Explore all products<span aria-hidden="true">→</span></a>
         </div>
+
+        {% render 'forma-yf-next', chapter: 'for-you' %}
 
       </div>
 

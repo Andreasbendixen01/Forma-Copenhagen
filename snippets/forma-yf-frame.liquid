@@ -1,0 +1,91 @@
+{%- comment -%}
+  FORMA — YOUR FORMA FRAME (top)
+  The same opening on every Your Forma page, so the journey feels like one:
+  1. the six chapters, with the current one marked
+  2. chapter number, title and one line on what the page is for
+  3. three live figures for this chapter (filled by assets/forma-yf-frame.js)
+
+  Usage:
+    {% render 'forma-yf-frame', chapter: 'my-desires', title: 'Everything you decided to keep.', text: '…' %}
+
+  Chapters: for-you, my-desires, collections, passport, activity, membership
+  The bottom of the page closes with {% render 'forma-yf-next', chapter: '…' %}.
+{%- endcomment -%}
+
+{%- liquid
+  assign chapters = 'for-you,my-desires,collections,passport,activity,membership' | split: ','
+  assign names = 'For You,My Desires,Collections,Passport,Activity,Membership' | split: ','
+  assign urls = '/pages/your-forma-for-you,/pages/your-forma-my-desires,/pages/your-forma-collections,/pages/your-forma-passport,/pages/your-forma-activity,/pages/your-membership' | split: ','
+
+  case chapter
+    when 'for-you'
+      assign stats = 'followed:Brands you follow|saved:Pieces saved|viewed:Viewed this week'
+    when 'my-desires'
+      assign stats = 'saved:Pieces saved|saved-week:Saved this week|collected:In your collections'
+    when 'collections'
+      assign stats = 'collections:Collections|collected:Pieces collected|shared:Shared'
+    when 'passport'
+      assign stats = 'points:Points|level:Level|to-next:To the next level'
+    when 'activity'
+      assign stats = 'week:This week|days:Active days|total:Moments in total'
+    when 'membership'
+      assign stats = 'complete:Profile complete|styles:Styles chosen|followed:Brands you follow'
+  endcase
+  assign stats = stats | split: '|'
+-%}
+
+{{ 'forma-yf-frame.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="yff"
+  data-yf-frame
+  data-chapter="{{ chapter }}"
+  data-points="{{ customer.metafields.forma.points.value }}"
+  data-tier="{{ customer.metafields.forma.tier.value | default: 'member' }}"
+>
+  <nav class="yff-chapters" aria-label="Your Forma">
+    <a class="yff-chapters__home" href="/pages/your-forma">
+      <span aria-hidden="true">←</span>
+      <span>Your Forma</span>
+    </a>
+    <div class="yff-chapters__list" data-yff-chapters>
+      {%- for id in chapters -%}
+        {%- assign i = forloop.index0 -%}
+        <a
+          class="yff-chapters__item{% if id == chapter %} is-current{% endif %}"
+          href="{{ urls[i] }}"
+          {% if id == chapter %}aria-current="page"{% endif %}
+        >
+          <span class="yff-chapters__no">0{{ forloop.index }}</span>
+          <span>{{ names[i] }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </nav>
+
+  <header class="yff-head">
+    <div class="yff-head__intro">
+      {%- for id in chapters -%}
+        {%- if id == chapter -%}
+          <p class="yff-eyebrow"><span>0{{ forloop.index }} / 06</span><span>{{ names[forloop.index0] }}</span></p>
+        {%- endif -%}
+      {%- endfor -%}
+      <h1 class="yff-head__title">{{ title }}</h1>
+      {%- if text != blank -%}
+        <p class="yff-head__text">{{ text }}</p>
+      {%- endif -%}
+    </div>
+
+    <dl class="yff-stats" aria-label="At a glance">
+      {%- for stat in stats -%}
+        {%- assign parts = stat | split: ':' -%}
+        <div class="yff-stats__item">
+          <dt>{{ parts[1] }}</dt>
+          <dd class="is-empty" data-yff-stat="{{ parts[0] }}"></dd>
+        </div>
+      {%- endfor -%}
+    </dl>
+  </header>
+</div>
+
+<script src="{{ 'forma-yf-frame.js' | asset_url }}" defer></script>

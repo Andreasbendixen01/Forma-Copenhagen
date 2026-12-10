@@ -29,16 +29,16 @@
           {%- comment -%} GREETING + THIS WEEK'S STYLE EDITION {%- endcomment -%}
           <header class="fh-hero">
             <div class="fh-hero__intro">
-              <p class="fh-meta fh-hero__meta"><span>Your Forma</span><span data-fh-date></span></p>
+              <p class="fy-eyebrow fh-hero__eyebrow"><span>Your Forma</span><span data-fh-date></span></p>
               <h1 class="fh-hero__title" data-fh-greeting>
                 {%- if customer.first_name != blank -%}
-                  Welcome back, <em>{{ customer.first_name | escape }}</em>.
+                  Welcome back, {{ customer.first_name | escape }}.
                 {%- else -%}
-                  Welcome <em>back</em>.
+                  Welcome back.
                 {%- endif -%}
               </h1>
+              <p class="fh-hero__context" data-fh-context></p>
               <p class="fh-hero__lead">Everything you love on Forma, in one place: an edit chosen for your taste, the pieces you desire, your own collections and a Passport that rewards you.</p>
-              <p class="fh-meta fh-hero__context" data-fh-context></p>
             </div>
 
             <div class="fh-edition" data-fh-edition aria-live="polite">

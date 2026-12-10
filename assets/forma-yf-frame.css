@@ -1,0 +1,378 @@
+/* ==========================================================
+   FORMA — YOUR FORMA FRAME
+   The shared opening and closing of every Your Forma page:
+   chapters, header with three live figures, and the next chapter.
+   Uses the same ink, paper and type as Your Forma itself.
+   ========================================================== */
+
+.yff,
+.yff-next {
+  --yff-ink: #171717;
+  --yff-muted: rgba(23, 23, 23, 0.56);
+  --yff-line: rgba(23, 23, 23, 0.12);
+  --yff-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--yff-ink);
+}
+
+.yff {
+  margin-bottom: clamp(40px, 4.4vw, 68px);
+}
+
+.yff-eyebrow {
+  display: flex;
+  gap: 14px;
+  margin: 0 0 clamp(18px, 2vw, 28px);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.yff-eyebrow span + span::before {
+  content: "—";
+  margin-right: 14px;
+  color: var(--yff-muted);
+}
+
+/* ---------- 1. Chapters ---------- */
+.yff-chapters {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
+  margin-bottom: clamp(40px, 5vw, 80px);
+  border-bottom: 1px solid var(--yff-line);
+}
+
+.yff-chapters__home {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 0;
+  color: var(--yff-ink);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.yff-chapters__home span:first-child {
+  transition: transform 0.35s var(--yff-ease);
+}
+
+.yff-chapters__home:hover span:first-child {
+  transform: translateX(-4px);
+}
+
+.yff-chapters__list {
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
+  gap: clamp(18px, 2.4vw, 36px);
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.yff-chapters__list::-webkit-scrollbar {
+  display: none;
+}
+
+.yff-chapters__item {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: baseline;
+  gap: 8px;
+  padding: 16px 0;
+  color: var(--yff-muted);
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.yff-chapters__item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--yff-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--yff-ease);
+}
+
+.yff-chapters__item:hover,
+.yff-chapters__item.is-current {
+  color: var(--yff-ink);
+}
+
+.yff-chapters__item:hover::after,
+.yff-chapters__item.is-current::after {
+  transform: scaleX(1);
+}
+
+.yff-chapters__no {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  opacity: 0.6;
+}
+
+/* ---------- 2. Header ---------- */
+.yff-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(32px, 5vw, 90px);
+}
+
+.yff-head__title {
+  max-width: 900px;
+  margin: 0;
+  font-size: clamp(40px, 5vw, 76px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.yff-head__text {
+  max-width: 560px;
+  margin: 18px 0 0;
+  color: var(--yff-muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Three live figures, like the Your Forma index */
+.yff-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  margin: 0;
+}
+
+.yff-stats__item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--yff-ink);
+}
+
+.yff-stats dt {
+  color: var(--yff-muted);
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.yff-stats dd {
+  margin: 0;
+  font-size: clamp(26px, 2.4vw, 38px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yff-stats dd.is-empty::before {
+  content: "—";
+  opacity: 0.25;
+}
+
+/* ---------- 3. Next chapter ---------- */
+.yff-next {
+  margin-top: clamp(64px, 7vw, 120px);
+  padding-top: 14px;
+  border-top: 1px solid var(--yff-ink);
+}
+
+.yff-next .yff-eyebrow {
+  justify-content: space-between;
+  margin-bottom: 0;
+}
+
+.yff-next .yff-eyebrow span + span::before {
+  content: none;
+}
+
+.yff-next .yff-eyebrow span + span {
+  color: var(--yff-muted);
+}
+
+.yff-next__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "no name arrow"
+    "no line arrow";
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 8px;
+  padding: clamp(28px, 3vw, 44px) 0;
+  border-bottom: 1px solid var(--yff-line);
+  color: var(--yff-ink);
+  text-decoration: none;
+}
+
+.yff-next__row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--yff-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--yff-ease);
+}
+
+.yff-next__row:hover::before,
+.yff-next__row:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.yff-next__no {
+  grid-area: no;
+  align-self: start;
+  padding-top: 12px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  opacity: 0.5;
+}
+
+.yff-next__name {
+  grid-area: name;
+  font-size: clamp(36px, 4.4vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  transition: transform 0.5s var(--yff-ease);
+}
+
+.yff-next__row:hover .yff-next__name {
+  transform: translateX(8px);
+}
+
+.yff-next__line {
+  grid-area: line;
+  color: var(--yff-muted);
+  font-size: 14px;
+}
+
+.yff-next__arrow {
+  grid-area: arrow;
+  font-size: clamp(22px, 2vw, 30px);
+  opacity: 0.5;
+  transition: opacity 0.3s ease, transform 0.45s var(--yff-ease);
+}
+
+.yff-next__row:hover .yff-next__arrow {
+  opacity: 1;
+  transform: translateX(6px);
+}
+
+.yff-next__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 10px 0;
+  color: var(--yff-muted);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.yff-next__home:hover {
+  color: var(--yff-ink);
+}
+
+/* ---------- Responsive ---------- */
+@media screen and (max-width: 1099px) {
+  .yff-chapters__home span:last-child {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 899px) {
+  .yff-head {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  /* Chapters become a swipeable row under the back link */
+  .yff-chapters {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 36px;
+    border-bottom: 0;
+  }
+
+  .yff-chapters__home {
+    padding: 4px 0 14px;
+  }
+
+  .yff-chapters__home span:last-child {
+    display: inline;
+  }
+
+  .yff-chapters__list {
+    justify-content: flex-start;
+    gap: 22px;
+    margin-right: -20px;
+    padding-right: 20px;
+    border-bottom: 1px solid var(--yff-line);
+    /* A soft edge shows the row continues */
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+  }
+
+  .yff-chapters__list.is-end {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .yff-chapters__item {
+    padding: 12px 0 14px;
+  }
+
+  .yff-head__title {
+    font-size: clamp(38px, 11vw, 52px);
+  }
+
+  .yff-head__text {
+    margin-top: 14px;
+    font-size: 15px;
+  }
+
+  .yff-stats dd {
+    font-size: 26px;
+  }
+
+  .yff-next__row {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+  }
+
+  .yff-next__no {
+    padding-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yff-chapters__item::after,
+  .yff-next__row::before,
+  .yff-next__name,
+  .yff-next__arrow {
+    transition: none;
+  }
+}

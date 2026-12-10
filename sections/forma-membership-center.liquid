@@ -6,33 +6,11 @@
 >
   <div class="forma-membership-center__container">
 
-    <header class="forma-membership-center__hero">
-
-      <div class="forma-membership-center__hero-copy">
-
-        <p class="forma-membership-center__eyebrow">
-          Your Forma
-        </p>
-
-        <h1 class="forma-membership-center__title">
-          Your Membership
-        </h1>
-
-        <p class="forma-membership-center__description">
-          Everything connected to your identity, preferences and Forma Passport.
-        </p>
-
-      </div>
-
-      <a
-        href="/pages/your-forma"
-        class="forma-membership-center__back"
-      >
-        <span aria-hidden="true">←</span>
-        <span>Back to Your Forma</span>
-      </a>
-
-    </header>
+    {% render 'forma-yf-frame',
+      chapter: 'membership',
+      title: 'Your Membership.',
+      text: 'Everything connected to your identity, preferences and Forma Passport.'
+    %}
 
     <div class="forma-membership-center__layout">
 
@@ -1487,6 +1465,8 @@
       </main>
 
     </div>
+
+    {% render 'forma-yf-next', chapter: 'membership' %}
 
   </div>
 </section>
