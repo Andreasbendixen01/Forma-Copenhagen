@@ -29,16 +29,16 @@
           {%- comment -%} GREETING + THIS WEEK'S STYLE EDITION {%- endcomment -%}
           <header class="fh-hero">
             <div class="fh-hero__intro">
-              <p class="fy-eyebrow fh-hero__eyebrow"><span>Your Forma</span><span data-fh-date></span></p>
+              <p class="fh-meta fh-hero__meta"><span>Your Forma</span><span data-fh-date></span></p>
               <h1 class="fh-hero__title" data-fh-greeting>
                 {%- if customer.first_name != blank -%}
-                  Welcome back, {{ customer.first_name | escape }}.
+                  Welcome back, <em>{{ customer.first_name | escape }}</em>.
                 {%- else -%}
-                  Welcome back.
+                  Welcome <em>back</em>.
                 {%- endif -%}
               </h1>
-              <p class="fh-hero__context" data-fh-context></p>
               <p class="fh-hero__lead">Everything you love on Forma, in one place: an edit chosen for your taste, the pieces you desire, your own collections and a Passport that rewards you.</p>
+              <p class="fh-meta fh-hero__context" data-fh-context></p>
             </div>
 
             <div class="fh-edition" data-fh-edition aria-live="polite">
@@ -46,57 +46,53 @@
             </div>
           </header>
 
-          {%- comment -%} YOUR FORMA MENU: the main way around {%- endcomment -%}
-          <nav class="fh-nav" aria-label="Your Forma" data-fh-nav>
-            <a class="fh-nav__item" href="/pages/your-forma-for-you">
-              <span class="fh-nav__top">
-                <span class="fh-nav__arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="fh-nav__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="edit"></span><span class="fh-nav__unit">new today</span></span>
-              <span class="fh-nav__label">For You</span>
-              <span class="fh-nav__meta">A daily edit, chosen for your taste</span>
+          {%- comment -%} YOUR FORMA: the index of everything, like a table of contents {%- endcomment -%}
+          <nav class="fh-index" aria-label="Your Forma" data-fh-nav>
+            <p class="fh-meta fh-index__head"><span>Index</span><span>Six ways into your Forma</span></p>
+            <div class="fh-index__rows">
+            <a class="fh-index__row" href="/pages/your-forma-for-you">
+              <span class="fh-index__no">01</span>
+              <span class="fh-index__name">For You</span>
+              <span class="fh-index__line">A daily edit, chosen for your taste</span>
+              <span class="fh-index__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="edit"></span><span class="fh-index__unit">new today</span></span>
+              <span class="fh-index__arrow" aria-hidden="true">→</span>
             </a>
-            <a class="fh-nav__item" href="/pages/your-forma-my-desires">
-              <span class="fh-nav__top">
-                <span class="fh-nav__arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="fh-nav__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="saved"></span><span class="fh-nav__unit">saved</span></span>
-              <span class="fh-nav__label">My Desires</span>
-              <span class="fh-nav__meta">Everything you love, in one place</span>
+            <a class="fh-index__row" href="/pages/your-forma-my-desires">
+              <span class="fh-index__no">02</span>
+              <span class="fh-index__name">My Desires</span>
+              <span class="fh-index__line">Everything you love, in one place</span>
+              <span class="fh-index__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="saved"></span><span class="fh-index__unit">saved</span></span>
+              <span class="fh-index__arrow" aria-hidden="true">→</span>
             </a>
-            <a class="fh-nav__item" href="/pages/your-forma-collections">
-              <span class="fh-nav__top">
-                <span class="fh-nav__arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="fh-nav__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="collections"></span><span class="fh-nav__unit">collections</span></span>
-              <span class="fh-nav__label">Collections</span>
-              <span class="fh-nav__meta">Your own worlds to plan and share</span>
+            <a class="fh-index__row" href="/pages/your-forma-collections">
+              <span class="fh-index__no">03</span>
+              <span class="fh-index__name">Collections</span>
+              <span class="fh-index__line">Your own worlds to plan and share</span>
+              <span class="fh-index__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="collections"></span><span class="fh-index__unit">collections</span></span>
+              <span class="fh-index__arrow" aria-hidden="true">→</span>
             </a>
-            <a class="fh-nav__item fh-nav__item--passport" href="/pages/your-forma-passport">
-              <span class="fh-nav__top">
-                <span class="fh-nav__mark" style="--pp-logo: url('{{ 'forma-logo-mark.png' | asset_url }}')" aria-hidden="true"></span>
-                <span class="fh-nav__arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="fh-nav__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="passport"></span><span class="fh-nav__unit">points</span></span>
-              <span class="fh-nav__label">Passport</span>
-              <span class="fh-nav__meta">Points, levels and member benefits</span>
+            <a class="fh-index__row fh-index__row--passport" href="/pages/your-forma-passport">
+              <span class="fh-index__no">04</span>
+              <span class="fh-index__name">Passport</span>
+              <span class="fh-index__line">Points, levels and member benefits</span>
+              <span class="fh-index__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="passport"></span><span class="fh-index__unit">points</span></span>
+              <span class="fh-index__arrow" aria-hidden="true">→</span>
             </a>
-            <a class="fh-nav__item" href="/pages/your-forma-activity">
-              <span class="fh-nav__top">
-                <span class="fh-nav__arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="fh-nav__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="activity"></span><span class="fh-nav__unit">this week</span></span>
-              <span class="fh-nav__label">Activity</span>
-              <span class="fh-nav__meta">Your journey across Forma</span>
+            <a class="fh-index__row" href="/pages/your-forma-activity">
+              <span class="fh-index__no">05</span>
+              <span class="fh-index__name">Activity</span>
+              <span class="fh-index__line">Your journey across Forma</span>
+              <span class="fh-index__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="activity"></span><span class="fh-index__unit">this week</span></span>
+              <span class="fh-index__arrow" aria-hidden="true">→</span>
             </a>
-            <a class="fh-nav__item" href="/pages/your-membership">
-              <span class="fh-nav__top">
-                <span class="fh-nav__arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="fh-nav__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="membership"></span><span class="fh-nav__unit">complete</span></span>
-              <span class="fh-nav__label">Membership</span>
-              <span class="fh-nav__meta">Your profile, taste and sizes</span>
+            <a class="fh-index__row" href="/pages/your-membership">
+              <span class="fh-index__no">06</span>
+              <span class="fh-index__name">Membership</span>
+              <span class="fh-index__line">Your profile, taste and sizes</span>
+              <span class="fh-index__stat" aria-hidden="true"><span class="fh-nav__figure" data-fh-figure="membership"></span><span class="fh-index__unit">complete</span></span>
+              <span class="fh-index__arrow" aria-hidden="true">→</span>
             </a>
+            </div>
           </nav>
 
           {%- comment -%} The same menu, always at hand once the main menu scrolls away {%- endcomment -%}
@@ -124,6 +120,9 @@
 
           {%- comment -%} NEW FROM YOUR BRANDS {%- endcomment -%}
           <section class="fh-brands" data-fh-brands aria-label="New from your brands"></section>
+
+          {%- comment -%} THE HOUSES OF FORMA: the brands on Forma, as a closing signature {%- endcomment -%}
+          <section class="fh-houses" data-fh-houses aria-label="The houses of Forma" hidden></section>
 
           {%- comment -%} THE STYLE EDITION AS A STORY {%- endcomment -%}
           <div class="fh-story" data-fh-story hidden>

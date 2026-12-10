@@ -158,8 +158,9 @@
   function renderGreeting(person, pass, news) {
     const hour = new Date().getHours();
     const part = hour < 5 ? "Good night" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-    const name = person.firstName ? `, ${person.firstName}` : "";
-    root.querySelector("[data-fh-greeting]").textContent = `${part}${name}.`;
+    root.querySelector("[data-fh-greeting]").innerHTML = person.firstName
+      ? `${part}, <em>${escapeHTML(person.firstName)}</em>.`
+      : `${part.replace(/ (\w+)$/, " <em>$1</em>")}.`;
     const date = root.querySelector("[data-fh-date]");
     if (date) date.textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
 
@@ -917,7 +918,7 @@
     element.innerHTML = `
       ${sectionHead(
         "Today's edit",
-        `${escapeHTML(day)}'s picks${person.firstName ? `, chosen for ${escapeHTML(person.firstName)}` : ""}.`,
+        `${escapeHTML(day)}'s picks, chosen <em>for ${person.firstName ? escapeHTML(person.firstName) : "you"}</em>.`,
         { label: "See your full edit", href: "/pages/your-forma-for-you" },
         { arrows: products.length > 4 }
       )}
@@ -978,7 +979,7 @@
     const shown = live.slice(0, 8);
     element.innerHTML = split({
       eyebrow: "My Desires",
-      title: "What you keep coming back to.",
+      title: "What you keep <em>coming back to</em>.",
       meta,
       link: { label: `All ${person.saved.length} desires`, href: "/pages/your-forma-my-desires" },
       arrows: shown.length > 3,
@@ -1022,12 +1023,40 @@
     element.hidden = false;
     element.innerHTML = split({
       eyebrow: "Your brands",
-      title: `New from ${escapeHTML(listWords(names))}.`,
+      title: `New from <em>${escapeHTML(listWords(names))}</em>.`,
       meta: `<span>${escapeHTML(plural(person.followed.length, "brand followed", "brands followed"))}</span>`,
       link: { label: "See all", href: "/pages/your-forma-for-you" },
       arrows: products.length > 3,
       body: rail(products.map((product, index) => card(product, { index })).join(""), 3)
     });
+  }
+
+  /* ========================================================
+     THE HOUSES OF FORMA: the brands members find on Forma
+     ======================================================== */
+
+  function renderHouses(person) {
+    const element = root.querySelector("[data-fh-houses]");
+    if (!element) return;
+    const counts = new Map();
+    asArray(edit?.ranked).forEach((product) => {
+      if (product?.vendor) counts.set(product.vendor, (counts.get(product.vendor) || 0) + 1);
+    });
+    const followed = new Set(person.followed.map((brand) => lower(brand.name || brand.handle)));
+    const names = [...counts.keys()]
+      .sort((a, b) => (followed.has(lower(b)) - followed.has(lower(a))) || counts.get(b) - counts.get(a))
+      .slice(0, 12);
+    if (names.length < 3) {
+      element.hidden = true;
+      return;
+    }
+    element.hidden = false;
+    element.innerHTML = `
+      <p class="fh-meta fh-houses__head"><span>The houses of Forma</span><span>${formatNumber(counts.size)} brands</span></p>
+      <p class="fh-houses__names">${names
+        .map((name) => `<span${followed.has(lower(name)) ? ' class="is-followed" title="You follow this brand"' : ""}>${escapeHTML(name)}</span>`)
+        .join(' <i aria-hidden="true">·</i> ')}</p>
+      <a class="fh-link" href="/pages/brands">Discover every brand →</a>`;
   }
 
   /* ========================================================
@@ -1047,7 +1076,7 @@
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
     );
-    root.querySelectorAll(".fh > section, .fh-nav").forEach((node) => {
+    root.querySelectorAll(".fh > section, .fh-index").forEach((node) => {
       node.classList.add("fh-reveal");
       observer.observe(node);
     });
@@ -1192,15 +1221,18 @@
     canvas.height = H;
     const ctx = canvas.getContext("2d");
     const family = getComputedStyle(root).fontFamily || "Helvetica, Arial, sans-serif";
-    const ink = "#f5f4ef";
-    const muted = "rgba(245, 244, 239, 0.56)";
-    const line = "rgba(245, 244, 239, 0.18)";
+    const serif = '"Forma Serif", Georgia, serif';
+    await Promise.resolve(safe(() => document.fonts?.load?.(`italic 400 200px ${serif}`), null)).catch(() => null);
+    /* The same warm sand as the edition card on Your Forma */
+    const ink = "#1a1917";
+    const muted = "rgba(26, 25, 23, 0.55)";
+    const line = "rgba(26, 25, 23, 0.16)";
 
-    ctx.fillStyle = "#151514";
+    ctx.fillStyle = "#e9e3d8";
     ctx.fillRect(0, 0, W, H);
-    const glow = ctx.createRadialGradient(W, 0, 0, W, 0, W * 1.1);
-    glow.addColorStop(0, "rgba(245, 244, 239, 0.10)");
-    glow.addColorStop(1, "rgba(245, 244, 239, 0)");
+    const glow = ctx.createRadialGradient(W, 0, 0, W, 0, W * 1.2);
+    glow.addColorStop(0, "rgba(255, 255, 255, 0.55)");
+    glow.addColorStop(1, "rgba(255, 255, 255, 0)");
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, W, H);
     ctx.textBaseline = "alphabetic";
@@ -1219,8 +1251,8 @@
     ctx.font = `400 44px ${family}`;
     ctx.fillText("This week, I am", M, 700);
     ctx.fillStyle = ink;
-    const size = fitFont(ctx, style.name, family, 250, W - M * 2);
-    ctx.font = `400 ${size}px ${family}`;
+    const size = fitFont(ctx, style.name, serif, 280, W - M * 2, "italic 400");
+    ctx.font = `italic 400 ${size}px ${serif}`;
     ctx.fillText(style.name, M - size * 0.04, 700 + size * 0.95);
     let y = 700 + size * 0.95 + 96;
     ctx.font = `400 50px ${family}`;
@@ -1404,6 +1436,7 @@
     renderDesires(person, desires);
     renderBrands(person);
     renderCounts(person, pass);
+    renderHouses(person);
     requestAnimationFrame(refreshRails);
   }
 
