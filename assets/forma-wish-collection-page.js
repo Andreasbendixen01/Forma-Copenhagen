@@ -346,6 +346,7 @@
           ${
             readOnly
               ? `
+          ${"reservation" in product ? `<div class="forma-wish-reserve" data-wish-reserve></div>` : ""}
           <div class="forma-wish-detail__product-actions">
             <a class="forma-wish-detail__view" href="${escapeHtml(product.url)}">View the piece →</a>
             <button
@@ -582,6 +583,182 @@
     openModal(saveModal);
   });
 
+  /* ----------------------------------------------------------
+     RESERVATIONS ("I'll get this", wish lists only)
+     The app keeps them on the owner's account, but never shows
+     them to the owner. Here a visitor sees what is still free.
+  ---------------------------------------------------------- */
+
+  const reserveModal = section.querySelector("[data-wish-reserve-modal]");
+  let canReserve = false;
+
+  function renderReserve(card, reservation) {
+    const box = card.querySelector("[data-wish-reserve]");
+    if (!box) return;
+
+    const mine = Boolean(reservation?.mine);
+    const status = reservation ? reservation.status : "open";
+    card.dataset.reservation = reservation ? `${mine ? "mine" : "other"}-${status}` : "open";
+    card.classList.toggle("is-taken", Boolean(reservation) && !mine);
+    card.classList.toggle("is-mine", mine);
+
+    if (!reservation) {
+      box.innerHTML = `
+        <button type="button" class="forma-wish-reserve__claim" data-reserve="reserve">
+          I’ll get this
+        </button>`;
+    } else if (mine && status === "reserved") {
+      box.innerHTML = `
+        <p class="forma-wish-reserve__state is-mine"><span aria-hidden="true">✓</span> You’re getting this</p>
+        <div class="forma-wish-reserve__row">
+          <button type="button" data-reserve="bought">Mark as bought</button>
+          <button type="button" data-reserve="release">Release</button>
+        </div>`;
+    } else if (mine) {
+      box.innerHTML = `
+        <p class="forma-wish-reserve__state is-mine"><span aria-hidden="true">✓</span> You bought this</p>
+        <div class="forma-wish-reserve__row">
+          <button type="button" data-reserve="release">Undo</button>
+        </div>`;
+    } else {
+      box.innerHTML = `
+        <p class="forma-wish-reserve__state">${status === "bought" ? "Already bought" : "Reserved by someone"}</p>`;
+    }
+  }
+
+  function renderTaken() {
+    const note = section.querySelector("[data-wish-reserve-taken]");
+    if (!note) return;
+    const cards = [...productsGrid.querySelectorAll("[data-wish-reserve]")];
+    const taken = cards.filter(box => box.closest("[data-reservation]")?.dataset.reservation !== "open").length;
+    note.textContent = taken
+      ? `${taken} of ${cards.length} ${cards.length === 1 ? "piece is" : "pieces are"} already taken.`
+      : "Nothing is taken yet.";
+  }
+
+  async function reserve(card, action) {
+    const handle = card.dataset.wishProductHandle;
+    const box = card.querySelector("[data-wish-reserve]");
+    box?.querySelectorAll("button").forEach(button => {
+      button.disabled = true;
+    });
+
+    let response = null;
+    let body = {};
+
+    try {
+      response = await fetch("/apps/forma/shared", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ m: shared.member, s: shared.shareId, handle, action })
+      });
+      body = await response.json().catch(() => ({}));
+    } catch (error) {
+      response = null;
+    }
+
+    if (response?.ok) {
+      renderReserve(card, body.reservation || null);
+      renderTaken();
+      const who = sharedOwner || "They";
+      const messages = {
+        reserve: `Reserved for you. ${who} won’t see who, or that it’s taken.`,
+        bought: "Marked as bought. Nice choice.",
+        release: "Released. Someone else can get it now."
+      };
+      notifySuccess(messages[action]);
+      return true;
+    }
+
+    if (response?.status === 409 && body.error === "already_reserved") {
+      renderReserve(card, { status: body.status || "reserved", mine: false });
+      renderTaken();
+      window.Forma?.toast?.info?.("Someone just reserved this one. Pick another piece?");
+      return false;
+    }
+
+    if (response?.status === 401) {
+      openReserveModal(card);
+    } else {
+      window.Forma?.toast?.info?.("We could not save that. Please try again.");
+    }
+
+    box?.querySelectorAll("button").forEach(button => {
+      button.disabled = false;
+    });
+    return false;
+  }
+
+  function openReserveModal(card) {
+    /* Kept until they are back here signed in, then it is reserved for them.
+       The key does not start with forma_, so signing in does not clear it. */
+    try {
+      localStorage.setItem(
+        "pendingFormaReserve",
+        JSON.stringify({
+          m: shared.member,
+          s: shared.shareId,
+          handle: card.dataset.wishProductHandle,
+          back: location.pathname + location.search,
+          at: Date.now()
+        })
+      );
+    } catch (error) {
+      /* Private mode without storage: they can tap again after signing in */
+    }
+
+    const piece = reserveModal?.querySelector("[data-wish-save-piece]");
+    if (piece) {
+      const image = card.querySelector(".forma-wish-detail__product-image img");
+      const brand = card.querySelector(".forma-wish-detail__product-brand")?.textContent.trim() || "";
+      const title = card.querySelector(".forma-wish-detail__product-title")?.textContent.trim() || "";
+      piece.innerHTML = `
+        ${image ? `<img src="${escapeHtml(image.src)}" alt="">` : ""}
+        <span><small>${escapeHtml(brand)}</small>${escapeHtml(title)}</span>`;
+    }
+
+    const who = reserveModal?.querySelector("[data-wish-reserve-owner]");
+    if (who) who.textContent = sharedOwner || "The owner";
+
+    openModal(reserveModal);
+  }
+
+  productsGrid.addEventListener("click", event => {
+    const button = event.target.closest("[data-reserve]");
+    if (!button || button.disabled) return;
+    const card = button.closest("[data-wish-product-handle]");
+    if (!card) return;
+
+    if (!signedIn()) {
+      openReserveModal(card);
+      return;
+    }
+
+    reserve(card, button.dataset.reserve);
+  });
+
+  /* Back from signing in: finish the reservation they started */
+  function applyPendingReserve() {
+    let pending = null;
+    try {
+      pending = JSON.parse(localStorage.getItem("pendingFormaReserve") || "null");
+    } catch (error) {
+      pending = null;
+    }
+    if (!pending || pending.m !== shared.member || pending.s !== shared.shareId) return;
+
+    localStorage.removeItem("pendingFormaReserve");
+    if (Date.now() - (pending.at || 0) > 864e5) return;
+
+    const card = [...productsGrid.querySelectorAll("[data-wish-product-handle]")].find(
+      element => element.dataset.wishProductHandle === pending.handle
+    );
+    if (!card || card.dataset.reservation !== "open") return;
+
+    card.scrollIntoView({ block: "center", behavior: "smooth" });
+    reserve(card, "reserve");
+  }
+
   function renderSharedExtras(collection, owner) {
     renderCollage(collection.products);
 
@@ -696,18 +873,33 @@
 
     const owner = answer.owner?.firstName || "";
     sharedOwner = owner;
+    canReserve = Boolean(answer.viewer?.canReserve) && collection.kind === "wishlist";
 
     titleElement.textContent = collection.title;
     descriptionElement.textContent = collection.description || "";
     occasionElement.textContent = kindLabel(collection);
     countElement.textContent = collection.products.length;
 
-    if (ownerElement && owner) {
+    if (ownerElement && answer.viewer?.isOwner) {
+      ownerElement.textContent =
+        collection.kind === "wishlist"
+          ? "Your wish list, as others see it. What’s been reserved stays a surprise."
+          : "Your collection, as others see it.";
+      ownerElement.hidden = false;
+    } else if (ownerElement && owner) {
       ownerElement.textContent =
         collection.kind === "wishlist"
           ? `${owner}’s wish list, shared with you.`
           : `A collection by ${owner}.`;
       ownerElement.hidden = false;
+    }
+
+    /* Gifters: how reserving works */
+    const reserveNote = section.querySelector("[data-wish-reserve-note]");
+    if (reserveNote && canReserve && collection.products.length) {
+      const name = reserveNote.querySelector("[data-wish-reserve-name]");
+      if (name) name.textContent = owner || "They";
+      reserveNote.hidden = false;
     }
 
     document.title = `${collection.title} · Forma`;
@@ -724,9 +916,22 @@
 
     emptyState.hidden = true;
     productsGrid.innerHTML = ordered(collection)
-      .map(product => createProductCard(product, { readOnly: true }))
+      .map(product => {
+        const piece = { ...product };
+        if (!canReserve) delete piece.reservation;
+        return createProductCard(piece, { readOnly: true });
+      })
       .join("");
     productsGrid.hidden = false;
+
+    if (canReserve) {
+      const byHandle = new Map(collection.products.map(product => [product.handle, product]));
+      productsGrid.querySelectorAll("[data-wish-product-handle]").forEach(card => {
+        renderReserve(card, byHandle.get(card.dataset.wishProductHandle)?.reservation || null);
+      });
+      renderTaken();
+      if (signedIn()) applyPendingReserve();
+    }
 
     refreshLiveData();
   }

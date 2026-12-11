@@ -493,6 +493,50 @@
     }
   }
 
+  /* A guest tapped "I'll get this", then signed in and landed elsewhere
+     (Your Forma, say). Take them back once, where it is finished. */
+  function returnToPendingReserve() {
+    if (!memberToken()) return;
+    let pending = null;
+    try {
+      pending = JSON.parse(localStorage.getItem("pendingFormaReserve") || "null");
+    } catch (error) {
+      pending = null;
+    }
+    if (!pending) return;
+
+    const fresh = Date.now() - (pending.at || 0) < 864e5;
+    const back = typeof pending.back === "string" && pending.back.startsWith("/") && !pending.back.startsWith("//")
+      ? pending.back
+      : "";
+    const here = new URLSearchParams(location.search);
+    if (here.get("share") === pending.s) return;
+
+    if (!fresh || !back || pending.redirected) {
+      localStorage.removeItem("pendingFormaReserve");
+      return;
+    }
+
+    pending.redirected = true;
+    localStorage.setItem("pendingFormaReserve", JSON.stringify(pending));
+    location.replace(back);
+  }
+
+  const safeReturn = () => {
+    try {
+      returnToPendingReserve();
+    } catch (error) {
+      /* never block the page */
+    }
+  };
+
+  /* The customer id script comes later in the page, so wait for it */
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", safeReturn);
+  } else {
+    safeReturn();
+  }
+
   /* Wait until the member's own data has arrived, so it is merged, not replaced */
   function whenMemberReady(callback) {
     if (!memberToken()) return;

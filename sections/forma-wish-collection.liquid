@@ -98,6 +98,16 @@
     </dl>
     <span data-wish-detail-created hidden></span>
 
+    <!-- Shared wish lists: how gifting works -->
+    <aside class="forma-wish-reserve-note" data-wish-reserve-note hidden>
+      <p class="forma-dashboard-section__eyebrow">Getting a gift?</p>
+      <p>
+        Tap <strong>I’ll get this</strong> on a piece so nobody buys it twice.
+        <span data-wish-reserve-name>They</span> won’t see what’s been reserved, so the surprise is kept.
+      </p>
+      <p class="forma-wish-reserve-note__taken" data-wish-reserve-taken></p>
+    </aside>
+
     <!-- Product grid -->
     <div
       class="forma-wish-detail__products"
@@ -147,6 +157,33 @@
         </a>
 
         <a class="forma-wish-save__signin" href="{{ forma_signin_url }}" data-no-instant>I already have an account</a>
+      </div>
+    </div>
+
+    <!-- Shared wish lists, guests: reserving needs a free account -->
+    <div class="forma-wish-modal forma-wish-save" data-wish-reserve-modal hidden aria-hidden="true">
+      <div class="forma-wish-modal__backdrop" data-wish-edit-close></div>
+      <div class="forma-wish-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="wish-reserve-title">
+        <div class="forma-wish-modal__header">
+          <div>
+            <p class="forma-dashboard-section__eyebrow">Reserve this gift</p>
+            <h2 id="wish-reserve-title">Sign in, and it’s yours to give.</h2>
+          </div>
+          <button type="button" data-wish-edit-close aria-label="Close">×</button>
+        </div>
+
+        <div class="forma-wish-save__piece" data-wish-save-piece></div>
+
+        <p class="forma-wish-save__text">
+          Reservations belong to a free Forma account, so only you can change yours. Sign in with your email and a code, and you come straight back here with the piece reserved.
+          <span data-wish-reserve-owner>The owner</span> won’t see who, or that it’s taken.
+        </p>
+
+        <a class="forma-wish-share__primary" href="{{ forma_signin_url }}" data-no-instant>
+          <span>Continue with email</span><span aria-hidden="true">→</span>
+        </a>
+
+        <a class="forma-wish-save__signin" href="{{ forma_join_url }}" data-no-instant>New to Forma? Create yours, free</a>
       </div>
     </div>
 
