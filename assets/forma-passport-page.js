@@ -255,6 +255,43 @@
       count: (m) => (m.tasteSet ? 1 : 0),
       cta: { label: "Set preferences", href: "/pages/your-membership" }
     },
+    /* Sharing and gifting: checked by the Forma app, so they count only on the account */
+    {
+      id: "share",
+      label: "Share your lists",
+      detail: "50 per wish list or collection you share",
+      each: 50,
+      max: 5,
+      count: () => 0,
+      cta: { label: "Share a list", href: "/pages/your-forma-collections" }
+    },
+    {
+      id: "invites",
+      label: "Bring friends to Forma",
+      detail: "150 per friend who joins through your list",
+      each: 150,
+      max: 10,
+      count: () => 0,
+      cta: { label: "Share a list", href: "/pages/your-forma-collections" }
+    },
+    {
+      id: "gifts",
+      label: "Give from a wish list",
+      detail: "30 per gift you buy from someone's list",
+      each: 30,
+      max: 10,
+      count: () => 0,
+      cta: { label: "My promises", href: "/pages/your-forma-collections#FormaGiftPromises" }
+    },
+    {
+      id: "invited",
+      label: "Join through a friend",
+      detail: "50 when you join from a shared list",
+      each: 50,
+      max: 1,
+      count: () => 0,
+      onlyWhenEarned: true
+    },
     {
       id: "brands",
       label: "Follow brands",
@@ -327,7 +364,9 @@
       if (tier && Number.isFinite(Number(serverTier.points))) tier.points = Number(serverTier.points);
     });
 
-    const rules = POINT_RULES.map((rule) => {
+    const rules = POINT_RULES.filter(
+      (rule) => !rule.onlyWhenEarned || Number(account?.counts?.[rule.id]) > 0
+    ).map((rule) => {
       const count = Math.max(
         0,
         Number(account ? account.counts[rule.id] ?? 0 : rule.count(member)) || 0

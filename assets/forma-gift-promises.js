@@ -197,7 +197,9 @@
       toast("success", "Released. Someone else can get it now.");
     } else {
       item.status = body.reservation.status;
-      if (action === "bought") toast("success", "Marked as bought. Nice choice.");
+      if (action === "bought") {
+        toast("success", body.points ? `Marked as bought. +${body.points} Passport points.` : "Marked as bought. Nice choice.");
+      }
     }
 
     render();

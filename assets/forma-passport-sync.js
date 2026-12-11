@@ -59,6 +59,20 @@
 
   const handleOf = (item) => String(item?.handle || "").trim().toLowerCase();
 
+  /* Set on a shared list while signed out (forma-wish-collection-page.js) */
+  function pendingInvite() {
+    try {
+      const pending = JSON.parse(localStorage.getItem(INVITE_KEY) || "null");
+      if (!pending || Date.now() - (pending.at || 0) > 7 * DAY_MS) return null;
+      return { m: String(pending.m || ""), s: String(pending.s || "") };
+    } catch (error) {
+      return null;
+    }
+  }
+
+  const INVITE_KEY = "pendingFormaInvite";
+  const DAY_MS = 86400000;
+
   function snapshot() {
     const profile = safe(() => Forma.profile?.get?.()) || {};
     const identity = profile.identity || {};
@@ -86,7 +100,12 @@
       })),
       saved: asArray(safe(() => Forma.savedProducts?.getAll?.())).map(handleOf),
       curated: [...new Set(collections.flatMap((collection) => asArray(collection?.products).map(handleOf)))],
-      viewed: [...viewed]
+      viewed: [...viewed],
+      /* Shared lists earn points; the app checks them in the member data */
+      shared: collections
+        .filter((collection) => collection?.visibility === "shared" && asArray(collection?.products).length)
+        .map((collection) => String(collection.shareId || "")),
+      invitedBy: pendingInvite()
     };
   }
 
@@ -138,6 +157,15 @@
         const result = await response.json();
         if (!result?.state) throw new Error("Passport sync returned no state");
 
+        /* The app has decided on the invite: never send it again */
+        if (result.invite) {
+          try {
+            localStorage.removeItem(INVITE_KEY);
+          } catch (error) {
+            /* ignore */
+          }
+        }
+
         write(STATE_KEY, { customerId, state: result.state, at: Date.now() });
         write(META_KEY, { customerId, print, at: Date.now() });
 
@@ -146,6 +174,15 @@
             detail: { state: result.state, gained: asArray(result.gained) }
           })
         );
+
+        /* Say so when sharing or a friend's list earned something */
+        const gained = asArray(result.gained);
+        const sum = (rule) => gained.filter((entry) => entry?.r === rule).reduce((total, entry) => total + (Number(entry.p) || 0), 0);
+        if (sum("invited")) {
+          Forma.toast?.success?.(`Welcome to Forma. +${sum("invited") + sum("membership")} Passport points to start.`);
+        } else if (sum("share")) {
+          Forma.toast?.success?.(`+${sum("share")} Passport points for sharing your list.`);
+        }
 
         return result.state;
       } catch (error) {
@@ -171,7 +208,8 @@
     "forma:saved-products-updated",
     "forma:followed-brands-updated",
     "forma:profile-updated",
-    "forma:onboarding-completed"
+    "forma:onboarding-completed",
+    "forma:member-saved"
   ].forEach((name) => document.addEventListener(name, later));
   window.addEventListener("forma:wishlists-updated", later);
 

@@ -714,7 +714,7 @@
       const who = sharedOwner || "They";
       const messages = {
         reserve: `Reserved for you. ${who} won’t see who, or that it’s taken.`,
-        bought: "Marked as bought. Nice choice.",
+        bought: body.points ? `Marked as bought. +${body.points} Passport points.` : "Marked as bought. Nice choice.",
         release: "Released. Someone else can get it now."
       };
       notifySuccess(messages[action]);
@@ -887,7 +887,7 @@
       if (title && owner) title.textContent = `Like ${owner}’s taste?`;
       if (text) {
         text.textContent =
-          "Make your own Forma: save the pieces you love from the brands on Forma, build collections and share them like this one. Free to join.";
+          "Make your own Forma: save the pieces you love from the brands on Forma, build collections and share them like this one. Free to join, and you start with 150 Passport points.";
       }
 
       /* The bar, unless the visitor hid it */
@@ -1008,6 +1008,19 @@
     if (inviteElement) inviteElement.hidden = false;
 
     renderSharedExtras(collection, owner);
+
+    /* A guest who joins after this counts as invited by the owner.
+       Checked by the app: the account must be new and the list shared. */
+    if (!signedIn() && !answer.viewer?.isOwner) {
+      try {
+        localStorage.setItem(
+          "pendingFormaInvite",
+          JSON.stringify({ m: shared.member, s: shared.shareId, at: Date.now() })
+        );
+      } catch (error) {
+        /* ignore */
+      }
+    }
 
     if (!collection.products.length) {
       productsGrid.hidden = true;

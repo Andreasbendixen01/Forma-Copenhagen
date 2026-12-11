@@ -281,6 +281,8 @@
         if (status === 200) {
           digest = json.digest ?? null;
           remember(data);
+          /* Passport checks shared lists in the saved member data */
+          document.dispatchEvent(new CustomEvent("forma:member-saved"));
           return true;
         }
         if (status === 409) {
