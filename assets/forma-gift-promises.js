@@ -37,16 +37,34 @@
 
   const toast = (kind, message) => window.Forma?.toast?.[kind]?.(message);
 
+  const countdown = list => window.Forma?.wishlists?.countdown?.(list.occasionDate) || null;
+
   function occasionLine(list) {
     const parts = [];
-    if (list.occasion) parts.push(list.occasion.charAt(0).toUpperCase() + list.occasion.slice(1));
-    if (list.occasionDate) {
-      const date = new Date(`${list.occasionDate}T12:00:00`);
-      if (!Number.isNaN(date.getTime())) {
-        parts.push(date.toLocaleDateString("en-GB", { day: "numeric", month: "long" }));
-      }
+    if (list.occasion && list.occasion !== "other") {
+      parts.push(list.occasion.charAt(0).toUpperCase() + list.occasion.slice(1));
     }
+    const left = countdown(list);
+    if (left) parts.push(left.dateLabel);
     return parts.join(" · ");
+  }
+
+  function countdownMarkup(list) {
+    const left = countdown(list);
+    if (!left) return "";
+    const toBuy = list.items.some(item => item.status !== "bought");
+    return `<p class="forma-promise-list__countdown${left.soon && toBuy ? " is-soon" : ""}">
+      ${escapeHtml(left.label.charAt(0).toUpperCase() + left.label.slice(1))}${left.soon && toBuy && left.days > 0 ? " · order in good time" : ""}
+    </p>`;
+  }
+
+  /* Soonest occasion first; lists without a date keep their order after */
+  function sortLists() {
+    const order = list => countdown(list)?.days ?? Infinity;
+    lists = lists
+      .map((list, index) => ({ list, index }))
+      .sort((a, b) => order(a.list) - order(b.list) || a.index - b.index)
+      .map(entry => entry.list);
   }
 
   function actionsFor(item) {
@@ -124,6 +142,7 @@
             <div>
               <p class="forma-promise-list__for">For ${escapeHtml(list.owner || "a friend")}${occasionLine(list) ? ` · ${escapeHtml(occasionLine(list))}` : ""}</p>
               <h3 class="forma-promise-list__title">${escapeHtml(list.title)}</h3>
+              ${countdownMarkup(list)}
             </div>
             <a class="forma-promise-list__open" href="${escapeHtml(list.url)}">See the wish list <span aria-hidden="true">→</span></a>
           </header>
@@ -236,6 +255,7 @@
       if (!response.ok) return;
       const body = await response.json();
       lists = Array.isArray(body.lists) ? body.lists : [];
+      sortLists();
     } catch (error) {
       lists = [];
     }

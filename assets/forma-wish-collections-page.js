@@ -165,6 +165,12 @@
                 ? `Wish list${collection.occasion && collection.occasion !== "other" ? ` · ${formatOccasion(collection.occasion)}` : ""}`
                 : "My collection"
             )}
+            ${(() => {
+              const left = collection.kind === "wishlist" ? window.Forma?.wishlists?.countdown?.(collection.occasionDate) : null;
+              return left
+                ? `<span class="forma-wish-card__countdown${left.soon ? " is-soon" : ""}">${escapeHtml(left.label.charAt(0).toUpperCase() + left.label.slice(1))}</span>`
+                : "";
+            })()}
           </p>
 
           <h3 class="forma-wish-card__title">
@@ -246,6 +252,7 @@
     }
 
     form?.reset();
+    syncDateField();
     setStatus("");
 
     modal.hidden = false;
@@ -330,7 +337,12 @@
           kind:
             kindField
               ?.value ||
-            "collection"
+            "collection",
+
+          occasionDate:
+            (kindField?.value === "wishlist" &&
+              form.querySelector("[data-wish-occasion-date]")?.value) ||
+            ""
         });
 
     if (!collection) {
@@ -406,6 +418,18 @@
 if (modal) {
   document.body.appendChild(modal);
 }
+
+  /* The date only matters for wish lists */
+  function syncDateField() {
+    const field = form?.querySelector("[data-wish-date-field]");
+    if (!field) return;
+    field.hidden = form.querySelector('input[name="kind"]:checked')?.value !== "wishlist";
+  }
+
+  form?.addEventListener("change", event => {
+    if (event.target.name === "kind") syncDateField();
+  });
+  syncDateField();
 
   render();
 

@@ -405,6 +405,37 @@
      RENDER
   ---------------------------------------------------------- */
 
+  /* "Mira's birthday is in 12 days · 12 April" */
+  const OCCASION_NAMES = { birthday: "birthday", wedding: "wedding", christmas: "Christmas" };
+
+  function renderCountdown(collection, { owner = "", isOwner = false } = {}) {
+    const element = section.querySelector("[data-wish-detail-countdown]");
+    if (!element) return null;
+
+    const left =
+      collection.kind === "wishlist" ? wishlist()?.countdown?.(collection.occasionDate) : null;
+
+    if (!left) {
+      element.hidden = true;
+      return null;
+    }
+
+    const name = OCCASION_NAMES[collection.occasion] || "";
+    let subject;
+    if (name === "Christmas") subject = "Christmas";
+    else if (name && isOwner) subject = `Your ${name}`;
+    else if (name && owner) subject = `${owner}’s ${name}`;
+    else if (name) subject = `The ${name}`;
+    else subject = "The day";
+
+    element.innerHTML = `
+      <span class="forma-wish-detail__countdown-days">${escapeHtml(subject)} is ${escapeHtml(left.label)}</span>
+      <span class="forma-wish-detail__countdown-date">${escapeHtml(left.dateLabel)}</span>`;
+    element.classList.toggle("is-soon", left.soon);
+    element.hidden = false;
+    return left;
+  }
+
   function kindLabel(collection) {
     if (collection.kind === "wishlist") {
       const occasion =
@@ -958,11 +989,15 @@
       ownerElement.hidden = false;
     }
 
+    const left = renderCountdown(collection, { owner, isOwner: Boolean(answer.viewer?.isOwner) });
+
     /* Gifters: how reserving works */
     const reserveNote = section.querySelector("[data-wish-reserve-note]");
     if (reserveNote && canReserve && collection.products.length) {
       const name = reserveNote.querySelector("[data-wish-reserve-name]");
       if (name) name.textContent = owner || "They";
+      const soon = reserveNote.querySelector("[data-wish-reserve-soon]");
+      if (soon) soon.hidden = !(left?.soon && left.days > 0);
       const mine = reserveNote.querySelector("[data-wish-reserve-mine]");
       if (mine) mine.hidden = !signedIn();
       reserveNote.hidden = false;
@@ -1035,6 +1070,8 @@
 
     occasionElement.textContent =
       kindLabel(currentCollection);
+
+    renderCountdown(currentCollection, { isOwner: true });
 
     countElement.textContent =
       currentCollection.products.length;
@@ -1151,6 +1188,9 @@
           radio.value === currentCollection.kind;
       });
 
+      if (editDate) editDate.value = currentCollection.occasionDate || "";
+      syncEditDate();
+
       if (editError) {
         editError.hidden = true;
         editError.textContent = "";
@@ -1159,6 +1199,17 @@
       openModal(editModal);
     }
   );
+
+  const editDate = section.querySelector("[data-wish-edit-occasion-date]");
+
+  /* The date only matters for wish lists */
+  function syncEditDate() {
+    const field = editDate?.closest("[data-wish-date-field]");
+    if (!field) return;
+    field.hidden = editKind.find(radio => radio.checked)?.value !== "wishlist";
+  }
+
+  editKind.forEach(radio => radio.addEventListener("change", syncEditDate));
 
   editForm?.addEventListener(
     "submit",
@@ -1196,6 +1247,9 @@
         return;
       }
 
+      const occasionDate =
+        kind === "wishlist" ? editDate?.value || "" : currentCollection.occasionDate || "";
+
       const updatedCollection =
         wishlist().update(
           currentCollection.id,
@@ -1203,6 +1257,7 @@
             title,
             description,
             occasion,
+            occasionDate,
             visibility,
             kind
           }

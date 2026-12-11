@@ -7185,3 +7185,86 @@ span:last-child {
     grid-column: 1 / -1;
   }
 }
+
+/* ==========================================================
+   COLLECTIONS: occasion date and countdown
+   ========================================================== */
+
+.forma-wish-modal__optional {
+  margin-left: 6px;
+  color: rgba(23, 23, 23, 0.5);
+  font-size: 0.85em;
+  font-weight: 400;
+}
+
+.forma-wish-modal__hint {
+  margin: 8px 0 0;
+  color: rgba(23, 23, 23, 0.55);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.forma-wish-modal__field input[type="date"] {
+  width: 100%;
+  min-height: 48px;
+}
+
+.forma-wish-detail__countdown {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 16px 0 0;
+  padding: 10px 16px;
+  border: 1px solid rgba(23, 23, 23, 0.16);
+  border-radius: 999px;
+  color: #171717;
+  font-size: 14px;
+}
+
+.forma-wish-detail__countdown-date {
+  color: rgba(23, 23, 23, 0.55);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.forma-wish-detail__countdown.is-soon {
+  border-color: #171717;
+  background: #171717;
+  color: #fff;
+}
+
+.forma-wish-detail__countdown.is-soon .forma-wish-detail__countdown-date {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.forma-wish-reserve-note__soon {
+  margin-top: 8px !important;
+  font-size: 13px !important;
+}
+
+.forma-wish-card__countdown {
+  margin-left: 8px;
+  padding: 3px 8px;
+  border: 1px solid rgba(23, 23, 23, 0.2);
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+
+.forma-wish-card__countdown.is-soon {
+  border-color: #171717;
+  background: #171717;
+  color: #fff;
+}
+
+.forma-promise-list__countdown {
+  margin: 8px 0 0;
+  color: rgba(23, 23, 23, 0.62);
+  font-size: 13px;
+}
+
+.forma-promise-list__countdown.is-soon {
+  color: #171717;
+  font-weight: 500;
+}

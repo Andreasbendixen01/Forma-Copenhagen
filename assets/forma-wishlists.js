@@ -63,6 +63,43 @@
     return `${window.location.origin}/pages/wish-collection?share=${encodeURIComponent(collection.shareId)}&m=${member}`;
   }
 
+  /* The day of the occasion, as YYYY-MM-DD, or "" */
+  function normalizeDate(value) {
+    const text = String(value || "").trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return "";
+    const date = new Date(`${text}T12:00:00`);
+    return Number.isNaN(date.getTime()) ? "" : text;
+  }
+
+  /* How far away the occasion is, for "Mira's birthday is in 12 days".
+     Returns null when there is no date or it has passed. */
+  function countdown(value) {
+    const text = normalizeDate(value);
+    if (!text) return null;
+
+    const [year, month, day] = text.split("-").map(Number);
+    const today = new Date();
+    const start = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+    const days = Math.round((Date.UTC(year, month - 1, day) - start) / 864e5);
+    if (days < 0) return null;
+
+    const date = new Date(Date.UTC(year, month - 1, day, 12));
+    const dateLabel = date.toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "long",
+      ...(year !== today.getFullYear() && days > 300 ? { year: "numeric" } : {}),
+      timeZone: "UTC"
+    });
+
+    let label;
+    if (days === 0) label = "today";
+    else if (days === 1) label = "tomorrow";
+    else if (days <= 60) label = `in ${days} days`;
+    else label = `in ${Math.round(days / 30.4)} months`;
+
+    return { days, label, dateLabel, soon: days <= 14 };
+  }
+
   function normalizeText(value) {
     return String(value || "").trim();
   }
@@ -154,6 +191,11 @@
       occasion:
         normalizeText(
           collection?.occasion
+        ),
+
+      occasionDate:
+        normalizeDate(
+          collection?.occasionDate
         ),
 
       visibility:
@@ -569,7 +611,8 @@
     countProducts,
     clear,
     shareUrl,
-    updateProduct
+    updateProduct,
+    countdown
   };
 
   console.info(

@@ -56,6 +56,8 @@
 
         <p class="forma-wish-detail__summary" data-wish-detail-summary hidden></p>
 
+        <p class="forma-wish-detail__countdown" data-wish-detail-countdown hidden></p>
+
         <div class="forma-wish-detail__actions" data-wish-detail-owner-only>
           <button type="button" class="forma-wish-detail__button forma-wish-detail__button--primary" data-wish-detail-share>
             <span>Share</span><span aria-hidden="true">→</span>
@@ -106,6 +108,7 @@
         <span data-wish-reserve-name>They</span> won’t see what’s been reserved, so the surprise is kept.
       </p>
       <p class="forma-wish-reserve-note__taken" data-wish-reserve-taken></p>
+      <p class="forma-wish-reserve-note__soon" data-wish-reserve-soon hidden>It’s soon: order in good time, so it arrives before the day.</p>
       <a class="forma-wish-reserve-note__mine" href="/pages/your-forma-collections#FormaGiftPromises" data-wish-reserve-mine hidden>All your promises <span aria-hidden="true">→</span></a>
     </aside>
 
@@ -393,6 +396,14 @@
                 </span>
               </label>
             </div>
+          </div>
+
+          <div class="forma-wish-modal__field" data-wish-date-field hidden>
+            <label for="wish-detail-occasion-date">
+              When is it? <span class="forma-wish-modal__optional">Optional</span>
+            </label>
+            <input id="wish-detail-occasion-date" type="date" data-wish-edit-occasion-date>
+            <p class="forma-wish-modal__hint">The people you share it with see a countdown, so their gift arrives in time.</p>
           </div>
 
           <div class="forma-wish-modal__field">
