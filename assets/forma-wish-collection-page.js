@@ -108,7 +108,27 @@
     "[data-wish-detail-confirm-delete]"
   );
 
+  const editKind = Array.from(
+    section.querySelectorAll(
+      "[data-wish-edit-kind]"
+    )
+  );
+
+  const ownerElement = section.querySelector(
+    "[data-wish-detail-owner]"
+  );
+
+  const inviteElement = section.querySelector(
+    "[data-wish-detail-invite]"
+  );
+
   let currentCollection = null;
+
+  /* A shared link (?share=…&m=…) shows someone's collection, read only */
+  const params = new URLSearchParams(window.location.search);
+  const shared = params.get("share")
+    ? { shareId: params.get("share"), member: params.get("m") || "" }
+    : null;
   let activeModal = null;
 
   /* ----------------------------------------------------------
@@ -260,7 +280,7 @@
      PRODUCT CARD
   ---------------------------------------------------------- */
 
-  function createProductCard(product) {
+  function createProductCard(product, { readOnly = false } = {}) {
     const imageMarkup = product.image
       ? `
         <img
@@ -303,17 +323,23 @@
               </a>
             </h3>
 
+            <p class="forma-wish-detail__product-price" data-wish-product-price ${price ? "" : "hidden"}>
+              ${price}
+            </p>
+
+            <p class="forma-wish-detail__product-status" data-wish-product-status hidden></p>
+
             ${
-              price
-                ? `
-                  <p class="forma-wish-detail__product-price">
-                    ${price}
-                  </p>
-                `
+              product.note
+                ? `<p class="forma-wish-detail__product-note">“${escapeHtml(product.note)}”</p>`
                 : ""
             }
           </div>
 
+          ${
+            readOnly
+              ? ""
+              : `
           <button
             type="button"
             class="forma-wish-detail__remove"
@@ -321,7 +347,8 @@
             aria-label="Remove ${escapeHtml(product.title)}"
           >
             Remove
-          </button>
+          </button>`
+          }
 
         </div>
 
@@ -333,7 +360,160 @@
      RENDER
   ---------------------------------------------------------- */
 
+  function kindLabel(collection) {
+    if (collection.kind === "wishlist") {
+      const occasion =
+        collection.occasion && collection.occasion !== "other"
+          ? ` · ${formatOccasion(collection.occasion)}`
+          : "";
+
+      return `Wish list${occasion}`;
+    }
+
+    return "My collection";
+  }
+
+  /* Live price and stock from the store, kept current by the brand feed */
+  function refreshLiveData() {
+    productsGrid
+      .querySelectorAll("[data-wish-product-handle]")
+      .forEach(async card => {
+        const handle = card.dataset.wishProductHandle;
+
+        try {
+          const response = await fetch(
+            `/products/${encodeURIComponent(handle)}.js`,
+            { headers: { Accept: "application/json" } }
+          );
+
+          if (!response.ok) {
+            const status = card.querySelector("[data-wish-product-status]");
+            status.textContent = "No longer available";
+            status.hidden = false;
+            card.classList.add("is-unavailable");
+            return;
+          }
+
+          const product = await response.json();
+          const priceElement = card.querySelector("[data-wish-product-price]");
+          const status = card.querySelector("[data-wish-product-status]");
+          const price = Number(product.price) / 100;
+          const compareAt = Number(product.compare_at_price) / 100;
+
+          if (price) {
+            priceElement.innerHTML =
+              compareAt > price
+                ? `${formatPrice(price)} <s>${formatPrice(compareAt)}</s>`
+                : formatPrice(price);
+            priceElement.hidden = false;
+          }
+
+          if (product.available === false) {
+            status.textContent = "Sold out";
+            status.hidden = false;
+            card.classList.add("is-unavailable");
+          } else if (compareAt > price) {
+            status.textContent = "Reduced";
+            status.hidden = false;
+          }
+        } catch (error) {
+          /* Keep the saved price */
+        }
+      });
+  }
+
+  async function renderShared() {
+    section.classList.add("is-shared-view");
+
+    section
+      .querySelectorAll("[data-wish-detail-owner-only]")
+      .forEach(element => {
+        element.hidden = true;
+      });
+
+    const back = section.querySelector("[data-wish-detail-back]");
+    if (back) {
+      back.href = "/";
+      back.lastElementChild.textContent = "Discover Forma";
+    }
+
+    let answer = null;
+
+    try {
+      const response = await fetch(
+        `/apps/forma/shared?s=${encodeURIComponent(shared.shareId)}&m=${encodeURIComponent(shared.member)}`,
+        { headers: { Accept: "application/json" } }
+      );
+
+      if (response.ok) answer = await response.json();
+    } catch (error) {
+      answer = null;
+    }
+
+    const collection = answer?.collection;
+
+    if (!collection) {
+      const text = section.querySelector("[data-wish-detail-error-text]");
+      if (text) text.textContent = "This collection is private or no longer shared.";
+
+      section
+        .querySelectorAll(".forma-wish-detail__header, .forma-wish-detail__information")
+        .forEach(element => {
+          element.hidden = true;
+        });
+
+      const link = errorState?.querySelector("a");
+      if (link) {
+        link.href = "/";
+        link.textContent = "Discover Forma";
+      }
+
+      showError();
+      return;
+    }
+
+    errorState.hidden = true;
+
+    const owner = answer.owner?.firstName || "";
+
+    titleElement.textContent = collection.title;
+    descriptionElement.textContent = collection.description || "";
+    occasionElement.textContent = kindLabel(collection);
+    countElement.textContent = collection.products.length;
+
+    if (ownerElement && owner) {
+      ownerElement.textContent =
+        collection.kind === "wishlist"
+          ? `${owner}’s wish list, shared with you.`
+          : `A collection by ${owner}.`;
+      ownerElement.hidden = false;
+    }
+
+    document.title = `${collection.title} · Forma`;
+
+    if (inviteElement) inviteElement.hidden = false;
+
+    if (!collection.products.length) {
+      productsGrid.hidden = true;
+      emptyState.hidden = true;
+      return;
+    }
+
+    emptyState.hidden = true;
+    productsGrid.innerHTML = collection.products
+      .map(product => createProductCard(product, { readOnly: true }))
+      .join("");
+    productsGrid.hidden = false;
+
+    refreshLiveData();
+  }
+
   function render() {
+    if (shared) {
+      renderShared();
+      return;
+    }
+
     const collectionId = getCollectionId();
     const service = wishlist();
 
@@ -359,7 +539,7 @@
       currentCollection.description || "";
 
     occasionElement.textContent =
-      formatOccasion(currentCollection.occasion);
+      kindLabel(currentCollection);
 
     countElement.textContent =
       currentCollection.products.length;
@@ -383,10 +563,12 @@
 
     productsGrid.innerHTML =
       currentCollection.products
-        .map(createProductCard)
+        .map(product => createProductCard(product))
         .join("");
 
     productsGrid.hidden = false;
+
+    refreshLiveData();
   }
 
   function showError() {
@@ -461,6 +643,11 @@
           radio.value === currentCollection.visibility;
       });
 
+      editKind.forEach(radio => {
+        radio.checked =
+          radio.value === currentCollection.kind;
+      });
+
       if (editError) {
         editError.hidden = true;
         editError.textContent = "";
@@ -493,6 +680,10 @@
       const visibility =
         selectedVisibility?.value || "private";
 
+      const kind =
+        editKind.find(radio => radio.checked)?.value ||
+        currentCollection.kind;
+
       if (!title) {
         showEditError(
           "Please enter a collection name."
@@ -509,7 +700,8 @@
             title,
             description,
             occasion,
-            visibility
+            visibility,
+            kind
           }
         );
 
@@ -578,29 +770,43 @@
     async function () {
       if (!currentCollection) return;
 
-      if (currentCollection.visibility !== "shared") {
-        notifySuccess(
-          "Change the collection visibility to Shareable before sharing."
-        );
+      const service = wishlist();
+      let madeShareable = false;
 
+      /* Pressing Share is the decision to share: open the link up */
+      if (currentCollection.visibility !== "shared") {
+        currentCollection =
+          service.update(currentCollection.id, { visibility: "shared" }) ||
+          currentCollection;
+        madeShareable = true;
+        render();
+      }
+
+      const shareUrl = service.shareUrl?.(currentCollection);
+
+      if (!shareUrl) {
+        notifySuccess("Sign in to share your collection.");
         return;
       }
 
-      const shareUrl =
-        `${window.location.origin}/pages/wish-collection?share=${encodeURIComponent(currentCollection.shareId)}`;
+      /* Copy straight away, while the click still counts as the user's own */
+      let copied = false;
 
       try {
-        await navigator.clipboard.writeText(
-          shareUrl
-        );
-
-        notifySuccess(
-          "Collection link copied"
-        );
+        await navigator.clipboard.writeText(shareUrl);
+        copied = true;
       } catch (error) {
-        window.prompt(
-          "Copy your collection link:",
-          shareUrl
+        window.prompt("Copy your collection link:", shareUrl);
+      }
+
+      /* Store the shared version on the account, so the link works for others */
+      window.Forma?.memberSync?.syncNow?.();
+
+      if (copied) {
+        notifySuccess(
+          madeShareable
+            ? "Your collection is now shareable. Link copied."
+            : "Collection link copied"
         );
       }
     }

@@ -16,6 +16,7 @@
       <a
         href="/pages/your-forma"
         class="forma-wish-detail__back"
+        data-wish-detail-back
       >
         <span aria-hidden="true">←</span>
         <span>Back to Your Forma</span>
@@ -44,9 +45,11 @@
           class="forma-wish-detail__description"
           data-wish-detail-description
         ></p>
+
+        <p class="forma-wish-detail__owner" data-wish-detail-owner hidden></p>
       </div>
 
-      <div class="forma-wish-detail__actions">
+      <div class="forma-wish-detail__actions" data-wish-detail-owner-only>
   <button
     type="button"
     class="forma-wish-detail__action"
@@ -82,12 +85,12 @@
         <strong data-wish-detail-count>0</strong>
       </div>
 
-      <div class="forma-wish-detail__information-item">
+      <div class="forma-wish-detail__information-item" data-wish-detail-owner-only>
         <span>Visibility</span>
         <strong data-wish-detail-visibility>Private</strong>
       </div>
 
-      <div class="forma-wish-detail__information-item">
+      <div class="forma-wish-detail__information-item" data-wish-detail-owner-only>
         <span>Created</span>
         <strong data-wish-detail-created></strong>
       </div>
@@ -100,6 +103,15 @@
       data-wish-detail-products
       hidden
     ></div>
+
+    <!-- Shared view: how the visitor can make their own -->
+    {%- capture forma_join_url -%}{% render 'forma-auth-url', mode: 'join' %}{%- endcapture -%}
+    <aside class="forma-wish-detail__invite" data-wish-detail-invite hidden>
+      <p class="forma-dashboard-section__eyebrow">Forma</p>
+      <h2>Make your own collection.</h2>
+      <p>Save the pieces you love from the brands on Forma, and share them with anyone. Free to join.</p>
+      <a href="{{ forma_join_url }}">Become a member <span aria-hidden="true">→</span></a>
+    </aside>
 
     <!-- Empty state -->
     <div
@@ -131,7 +143,7 @@
       data-wish-detail-error
       hidden
     >
-      <p>
+      <p data-wish-detail-error-text>
         This collection could not be found.
       </p>
 
@@ -208,6 +220,28 @@
               <option value="travel">Travel</option>
               <option value="other">Other</option>
             </select>
+          </div>
+
+          <div class="forma-wish-modal__field">
+            <label>What is it for?</label>
+
+            <div class="forma-wish-modal__visibility">
+              <label>
+                <input type="radio" name="wish-detail-kind" value="collection" data-wish-edit-kind>
+                <span class="forma-wish-modal__visibility-content">
+                  <strong>My collection</strong>
+                  <small>Things you love: a look, a room, a season.</small>
+                </span>
+              </label>
+
+              <label>
+                <input type="radio" name="wish-detail-kind" value="wishlist" data-wish-edit-kind>
+                <span class="forma-wish-modal__visibility-content">
+                  <strong>Wish list</strong>
+                  <small>To share with the people who give.</small>
+                </span>
+              </label>
+            </div>
           </div>
 
           <div class="forma-wish-modal__field">

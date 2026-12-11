@@ -23,13 +23,44 @@
     return `${prefix}_${timePart}_${randomPart}`;
   }
 
+  /* 16 random characters: the share link is the only key to a shared collection */
   function createShareId() {
-    return [
-      Math.random().toString(36).slice(2, 8),
-      Math.random().toString(36).slice(2, 8)
-    ]
-      .join("")
-      .toUpperCase();
+    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const bytes = new Uint8Array(16);
+
+    if (window.crypto?.getRandomValues) {
+      window.crypto.getRandomValues(bytes);
+    } else {
+      for (let i = 0; i < bytes.length; i += 1) {
+        bytes[i] = Math.floor(Math.random() * 256);
+      }
+    }
+
+    return Array.from(bytes, byte => alphabet[byte % alphabet.length]).join("");
+  }
+
+  /* "wishlist" is for others to give from; "collection" is for yourself */
+  const GIFT_OCCASIONS = ["birthday", "christmas", "wedding"];
+
+  function normalizeKind(kind, occasion) {
+    if (kind === "wishlist" || kind === "collection") return kind;
+    return GIFT_OCCASIONS.includes(occasion) ? "wishlist" : "collection";
+  }
+
+  /* The signed-in member, for share links (set on the sync script in theme.liquid) */
+  function memberToken() {
+    const id = document
+      .querySelector("script[data-customer-id]")
+      ?.dataset.customerId;
+
+    return /^\d+$/.test(id || "") ? Number(id).toString(36) : "";
+  }
+
+  function shareUrl(collection) {
+    const member = memberToken();
+    if (!collection?.shareId || !member) return "";
+
+    return `${window.location.origin}/pages/wish-collection?share=${encodeURIComponent(collection.shareId)}&m=${member}`;
   }
 
   function normalizeText(value) {
@@ -128,6 +159,12 @@
       visibility:
         normalizeVisibility(
           collection?.visibility
+        ),
+
+      kind:
+        normalizeKind(
+          collection?.kind,
+          normalizeText(collection?.occasion)
         ),
 
       coverImage:
@@ -421,7 +458,8 @@
     removeProduct,
     count,
     countProducts,
-    clear
+    clear,
+    shareUrl
   };
 
   console.info(

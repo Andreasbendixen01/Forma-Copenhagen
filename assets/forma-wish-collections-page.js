@@ -147,9 +147,9 @@
         <div class="forma-wish-card__content">
           <p class="forma-wish-card__occasion">
             ${escapeHtml(
-              formatOccasion(
-                collection.occasion
-              )
+              collection.kind === "wishlist"
+                ? `Wish list${collection.occasion && collection.occasion !== "other" ? ` · ${formatOccasion(collection.occasion)}` : ""}`
+                : "My collection"
             )}
           </p>
 
@@ -288,6 +288,11 @@
         'input[name="visibility"]:checked'
       );
 
+    const kindField =
+      form.querySelector(
+        'input[name="kind"]:checked'
+      );
+
     const collection =
       window.Forma
         ?.wishlists
@@ -306,7 +311,12 @@
           visibility:
             visibilityField
               ?.value ||
-            "private"
+            "private",
+
+          kind:
+            kindField
+              ?.value ||
+            "collection"
         });
 
     if (!collection) {
@@ -324,7 +334,9 @@
     window.Forma
       ?.toast
       ?.success?.(
-        "Wish collection created"
+        collection.kind === "wishlist"
+          ? "Wish list created"
+          : "Collection created"
       );
   }
 
