@@ -6179,3 +6179,124 @@ span:last-child {
 .forma-wish-detail [hidden] {
   display: none !important;
 }
+
+/* ---------- Share pop-up ---------- */
+.forma-wish-share__private p,
+.forma-wish-share__status {
+  margin: 0;
+  color: rgba(23, 23, 23, 0.62);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.forma-wish-share__status {
+  min-height: 22px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.forma-wish-share__primary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 20px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #171717;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.forma-wish-share__link {
+  display: flex;
+  gap: 8px;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid rgba(23, 23, 23, 0.14);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.forma-wish-share__link input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #171717;
+  font: inherit;
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+
+.forma-wish-share__link button {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid #171717;
+  border-radius: 999px;
+  background: #fff;
+  color: #171717;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.forma-wish-share__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.forma-wish-share__option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 8px 16px;
+  border: 1px solid rgba(23, 23, 23, 0.1);
+  border-radius: 16px;
+  background: #fff;
+  color: #171717;
+  font-size: 13px;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.forma-wish-share__option:hover {
+  border-color: #171717;
+}
+
+.forma-wish-share__option svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.forma-wish-share__private-again {
+  display: block;
+  margin: 18px auto 0;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: rgba(23, 23, 23, 0.56);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

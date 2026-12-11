@@ -155,6 +155,82 @@
   </div>
 
 
+    <!-- SHARE MODAL -->
+    <div
+      class="forma-wish-modal forma-wish-share"
+      data-wish-share-modal
+      hidden
+      aria-hidden="true"
+    >
+      <div class="forma-wish-modal__backdrop" data-wish-edit-close></div>
+
+      <div
+        class="forma-wish-modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="wish-share-title"
+      >
+        <div class="forma-wish-modal__header">
+          <div>
+            <p class="forma-dashboard-section__eyebrow" data-wish-share-eyebrow>Share</p>
+            <h2 id="wish-share-title" data-wish-share-title>Share your collection</h2>
+          </div>
+
+          <button type="button" data-wish-edit-close aria-label="Close">×</button>
+        </div>
+
+        <!-- Private: one deliberate step before anything is shared -->
+        <div class="forma-wish-share__private" data-wish-share-private hidden>
+          <p>This collection is private. Sharing it lets anyone with the link see it. You can make it private again at any time.</p>
+          <button type="button" class="forma-wish-share__primary" data-wish-share-open-up>
+            <span>Make it shareable</span><span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="forma-wish-share__ready" data-wish-share-ready hidden>
+          <div class="forma-wish-share__link">
+            <input type="text" readonly data-wish-share-url aria-label="Link to your collection">
+            <button type="button" data-wish-share-copy>Copy link</button>
+          </div>
+
+          <p class="forma-wish-share__status" data-wish-share-status aria-live="polite"></p>
+
+          <button type="button" class="forma-wish-share__primary" data-wish-share-native hidden>
+            <span>Snapchat, Instagram &amp; more</span><span aria-hidden="true">→</span>
+          </button>
+
+          <div class="forma-wish-share__grid">
+            <a class="forma-wish-share__option" data-wish-share-channel="sms" href="#">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+              <span>Messages</span>
+            </a>
+            <a class="forma-wish-share__option" data-wish-share-channel="messenger" href="#" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.7 3 11.3c0 2.6 1.3 4.9 3.4 6.4V21l3.1-1.7c.8.2 1.6.3 2.5.3 5 0 9-3.7 9-8.3S17 3 12 3z"/><path d="M7 13l3.2-3.4 2.4 2.4L17 9"/></svg>
+              <span>Messenger</span>
+            </a>
+            <a class="forma-wish-share__option" data-wish-share-channel="whatsapp" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>
+              <span>WhatsApp</span>
+            </a>
+            <a class="forma-wish-share__option" data-wish-share-channel="mail" href="#">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>
+              <span>Mail</span>
+            </a>
+            <a class="forma-wish-share__option" data-wish-share-channel="facebook" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>
+              <span>Facebook</span>
+            </a>
+            <a class="forma-wish-share__option" data-wish-share-channel="pinterest" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M11 8.5c2.5-1 5 .5 4.5 3s-2.5 3-4 2l-1.5 5.5"/></svg>
+              <span>Pinterest</span>
+            </a>
+          </div>
+
+          <button type="button" class="forma-wish-share__private-again" data-wish-share-close-up>Make private again</button>
+        </div>
+      </div>
+    </div>
+
     <!-- EDIT COLLECTION MODAL -->
     <div
       class="forma-wish-modal"

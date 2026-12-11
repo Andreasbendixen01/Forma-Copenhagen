@@ -765,52 +765,155 @@
      SHARE COLLECTION
   ---------------------------------------------------------- */
 
-  shareButton?.addEventListener(
-    "click",
-    async function () {
-      if (!currentCollection) return;
+  /* ----------------------------------------------------------
+     SHARE: a pop-up with the link and the apps people use
+  ---------------------------------------------------------- */
 
-      const service = wishlist();
-      let madeShareable = false;
+  const shareModal = section.querySelector("[data-wish-share-modal]");
+  const share = shareModal && {
+    title: shareModal.querySelector("[data-wish-share-title]"),
+    eyebrow: shareModal.querySelector("[data-wish-share-eyebrow]"),
+    privateStep: shareModal.querySelector("[data-wish-share-private]"),
+    ready: shareModal.querySelector("[data-wish-share-ready]"),
+    url: shareModal.querySelector("[data-wish-share-url]"),
+    copy: shareModal.querySelector("[data-wish-share-copy]"),
+    status: shareModal.querySelector("[data-wish-share-status]"),
+    native: shareModal.querySelector("[data-wish-share-native]"),
+    channels: shareModal.querySelectorAll("[data-wish-share-channel]")
+  };
 
-      /* Pressing Share is the decision to share: open the link up */
-      if (currentCollection.visibility !== "shared") {
-        currentCollection =
-          service.update(currentCollection.id, { visibility: "shared" }) ||
-          currentCollection;
-        madeShareable = true;
-        render();
-      }
+  const isTouch = window.matchMedia?.("(pointer: coarse)").matches;
 
-      const shareUrl = service.shareUrl?.(currentCollection);
+  function shareMessage(collection) {
+    return collection.kind === "wishlist"
+      ? `Here is my wish list on Forma: ${collection.title}`
+      : `Have a look at my collection on Forma: ${collection.title}`;
+  }
 
-      if (!shareUrl) {
-        notifySuccess("Sign in to share your collection.");
-        return;
-      }
+  function channelHref(channel, url, message) {
+    const text = encodeURIComponent(`${message}\n${url}`);
+    const link = encodeURIComponent(url);
 
-      /* Copy straight away, while the click still counts as the user's own */
-      let copied = false;
-
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        copied = true;
-      } catch (error) {
-        window.prompt("Copy your collection link:", shareUrl);
-      }
-
-      /* Store the shared version on the account, so the link works for others */
-      window.Forma?.memberSync?.syncNow?.();
-
-      if (copied) {
-        notifySuccess(
-          madeShareable
-            ? "Your collection is now shareable. Link copied."
-            : "Collection link copied"
-        );
-      }
+    switch (channel) {
+      case "sms":
+        return `sms:?&body=${text}`;
+      case "messenger":
+        return `fb-messenger://share/?link=${link}`;
+      case "whatsapp":
+        return `https://wa.me/?text=${text}`;
+      case "mail":
+        return `mailto:?subject=${encodeURIComponent(message)}&body=${text}`;
+      case "facebook":
+        return `https://www.facebook.com/sharer/sharer.php?u=${link}`;
+      case "pinterest":
+        return `https://www.pinterest.com/pin/create/button/?url=${link}&description=${encodeURIComponent(message)}`;
+      default:
+        return "#";
     }
-  );
+  }
+
+  function setShareStatus(message) {
+    if (share.status) share.status.textContent = message;
+  }
+
+  /* Store the shared version on the account, so the link works for others */
+  async function saveForSharing() {
+    const sync = window.Forma?.memberSync?.syncNow;
+    if (!sync) return;
+
+    setShareStatus("Saving your collection so the link works…");
+    const saved = await sync();
+
+    setShareStatus(
+      saved
+        ? "Ready. Anyone with the link can see it."
+        : "Could not save just now. The link works as soon as your collection is saved, usually within a minute."
+    );
+  }
+
+  function renderShare() {
+    if (!currentCollection || !share) return;
+
+    const isWishlist = currentCollection.kind === "wishlist";
+    share.eyebrow.textContent = isWishlist ? "Share your wish list" : "Share your collection";
+    share.title.textContent = currentCollection.title;
+
+    const isShared = currentCollection.visibility === "shared";
+    share.privateStep.hidden = isShared;
+    share.ready.hidden = !isShared;
+    if (!isShared) return;
+
+    const url = wishlist().shareUrl?.(currentCollection) || "";
+    const message = shareMessage(currentCollection);
+
+    share.url.value = url;
+    share.copy.textContent = "Copy link";
+
+    share.channels.forEach(link => {
+      const channel = link.dataset.wishShareChannel;
+      link.href = channelHref(channel, url, message);
+      /* Messenger opens the app, so only offer it on phones */
+      if (channel === "messenger") link.hidden = !isTouch;
+    });
+
+    share.native.hidden = !navigator.share;
+  }
+
+  function openShare() {
+    if (!currentCollection || !share) return;
+
+    if (!wishlist().shareUrl?.(currentCollection)) {
+      notifySuccess("Sign in to share your collection.");
+      return;
+    }
+
+    renderShare();
+    openModal(shareModal);
+
+    if (currentCollection.visibility === "shared") saveForSharing();
+  }
+
+  shareButton?.addEventListener("click", openShare);
+
+  shareModal?.querySelector("[data-wish-share-open-up]")?.addEventListener("click", () => {
+    currentCollection =
+      wishlist().update(currentCollection.id, { visibility: "shared" }) || currentCollection;
+    render();
+    renderShare();
+    saveForSharing();
+    share.copy?.focus();
+  });
+
+  shareModal?.querySelector("[data-wish-share-close-up]")?.addEventListener("click", () => {
+    currentCollection =
+      wishlist().update(currentCollection.id, { visibility: "private" }) || currentCollection;
+    render();
+    closeModal();
+    window.Forma?.memberSync?.syncNow?.();
+    notifySuccess("Your collection is private again. The link no longer works.");
+  });
+
+  share?.copy?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(share.url.value);
+      share.copy.textContent = "Copied";
+    } catch (error) {
+      share.url.focus();
+      share.url.select();
+    }
+  });
+
+  share?.native?.addEventListener("click", async () => {
+    try {
+      await navigator.share({
+        title: currentCollection.title,
+        text: shareMessage(currentCollection),
+        url: share.url.value
+      });
+    } catch (error) {
+      /* The person closed the share sheet */
+    }
+  });
 
   /* ----------------------------------------------------------
      UPDATE LISTENERS
