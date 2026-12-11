@@ -338,7 +338,19 @@
 
           ${
             readOnly
-              ? ""
+              ? `
+          <div class="forma-wish-detail__product-actions">
+            <a class="forma-wish-detail__view" href="${escapeHtml(product.url)}">View the piece →</a>
+            <button
+              type="button"
+              class="forma-wish-detail__save"
+              data-wish-save="${escapeHtml(product.handle)}"
+              aria-pressed="false"
+            >
+              <span aria-hidden="true">♡</span>
+              <span data-wish-save-label>Save to my Forma</span>
+            </button>
+          </div>`
               : `
           <button
             type="button"
@@ -395,6 +407,8 @@
           }
 
           const product = await response.json();
+          card.dataset.productId = product.id;
+          if (signedIn() && window.Forma?.savedProducts?.isSaved?.(product.id)) markSaved(card);
           const priceElement = card.querySelector("[data-wish-product-price]");
           const status = card.querySelector("[data-wish-product-status]");
           const price = Number(product.price) / 100;
@@ -420,6 +434,148 @@
           /* Keep the saved price */
         }
       });
+  }
+
+  const signedIn = () =>
+    /^\d+$/.test(
+      document.querySelector("script[data-customer-id]")?.dataset.customerId || ""
+    );
+
+  const saveModal = section.querySelector("[data-wish-save-modal]");
+  let sharedOwner = "";
+
+  function markSaved(card) {
+    const button = card.querySelector("[data-wish-save]");
+    if (!button) return;
+    button.setAttribute("aria-pressed", "true");
+    button.classList.add("is-saved");
+    button.firstElementChild.textContent = "♥";
+    button.querySelector("[data-wish-save-label]").textContent = "In your desires";
+  }
+
+  async function productId(card) {
+    if (card.dataset.productId) return card.dataset.productId;
+    try {
+      const response = await fetch(`/products/${encodeURIComponent(card.dataset.wishProductHandle)}.js`);
+      if (!response.ok) return "";
+      const product = await response.json();
+      card.dataset.productId = product.id;
+      return String(product.id);
+    } catch (error) {
+      return "";
+    }
+  }
+
+  /* A visitor saves a piece from someone's collection */
+  productsGrid.addEventListener("click", async event => {
+    const button = event.target.closest("[data-wish-save]");
+    if (!button || button.classList.contains("is-saved")) return;
+
+    const card = button.closest("[data-wish-product-handle]");
+    const handle = card.dataset.wishProductHandle;
+    const id = await productId(card);
+
+    if (signedIn()) {
+      if (!id || !window.Forma?.savedProducts) return;
+      window.Forma.savedProducts.add(id, handle);
+      markSaved(card);
+      window.Forma.toast?.success?.("Saved to My Desires");
+      return;
+    }
+
+    /* Guests: keep it until their Forma exists, then it is saved for them.
+       The key does not start with forma_, so signing in does not clear it. */
+    try {
+      localStorage.setItem(
+        "pendingFormaSave",
+        JSON.stringify({ id, handle, from: sharedOwner, at: Date.now() })
+      );
+    } catch (error) {
+      /* Private mode without storage: the prompt still works */
+    }
+
+    const piece = saveModal?.querySelector("[data-wish-save-piece]");
+    if (piece) {
+      const image = card.querySelector(".forma-wish-detail__product-image img");
+      const brand = card.querySelector(".forma-wish-detail__product-brand")?.textContent.trim() || "";
+      const title = card.querySelector(".forma-wish-detail__product-title")?.textContent.trim() || "";
+      piece.innerHTML = `
+        ${image ? `<img src="${escapeHtml(image.src)}" alt="">` : ""}
+        <span><small>${escapeHtml(brand)}</small>${escapeHtml(title)}</span>`;
+    }
+
+    openModal(saveModal);
+  });
+
+  function renderSharedExtras(collection, owner) {
+    /* Collage: the first three pieces */
+    const collage = section.querySelector("[data-wish-detail-collage]");
+    const images = collection.products.map(product => product.image).filter(Boolean).slice(0, 3);
+    if (collage && images.length) {
+      collage.innerHTML = images
+        .map(src => `<span><img src="${escapeHtml(src)}" alt="" loading="eager"></span>`)
+        .join("");
+      collage.dataset.count = images.length;
+      collage.hidden = false;
+      /* Beside the title on wide screens, above it on phones */
+      section.querySelector(".forma-wish-detail__header")?.appendChild(collage);
+    }
+
+    /* One line that sums it up */
+    const summary = section.querySelector("[data-wish-detail-summary]");
+    if (summary && collection.products.length) {
+      const brands = new Set(collection.products.map(product => product.brand).filter(Boolean)).size;
+      const prices = collection.products.map(product => Number(product.price)).filter(price => price > 0);
+      const parts = [
+        `${collection.products.length} ${collection.products.length === 1 ? "piece" : "pieces"}`,
+        brands ? `${brands} ${brands === 1 ? "brand" : "brands"}` : "",
+        prices.length ? `from ${formatPrice(Math.min(...prices))}` : ""
+      ].filter(Boolean);
+      summary.textContent = parts.join(" · ");
+      summary.hidden = false;
+    }
+
+    /* The closing invitation speaks to who is looking */
+    const title = section.querySelector("[data-wish-invite-title]");
+    const text = section.querySelector("[data-wish-invite-text]");
+    const link = section.querySelector("[data-wish-invite-link]");
+
+    if (signedIn()) {
+      if (title) title.textContent = "Make a collection like this.";
+      if (text) text.textContent = "Gather the pieces you love into your own collections and share them the same way.";
+      if (link) {
+        link.href = "/pages/your-forma-collections";
+        link.firstChild.textContent = "Open your collections ";
+      }
+    } else {
+      if (title && owner) title.textContent = `Like ${owner}’s taste?`;
+      if (text) {
+        text.textContent =
+          "Make your own Forma: save the pieces you love from the brands on Forma, build collections and share them like this one. Free to join.";
+      }
+
+      /* The bar, unless the visitor hid it */
+      const bar = section.querySelector("[data-wish-detail-bar]");
+      let hidden = false;
+      try {
+        hidden = sessionStorage.getItem("formaWishBarHidden") === "1";
+      } catch (error) {
+        hidden = false;
+      }
+      if (bar && !hidden) {
+        bar.hidden = false;
+        section.classList.add("has-bar");
+        bar.querySelector("[data-wish-bar-close]")?.addEventListener("click", () => {
+          bar.hidden = true;
+          section.classList.remove("has-bar");
+          try {
+            sessionStorage.setItem("formaWishBarHidden", "1");
+          } catch (error) {
+            /* ignore */
+          }
+        });
+      }
+    }
   }
 
   async function renderShared() {
@@ -475,6 +631,7 @@
     errorState.hidden = true;
 
     const owner = answer.owner?.firstName || "";
+    sharedOwner = owner;
 
     titleElement.textContent = collection.title;
     descriptionElement.textContent = collection.description || "";
@@ -492,6 +649,8 @@
     document.title = `${collection.title} · Forma`;
 
     if (inviteElement) inviteElement.hidden = false;
+
+    renderSharedExtras(collection, owner);
 
     if (!collection.products.length) {
       productsGrid.hidden = true;

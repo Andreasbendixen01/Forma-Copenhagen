@@ -23,6 +23,9 @@
       </a>
     </nav>
 
+    <!-- Shared view: a collage of the first pieces -->
+    <div class="forma-wish-detail__collage" data-wish-detail-collage hidden aria-hidden="true"></div>
+
     <!-- Collection header -->
     <header class="forma-wish-detail__header">
 
@@ -47,6 +50,8 @@
         ></p>
 
         <p class="forma-wish-detail__owner" data-wish-detail-owner hidden></p>
+
+        <p class="forma-wish-detail__summary" data-wish-detail-summary hidden></p>
       </div>
 
       <div class="forma-wish-detail__actions" data-wish-detail-owner-only>
@@ -106,12 +111,48 @@
 
     <!-- Shared view: how the visitor can make their own -->
     {%- capture forma_join_url -%}{% render 'forma-auth-url', mode: 'join' %}{%- endcapture -%}
+    {%- capture forma_signin_url -%}{% render 'forma-auth-url', mode: 'signin' %}{%- endcapture -%}
     <aside class="forma-wish-detail__invite" data-wish-detail-invite hidden>
-      <p class="forma-dashboard-section__eyebrow">Forma</p>
-      <h2>Make your own collection.</h2>
-      <p>Save the pieces you love from the brands on Forma, and share them with anyone. Free to join.</p>
-      <a href="{{ forma_join_url }}">Become a member <span aria-hidden="true">→</span></a>
+      <p class="forma-dashboard-section__eyebrow">Your Forma</p>
+      <h2 data-wish-invite-title>Make your own collection.</h2>
+      <p data-wish-invite-text>Save the pieces you love from the brands on Forma, and share them with anyone. Free to join.</p>
+      <a href="{{ forma_join_url }}" data-wish-invite-link>Create your Forma <span aria-hidden="true">→</span></a>
     </aside>
+
+    <!-- Shared view, guests: a quiet bar that stays in reach -->
+    <div class="forma-wish-bar" data-wish-detail-bar hidden>
+      <a href="{{ forma_join_url }}">
+        <span class="forma-wish-bar__brand">Made with Your Forma</span>
+        <span class="forma-wish-bar__cta">Create yours, free <span aria-hidden="true">→</span></span>
+      </a>
+      <button type="button" data-wish-bar-close aria-label="Hide">×</button>
+    </div>
+
+    <!-- Shared view, guests: saving a piece starts their own Forma -->
+    <div class="forma-wish-modal forma-wish-save" data-wish-save-modal hidden aria-hidden="true">
+      <div class="forma-wish-modal__backdrop" data-wish-edit-close></div>
+      <div class="forma-wish-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="wish-save-title">
+        <div class="forma-wish-modal__header">
+          <div>
+            <p class="forma-dashboard-section__eyebrow">Save to your Forma</p>
+            <h2 id="wish-save-title">Keep it in your own Forma.</h2>
+          </div>
+          <button type="button" data-wish-edit-close aria-label="Close">×</button>
+        </div>
+
+        <div class="forma-wish-save__piece" data-wish-save-piece></div>
+
+        <p class="forma-wish-save__text">
+          Create your free Forma and this piece is waiting for you, with live prices, your own collections and a Style Edition every Monday.
+        </p>
+
+        <a class="forma-wish-share__primary" href="{{ forma_join_url }}" data-no-instant>
+          <span>Create your Forma</span><span aria-hidden="true">→</span>
+        </a>
+
+        <a class="forma-wish-save__signin" href="{{ forma_signin_url }}" data-no-instant>I already have an account</a>
+      </div>
+    </div>
 
     <!-- Empty state -->
     <div

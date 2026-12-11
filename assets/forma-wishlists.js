@@ -447,6 +447,55 @@
     return saveAll([]);
   }
 
+  /* A piece a visitor saved from a shared collection before they had a
+     Forma: once they are signed in, put it in their desires. */
+  function applyPendingSave() {
+    let pending = null;
+
+    try {
+      pending = JSON.parse(localStorage.getItem("pendingFormaSave") || "null");
+    } catch (error) {
+      pending = null;
+    }
+
+    if (!pending) return;
+
+    if (!memberToken()) return;
+
+    localStorage.removeItem("pendingFormaSave");
+
+    if (!pending.id || Date.now() - (pending.at || 0) > 7 * 864e5) return;
+
+    const added = window.Forma?.savedProducts?.add?.(String(pending.id), pending.handle);
+
+    if (added !== undefined) {
+      window.Forma?.toast?.success?.(
+        pending.from
+          ? `Saved from ${pending.from}’s collection to your desires`
+          : "Saved to your desires"
+      );
+    }
+  }
+
+  /* Wait until the member's own data has arrived, so it is merged, not replaced */
+  function whenMemberReady(callback) {
+    if (!memberToken()) return;
+    let done = false;
+    const go = () => {
+      if (done) return;
+      done = true;
+      callback();
+    };
+    document.addEventListener("forma:member-ready", go, { once: true });
+    window.setTimeout(go, 6000);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => whenMemberReady(applyPendingSave));
+  } else {
+    whenMemberReady(applyPendingSave);
+  }
+
   window.Forma.wishlists = {
     getAll,
     getById,
