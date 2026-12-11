@@ -7,10 +7,10 @@
 
 .yff,
 .yff-next {
-  --yff-ink: #171717;
-  --yff-muted: rgba(23, 23, 23, 0.56);
-  --yff-line: rgba(23, 23, 23, 0.12);
-  --yff-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --yff-ink: var(--forma-ink);
+  --yff-muted: var(--forma-muted);
+  --yff-line: var(--forma-line);
+  --yff-ease: var(--forma-ease);
   color: var(--yff-ink);
 }
 
@@ -114,7 +114,7 @@
 }
 
 .yff-chapters__no {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   opacity: 0.6;
 }
@@ -165,7 +165,7 @@
   color: var(--yff-muted);
   font-size: 10px;
   line-height: 1.3;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -223,7 +223,7 @@
 
 .fh-choice:hover,
 .fh-choice:focus-visible {
-  --fh-choice-fg: #f5f4ef;
+  --fh-choice-fg: var(--forma-paper);
   --fh-choice-soft: rgba(245, 244, 239, 0.66);
   --fh-choice-line: rgba(245, 244, 239, 0.2);
   border-color: var(--fh-choice-ink, #171717);
@@ -259,7 +259,7 @@
 
 .fh-choice__no {
   color: var(--fh-choice-soft);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.18em;
 }
 
@@ -309,7 +309,7 @@
 .fh-choice__unit {
   color: var(--fh-choice-soft);
   font-size: 10px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -326,7 +326,7 @@
   padding: 0 16px 0 18px;
   border-radius: 999px;
   background: var(--fh-choice-ink, #171717);
-  color: #f5f4ef;
+  color: var(--forma-paper);
   font-size: 12px;
   white-space: nowrap;
   transition: background 0.45s var(--fh-choice-ease), color 0.45s var(--fh-choice-ease), gap 0.3s ease;
@@ -335,14 +335,14 @@
 .fh-choice:hover .fh-choice__cta,
 .fh-choice:focus-visible .fh-choice__cta {
   gap: 18px;
-  background: #f5f4ef;
+  background: var(--forma-paper);
   color: var(--fh-choice-ink, #171717);
 }
 
 /* Passport carries the card: graphite, like the member card itself */
 .fh-choice--passport {
   --fh-choice-bg: transparent;
-  --fh-choice-fg: #f5f4ef;
+  --fh-choice-fg: var(--forma-paper);
   --fh-choice-soft: rgba(245, 244, 239, 0.62);
   --fh-choice-line: rgba(245, 244, 239, 0.18);
   border-color: transparent;
@@ -354,7 +354,7 @@
 }
 
 .fh-choice--passport .fh-choice__cta {
-  background: #f5f4ef;
+  background: var(--forma-paper);
   color: var(--fh-choice-ink, #171717);
 }
 

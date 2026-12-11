@@ -26,6 +26,7 @@
       .replace(/'/g, "&#039;");
 
   const formatPrice = value => {
+    if (window.Forma?.formatPrice) return window.Forma.formatPrice(value);
     const price = Number(value);
     if (!price) return "";
     return new Intl.NumberFormat("da-DK", {

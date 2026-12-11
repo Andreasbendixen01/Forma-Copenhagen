@@ -181,9 +181,9 @@
             <span>
               ${productCount}
               ${
-                productCount === 1
-                  ? "wish"
-                  : "wishes"
+                collection.kind === "wishlist"
+                  ? productCount === 1 ? "wish" : "wishes"
+                  : productCount === 1 ? "piece" : "pieces"
               }
             </span>
 
@@ -192,7 +192,7 @@
                 collection.id
               )}"
             >
-              <span>Open collection</span>
+              <span>${collection.kind === "wishlist" ? "Open wish list" : "Open collection"}</span>
               <span aria-hidden="true">→</span>
             </a>
           </div>

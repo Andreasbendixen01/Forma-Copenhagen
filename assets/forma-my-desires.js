@@ -66,7 +66,7 @@
   } catch (error) {
     priceFormat = { format: (value) => `${Math.round(value)} kr.` };
   }
-  const formatPrice = (value) => (value ? priceFormat.format(value) : "");
+  const formatPrice = (value) => (window.Forma?.formatPrice ? window.Forma.formatPrice(value) : value ? priceFormat.format(value) : "");
 
   function sizedImage(src, width) {
     if (!src) return "";

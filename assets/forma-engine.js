@@ -52,7 +52,45 @@
     }
   };
 
+  /* One price format for all of Forma: the shop's own money format from
+     Shopify (Settings → Store details), without ",00" on whole amounts,
+     so every page shows prices the same way as the product pages. */
+  function formatPrice(amount) {
+    const value = Number(amount);
+    if (!Number.isFinite(value) || value <= 0) return "";
+
+    const pattern = String(window.themeVariables?.settings?.moneyFormat || "{{amount_no_decimals_with_comma_separator}} kr");
+    const whole = Math.abs(value - Math.round(value)) < 0.005;
+    const group = (number, decimals, thousands, decimal) => {
+      const [int, frac] = number.toFixed(decimals).split(".");
+      return int.replace(/\B(?=(\d{3})+(?!\d))/g, thousands) + (frac && !whole ? decimal + frac : "");
+    };
+
+    return pattern
+      .replace(/\{\{\s*(\w+)\s*\}\}/, (match, key) => {
+        switch (key) {
+          case "amount_no_decimals":
+            return group(Math.round(value), 0, ",", ".");
+          case "amount_with_comma_separator":
+            return group(value, 2, ".", ",");
+          case "amount_no_decimals_with_comma_separator":
+            return group(Math.round(value), 0, ".", ",");
+          case "amount_with_apostrophe_separator":
+            return group(value, 2, "'", ".");
+          case "amount_no_decimals_with_space_separator":
+            return group(Math.round(value), 0, " ", ",");
+          case "amount_with_space_separator":
+            return group(value, 2, " ", ",");
+          default:
+            return group(value, 2, ",", ".");
+        }
+      })
+      .replace(/<[^>]*>/g, "")
+      .trim();
+  }
+
   window.Forma = {
+    formatPrice,
 
     version: "1.0.0",
 

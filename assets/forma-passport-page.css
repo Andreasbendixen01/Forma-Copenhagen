@@ -4,12 +4,12 @@
    ========================================================== */
 
 .pp {
-  --pp-ink: #171717;
-  --pp-paper: #f6f6f2;
-  --pp-line: rgba(23, 23, 23, 0.12);
-  --pp-muted: rgba(23, 23, 23, 0.56);
-  --pp-champagne: #d9c8a6;
-  --pp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pp-ink: var(--forma-ink);
+  --pp-paper: var(--forma-paper);
+  --pp-line: var(--forma-line);
+  --pp-muted: var(--forma-muted);
+  --pp-champagne: var(--forma-champagne);
+  --pp-ease: var(--forma-ease);
 }
 
 .pp-header {
@@ -34,7 +34,7 @@
 
 .pp-section-head__title {
   margin: 0;
-  font-size: clamp(30px, 3.4vw, 52px);
+  font-size: var(--forma-title-section);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -83,7 +83,7 @@
   margin-top: 22px;
   color: var(--pp-ink);
   font-size: 12px;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
   text-decoration: none;
   border-bottom: 1px solid currentColor;
@@ -106,7 +106,7 @@
   background: rgba(23, 23, 23, 0.06);
   color: var(--pp-muted);
   font-size: 10px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -182,7 +182,7 @@
   --pp-sx: 30%;
   --pp-sy: 20%;
   --card-bg: radial-gradient(120% 140% at 0% 0%, #34332f 0%, #1c1c1a 46%, #111110 100%);
-  --card-ink: #f5f4ef;
+  --card-ink: var(--forma-paper);
   --card-muted: rgba(245, 244, 239, 0.52);
   --card-line: rgba(245, 244, 239, 0.14);
 
@@ -327,7 +327,7 @@
   margin: 0 0 0 auto;
   color: var(--card-muted);
   font-size: 11px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -348,7 +348,7 @@
   padding: clamp(28px, 3.4vw, 48px) clamp(24px, 3.4vw, 52px);
   border-radius: 2px;
   background: var(--pp-ink);
-  color: #f5f4ef;
+  color: var(--forma-paper);
 }
 
 .pp-level__eyebrow {
@@ -392,7 +392,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: var(--pp-fill, 0%);
-  background: #f5f4ef;
+  background: var(--forma-paper);
   animation: pp-fill 1.3s var(--pp-ease) both;
 }
 
@@ -435,8 +435,8 @@
 }
 
 .pp-level__step.is-reached .pp-level__dot {
-  border-color: #f5f4ef;
-  background: #f5f4ef;
+  border-color: var(--forma-paper);
+  background: var(--forma-paper);
 }
 
 .pp-level__step.is-current .pp-level__dot {
@@ -537,7 +537,7 @@
 .pp-earn__cta {
   color: var(--pp-ink);
   font-size: 11px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
@@ -597,9 +597,11 @@
   transition: background 0.3s ease;
 }
 
+/* The current level is marked with a line, not a second dark block:
+   "Your level" above already shows it in dark */
 .pp-tier.is-current {
-  background: var(--pp-ink);
-  color: #f5f4ef;
+  background: var(--forma-card);
+  box-shadow: inset 0 0 0 1px var(--pp-ink);
 }
 
 .pp-tier__top {
@@ -609,12 +611,12 @@
   padding-bottom: 60px;
   color: var(--pp-muted);
   font-size: 11px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
-.pp-tier.is-current .pp-tier__top {
-  color: rgba(245, 244, 239, 0.6);
+.pp-tier.is-current .pp-tier__state {
+  color: var(--pp-ink);
 }
 
 .pp-tier__top p {
@@ -629,9 +631,12 @@
   letter-spacing: -0.045em;
 }
 
+/* Privé keeps its own serif, set a little smaller so it sits calmly
+   next to the other two levels */
 .pp-tier--prive .pp-tier__name {
   font-family: var(--heading-font-family, Georgia, serif);
-  letter-spacing: -0.02em;
+  font-size: clamp(27px, 2.5vw, 39px);
+  letter-spacing: -0.01em;
 }
 
 .pp-tier__intro {
@@ -640,9 +645,7 @@
   font-size: 14px;
 }
 
-.pp-tier.is-current .pp-tier__intro {
-  color: rgba(245, 244, 239, 0.6);
-}
+
 
 .pp-tier__perks {
   margin: 0;
@@ -661,9 +664,7 @@
   line-height: 1.4;
 }
 
-.pp-tier.is-current .pp-tier__perks li {
-  border-color: rgba(245, 244, 239, 0.14);
-}
+
 
 .pp-tier__perks a {
   color: inherit;
@@ -747,7 +748,7 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   font-size: 10px;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -759,7 +760,7 @@
 .pp-benefit__meta {
   color: var(--pp-muted);
   font-size: 11px;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -791,14 +792,14 @@
 
 .pp-category--dark {
   background: var(--pp-ink);
-  color: #f5f4ef;
+  color: var(--forma-paper);
 }
 
 .pp-category__index {
   margin: 0 0 auto;
   color: var(--pp-muted);
   font-size: 11px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
 }
 
 .pp-category__title {
@@ -824,7 +825,7 @@
 .pp-category__status {
   margin: 0;
   font-size: 10px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -853,7 +854,7 @@
 .pp-universe__label {
   margin-bottom: auto;
   font-size: 11px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -991,7 +992,7 @@
   margin: 0 0 6px;
   color: var(--pp-muted);
   font-size: 10px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -1017,7 +1018,7 @@
 .pp-drawer__steps span {
   color: var(--pp-muted);
   font-size: 11px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   padding-top: 2px;
 }
 
@@ -1044,7 +1045,7 @@
   place-items: center;
   padding: 24px;
   background: #0b0b0a;
-  color: #f5f4ef;
+  color: var(--forma-paper);
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -1065,7 +1066,7 @@
   position: fixed;
   border-color: rgba(245, 244, 239, 0.2);
   background: transparent;
-  color: #f5f4ef;
+  color: var(--forma-paper);
 }
 
 .pp-present__hint,
@@ -1073,7 +1074,7 @@
   margin: 0;
   color: rgba(245, 244, 239, 0.55);
   font-size: 11px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -1225,13 +1226,13 @@
 
   .pp-card__tier {
     padding: 5px 9px;
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 0.14em;
   }
 
   .pp-card__label {
     margin-bottom: 5px;
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .pp-card__name {
@@ -1250,7 +1251,7 @@
 
   .pp-card__meta span {
     margin-bottom: 4px;
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .pp-card__meta strong {
@@ -1258,7 +1259,7 @@
   }
 
   .pp-card__number {
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .pp-level {
@@ -1308,4 +1309,84 @@
 /* Shared Your Forma frame: room between the Passport actions and "On this page" */
 .pp-hero + .fpi {
   margin-top: clamp(32px, 4vw, 56px);
+}
+
+
+/* Perks that open as partners join: shown plainly, a step quieter */
+.pp-tier__perks li.is-coming {
+  color: var(--pp-muted);
+}
+
+/* ==========================================================
+   COMING TO FORMA: one compact block instead of many "Soon"
+   ========================================================== */
+
+.pp-coming {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 4vw, 72px);
+  padding: clamp(24px, 3vw, 44px);
+  border: 1px solid var(--pp-line);
+  background: var(--forma-card);
+}
+
+.pp-coming__intro {
+  margin: 16px 0 0;
+  color: var(--pp-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.pp-coming__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pp-coming__row {
+  display: grid;
+  grid-template-columns: 32px minmax(120px, 0.8fr) minmax(0, 1.6fr);
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--pp-line);
+}
+
+.pp-coming__row:first-child {
+  padding-top: 0;
+}
+
+.pp-coming__row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.pp-coming__index {
+  color: var(--pp-muted);
+  font-size: 10px;
+  letter-spacing: var(--forma-label-tracking);
+}
+
+.pp-coming__label {
+  font-size: 15px;
+}
+
+.pp-coming__text {
+  color: var(--pp-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 799px) {
+  .pp-coming {
+    grid-template-columns: 1fr;
+  }
+
+  .pp-coming__row {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+
+  .pp-coming__text {
+    grid-column: 2;
+  }
 }

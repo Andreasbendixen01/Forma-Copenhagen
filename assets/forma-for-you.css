@@ -4,11 +4,11 @@
    ========================================================== */
 
 .fy {
-  --fy-ink: #171717;
-  --fy-muted: rgba(23, 23, 23, 0.54);
-  --fy-faint: rgba(23, 23, 23, 0.38);
-  --fy-line: rgba(23, 23, 23, 0.14);
-  --fy-image-bg: #f2f2f2;
+  --fy-ink: var(--forma-ink);
+  --fy-muted: var(--forma-muted);
+  --fy-faint: var(--forma-faint);
+  --fy-line: var(--forma-line);
+  --fy-image-bg: var(--forma-image);
   --fy-gap: clamp(12px, 1.4vw, 22px);
   --fy-section-gap: clamp(56px, 6vw, 96px);
   color: var(--fy-ink);
@@ -74,7 +74,7 @@
   padding: clamp(22px, 2.4vw, 32px) clamp(22px, 3vw, 44px);
   border-radius: 2px;
   background: #171717;
-  color: #f5f5f1;
+  color: var(--forma-paper);
 }
 
 .fy-taste__score {
@@ -106,7 +106,7 @@
 .fy-ring__track { stroke: rgba(255, 255, 255, 0.16); }
 
 .fy-ring__value {
-  stroke: #f5f5f1;
+  stroke: var(--forma-paper);
   stroke-linecap: round;
   transition: stroke-dasharray 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -160,7 +160,7 @@
   padding: 13px 22px;
   border: 1px solid rgba(245, 245, 241, 0.5);
   border-radius: 999px;
-  color: #f5f5f1;
+  color: var(--forma-paper);
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -170,7 +170,7 @@
 }
 
 .fy-taste__cta:hover {
-  background: #f5f5f1;
+  background: var(--forma-paper);
   color: #171717;
 }
 
@@ -221,8 +221,8 @@
 
 .fy-taste .fy-chip.is-active,
 .fy-taste .fy-chip:hover {
-  background: #f5f5f1;
-  border-color: #f5f5f1;
+  background: var(--forma-paper);
+  border-color: var(--forma-paper);
   color: #171717;
 }
 
@@ -282,7 +282,7 @@
   padding: 6px 10px;
   background: rgba(255, 255, 255, 0.92);
   color: #171717;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -394,7 +394,7 @@
 
 .fy-section-title {
   margin: 0;
-  font-size: clamp(28px, 3vw, 46px);
+  font-size: var(--forma-title-section);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -449,7 +449,7 @@
   color: var(--fy-ink);
   font: inherit;
   font-size: 11px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
@@ -516,15 +516,21 @@
 .fy-card__badges {
   position: absolute;
   left: 12px;
+  right: 12px;
   bottom: 12px;
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
+}
+
+.fy-card__badges span {
+  white-space: nowrap;
 }
 
 .fy-card__badges span {
   padding: 6px 9px;
   background: #fff;
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -586,7 +592,7 @@
   margin: 0;
   color: var(--fy-muted);
   font-size: 10px;
-  letter-spacing: 0.15em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -844,7 +850,7 @@
 .md-summary {
   padding: clamp(26px, 3vw, 44px) clamp(22px, 3vw, 44px) 0;
   background: #171717;
-  color: #f5f5f1;
+  color: var(--forma-paper);
 }
 
 .md-summary__headline {
@@ -888,7 +894,7 @@
 .md-stat__label {
   color: rgba(245, 245, 241, 0.5);
   font-size: 10px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -920,7 +926,7 @@
 }
 
 .md-stat--action.is-active .md-stat__label {
-  color: #f5f5f1;
+  color: var(--forma-paper);
 }
 
 /* ---------- Filter bar ---------- */
@@ -966,7 +972,7 @@
   margin: 0 2px 0 12px;
   color: var(--fy-faint);
   font-size: 10px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -1007,7 +1013,7 @@
   padding: 3px 5px;
   border-radius: 999px;
   background: rgba(23, 23, 23, 0.08);
-  font-size: 10px;
+  font-size: 12px;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -1085,7 +1091,7 @@
 .md-sort__label {
   opacity: 0.55;
   font-size: 10px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -1333,7 +1339,7 @@
   flex-shrink: 0;
   color: rgba(23, 23, 23, 0.5);
   font-size: 10px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -1381,4 +1387,65 @@
     width: 100%;
     padding-right: 20px;
   }
+}
+
+/* My Desires on a phone: two cards side by side leave no room for the
+   words, so "Add to collection" becomes a small round + (✓ once added) */
+.fy-card__top .fy-card__brand {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 599px) {
+  .fy-card__top .md-collect {
+    position: relative;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid var(--fy-line);
+    border-radius: var(--forma-radius-pill);
+    font-size: 0;
+  }
+
+  .fy-card__top .md-collect::before {
+    content: "+";
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  .fy-card__top .md-collect.is-added::before {
+    content: "✓";
+    font-size: 12px;
+  }
+
+  .fy-card__top .md-collect.is-added {
+    border-color: var(--fy-ink);
+    background: var(--fy-ink);
+    color: var(--forma-paper);
+  }
+
+  /* Finger-sized tap area around the small circle */
+  .fy-card__top .md-collect::after {
+    content: "";
+    position: absolute;
+    inset: -9px;
+  }
+}
+
+/* The main action of a section: filled, like the other main actions */
+.fy-button--primary {
+  background: var(--fy-ink);
+  color: var(--forma-paper);
+}
+
+.fy-button--primary span {
+  color: inherit;
+}
+
+.fy-button--primary:hover {
+  opacity: 0.9;
+  background: var(--fy-ink);
 }

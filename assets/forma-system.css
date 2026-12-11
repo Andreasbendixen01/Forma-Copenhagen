@@ -1,0 +1,35 @@
+/* ==========================================================
+   FORMA — SHARED SYSTEM FOR YOUR FORMA
+   One set of values every Your Forma page uses, so the pages
+   feel like one place. Colours and fonts are Forma's own:
+   paper #f6f6f2, ink #171717, the theme font. Change a value
+   here and every page follows.
+   ========================================================== */
+
+:root {
+  /* Colour */
+  --forma-paper: #f6f6f2;
+  --forma-ink: #171717;
+  --forma-card: #ffffff;
+  --forma-muted: rgba(23, 23, 23, 0.56);
+  --forma-faint: rgba(23, 23, 23, 0.4);
+  --forma-line: rgba(23, 23, 23, 0.12);
+  --forma-line-strong: rgba(23, 23, 23, 0.22);
+  --forma-image: #ecebe6;
+  --forma-champagne: #d9c8a6;
+
+  /* Type: the smallest text is 10px uppercase labels, 12px for reading */
+  --forma-label: 10px;
+  --forma-label-tracking: 0.14em;
+  --forma-small: 12px;
+  --forma-body: 15px;
+  --forma-title-card: clamp(20px, 1.8vw, 26px);
+  --forma-title-section: clamp(28px, 2.8vw, 42px);
+  --forma-title-page: clamp(40px, 5vw, 76px);
+
+  /* Shape and motion */
+  --forma-radius-pill: 999px;
+  --forma-radius-card: 0px;
+  --forma-tap: 44px;
+  --forma-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

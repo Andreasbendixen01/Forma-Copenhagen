@@ -41,8 +41,7 @@
       perks: [
         { label: "A personal edit that learns from your taste", live: true, href: "/pages/your-forma-for-you" },
         { label: "My Desires and your own Collections", live: true, href: "/pages/your-forma-my-desires" },
-        { label: "Your digital Forma Passport", live: true },
-        { label: "Member benefits at Forma partners", live: false }
+        { label: "Your digital Forma Passport", live: true }
       ]
     },
     {
@@ -681,7 +680,7 @@
           const label = perk.href && perk.live
             ? `<a href="${escapeHTML(perk.href)}">${escapeHTML(perk.label)}</a>`
             : escapeHTML(perk.label);
-          return `<li class="${perk.live ? "is-live" : ""}">${label}${perk.live ? "" : `<span class="pp-soon">Soon</span>`}</li>`;
+          return `<li class="${perk.live ? "is-live" : "is-coming"}">${label}</li>`;
         })
         .join("");
 
@@ -703,7 +702,7 @@
           <p class="fy-eyebrow">Membership levels</p>
           <h2 class="pp-section-head__title">Three levels. One Passport.</h2>
         </div>
-        <p class="pp-section-head__text">Your level follows how you use Forma: what you follow, save, collect and come back to. Benefits marked “Soon” open as our partners join.</p>
+        <p class="pp-section-head__text">Your level follows how you use Forma: what you follow, save, collect and come back to. Plus and Privé benefits open as our partners join Forma.</p>
       </div>
       <div class="pp-tiers__grid">${cards}</div>
     `;
@@ -737,23 +736,28 @@
         <p class="pp-section-head__text">${text}</p>
       </div>`;
 
-    /* No partners published yet: show what is coming, honestly */
+    /* No partners published yet: one compact, honest "Coming to Forma" block */
     if (!benefits.length) {
-      const tiles = Object.entries(CATEGORIES)
+      const rows = Object.values(CATEGORIES)
         .map(
-          ([id, category], index) => `
-          <article class="pp-category${index === 0 ? " pp-category--dark" : ""}">
-            <p class="pp-category__index">0${index + 1}</p>
-            <h3 class="pp-category__title">${escapeHTML(category.label)}</h3>
-            <p class="pp-category__text">${escapeHTML(category.text)}</p>
-            <p class="pp-category__status">Opening soon${member.city ? ` · ${escapeHTML(member.city)}` : ""}</p>
-          </article>`
+          (category, index) => `
+          <li class="pp-coming__row">
+            <span class="pp-coming__index">0${index + 1}</span>
+            <span class="pp-coming__label">${escapeHTML(category.label)}</span>
+            <span class="pp-coming__text">${escapeHTML(category.text)}</span>
+          </li>`
         )
         .join("");
 
       element.innerHTML = `
-        ${head("We are handpicking the brands, cafés, restaurants and hotels that will welcome Forma members. Your benefits appear here the moment they open.")}
-        <div class="pp-categories">${tiles}</div>
+        <div class="pp-coming">
+          <div class="pp-coming__head">
+            <p class="fy-eyebrow">Coming to Forma</p>
+            <h2 class="pp-section-head__title">Where your Passport opens doors.</h2>
+            <p class="pp-coming__intro">We are handpicking the brands, cafés, restaurants and hotels that will welcome Forma members. Your benefits appear here the moment they open.</p>
+          </div>
+          <ul class="pp-coming__list">${rows}</ul>
+        </div>
       `;
       return;
     }

@@ -4,7 +4,7 @@
 
 .forma-membership-center {
   min-height: 100vh;
-  background: #f5f4f0;
+  background: var(--forma-paper);
   color: #171717;
 }
 
@@ -33,7 +33,7 @@
   color: rgba(23, 23, 23, 0.48);
   font-size: 10px;
   line-height: 1;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -99,8 +99,8 @@
 }
 
 .forma-membership-center__nav-item span:first-child {
-  font-size: 9px;
-  letter-spacing: 0.12em;
+  font-size: 10px;
+  letter-spacing: var(--forma-label-tracking);
 }
 
 .forma-membership-center__nav-item:hover,
@@ -124,7 +124,7 @@
 
 .forma-membership-panel__title {
   margin: 0;
-  font-size: clamp(48px, 6vw, 92px);
+  font-size: var(--forma-title-section);
   font-weight: 400;
   line-height: 0.92;
   letter-spacing: -0.06em;
@@ -147,7 +147,7 @@
   gap: 24px;
   color: rgba(23, 23, 23, 0.44);
   font-size: 11px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -245,7 +245,7 @@
   }
 
   .forma-membership-panel__title {
-    font-size: clamp(44px, 14vw, 68px);
+    font-size: var(--forma-title-section);
   }
 }
 
@@ -272,7 +272,7 @@
   display: block;
   margin-bottom: 14px;
   color: rgba(23, 23, 23, 0.48);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -309,7 +309,7 @@
   max-width: 420px;
   margin: 12px 0 0;
   color: rgba(23, 23, 23, 0.42);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -427,7 +427,7 @@
 .forma-membership-preference-group__number {
   padding-top: 6px;
   color: rgba(23, 23, 23, 0.4);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
   letter-spacing: 0.14em;
 }
@@ -516,7 +516,7 @@
   max-width: 420px;
   margin: 9px 0 0;
   color: rgba(23, 23, 23, 0.4);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -625,7 +625,7 @@
 
 .forma-membership-size-card__number {
   color: rgba(23, 23, 23, 0.4);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
   letter-spacing: 0.14em;
 }
@@ -717,7 +717,7 @@
   max-width: 420px;
   margin: 9px 0 0;
   color: rgba(23, 23, 23, 0.4);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -850,9 +850,9 @@
 .forma-membership-passport__member-label,
 .forma-membership-passport__meta-label {
   margin: 0;
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -915,9 +915,9 @@
 .forma-membership-passport__information-eyebrow {
   margin: 0 0 20px;
   color: rgba(23, 23, 23, 0.44);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
-  letter-spacing: 0.15em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -951,7 +951,7 @@
   color: rgba(23, 23, 23, 0.48);
   font-size: 10px;
   line-height: 1.3;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -1074,7 +1074,7 @@
   align-self: flex-start;
   padding-top: 5px;
   color: rgba(23, 23, 23, 0.4);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
   letter-spacing: 0.14em;
 }
@@ -1188,7 +1188,7 @@
   max-width: 440px;
   margin: 9px 0 0;
   color: rgba(23, 23, 23, 0.4);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -1299,7 +1299,7 @@ label.forma-membership-privacy-row {
   align-self: flex-start;
   padding-top: 5px;
   color: rgba(23, 23, 23, 0.4);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
   letter-spacing: 0.14em;
 }
@@ -1513,7 +1513,7 @@ label.forma-membership-privacy-row {
   z-index: 1;
   width: min(100%, 620px);
   padding: clamp(34px, 5vw, 58px);
-  background: #f5f4f0;
+  background: var(--forma-paper);
   color: #171717;
   box-shadow: 0 30px 100px rgba(0, 0, 0, 0.2);
 }
@@ -1521,8 +1521,8 @@ label.forma-membership-privacy-row {
 .forma-membership-confirmation__eyebrow {
   margin: 0 0 24px;
   color: rgba(23, 23, 23, 0.46);
-  font-size: 9px;
-  letter-spacing: 0.15em;
+  font-size: 10px;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -1674,7 +1674,7 @@ html.forma-privacy-modal-is-open {
   color: rgba(23, 23, 23, 0.48);
   font-size: 10px;
   line-height: 1;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -1722,7 +1722,7 @@ html.forma-privacy-modal-is-open {
 .forma-account__button--dark {
   border-color: #171717;
   background: #171717;
-  color: #f5f4ef;
+  color: var(--forma-paper);
 }
 
 .forma-membership-field__note a {
@@ -1746,4 +1746,23 @@ html.forma-privacy-modal-is-open {
   .forma-account__button {
     justify-content: space-between;
   }
+}
+
+/* Save buttons: the same black pill as every other main action in Your Forma */
+.forma-membership-profile__save,
+.forma-membership-preferences__save,
+.forma-membership-sizes__save,
+.forma-membership-notifications__save,
+.forma-membership-privacy__save {
+  border-radius: var(--forma-radius-pill);
+  padding-inline: 24px 20px;
+}
+
+/* No empty line above the save button when there is no message yet */
+.forma-membership-profile__status:empty,
+.forma-membership-preferences__status:empty,
+.forma-membership-sizes__status:empty,
+.forma-membership-notifications__status:empty,
+.forma-membership-privacy__status:empty {
+  display: none;
 }

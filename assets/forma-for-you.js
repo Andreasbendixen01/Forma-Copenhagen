@@ -70,7 +70,7 @@
   } catch (error) {
     priceFormat = { format: (value) => `${Math.round(value)} kr.` };
   }
-  const formatPrice = (value) => (value ? priceFormat.format(value) : "");
+  const formatPrice = (value) => (window.Forma?.formatPrice ? window.Forma.formatPrice(value) : value ? priceFormat.format(value) : "");
 
   function sizedImage(src, width) {
     if (!src) return "";
@@ -301,7 +301,7 @@
       <header class="fy-section-head">
         <div>
           <p class="fy-eyebrow">${escapeHTML(date)}</p>
-          <h2 class="fy-section-title">Today’s Edit</h2>
+          <h2 class="fy-section-title">Today’s edit</h2>
           <p class="fy-section-text">Five pieces chosen for you today. A new edit every morning.</p>
         </div>
         <button class="fy-link fy-link--button" type="button" data-fy-refresh>Refresh my edit<span aria-hidden="true">↻</span></button>

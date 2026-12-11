@@ -335,7 +335,7 @@
   margin: 0;
   color: rgba(23, 23, 23, 0.48);
   font-size: 10px;
-  letter-spacing: 0.15em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -364,8 +364,8 @@
 
 .forma-new-brand__index {
   color: rgba(23, 23, 23, 0.38);
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: 12px;
+  letter-spacing: var(--forma-label-tracking);
 }
 
 .forma-new-brand__name {
@@ -385,7 +385,7 @@
   gap: 9px;
   color: rgba(23, 23, 23, 0.54);
   font-size: 11px;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -472,7 +472,7 @@
   margin: 0;
   color: rgba(23, 23, 23, 0.48);
   font-size: 10px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -510,7 +510,7 @@
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: #efefeb;
+  background: var(--forma-image);
 }
 
 .forma-new-product__link {
@@ -585,7 +585,7 @@
 .forma-new-product__vendor {
   margin: 0 0 7px;
   color: rgba(23, 23, 23, 0.48);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -627,7 +627,7 @@
   margin: 0 0 auto;
   color: rgba(23, 23, 23, 0.42);
   font-size: 10px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -753,7 +753,7 @@
   margin: 0;
   color: rgba(23, 23, 23, 0.5);
   font-size: 11px;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -807,7 +807,7 @@
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: #f1f1ee;
+  background: var(--forma-image);
 }
 
 .forma-daily-card:nth-child(1)
@@ -867,9 +867,9 @@
   left: 20px;
   margin: 0;
   color: rgba(23, 23, 23, 0.58);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.45;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -918,7 +918,7 @@
   margin: 0 0 7px;
   color: rgba(23, 23, 23, 0.5);
   font-size: 10px;
-  letter-spacing: 0.13em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -1050,7 +1050,7 @@
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: #f1f1ee;
+  background: var(--forma-image);
 }
 
 .forma-recommended-card__media-link {
@@ -1087,9 +1087,9 @@
   left: 17px;
   margin: 0;
   color: rgba(23, 23, 23, 0.48);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1;
-  letter-spacing: 0.15em;
+  letter-spacing: var(--forma-label-tracking);
 }
 
 .forma-recommended-card__reason {
@@ -1099,9 +1099,9 @@
   left: 17px;
   margin: 0;
   color: rgba(23, 23, 23, 0.62);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.4;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -1182,7 +1182,7 @@
   color: rgba(23, 23, 23, 0.48);
   font-size: 11px;
   line-height: 1;
-  letter-spacing: 0.15em;
+  letter-spacing: var(--forma-label-tracking);
 }
 
 .forma-recommended-card__save svg {
@@ -1293,7 +1293,7 @@
     minmax(0, 1fr)
     minmax(260px, 0.48fr);
   border: 1px solid rgba(23, 23, 23, 0.14);
-  background: #f2f2ef;
+  background: var(--forma-image);
 }
 
 .forma-discover-again__featured-media {
@@ -1303,7 +1303,7 @@
   justify-content: center;
   overflow: hidden;
   padding: 32px;
-  background: #f2f2ef;
+  background: var(--forma-image);
 }
 
 .forma-discover-again__featured-image {
@@ -1331,7 +1331,7 @@
   justify-content: space-between;
   gap: 48px;
   border-left: 1px solid rgba(23, 23, 23, 0.12);
-  background: #f7f7f4;
+  background: var(--forma-paper);
 }
 
 .forma-discover-again__meta {
@@ -1349,7 +1349,7 @@
   color: rgba(23, 23, 23, 0.64);
   font-size: 10px;
   line-height: 1.4;
-  letter-spacing: 0.15em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -1364,7 +1364,7 @@
   color: rgba(23, 23, 23, 0.5);
   font-size: 10px;
   line-height: 1;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -1420,7 +1420,7 @@
   color: inherit;
   text-decoration: none;
   border: 1px solid rgba(23, 23, 23, 0.14);
-  background: #f2f2ef;
+  background: var(--forma-image);
 }
 
 .forma-discover-again-card__media {
@@ -1431,7 +1431,7 @@
   justify-content: center;
   overflow: hidden;
   padding: 24px;
-  background: #f2f2ef;
+  background: var(--forma-image);
 }
 
 .forma-discover-again-card__image {
@@ -1464,7 +1464,7 @@
   flex-direction: column;
   justify-content: center;
   border-left: 1px solid rgba(23, 23, 23, 0.12);
-  background: #f7f7f4;
+  background: var(--forma-paper);
 }
 
 .forma-discover-again-card__title {
@@ -1526,7 +1526,7 @@
 
 
   .forma-dashboard {
-    background: #f7f7f4;
+    background: var(--forma-paper);
     color: #171717;
   }
 
@@ -1670,9 +1670,9 @@
 
 .forma-dashboard__overview-label {
   margin-top: 8px; 
-  font-size: 8px; 
+  font-size: 10px; 
   line-height: 1; 
-  letter-spacing: 0.15em; 
+  letter-spacing: var(--forma-label-tracking); 
 }
 
   .forma-dashboard-section {
@@ -1690,7 +1690,7 @@
 
   .forma-dashboard-section__title {
     margin: 0;
-    font-size: clamp(38px, 5vw, 72px);
+    font-size: var(--forma-title-section);
     font-weight: 400;
     line-height: 1;
     letter-spacing: -0.045em;
@@ -1731,7 +1731,7 @@
     margin: 0 0 auto;
     color: rgba(23, 23, 23, 0.42);
     font-size: 10px;
-    letter-spacing: 0.16em;
+    letter-spacing: var(--forma-label-tracking);
     text-transform: uppercase;
   }
 
@@ -1782,7 +1782,7 @@
   minmax(300px, 0.38fr);
   min-height: 440px;
   border: 1px solid rgba(23, 23, 23, 0.14);
-  background: #f2f2ef;
+  background: var(--forma-image);
 }
 
 
@@ -1794,7 +1794,7 @@
   justify-content: center;
   overflow: hidden;
   padding: 44px;
-  background: #f2f2ef;
+  background: var(--forma-image);
 }
 
 .forma-continue__featured-image {
@@ -1822,7 +1822,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 40px;
-  background: #f7f7f4;
+  background: var(--forma-paper);
   border-left: 1px solid rgba(23, 23, 23, 0.12);
 }
 
@@ -1840,7 +1840,7 @@
   color: rgba(23, 23, 23, 0.72);
   font-size: 10px;
   line-height: 1;
-  letter-spacing: 0.15em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -1856,7 +1856,7 @@
   color: rgba(23, 23, 23, 0.5);
   font-size: 10px;
   line-height: 1;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -1919,7 +1919,7 @@
   justify-content: center;
   overflow: hidden;
   padding: 34px;
-  background: #f2f2ef;
+  background: var(--forma-image);
   border: 1px solid rgba(23, 23, 23, 0.12);
 }
 
@@ -1980,7 +1980,7 @@
   justify-content: center;
   color: rgba(23, 23, 23, 0.34);
   font-size: 10px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -2017,7 +2017,7 @@
   color: rgba(23, 23, 23, 0.48);
   font-size: 10px;
   line-height: 1;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -2068,7 +2068,7 @@
   color: rgba(23, 23, 23, 0.46);
   font-size: 10px;
   line-height: 1;
-  letter-spacing: 0.15em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -2088,7 +2088,7 @@
   color: rgba(23, 23, 23, 0.42);
   font-size: 11px;
   line-height: 1;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -2124,7 +2124,7 @@
   margin: 0 0 auto;
   color: rgba(23, 23, 23, 0.42);
   font-size: 10px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -2247,7 +2247,7 @@
 
 .forma-activity-card__time {
   max-width: 60px;
-  font-size: 9px;
+  font-size: 10px;
   text-align: right;
 }
 
@@ -2378,7 +2378,7 @@
   margin: 0;
   font-size: 10px;
   line-height: 1;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -2444,7 +2444,7 @@
   margin: 0 0 24px;
   color: rgba(23, 23, 23, 0.48);
   font-size: 10px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -2497,7 +2497,7 @@
   display: block;
   margin-top: 12px;
   color: rgba(23, 23, 23, 0.48);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -2594,7 +2594,7 @@
   color: rgba(23, 23, 23, 0.48);
   font-size: 10px;
   line-height: 1.4;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--forma-label-tracking);
   text-align: right;
   text-transform: uppercase;
 }
@@ -2627,7 +2627,7 @@
 .forma-passport__metric-label {
   margin: 0;
   color: rgba(23, 23, 23, 0.46);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.3;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2792,7 +2792,7 @@
   padding: clamp(32px, 5vw, 64px);
   display: flex;
   flex-direction: column;
-  background: #f5f4f0;
+  background: var(--forma-paper);
   color: #171717;
   box-shadow: -24px 0 80px rgba(0, 0, 0, 0.16);
   transform: translateX(100%);
@@ -2818,7 +2818,7 @@
   color: rgba(23, 23, 23, 0.46);
   font-size: 10px;
   line-height: 1;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -2873,7 +2873,7 @@
 
 .forma-passport-carry__option span:last-child {
   font-size: 10px;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -2899,7 +2899,7 @@
   display: block;
   margin-bottom: 14px;
   color: rgba(23, 23, 23, 0.44);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -3041,7 +3041,7 @@ html.forma-passport-carry-is-open {
   color: rgba(23, 23, 23, 0.48);
   font-size: 10px;
   line-height: 1.3;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -3078,7 +3078,7 @@ html.forma-passport-carry-is-open {
 .forma-benefit-card__preview {
   margin: 0;
   color: rgba(23, 23, 23, 0.42);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -3097,7 +3097,7 @@ html.forma-passport-carry-is-open {
   color: rgba(23, 23, 23, 0.48);
   font-size: 10px;
   line-height: 1;
-  letter-spacing: 0.15em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -3128,9 +3128,9 @@ html.forma-passport-carry-is-open {
   padding: 8px 11px;
   border: 1px solid rgba(23, 23, 23, 0.22);
   border-radius: 100px;
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -3174,7 +3174,7 @@ html.forma-passport-carry-is-open {
   max-width: 620px;
   margin: 22px 0 0;
   color: rgba(23, 23, 23, 0.4);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -3192,7 +3192,7 @@ html.forma-passport-carry-is-open {
 .forma-passport-benefits__empty-index {
   margin: 0 0 42px;
   color: rgba(23, 23, 23, 0.42);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -3249,7 +3249,7 @@ html.forma-passport-carry-is-open {
   flex-direction: column;
   overflow-x: hidden;
   overflow-y: auto;
-  background: #f5f4f0;
+  background: var(--forma-paper);
   color: #171717;
   box-shadow: -24px 0 80px rgba(0, 0, 0, 0.16);
   transform: translateX(100%);
@@ -3275,8 +3275,8 @@ html.forma-passport-carry-is-open {
 .forma-benefit-drawer__eyebrow {
   margin: 0 0 20px;
   color: rgba(23, 23, 23, 0.46);
-  font-size: 9px;
-  letter-spacing: 0.15em;
+  font-size: 10px;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -3313,9 +3313,9 @@ html.forma-passport-carry-is-open {
 
 .forma-benefit-drawer__status,
 .forma-benefit-drawer__city {
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
-  letter-spacing: 0.13em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -3331,7 +3331,7 @@ html.forma-passport-carry-is-open {
 .forma-benefit-drawer__section-label {
   margin: 0 0 22px;
   color: rgba(23, 23, 23, 0.44);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -3363,8 +3363,8 @@ html.forma-passport-carry-is-open {
 
 .forma-benefit-drawer__steps span {
   color: rgba(23, 23, 23, 0.4);
-  font-size: 9px;
-  letter-spacing: 0.12em;
+  font-size: 10px;
+  letter-spacing: var(--forma-label-tracking);
 }
 
 .forma-benefit-drawer__steps p {
@@ -3430,7 +3430,7 @@ html.forma-passport-carry-is-open {
 .forma-benefit-drawer__note {
   margin: 16px 0 0;
   color: rgba(23, 23, 23, 0.42);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -3593,7 +3593,7 @@ html.forma-benefit-drawer-is-open {
   aspect-ratio: 0.86 / 1;
   display: block;
   overflow: hidden;
-  background: #e8e6e0;
+  background: var(--forma-image);
   color: #171717;
   text-decoration: none;
 }
@@ -3622,9 +3622,9 @@ html.forma-benefit-drawer-is-open {
 }
 
 .forma-wish-card__placeholder span {
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
-  letter-spacing: 0.15em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -3633,9 +3633,9 @@ html.forma-benefit-drawer-is-open {
   position: absolute;
   top: 18px;
   z-index: 2;
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
-  letter-spacing: 0.13em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -3654,7 +3654,7 @@ html.forma-benefit-drawer-is-open {
 .forma-wish-card__occasion {
   margin: 0 0 14px;
   color: rgba(23, 23, 23, 0.45);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -3676,7 +3676,7 @@ html.forma-benefit-drawer-is-open {
   gap: 24px;
   border-top: 1px solid rgba(23, 23, 23, 0.14);
   color: rgba(23, 23, 23, 0.52);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .forma-wish-card__meta a {
@@ -3697,7 +3697,7 @@ html.forma-benefit-drawer-is-open {
 .forma-wish-collections__empty-index {
   margin: 0 0 54px;
   color: rgba(23, 23, 23, 0.42);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -3788,7 +3788,7 @@ html.forma-benefit-drawer-is-open {
 
   overflow: visible;
 
-  background: #f5f4f0;
+  background: var(--forma-paper);
   color: #171717;
 
   box-shadow:
@@ -3808,8 +3808,8 @@ html.forma-benefit-drawer-is-open {
 .forma-wish-modal__eyebrow {
   margin: 0 0 20px;
   color: rgba(23, 23, 23, 0.46);
-  font-size: 9px;
-  letter-spacing: 0.15em;
+  font-size: 10px;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -3847,7 +3847,7 @@ html.forma-benefit-drawer-is-open {
   display: block;
   margin-bottom: 13px;
   color: rgba(23, 23, 23, 0.48);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -3952,7 +3952,7 @@ html.forma-benefit-drawer-is-open {
 .forma-wish-modal__visibility small {
   margin-top: 7px;
   color: rgba(23, 23, 23, 0.46);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -4035,7 +4035,7 @@ html.forma-wish-modal-is-open {
   align-items: center;
   gap: 14px;
   color: rgba(23, 23, 23, 0.55);
-  font-size: 10px;
+  font-size: 12px;
   text-decoration: none;
   transition: color 0.25s ease;
 }
@@ -4087,7 +4087,7 @@ html.forma-wish-modal-is-open {
   background: transparent;
   color: #171717;
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -4121,8 +4121,8 @@ html.forma-wish-modal-is-open {
 
 .forma-wish-detail__information-item span {
   color: rgba(23, 23, 23, 0.45);
-  font-size: 9px;
-  letter-spacing: 0.12em;
+  font-size: 10px;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -4146,7 +4146,7 @@ html.forma-wish-modal-is-open {
   aspect-ratio: 0.82 / 1;
   display: block;
   overflow: hidden;
-  background: #e8e6e0;
+  background: var(--forma-image);
 }
 
 .forma-wish-detail__product-image img {
@@ -4167,9 +4167,9 @@ html.forma-wish-modal-is-open {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #e8e6e0;
+  background: var(--forma-image);
   color: rgba(23, 23, 23, 0.4);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.2em;
 }
 
@@ -4184,8 +4184,8 @@ html.forma-wish-modal-is-open {
 .forma-wish-detail__product-brand {
   margin: 0 0 8px;
   color: rgba(23, 23, 23, 0.45);
-  font-size: 9px;
-  letter-spacing: 0.12em;
+  font-size: 10px;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -4214,7 +4214,7 @@ html.forma-wish-modal-is-open {
   background: transparent;
   color: rgba(23, 23, 23, 0.55);
   font: inherit;
-  font-size: 9px;
+  font-size: 10px;
   cursor: pointer;
 }
 
@@ -4227,7 +4227,7 @@ html.forma-wish-modal-is-open {
 .forma-wish-detail__empty-eyebrow {
   margin: 0 0 35px;
   color: rgba(23, 23, 23, 0.45);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -4255,7 +4255,7 @@ html.forma-wish-modal-is-open {
   gap: 20px;
   border-bottom: 1px solid currentColor;
   color: #171717;
-  font-size: 10px;
+  font-size: 12px;
   text-decoration: none;
 }
 
@@ -4308,7 +4308,7 @@ html.forma-wish-modal-is-open {
   background: transparent;
   color: #171717;
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -4551,7 +4551,7 @@ html.forma-wish-modal-is-open {
   color: rgba(23, 23, 23, 0.48);
 
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1;
   letter-spacing: 0.025em;
 
@@ -4625,7 +4625,7 @@ html.forma-wish-modal-is-open {
   color: #ffffff;
   background: #171717;
 
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 
@@ -4746,7 +4746,7 @@ html.forma-wish-modal-is-open {
   min-height: 44px;
   padding: 0 13px;
 
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .forma-dashboard-dock__item::before {
@@ -4763,7 +4763,7 @@ html.forma-wish-modal-is-open {
   background: #171717;
   color: #ffffff;
 
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .forma-dashboard-dock__external {
@@ -4840,10 +4840,10 @@ html.forma-wish-modal-is-open {
 
   color: #171717;
 
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
 
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 
   text-decoration: none;
@@ -4974,7 +4974,7 @@ html.forma-wish-modal-is-open {
 
   color: rgba(23, 23, 23, 0.5);
 
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1;
 
   letter-spacing: 0.035em;
@@ -5137,7 +5137,7 @@ span:last-child {
 
     padding: 0;
 
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .forma-shell__link:first-child {
@@ -5237,7 +5237,7 @@ span:last-child {
   color: #171717;
   text-decoration: none;
 
-  background: #f7f7f4;
+  background: var(--forma-paper);
 
   transition:
     background-color 320ms ease,
@@ -5274,9 +5274,9 @@ span:last-child {
 
   opacity: 0.38;
 
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
 }
 
 
@@ -5398,7 +5398,7 @@ span:last-child {
 
   text-decoration: none;
 
-  background: #f7f7f4;
+  background: var(--forma-paper);
 
   border-right:
     1px solid rgba(23, 23, 23, 0.16);
@@ -5780,10 +5780,10 @@ span:last-child {
 
   margin-top: 7px;
 
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
 
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
 
   text-transform: uppercase;
 
@@ -5833,7 +5833,7 @@ span:last-child {
   border-bottom:
     1px solid rgba(23, 23, 23, 0.16);
 
-  background: #f7f7f4;
+  background: var(--forma-paper);
 
   color: #171717;
 
@@ -5856,7 +5856,7 @@ span:last-child {
   color:
     rgba(23, 23, 23, 0.42);
 
-  font-size: 10px;
+  font-size: 12px;
 
   line-height: 1;
 
@@ -6036,11 +6036,11 @@ span:last-child {
 
   color: rgba(23, 23, 23, 0.42);
 
-  font-size: 8px !important;
+  font-size: 10px !important;
 
   line-height: 1;
 
-  letter-spacing: 0.15em;
+  letter-spacing: var(--forma-label-tracking);
 
   text-transform: uppercase;
 }
@@ -6137,7 +6137,7 @@ span:last-child {
   padding: clamp(28px, 4vw, 48px);
   border-radius: 18px;
   background: #1f1f1d;
-  color: #f5f4ef;
+  color: var(--forma-paper);
   text-align: center;
 }
 
@@ -6168,7 +6168,7 @@ span:last-child {
   margin-top: 26px;
   padding: 0 26px;
   border-radius: 999px;
-  background: #f5f4ef;
+  background: var(--forma-paper);
   color: #171717;
   font-size: 12px;
   letter-spacing: 0.14em;
@@ -6210,7 +6210,7 @@ span:last-child {
   color: #fff;
   font: inherit;
   font-size: 12px;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -6344,7 +6344,7 @@ span:last-child {
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: #f2f2f2;
+  background: var(--forma-image);
 }
 
 /* The middle image sits a little lower, like a laid-out spread */
@@ -6451,7 +6451,7 @@ span:last-child {
   padding: 6px 6px 6px 20px;
   border-radius: 999px;
   background: #1f1f1d;
-  color: #f5f4ef;
+  color: var(--forma-paper);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
   transform: translateX(-50%);
 }
@@ -6469,7 +6469,7 @@ span:last-child {
 
 .forma-wish-bar__brand {
   font-size: 11px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
   opacity: 0.7;
 }
@@ -6477,7 +6477,7 @@ span:last-child {
 .forma-wish-bar__cta {
   padding: 10px 16px;
   border-radius: 999px;
-  background: #f5f4ef;
+  background: var(--forma-paper);
   color: #171717;
   font-size: 12px;
   letter-spacing: 0.08em;
@@ -6519,7 +6519,7 @@ span:last-child {
   width: 64px;
   height: 80px;
   object-fit: cover;
-  background: #f2f2f2;
+  background: var(--forma-image);
 }
 
 .forma-wish-save__piece span {
@@ -6553,8 +6553,8 @@ span:last-child {
 
 @media (max-width: 599px) {
   .forma-wish-bar__brand {
-    font-size: 10px;
-    letter-spacing: 0.12em;
+    font-size: 12px;
+    letter-spacing: var(--forma-label-tracking);
   }
 }
 
@@ -6589,8 +6589,8 @@ span:last-child {
   padding: 6px 10px;
   border: 1px solid rgba(23, 23, 23, 0.18);
   border-radius: 999px;
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-size: 12px;
+  letter-spacing: var(--forma-label-tracking);
   color: rgba(23, 23, 23, 0.62);
 }
 
@@ -6621,7 +6621,7 @@ span:last-child {
   color: #171717;
   font: inherit;
   font-size: 12px;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
   cursor: pointer;
   transition: border-color 0.2s ease, gap 0.25s ease;
@@ -6704,7 +6704,7 @@ span:last-child {
 
 .forma-wish-detail__stats dt {
   font-size: 10px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
   color: rgba(23, 23, 23, 0.5);
 }
@@ -7091,9 +7091,9 @@ span:last-child {
   place-items: center;
   aspect-ratio: 0.82 / 1;
   overflow: hidden;
-  background: #e8e6e0;
+  background: var(--forma-image);
   color: rgba(23, 23, 23, 0.4);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-decoration: none;
 }
@@ -7193,7 +7193,7 @@ span:last-child {
 .forma-wish-modal__optional {
   margin-left: 6px;
   color: rgba(23, 23, 23, 0.5);
-  font-size: 0.85em;
+  font-size: inherit;
   font-weight: 400;
 }
 
@@ -7286,4 +7286,22 @@ span:last-child {
 .forma-wish-share__points strong {
   color: #171717;
   font-weight: 500;
+}
+
+/* "Create collection": the same black pill as the main actions elsewhere */
+.forma-wish-collections__create {
+  min-height: var(--forma-tap);
+  padding: 0 20px 0 22px;
+  gap: 14px;
+  border: 1px solid var(--forma-ink);
+  border-radius: var(--forma-radius-pill);
+  background: var(--forma-ink);
+  color: var(--forma-paper);
+  font-size: 13px;
+  transition: gap 0.25s var(--forma-ease), opacity 0.2s ease;
+}
+
+.forma-wish-collections__create:hover {
+  gap: 20px;
+  opacity: 0.9;
 }

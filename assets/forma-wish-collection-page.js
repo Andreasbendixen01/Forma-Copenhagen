@@ -185,6 +185,7 @@
   }
 
   function formatPrice(value) {
+    if (window.Forma?.formatPrice) return window.Forma.formatPrice(value);
     const price = Number(value);
 
     if (!Number.isFinite(price) || price <= 0) {

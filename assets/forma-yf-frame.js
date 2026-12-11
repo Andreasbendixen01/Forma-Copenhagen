@@ -17,7 +17,11 @@
     }
   };
   const asArray = (value) => (Array.isArray(value) ? value : []);
-  const pad = (n) => String(Math.max(0, Number(n) || 0)).padStart(2, "0");
+  /* Editorial two digits (07), but a plain 0 when there is nothing yet */
+  const pad = (n) => {
+    const value = Math.max(0, Number(n) || 0);
+    return value ? String(value).padStart(2, "0") : "0";
+  };
   const formatNumber = (n) => new Intl.NumberFormat("en-GB").format(Number(n) || 0);
   const lower = (value) => String(value || "").trim().toLowerCase();
 

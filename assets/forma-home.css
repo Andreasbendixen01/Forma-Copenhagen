@@ -4,11 +4,11 @@
    ========================================================== */
 
 .fh {
-  --fh-paper: #f6f6f2;
-  --fh-ink: #171717;
-  --fh-line: rgba(23, 23, 23, 0.12);
-  --fh-muted: rgba(23, 23, 23, 0.56);
-  --fh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fh-paper: var(--forma-paper);
+  --fh-ink: var(--forma-ink);
+  --fh-line: var(--forma-line);
+  --fh-muted: var(--forma-muted);
+  --fh-ease: var(--forma-ease);
   --fh-space: clamp(40px, 4.4vw, 68px);
 }
 
@@ -48,7 +48,7 @@
 
 .fh-head__title {
   margin: 0;
-  font-size: clamp(20px, 1.8vw, 26px);
+  font-size: var(--forma-title-section);
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -57,7 +57,7 @@
 .fh-link {
   color: var(--fh-ink);
   font-size: 11px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
@@ -139,7 +139,7 @@
 
 /* The edition: pure typography on ink, no imagery */
 .fh-edition {
-  --ed-ink: #f5f4ef;
+  --ed-ink: var(--forma-paper);
   --ed-muted: rgba(245, 244, 239, 0.56);
   --ed-line: rgba(245, 244, 239, 0.16);
   position: relative;
@@ -331,8 +331,8 @@
 
 .fh-edition__steps span {
   color: var(--ed-muted);
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: 12px;
+  letter-spacing: var(--forma-label-tracking);
 }
 
 .fh-edition__steps strong {
@@ -355,7 +355,7 @@
 .fh-edition__styles > span {
   color: var(--ed-muted);
   font-size: 10px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
 }
 
@@ -419,7 +419,7 @@
 
 .fh-index__title {
   margin: 0;
-  font-size: clamp(28px, 2.8vw, 42px);
+  font-size: var(--forma-title-section);
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.04em;
@@ -489,7 +489,7 @@
 
 .fh-dock__item:hover,
 .fh-dock__item:focus-visible {
-  background: #f5f4ef;
+  background: var(--forma-paper);
   color: #151514;
 }
 
@@ -664,7 +664,7 @@
 .fh-split__title {
   max-width: 300px;
   margin: 6px 0 0;
-  font-size: clamp(28px, 2.7vw, 42px);
+  font-size: var(--forma-title-section);
   font-weight: 400;
   line-height: 1.02;
   letter-spacing: -0.045em;
@@ -743,7 +743,7 @@
   place-items: center;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--fy-image-bg, #f2f2f2);
+  background: var(--fy-image-bg, var(--forma-image));
 }
 
 .fh-house__media img {
@@ -841,7 +841,7 @@
   padding: 18px 26px 22px;
   overflow: hidden;
   background: #151514;
-  color: #f5f4ef;
+  color: var(--forma-paper);
   box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.8);
   animation: fh-rise 0.5s var(--fh-ease) both;
 }
@@ -866,7 +866,7 @@
 
 .fh-story__progress .is-done,
 .fh-story__progress .is-current {
-  background: #f5f4ef;
+  background: var(--forma-paper);
 }
 
 .fh-story__count {
@@ -918,7 +918,7 @@
 }
 
 .fh-story__nav button:hover:not(:disabled) {
-  background: #f5f4ef;
+  background: var(--forma-paper);
   color: #151514;
 }
 
@@ -1111,7 +1111,7 @@
 }
 
 .fh-button--light {
-  background: #f5f4ef !important;
+  background: var(--forma-paper) !important;
   color: #151514 !important;
 }
 
@@ -1267,7 +1267,7 @@
 }
 
 .fh-guest-steps__no {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.18em;
   opacity: 0.5;
 }
@@ -1305,13 +1305,13 @@
 .fh-guest-level.is-start {
   border-color: transparent;
   background: radial-gradient(130% 120% at 0% 0%, #3a3934 0%, #1c1c1a 48%, #111110 100%);
-  color: #f5f4ef;
+  color: var(--forma-paper);
 }
 
 .fh-guest-level__points {
   margin: 0;
   font-size: 10px;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
   opacity: 0.6;
 }
@@ -1352,8 +1352,8 @@
   border: 1px solid currentColor;
   border-color: color-mix(in srgb, currentColor 25%, transparent);
   border-radius: 999px;
-  font-size: 9px;
-  letter-spacing: 0.12em;
+  font-size: 10px;
+  letter-spacing: var(--forma-label-tracking);
   text-transform: uppercase;
   opacity: 0.6;
   white-space: nowrap;
@@ -1364,7 +1364,7 @@
   padding: clamp(40px, 5vw, 80px);
   border-radius: 4px;
   background: radial-gradient(130% 120% at 0% 0%, #3a3934 0%, #1c1c1a 48%, #111110 100%);
-  color: #f5f4ef;
+  color: var(--forma-paper);
   text-align: center;
 }
 
@@ -1424,7 +1424,7 @@
   .fh { padding-bottom: 76px; }
 
   .fh-hero__title { font-size: clamp(40px, 12vw, 52px); }
-  .fh-hero__context { margin-top: 16px; font-size: 11px; letter-spacing: 0.1em; line-height: 1.5; }
+  .fh-hero__context { margin-top: 16px; font-size: 11px; letter-spacing: 0.08em; line-height: 1.5; }
   .fh-edition { min-height: 0; }
   .fh-edition__kicker { padding-top: 22px; }
   .fh-edition__word { font-size: clamp(48px, 15vw, 64px); }

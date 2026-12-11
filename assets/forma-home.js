@@ -74,7 +74,7 @@
   } catch (error) {
     priceFormat = { format: (value) => `${Math.round(value)} kr.` };
   }
-  const formatPrice = (value) => (value ? priceFormat.format(value) : "");
+  const formatPrice = (value) => (window.Forma?.formatPrice ? window.Forma.formatPrice(value) : value ? priceFormat.format(value) : "");
   const formatNumber = (value) => new Intl.NumberFormat("en-GB").format(Math.round(value));
 
   function sizedImage(src, width) {
@@ -940,12 +940,26 @@
     const live = desires.filter((product) => !product.missing);
 
     if (!live.length) {
+      /* Real pieces to start with, not an empty frame: the ones after today's edit */
+      const shown = new Set(asArray(edit?.rails?.todaysEdit).map((product) => product.handle));
+      const starters = [...asArray(edit?.rails?.more), ...asArray(edit?.rails?.todaysEdit)]
+        .filter((product, index, list) => product?.handle && list.findIndex((item) => item.handle === product.handle) === index)
+        .sort((a, b) => Number(shown.has(a.handle)) - Number(shown.has(b.handle)))
+        .slice(0, 3);
+
       element.innerHTML = split({
         eyebrow: "My Desires",
         title: "Nothing saved yet.",
         meta: "Tap the heart on anything you love. It lands here, and we let you know when the price drops.",
         link: { label: "Start with your edit", href: "/pages/your-forma-for-you" },
-        body: `<div class="fh-split__empty" aria-hidden="true"><span>♡</span></div>`
+        body: starters.length
+          ? rail(
+              starters
+                .map((product, index) => card(product, { index, dismissable: false, reason: "Tap ♡ to keep it here" }))
+                .join(""),
+              3
+            )
+          : ""
       });
       return;
     }
@@ -1002,15 +1016,9 @@
     element.id = "fh-brands";
     const products = asArray(edit?.rails?.newFromFollowed).slice(0, 8);
 
+    /* Not following anyone yet: the houses below invite them to */
     if (!person.followed.length) {
-      element.hidden = false;
-      element.innerHTML = split({
-        eyebrow: "Your brands",
-        title: "Follow the brands you love.",
-        meta: "When you follow a brand, everything new from it shows up here first.",
-        link: { label: "Discover brands", href: "/pages/brands" },
-        body: `<div class="fh-split__empty" aria-hidden="true"><span>✦</span></div>`
-      });
+      element.hidden = true;
       return;
     }
     if (!products.length) {
@@ -1086,7 +1094,9 @@
         .filter(Boolean)
         .map((part) => `<span>${escapeHTML(part)}</span>`)
         .join(""),
-      link: { label: "Discover every brand", href: "/pages/brands" },
+      link: following
+        ? { label: "Discover every brand", href: "/pages/brands" }
+        : { label: "Follow your first brand", href: "/pages/brands" },
       body: `<div class="fh-houses__grid">${shown.map(tile).join("")}</div>`
     });
   }
@@ -1144,7 +1154,7 @@
       node.textContent = value ?? "";
       node.classList.toggle("is-empty", value == null || value === "");
     };
-    const pad = (n) => String(n).padStart(2, "0");
+    const pad = (n) => (Number(n) ? String(n).padStart(2, "0") : "0");
 
     figure("edit", editProducts().length ? pad(editProducts().length) : null);
     figure("saved", pad(person.saved.length));
