@@ -146,8 +146,16 @@
       .forEach(field => {
         const key = field.name;
 
+        /* A new member's name comes from their Shopify account */
+        const fromAccount = {
+          firstName: root.dataset.customerFirstName,
+          lastName: root.dataset.customerLastName
+        };
+
         field.value =
-          profile.identity[key] || "";
+          profile.identity[key] ||
+          fromAccount[key] ||
+          "";
       });
 
     root
@@ -273,6 +281,9 @@ window.Forma.activity?.add(
 
 hide();
 
+/* Store it on the Shopify account right away */
+window.Forma.memberSync?.syncNow?.();
+
 window.Forma.toast?.success(
   profile.identity.firstName
     ? `Welcome to Your Forma, ${profile.identity.firstName}`
@@ -391,9 +402,39 @@ window.Forma.toast?.success(
   hydrateFields();
   updateStep();
 
-  if (!window.Forma.profile.isComplete()) {
-    show();
+  /* On a signed-in visit, wait until the member's saved profile has
+     arrived from their account, so a member who already finished on
+     another device is not asked again. */
+  function whenMemberReady(callback) {
+    const syncing = document.querySelector(
+      "script[data-customer-id]:not([data-customer-id=''])"
+    );
+
+    if (!syncing || window.Forma.memberSync?.state?.().ready) {
+      callback();
+      return;
+    }
+
+    let done = false;
+
+    const go = () => {
+      if (done) return;
+      done = true;
+      callback();
+    };
+
+    document.addEventListener("forma:member-ready", go, { once: true });
+
+    /* The app could not be reached: carry on with what is here */
+    window.setTimeout(go, 6000);
   }
+
+  whenMemberReady(() => {
+    if (!window.Forma.profile.isComplete()) {
+      hydrateFields();
+      show();
+    }
+  });
 
   window.Forma.events.on(
     "forma:onboarding-open",

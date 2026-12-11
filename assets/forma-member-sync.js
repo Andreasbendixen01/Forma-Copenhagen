@@ -369,8 +369,12 @@
           /* ignore */
         }
         location.reload();
+        return;
       }
     }
+
+    /* Pages that wait for the member's data (e.g. onboarding) can go on */
+    document.dispatchEvent(new CustomEvent("forma:member-ready"));
   }
 
   /* ---------- Log out ---------- */
