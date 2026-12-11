@@ -301,6 +301,7 @@
       <article
         class="forma-wish-detail__product"
         data-wish-product-handle="${escapeHtml(product.handle)}"
+        data-saved-price="${Number(product.price) || 0}"
       >
 
         <a
@@ -330,7 +331,13 @@
             <p class="forma-wish-detail__product-status" data-wish-product-status hidden></p>
 
             ${
-              product.note
+              readOnly && product.priority === "high"
+                ? `<p class="forma-wish-detail__badge">★ Most wanted</p>`
+                : ""
+            }
+
+            ${
+              readOnly && product.note
                 ? `<p class="forma-wish-detail__product-note">“${escapeHtml(product.note)}”</p>`
                 : ""
             }
@@ -352,6 +359,30 @@
             </button>
           </div>`
               : `
+          <div class="forma-wish-detail__owner-tools">
+            <input
+              type="text"
+              class="forma-wish-detail__note-input"
+              value="${escapeHtml(product.note || "")}"
+              placeholder="Add a note: size, colour, why"
+              maxlength="120"
+              aria-label="Note for ${escapeHtml(product.title)}"
+              data-wish-note="${escapeHtml(product.handle)}"
+            >
+            ${
+              currentCollection?.kind === "wishlist"
+                ? `<button
+              type="button"
+              class="forma-wish-detail__wanted${product.priority === "high" ? " is-on" : ""}"
+              data-wish-priority="${escapeHtml(product.handle)}"
+              aria-pressed="${product.priority === "high"}"
+            >
+              <span aria-hidden="true">${product.priority === "high" ? "★" : "☆"}</span>
+              <span>Most wanted</span>
+            </button>`
+                : ""
+            }
+          </div>
           <button
             type="button"
             class="forma-wish-detail__remove"
@@ -387,9 +418,8 @@
 
   /* Live price and stock from the store, kept current by the brand feed */
   function refreshLiveData() {
-    productsGrid
-      .querySelectorAll("[data-wish-product-handle]")
-      .forEach(async card => {
+    const cards = [...productsGrid.querySelectorAll("[data-wish-product-handle]")];
+    const figures = cards.map(async card => {
         const handle = card.dataset.wishProductHandle;
 
         try {
@@ -403,7 +433,7 @@
             status.textContent = "No longer available";
             status.hidden = false;
             card.classList.add("is-unavailable");
-            return;
+            return { gone: true };
           }
 
           const product = await response.json();
@@ -430,10 +460,55 @@
             status.textContent = "Reduced";
             status.hidden = false;
           }
+
+          return { price, reduced: compareAt > price, soldOut: product.available === false };
         } catch (error) {
           /* Keep the saved price */
+          return { price: Number(card.dataset.savedPrice) || 0 };
         }
       });
+
+    return Promise.all(figures);
+  }
+
+  function renderCollage(products) {
+    const collage = section.querySelector("[data-wish-detail-collage]");
+    if (!collage) return;
+    const images = products.map(product => product.image).filter(Boolean).slice(0, 3);
+    if (!images.length) {
+      collage.hidden = true;
+      return;
+    }
+    collage.innerHTML = images
+      .map(src => `<span><img src="${escapeHtml(src)}" alt="" loading="eager"></span>`)
+      .join("");
+    collage.dataset.count = images.length;
+    collage.hidden = false;
+    /* Beside the title on wide screens, above it on phones */
+    section.querySelector(".forma-wish-detail__header")?.appendChild(collage);
+  }
+
+  /* Most wanted first on wish lists, otherwise the order they were added */
+  function ordered(collection) {
+    const products = [...collection.products];
+    if (collection.kind !== "wishlist") return products;
+    return products.sort((a, b) => (b.priority === "high") - (a.priority === "high"));
+  }
+
+  function renderStats(results) {
+    const value = section.querySelector("[data-wish-detail-value]");
+    const reduced = section.querySelector("[data-wish-detail-reduced]");
+    const live = results.filter(result => result && !result.gone);
+    const total = live.reduce((sum, result) => sum + (result.price || 0), 0);
+    if (value) value.textContent = total ? formatPrice(total) : "–";
+    if (reduced) reduced.textContent = String(live.filter(result => result.reduced).length);
+
+    const soldOut = live.filter(result => result.soldOut).length;
+    const summary = section.querySelector("[data-wish-detail-summary]");
+    if (summary) {
+      summary.textContent = soldOut ? `${soldOut} sold out` : "";
+      summary.hidden = !soldOut;
+    }
   }
 
   const signedIn = () =>
@@ -508,18 +583,7 @@
   });
 
   function renderSharedExtras(collection, owner) {
-    /* Collage: the first three pieces */
-    const collage = section.querySelector("[data-wish-detail-collage]");
-    const images = collection.products.map(product => product.image).filter(Boolean).slice(0, 3);
-    if (collage && images.length) {
-      collage.innerHTML = images
-        .map(src => `<span><img src="${escapeHtml(src)}" alt="" loading="eager"></span>`)
-        .join("");
-      collage.dataset.count = images.length;
-      collage.hidden = false;
-      /* Beside the title on wide screens, above it on phones */
-      section.querySelector(".forma-wish-detail__header")?.appendChild(collage);
-    }
+    renderCollage(collection.products);
 
     /* One line that sums it up */
     const summary = section.querySelector("[data-wish-detail-summary]");
@@ -613,7 +677,7 @@
       if (text) text.textContent = "This collection is private or no longer shared.";
 
       section
-        .querySelectorAll(".forma-wish-detail__header, .forma-wish-detail__information")
+        .querySelectorAll(".forma-wish-detail__header, .forma-wish-detail__stats")
         .forEach(element => {
           element.hidden = true;
         });
@@ -659,7 +723,7 @@
     }
 
     emptyState.hidden = true;
-    productsGrid.innerHTML = collection.products
+    productsGrid.innerHTML = ordered(collection)
       .map(product => createProductCard(product, { readOnly: true }))
       .join("");
     productsGrid.hidden = false;
@@ -705,8 +769,15 @@
 
     visibilityElement.textContent =
       currentCollection.visibility === "shared"
-        ? "Shareable"
+        ? "Shared"
         : "Private";
+
+    visibilityElement.classList.toggle(
+      "is-shared",
+      currentCollection.visibility === "shared"
+    );
+
+    renderCollage(currentCollection.products);
 
     createdElement.textContent =
       formatDate(currentCollection.createdAt);
@@ -715,19 +786,20 @@
       productsGrid.hidden = true;
       productsGrid.innerHTML = "";
       emptyState.hidden = false;
+      renderStats([]);
       return;
     }
 
     emptyState.hidden = true;
 
     productsGrid.innerHTML =
-      currentCollection.products
+      ordered(currentCollection)
         .map(product => createProductCard(product))
         .join("");
 
     productsGrid.hidden = false;
 
-    refreshLiveData();
+    refreshLiveData().then(renderStats);
   }
 
   function showError() {
@@ -1073,6 +1145,54 @@
       /* The person closed the share sheet */
     }
   });
+
+  /* ----------------------------------------------------------
+     NOTES AND MOST WANTED (owner)
+  ---------------------------------------------------------- */
+
+  productsGrid.addEventListener("change", event => {
+    const input = event.target.closest("[data-wish-note]");
+    if (!input || !currentCollection) return;
+    wishlist().updateProduct(currentCollection.id, input.dataset.wishNote, { note: input.value });
+    notifySuccess(input.value.trim() ? "Note saved" : "Note removed");
+  });
+
+  productsGrid.addEventListener("keydown", event => {
+    if (event.key === "Enter" && event.target.matches("[data-wish-note]")) event.target.blur();
+  });
+
+  productsGrid.addEventListener("click", event => {
+    const button = event.target.closest("[data-wish-priority]");
+    if (!button || !currentCollection) return;
+    const product = currentCollection.products.find(item => item.handle === button.dataset.wishPriority);
+    if (!product) return;
+    wishlist().updateProduct(currentCollection.id, product.handle, {
+      priority: product.priority === "high" ? "normal" : "high"
+    });
+  });
+
+  /* The ⋯ menu keeps Delete out of the way */
+  const moreButton = section.querySelector("[data-wish-detail-more]");
+  const moreMenu = section.querySelector("[data-wish-detail-menu]");
+
+  function setMenu(open) {
+    if (!moreMenu || !moreButton) return;
+    moreMenu.hidden = !open;
+    moreButton.setAttribute("aria-expanded", String(open));
+  }
+
+  moreButton?.addEventListener("click", event => {
+    event.stopPropagation();
+    setMenu(moreMenu.hidden);
+  });
+
+  document.addEventListener("click", event => {
+    if (moreMenu && !moreMenu.hidden && !event.target.closest(".forma-wish-detail__more")) setMenu(false);
+  });
+
+  deleteButton?.addEventListener("click", () => setMenu(false));
+
+  if (section.querySelector("[data-yf-frame]")) section.classList.add("has-frame");
 
   /* ----------------------------------------------------------
      UPDATE LISTENERS

@@ -9,6 +9,8 @@
     {% render 'forma-yf-frame', chapter: 'my-desires', title: 'Everything you decided to keep.', text: '…' %}
 
   Chapters: for-you, my-desires, collections, passport, activity, membership
+  compact: true shows only the chapters row, for pages inside a chapter
+  (e.g. one collection), which bring their own heading.
   The bottom of the page closes with {% render 'forma-yf-next', chapter: '…' %}.
 {%- endcomment -%}
 
@@ -63,6 +65,7 @@
     </div>
   </nav>
 
+  {%- unless compact -%}
   <header class="yff-head">
     <div class="yff-head__intro">
       {%- for id in chapters -%}
@@ -86,6 +89,7 @@
       {%- endfor -%}
     </dl>
   </header>
+  {%- endunless -%}
 </div>
 
 <script src="{{ 'forma-yf-frame.js' | asset_url }}" defer></script>

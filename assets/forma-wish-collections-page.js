@@ -98,8 +98,22 @@
         product => product.image
       );
 
+    /* Three or more pictures: a small collage, like the collection page */
+    const images = collection.products
+      .map(product => product.image)
+      .filter(Boolean);
+
     const coverMarkup =
-      coverProduct
+      images.length >= 3
+        ? `
+          <span class="forma-wish-card__mosaic">
+            ${images
+              .slice(0, 3)
+              .map(src => `<img src="${escapeHtml(src)}" alt="" loading="lazy">`)
+              .join("")}
+          </span>
+        `
+        : coverProduct
         ? `
           <img
             src="${escapeHtml(

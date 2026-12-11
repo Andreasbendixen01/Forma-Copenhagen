@@ -11,7 +11,12 @@
 >
   <div class="forma-dashboard__container">
 
-    <!-- Back navigation -->
+    {%- comment -%} Members: the same chapter row as the rest of Your Forma {%- endcomment -%}
+    {%- if customer -%}
+      {% render 'forma-yf-frame', chapter: 'collections', compact: true %}
+    {%- endif -%}
+
+    <!-- Back navigation (shared view) -->
     <nav class="forma-wish-detail__navigation">
       <a
         href="/pages/your-forma"
@@ -23,18 +28,16 @@
       </a>
     </nav>
 
-    <!-- Shared view: a collage of the first pieces -->
+    <!-- A collage of the first pieces -->
     <div class="forma-wish-detail__collage" data-wish-detail-collage hidden aria-hidden="true"></div>
 
     <!-- Collection header -->
     <header class="forma-wish-detail__header">
 
       <div class="forma-wish-detail__heading">
-        <p
-          class="forma-dashboard-section__eyebrow"
-          data-wish-detail-occasion
-        >
-          COLLECTION
+        <p class="forma-wish-detail__kicker">
+          <span data-wish-detail-occasion>Collection</span>
+          <span class="forma-wish-detail__pill" data-wish-detail-visibility data-wish-detail-owner-only>Private</span>
         </p>
 
         <h1
@@ -52,55 +55,48 @@
         <p class="forma-wish-detail__owner" data-wish-detail-owner hidden></p>
 
         <p class="forma-wish-detail__summary" data-wish-detail-summary hidden></p>
+
+        <div class="forma-wish-detail__actions" data-wish-detail-owner-only>
+          <button type="button" class="forma-wish-detail__button forma-wish-detail__button--primary" data-wish-detail-share>
+            <span>Share</span><span aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="forma-wish-detail__button" data-wish-detail-edit>
+            Edit
+          </button>
+
+          <div class="forma-wish-detail__more">
+            <button type="button" class="forma-wish-detail__button forma-wish-detail__button--icon" data-wish-detail-more aria-expanded="false" aria-label="More options">
+              <span aria-hidden="true">⋯</span>
+            </button>
+
+            <div class="forma-wish-detail__menu" data-wish-detail-menu hidden>
+              <button type="button" class="forma-wish-detail__menu-item--delete" data-wish-detail-delete>
+                Delete collection
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <div class="forma-wish-detail__actions" data-wish-detail-owner-only>
-  <button
-    type="button"
-    class="forma-wish-detail__action"
-    data-wish-detail-edit
-  >
-    Edit collection
-  </button>
-
-  <button
-    type="button"
-    class="forma-wish-detail__action"
-    data-wish-detail-share
-  >
-    Share collection
-  </button>
-
-  <button
-    type="button"
-    class="forma-wish-detail__action forma-wish-detail__action--delete"
-    data-wish-detail-delete
-  >
-    Delete collection
-  </button>
-</div>
 
     </header>
 
-    <!-- Collection information -->
-    <div class="forma-wish-detail__information">
-
-      <div class="forma-wish-detail__information-item">
-        <span>Products</span>
-        <strong data-wish-detail-count>0</strong>
+    <!-- At a glance (owner) -->
+    <dl class="forma-wish-detail__stats" data-wish-detail-owner-only>
+      <div>
+        <dt>Pieces</dt>
+        <dd data-wish-detail-count>0</dd>
       </div>
-
-      <div class="forma-wish-detail__information-item" data-wish-detail-owner-only>
-        <span>Visibility</span>
-        <strong data-wish-detail-visibility>Private</strong>
+      <div>
+        <dt>Value</dt>
+        <dd data-wish-detail-value>–</dd>
       </div>
-
-      <div class="forma-wish-detail__information-item" data-wish-detail-owner-only>
-        <span>Created</span>
-        <strong data-wish-detail-created></strong>
+      <div>
+        <dt>Reduced now</dt>
+        <dd data-wish-detail-reduced>–</dd>
       </div>
-
-    </div>
+    </dl>
+    <span data-wish-detail-created hidden></span>
 
     <!-- Product grid -->
     <div

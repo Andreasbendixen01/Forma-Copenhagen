@@ -427,6 +427,22 @@
     );
   }
 
+  /* Note and "most wanted" on one piece */
+  function updateProduct(collectionId, productHandle, changes = {}) {
+    const collection = getById(collectionId);
+    if (!collection) return null;
+
+    const products = collection.products.map(product => {
+      if (product.handle !== productHandle) return product;
+      const next = { ...product };
+      if ("note" in changes) next.note = normalizeText(changes.note).slice(0, 120);
+      if ("priority" in changes) next.priority = changes.priority === "high" ? "high" : "normal";
+      return next;
+    });
+
+    return update(collectionId, { products });
+  }
+
   function count() {
     return getAll().length;
   }
@@ -508,7 +524,8 @@
     count,
     countProducts,
     clear,
-    shareUrl
+    shareUrl,
+    updateProduct
   };
 
   console.info(
