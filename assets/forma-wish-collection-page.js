@@ -302,6 +302,7 @@
         class="forma-wish-detail__product"
         data-wish-product-handle="${escapeHtml(product.handle)}"
         data-saved-price="${Number(product.price) || 0}"
+        ${product.brandUrl ? `data-brand-url="${escapeHtml(product.brandUrl)}"` : ""}
       >
 
         <a
@@ -607,9 +608,27 @@
         <button type="button" class="forma-wish-reserve__claim" data-reserve="reserve">
           I’ll get this
         </button>`;
+    } else if (mine && status === "reserved" && card.dataset.askBought === "1") {
+      box.innerHTML = `
+        <div class="forma-wish-reserve__ask">
+          <p>Did you buy it?</p>
+          <div class="forma-wish-reserve__ask-row">
+            <button type="button" data-reserve="bought">Yes, bought it</button>
+            <button type="button" data-reserve-later>Not yet</button>
+          </div>
+        </div>`;
     } else if (mine && status === "reserved") {
+      const brandUrl = card.dataset.brandUrl || "";
+      const brand = card.querySelector(".forma-wish-detail__product-brand")?.textContent.trim() || "the brand";
       box.innerHTML = `
         <p class="forma-wish-reserve__state is-mine"><span aria-hidden="true">✓</span> You’re getting this</p>
+        ${
+          brandUrl
+            ? `<a class="forma-wish-reserve__buy" href="${escapeHtml(brandUrl)}" target="_blank" rel="noopener sponsored" data-reserve-buy>
+          Buy at ${escapeHtml(brand)} <span aria-hidden="true">↗</span>
+        </a>`
+            : ""
+        }
         <div class="forma-wish-reserve__row">
           <button type="button" data-reserve="bought">Mark as bought</button>
           <button type="button" data-reserve="release">Release</button>
@@ -658,6 +677,7 @@
     }
 
     if (response?.ok) {
+      delete card.dataset.askBought;
       renderReserve(card, body.reservation || null);
       renderTaken();
       const who = sharedOwner || "They";
@@ -722,6 +742,50 @@
 
     openModal(reserveModal);
   }
+
+  /* Buying happens on the brand's own site. When they come back, ask once. */
+  const BUY_KEY = "formaGiftBuying";
+
+  productsGrid.addEventListener("click", event => {
+    const buy = event.target.closest("[data-reserve-buy]");
+    if (buy) {
+      const card = buy.closest("[data-wish-product-handle]");
+      try {
+        sessionStorage.setItem(BUY_KEY, card.dataset.wishProductHandle);
+      } catch (error) {
+        /* ignore */
+      }
+      return;
+    }
+
+    const later = event.target.closest("[data-reserve-later]");
+    if (later) {
+      const card = later.closest("[data-wish-product-handle]");
+      delete card.dataset.askBought;
+      renderReserve(card, { status: "reserved", mine: true });
+    }
+  });
+
+  function askIfBought() {
+    if (document.visibilityState === "hidden") return;
+    let handle = "";
+    try {
+      handle = sessionStorage.getItem(BUY_KEY) || "";
+      sessionStorage.removeItem(BUY_KEY);
+    } catch (error) {
+      handle = "";
+    }
+    if (!handle) return;
+    const card = [...productsGrid.querySelectorAll("[data-wish-product-handle]")].find(
+      element => element.dataset.wishProductHandle === handle
+    );
+    if (!card || card.dataset.reservation !== "mine-reserved") return;
+    card.dataset.askBought = "1";
+    renderReserve(card, { status: "reserved", mine: true });
+  }
+
+  document.addEventListener("visibilitychange", askIfBought);
+  window.addEventListener("pageshow", askIfBought);
 
   productsGrid.addEventListener("click", event => {
     const button = event.target.closest("[data-reserve]");
@@ -899,6 +963,8 @@
     if (reserveNote && canReserve && collection.products.length) {
       const name = reserveNote.querySelector("[data-wish-reserve-name]");
       if (name) name.textContent = owner || "They";
+      const mine = reserveNote.querySelector("[data-wish-reserve-mine]");
+      if (mine) mine.hidden = !signedIn();
       reserveNote.hidden = false;
     }
 
@@ -931,6 +997,7 @@
       });
       renderTaken();
       if (signedIn()) applyPendingReserve();
+      askIfBought();
     }
 
     refreshLiveData();

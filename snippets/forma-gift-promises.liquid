@@ -1,0 +1,29 @@
+{%- comment -%}
+  FORMA — MY PROMISES
+  The gifts a member said "I'll get this" to, on other people's
+  shared wish lists. Filled by assets/forma-gift-promises.js from
+  the Forma app (/apps/forma/promises). Hidden until there is
+  something to show. The wish list owners never see this.
+{%- endcomment -%}
+{%- if customer -%}
+<section
+  id="FormaGiftPromises"
+  class="forma-dashboard-section forma-promises"
+  data-forma-promises
+  hidden
+>
+  <div class="forma-dashboard-section__header">
+    <div class="forma-dashboard-section__heading">
+      <p class="forma-dashboard-section__eyebrow">Gifts you’re getting</p>
+      <h2 class="forma-dashboard-section__title">My promises</h2>
+      <p class="forma-dashboard-section__description">
+        Pieces you reserved on other people’s wish lists. They can’t see this, so the surprise is kept.
+      </p>
+    </div>
+    <p class="forma-promises__total" data-promises-total></p>
+  </div>
+
+  <div class="forma-promises__lists" data-promises-lists></div>
+</section>
+<script src="{{ 'forma-gift-promises.js' | asset_url }}" defer></script>
+{%- endif -%}
