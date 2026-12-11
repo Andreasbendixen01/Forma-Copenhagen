@@ -1037,25 +1037,58 @@
   function renderHouses(person) {
     const element = root.querySelector("[data-fh-houses]");
     if (!element) return;
-    const counts = new Map();
+
+    /* The brands behind today's edit, with the first piece of each as its picture */
+    const houses = new Map();
     asArray(edit?.ranked).forEach((product) => {
-      if (product?.vendor) counts.set(product.vendor, (counts.get(product.vendor) || 0) + 1);
+      const name = product?.vendor;
+      if (!name) return;
+      const house = houses.get(name) || { name, count: 0, image: "" };
+      house.count += 1;
+      if (!house.image && product.image) house.image = product.image;
+      houses.set(name, house);
     });
+
     const followed = new Set(person.followed.map((brand) => lower(brand.name || brand.handle)));
-    const names = [...counts.keys()]
-      .sort((a, b) => (followed.has(lower(b)) - followed.has(lower(a))) || counts.get(b) - counts.get(a))
-      .slice(0, 12);
-    if (names.length < 3) {
+    const isFollowed = (house) => followed.has(lower(house.name));
+    const shown = [...houses.values()]
+      .sort((a, b) => isFollowed(b) - isFollowed(a) || b.count - a.count)
+      .slice(0, 4);
+
+    if (shown.length < 2) {
       element.hidden = true;
       return;
     }
+
+    const following = [...houses.values()].filter(isFollowed).length;
+    const tile = (house) => `
+      <a class="fh-house" href="/collections/vendors?q=${encodeURIComponent(house.name)}">
+        <span class="fh-house__media">
+          ${house.image
+            ? `<img src="${escapeHTML(sizedImage(house.image, 600))}" alt="" loading="lazy">`
+            : `<span class="fh-house__initial" aria-hidden="true">${escapeHTML(house.name.charAt(0))}</span>`}
+        </span>
+        <span class="fh-house__name">${escapeHTML(house.name)}</span>
+        <span class="fh-house__meta">
+          ${isFollowed(house) ? `<span class="fh-house__following">Following</span>` : ""}
+          <span>${formatNumber(house.count)} ${house.count === 1 ? "piece" : "pieces"} for you</span>
+        </span>
+      </a>`;
+
     element.hidden = false;
-    element.innerHTML = `
-      <p class="fh-meta fh-houses__head"><span>The houses of Forma</span><span>${formatNumber(counts.size)} brands</span></p>
-      <p class="fh-houses__names">${names
-        .map((name) => `<span${followed.has(lower(name)) ? ' class="is-followed" title="You follow this brand"' : ""}>${escapeHTML(name)}</span>`)
-        .join(' <i aria-hidden="true">·</i> ')}</p>
-      <a class="fh-link" href="/pages/brands">Discover every brand →</a>`;
+    element.innerHTML = split({
+      eyebrow: "The houses of Forma",
+      title: "The brands behind your edit.",
+      meta: [
+        `${formatNumber(houses.size)} ${houses.size === 1 ? "brand" : "brands"} in your edit`,
+        following ? `You follow ${formatNumber(following)}` : ""
+      ]
+        .filter(Boolean)
+        .map((part) => `<span>${escapeHTML(part)}</span>`)
+        .join(""),
+      link: { label: "Discover every brand", href: "/pages/brands" },
+      body: `<div class="fh-houses__grid">${shown.map(tile).join("")}</div>`
+    });
   }
 
   /* ========================================================

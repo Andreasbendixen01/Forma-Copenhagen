@@ -18,7 +18,8 @@
 }
 
 .fh-desires,
-.fh-brands {
+.fh-brands,
+.fh-houses {
   margin-top: clamp(56px, 6vw, 96px) !important;
 }
 
@@ -721,41 +722,80 @@
 }
 
 
-/* ---------- The houses of Forma: the brands, as a closing signature ---------- */
-.fh-houses {
-  padding-top: clamp(32px, 4vw, 56px);
-  border-top: 1px solid var(--fh-ink);
-  text-align: center;
+/* ---------- The houses of Forma: the brands behind the edit ---------- */
+.fh-houses__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--fy-gap, 16px);
 }
 
-.fh-houses__head {
-  justify-content: center;
-  gap: 28px;
+.fh-house {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
 }
 
-.fh-houses__names {
-  max-width: 1100px;
-  margin: 24px auto 28px;
-  font-size: clamp(26px, 3.2vw, 48px);
+.fh-house__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--fy-image-bg, #f2f2f2);
+}
+
+.fh-house__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--fh-ease);
+}
+
+.fh-house:hover .fh-house__media img {
+  transform: scale(1.035);
+}
+
+.fh-house__initial {
+  font-size: clamp(48px, 5vw, 72px);
   font-weight: 300;
-  line-height: 1.25;
   letter-spacing: -0.04em;
+  opacity: 0.35;
 }
 
-.fh-houses__names span {
-  white-space: nowrap;
+.fh-house__name {
+  margin-top: 14px;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
-.fh-houses__names i {
-  margin: 0 0.15em;
-  font-style: normal;
-  opacity: 0.3;
+.fh-house__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 6px;
+  color: var(--fh-muted);
+  font-size: 13px;
 }
 
-.fh-houses__names .is-followed {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.16em;
+.fh-house__following {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--fh-ink);
+}
+
+.fh-house__following::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 /* Bigger tap area for small text links, without changing the look */
@@ -1393,7 +1433,7 @@
 
   /* Phones: one choice per row, compact, still clearly a button */
   .fh-choices { grid-template-columns: 1fr; gap: 10px; }
-  .fh-houses__names { font-size: 26px; }
+  .fh-houses__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 
   /* Rails bleed to the screen edge on phones */
