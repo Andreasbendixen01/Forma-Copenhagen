@@ -30,7 +30,7 @@
 
   const Forma = window.Forma;
 
-  const VERSION = "1.0.0";
+  const VERSION = "1.1.0";
   const DAY = 24 * 60 * 60 * 1000;
 
   const CATALOG_KEY = "forma_for_you_catalog_v1";
@@ -464,17 +464,38 @@
     return value;
   }
 
-  function describeLikeness(anchor, product) {
+  /* What a piece shares with the one it was found from: the full line first,
+     then each shared trait on its own, so neighbouring cards can differ */
+  function likenessOptions(anchor, product) {
     const parts = [];
-    if (anchor.type && norm(anchor.type) === norm(product.type)) parts.push(`Also ${describeType(product.type)}`);
-    if (anchor.vendor && norm(anchor.vendor) === norm(product.vendor)) parts.push("same brand");
+    const single = [];
+    if (anchor.type && norm(anchor.type) === norm(product.type)) {
+      parts.push(`Also ${describeType(product.type)}`);
+      single.push(`Also ${describeType(product.type)}`);
+    }
+    if (anchor.vendor && norm(anchor.vendor) === norm(product.vendor)) {
+      parts.push("same brand");
+      single.push(`Also from ${product.vendor}`);
+    }
     const anchorTags = new Set(anchor.tags.map(norm));
-    const shared = product.tags.filter((tag) => anchorTags.has(norm(tag))).slice(0, 2);
-    shared.forEach((tag) => parts.push(tag.toLowerCase()));
-    if (anchor.price && product.price && Math.abs(Math.log(anchor.price / product.price)) < 0.35) parts.push("similar price");
-    if (!parts.length) return "Shares its look";
+    product.tags
+      .filter((tag) => anchorTags.has(norm(tag)))
+      .slice(0, 3)
+      .forEach((tag, index) => {
+        if (index < 2) parts.push(tag.toLowerCase());
+        single.push(`Also ${tag.toLowerCase()}`);
+      });
+    if (anchor.price && product.price && Math.abs(Math.log(anchor.price / product.price)) < 0.35) {
+      parts.push("similar price");
+      single.push("At a similar price");
+    }
+    if (!parts.length) return ["Shares its look"];
     const text = parts.join(" · ");
-    return text.charAt(0).toUpperCase() + text.slice(1);
+    return [...new Set([text.charAt(0).toUpperCase() + text.slice(1), ...single, "Shares its look"])];
+  }
+
+  function describeLikeness(anchor, product) {
+    return likenessOptions(anchor, product)[0];
   }
 
   function describeAdded(publishedAt, now) {
@@ -544,17 +565,16 @@
     const isFresh = ageDays <= 14;
     const knownBrand = brand > 0.05 || followed;
 
-    /* No match score before we know anything about the member: it would be made up */
-    const match = taste.isNew
-      ? null
-      : clamp(Math.round(52 + 46 * clamp(raw + anchorSimilarity * 0.25, 0, 1)), 40, 98);
+    const reasons = buildReasons({ product, followed, isFresh, brand, type, preference, price, anchor, anchorSimilarity, knownBrand, taste });
 
     return {
       ...product,
       forYou: {
         score: raw + anchorSimilarity * 0.25,
-        match,
-        reason: buildReason({ product, followed, isFresh, brand, type, preference, anchor, anchorSimilarity, knownBrand, taste }),
+        /* Set by calibrateMatches once the whole catalogue is scored */
+        match: null,
+        reason: reasons[0],
+        reasons,
         isFresh,
         isNewSinceVisit: previousVisit > 0 && product.publishedAt > previousVisit,
         followed,
@@ -564,19 +584,66 @@
     };
   }
 
-  function buildReason({ product, followed, isFresh, brand, type, preference, anchor, anchorSimilarity, knownBrand, taste }) {
-    if (followed && isFresh) return `New from ${product.vendor}, a brand you follow`;
-    if (anchor && anchorSimilarity >= 0.55) {
-      const verb = anchor.kind === "viewed" ? "viewed" : "saved";
-      return `Similar to ${anchor.product.title}, which you ${verb}`;
-    }
-    if (followed) return `Because you follow ${product.vendor}`;
-    if (type >= 0.5 && product.type) return `Matches your taste in ${describeType(product.type)}`;
-    if (brand >= 0.4) return `More from ${product.vendor}, a brand you return to`;
-    if (preference) return "Picked from the styles you told us you like";
-    if (!knownBrand && !taste.isNew) return `A new brand for you: ${product.vendor}`;
-    if (isFresh) return "Just landed on Forma";
-    return "Selected for your Forma";
+  /* Every true reason for a product, strongest first. The first is used,
+     unless the products around it already say the same (see varyReasons). */
+  function buildReasons({ product, followed, isFresh, brand, type, preference, price, anchor, anchorSimilarity, knownBrand, taste }) {
+    const reasons = [];
+    const verb = anchor?.kind === "viewed" ? "viewed" : "saved";
+    if (followed && isFresh) reasons.push(`New from ${product.vendor}, a brand you follow`);
+    if (anchor && anchorSimilarity >= 0.55) reasons.push(`Similar to ${anchor.product.title}, which you ${verb}`);
+    if (followed) reasons.push(`Because you follow ${product.vendor}`);
+    if (type >= 0.5 && product.type) reasons.push(`Matches your taste in ${describeType(product.type)}`);
+    if (brand >= 0.4) reasons.push(`More from ${product.vendor}, a brand you return to`);
+    if (preference) reasons.push("Picked from the styles you told us you like");
+    if (!knownBrand && !taste.isNew) reasons.push(`A new brand for you: ${product.vendor}`);
+    if (anchor && anchorSimilarity >= 0.35) reasons.push(`Close to pieces you ${verb}`);
+    if (taste.priceCenter && price >= 0.75) reasons.push("In the price range you usually choose");
+    if (isFresh) reasons.push("Just landed on Forma");
+    reasons.push("Selected for your Forma");
+    return [...new Set(reasons)];
+  }
+
+  /* No two cards close to each other say the same thing: a card whose first
+     reason was just used takes its next true reason instead */
+  function varyReasons(products, window = 4) {
+    const recent = [];
+    products.forEach((product) => {
+      const options = product.forYou?.reasons;
+      if (!options?.length) return;
+      const reason = options.find((option) => !recent.includes(option)) || options[0];
+      product.forYou.reason = reason;
+      recent.push(reason);
+      if (recent.length > window) recent.shift();
+    });
+    return products;
+  }
+
+  /* An honest match score. It combines how a piece ranks against the whole
+     catalogue with how strong the fit is on its own, and is held back while
+     Forma still knows little about the member. It tops out at 95: no piece
+     is a perfect match. No score at all before there is any signal. */
+  function calibrateMatches(scored, taste) {
+    if (taste.isNew || !scored.length) return;
+    const sorted = scored.map((product) => product.forYou.score).sort((a, b) => a - b);
+    const top = sorted[sorted.length - 1] || 1;
+    const below = (value) => {
+      let low = 0;
+      let high = sorted.length;
+      while (low < high) {
+        const mid = (low + high) >> 1;
+        if (sorted[mid] < value) low = mid + 1;
+        else high = mid;
+      }
+      return low;
+    };
+    const confidence = clamp(0.45 + taste.signalCount / 20, 0.45, 1);
+    scored.forEach((product) => {
+      const score = product.forYou.score;
+      const rank = sorted.length > 1 ? below(score) / (sorted.length - 1) : 1;
+      const strength = clamp(score / Math.max(top, 0.6), 0, 1);
+      const fit = 0.65 * Math.pow(rank, 2) + 0.35 * strength;
+      product.forYou.match = clamp(Math.round(50 + 45 * confidence * fit), 50, 95);
+    });
   }
 
   /* ========================================================
@@ -619,6 +686,7 @@
     const scored = catalog
       .filter((product) => product.handle && product.available && !taste.dismissed.has(product.handle))
       .map((product) => scoreProduct(product, taste, now));
+    calibrateMatches(scored, taste);
 
     const byHandle = new Map(scored.map((product) => [product.handle, product]));
     const owned = (product) =>
@@ -642,7 +710,7 @@
       .map((product) => ({ product, key: product.forYou.score * (0.85 + random() * 0.3) }))
       .sort((a, b) => b.key - a.key)
       .map((entry) => entry.product);
-    const todaysEdit = take(diversify(jittered, 5, { perBrand: 1, perType: 2 }));
+    const todaysEdit = take(varyReasons(diversify(jittered, 5, { perBrand: 1, perType: 2 })));
 
     /* 2. Because you saved / viewed X */
     let because = null;
@@ -656,13 +724,17 @@
         .sort((a, b) => b.value - a.value)
         .map((entry) => ({
           ...entry.product,
-          forYou: { ...entry.product.forYou, reason: describeLikeness(anchor.product, entry.product) }
+          forYou: {
+            ...entry.product.forYou,
+            reason: describeLikeness(anchor.product, entry.product),
+            reasons: likenessOptions(anchor.product, entry.product)
+          }
         }));
       if (items.length >= 3) {
         because = {
           anchor: byHandle.get(anchor.product.handle) || anchor.product,
           verb: anchor.kind === "viewed" ? "viewed" : "saved",
-          products: take(diversify(items, 8, { perBrand: 3, perType: 8 }))
+          products: take(varyReasons(diversify(items, 8, { perBrand: 3, perType: 8 })))
         };
       }
     }
@@ -672,15 +744,16 @@
       .filter((product) => product.forYou.followed)
       .sort((a, b) => b.publishedAt - a.publishedAt);
     const newFromFollowed = take(
-      fromFollowed.slice(0, 8).map((product) => ({
-        ...product,
-        forYou: {
-          ...product.forYou,
-          reason: product.forYou.isNewSinceVisit
-            ? `New since your last visit`
-            : describeAdded(product.publishedAt, now) || `From ${product.vendor}`
-        }
-      }))
+      varyReasons(
+        fromFollowed.slice(0, 8).map((product) => {
+          const reasons = [
+            product.forYou.isNewSinceVisit ? "New since your last visit" : describeAdded(product.publishedAt, now),
+            `New from ${product.vendor}`,
+            "From a brand you follow"
+          ].filter(Boolean);
+          return { ...product, forYou: { ...product.forYou, reason: reasons[0], reasons } };
+        })
+      )
     );
 
     /* 4. Discover again: viewed, not saved, still available */
@@ -697,11 +770,13 @@
               : daysAgo !== null && daysAgo >= 1
                 ? `You viewed this ${daysAgo === 1 ? "yesterday" : `${daysAgo} days ago`}`
                 : "Still on your mind?";
-          return { ...product, forYou: { ...product.forYou, reason }, _rank: views * 2 + product.forYou.score };
+          const reasons = [reason, "Back for another look?", "One you looked at earlier"];
+          return { ...product, forYou: { ...product.forYou, reason, reasons }, _rank: views * 2 + product.forYou.score };
         })
         .sort((a, b) => b._rank - a._rank)
         .slice(0, 4)
     );
+    varyReasons(discoverAgain);
 
     /* 5. New brands for you: whole brands the member has not met yet, ranked by how well
           their best pieces fit the member. Products are previews only, they stay in the edit. */
@@ -750,7 +825,7 @@
       .slice(0, 8);
 
     /* 6. More for you: everything else, best first, with variety */
-    const more = diversify(unused(ranked), 240, { perBrand: 4, perType: 6 });
+    const more = varyReasons(diversify(unused(ranked), 240, { perBrand: 4, perType: 6 }));
 
     markVisit();
 
@@ -881,14 +956,18 @@
           ...scored,
           forYou: {
             ...scored.forYou,
-            reason: anchor && best >= 0.3 ? `Similar to ${anchor.title}` : scored.forYou.reason
+            reason: anchor && best >= 0.3 ? `Similar to ${anchor.title}` : scored.forYou.reason,
+            reasons: anchor && best >= 0.3
+              ? [`Similar to ${anchor.title}`, ...scored.forYou.reasons.filter((reason) => !reason.startsWith("Similar to"))]
+              : scored.forYou.reasons
           },
           _rank: best * 0.7 + scored.forYou.score * 0.3
         };
       })
       .sort((a, b) => b._rank - a._rank);
+    calibrateMatches(ranked, taste);
 
-    return diversify(ranked, limit, { perBrand: 2, perType: 4 });
+    return varyReasons(diversify(ranked, limit, { perBrand: 2, perType: 4 }));
   }
 
   /* ========================================================
