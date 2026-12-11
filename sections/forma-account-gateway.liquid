@@ -1,256 +1,174 @@
 {%- comment -%}
   ==========================================================
-  FORMA — ACCOUNT GATEWAY
+  FORMA — WELCOME STEP (sign in / become a member)
+  The page before Shopify's sign-in. Forma customer accounts sign in with
+  email and a one-time code on a page Shopify hosts, so this step says
+  who we are, what membership gives and how signing in works, then hands
+  over with one button. Same page for both: /pages/sign-in signs in,
+  /pages/sign-in?join is for new members. Template: page.forma-login.
   ==========================================================
 {%- endcomment -%}
 
-{{ 'forma-account-gateway.css' | asset_url | stylesheet_tag }}
-
 {%- if customer -%}
 
-  <script>
-    window.location.replace('/pages/your-forma');
-  </script>
+  <script>window.location.replace('/pages/your-forma');</script>
 
 {%- else -%}
 
-  <section
-    class="forma-account-gateway"
-    data-forma-account-gateway
-  >
-    <div class="forma-account-gateway__container">
+  {{ 'forma-dashboard.css' | asset_url | stylesheet_tag }}
+  {{ 'forma-for-you.css' | asset_url | stylesheet_tag }}
+  {{ 'forma-yf-frame.css' | asset_url | stylesheet_tag }}
+  {{ 'forma-home.css' | asset_url | stylesheet_tag }}
+  {{ 'forma-welcome.css' | asset_url | stylesheet_tag }}
 
-      <p
-        class="
-          forma-account-gateway__eyebrow
-          forma-account-gateway__reveal
-        "
-      >
-        Your Forma
-      </p>
+  {%- comment -%}
+    storefront_login_url brings the customer back to this page after the code,
+    and this page sends signed-in customers on to Your Forma (top of the file).
+    Shopify's plain return_to was ignored and landed people on Orders.
+  {%- endcomment -%}
+  {%- assign continue_url = routes.storefront_login_url -%}
+  {%- if continue_url == blank -%}
+    {%- assign return_to = '/pages/your-forma' | url_encode -%}
+    {%- capture continue_url -%}/customer_authentication/login?return_to={{ return_to }}{%- endcapture -%}
+  {%- endif -%}
 
-      <h1
-        class="
-          forma-account-gateway__title
-          forma-account-gateway__reveal
-        "
-        data-forma-account-greeting
-      >
-        Welcome.
-      </h1>
+  <section class="forma-dashboard">
+    <main class="forma-dashboard__content">
+      <div class="forma-dashboard__container">
 
-      <div class="forma-account-gateway__statement">
+        <div class="fy fh fw" data-fw data-mode="signin">
+          <script>
+            /* Choose the mode before first paint, so there is no flash */
+            if (/[?&]join\b/.test(location.search)) document.currentScript.parentNode.dataset.mode = 'join';
+          </script>
 
-        <p
-          class="
-            forma-account-gateway__statement-line
-            forma-account-gateway__statement-line--1
-          "
-        >
-          Your Passport.
-        </p>
+          <div class="fw-grid">
 
-        <p
-          class="
-            forma-account-gateway__statement-line
-            forma-account-gateway__statement-line--2
-          "
-        >
-          Your Collections.
-        </p>
+            {%- comment -%} LEFT: who we are and one button {%- endcomment -%}
+            <div class="fw-intro">
+              <p class="fy-eyebrow fh-hero__eyebrow">
+                <span>Your Forma</span>
+                <span data-fw-show="signin">Sign in</span>
+                <span data-fw-show="join">Membership</span>
+              </p>
 
-        <p
-          class="
-            forma-account-gateway__statement-line
-            forma-account-gateway__statement-line--3
-          "
-        >
-          Your world.
-        </p>
+              <h1 class="fh-hero__title fw-title" tabindex="-1" data-fw-show="signin">Welcome back.</h1>
+              <h1 class="fh-hero__title fw-title" tabindex="-1" data-fw-show="join">Become a member.</h1>
+
+              <p class="fh-hero__lead fw-lead" data-fw-show="signin">
+                Your edit, your desires, your collections and your Passport, right where you left them, on every device.
+              </p>
+              <p class="fh-hero__lead fw-lead" data-fw-show="join">
+                One free membership and the whole of Forma becomes yours: a daily edit shaped by your taste,
+                a Style Edition every Monday, a place for everything you desire and a Passport that grows as you explore.
+              </p>
+
+              <div class="fw-actions">
+                <a class="fh-button" href="{{ continue_url }}" data-no-instant data-fw-show="signin">
+                  <span>Continue with email</span><span aria-hidden="true">→</span>
+                </a>
+                <a class="fh-button" href="{{ continue_url }}" data-no-instant data-fw-show="join">
+                  <span>Create your Forma</span><span aria-hidden="true">→</span>
+                </a>
+              </div>
+
+              <p class="fw-switch" data-fw-show="signin">
+                New to Forma? <a href="?join" data-fw-switch="join">Become a member →</a>
+              </p>
+              <p class="fw-switch" data-fw-show="join">
+                Already a member? <a href="?" data-fw-switch="signin">Sign in →</a>
+              </p>
+
+              <p class="fh-guest__note fw-note">
+                <span data-fw-show="join">Free to join. </span>Secure sign-in by Shopify.
+                {%- if shop.privacy_policy %} <a href="{{ shop.privacy_policy.url }}">How we use your information</a>{% endif %}
+              </p>
+            </div>
+
+            {%- comment -%} RIGHT: how signing in works, no surprises on the next page {%- endcomment -%}
+            <aside class="fw-how" aria-labelledby="FormaWelcomeHow">
+              <p class="fy-eyebrow">How it works</p>
+              <h2 class="fw-how__title" id="FormaWelcomeHow">No password. Just your email.</h2>
+              <ol class="fw-how__list">
+                <li>
+                  <span class="fw-how__no">01</span>
+                  <span class="fw-how__body">
+                    <strong>Enter your email</strong>
+                    <span>On the next page, from Shopify, who keeps Forma accounts secure.</span>
+                  </span>
+                </li>
+                <li>
+                  <span class="fw-how__no">02</span>
+                  <span class="fw-how__body">
+                    <strong>Type the code we send you</strong>
+                    <span>A 6-digit code arrives in your inbox. No password to remember.</span>
+                  </span>
+                </li>
+                <li data-fw-show="signin">
+                  <span class="fw-how__no">03</span>
+                  <span class="fw-how__body">
+                    <strong>You are back in Your Forma</strong>
+                    <span>Everything you saved and followed is waiting for you.</span>
+                  </span>
+                </li>
+                <li data-fw-show="join">
+                  <span class="fw-how__no">03</span>
+                  <span class="fw-how__body">
+                    <strong>Tell us your taste</strong>
+                    <span>A few quick choices, and your Forma is ready.</span>
+                  </span>
+                </li>
+              </ol>
+            </aside>
+          </div>
+
+          {%- comment -%} JOIN ONLY: what membership includes {%- endcomment -%}
+          <section class="fh-index fw-included" aria-labelledby="FormaWelcomeIncluded" data-fw-show="join">
+            <div class="fh-index__head">
+              <p class="fy-eyebrow">Included</p>
+              <h2 class="fh-index__title" id="FormaWelcomeIncluded">Six things your Forma does for you.</h2>
+            </div>
+            <ul class="fw-included__list">
+              <li><strong>Style Edition</strong><span>Every Monday, your style in one word, opened like a story.</span></li>
+              <li><strong>For You</strong><span>A fresh edit every morning, picked for your taste.</span></li>
+              <li><strong>My Desires</strong><span>Save what you love and keep live prices in view.</span></li>
+              <li><strong>Collections</strong><span>Gather pieces into your own worlds, private or shared.</span></li>
+              <li><strong>Passport</strong><span>Collect points as you explore and reach new levels.</span></li>
+              <li><strong>Activity</strong><span>The story of everything you explore, save and follow.</span></li>
+            </ul>
+          </section>
+        </div>
 
       </div>
-
-      <nav
-        class="
-          forma-account-gateway__actions
-          forma-account-gateway__reveal
-        "
-        aria-label="Account options"
-      >
-
-        {%- if shop.customer_accounts_enabled -%}
-
-        <button
-        type="button"
-        class="forma-account-gateway__action"
-        data-forma-login-open
-        aria-haspopup="dialog"
-        aria-controls="FormaLoginModal"
-        >
-        <span class="forma-account-gateway__action-label">
-            Sign in
-        </span>
-
-        <span
-            class="forma-account-gateway__action-arrow"
-            aria-hidden="true"
-        >
-            →
-        </span>
-        </button>
-
-        {%- endif -%}
-
-        <a
-          href="{{ routes.account_register_url }}"
-          class="
-            forma-account-gateway__action
-            forma-account-gateway__action--membership
-          "
-        >
-          <span class="forma-account-gateway__action-label">
-            Create membership
-          </span>
-
-          <span
-            class="forma-account-gateway__action-arrow"
-            aria-hidden="true"
-          >
-            →
-          </span>
-        </a>
-
-      </nav>
-
-      <p
-        class="
-          forma-account-gateway__note
-          forma-account-gateway__reveal
-        "
-      >
-        One membership. Your entire Forma.
-      </p>
-
-    </div>
+    </main>
   </section>
-
-  <div
-  id="FormaLoginModal"
-  class="forma-login-modal"
-  data-forma-login-modal
-  aria-hidden="true"
-  hidden
->
-  <button
-    type="button"
-    class="forma-login-modal__backdrop"
-    data-forma-login-close
-    aria-label="Close sign in"
-  ></button>
-
-  <section
-    class="forma-login-modal__dialog"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="FormaLoginTitle"
-  >
-    <header class="forma-login-modal__header">
-      <p class="forma-login-modal__eyebrow">
-        Your Forma
-      </p>
-
-      <button
-        type="button"
-        class="forma-login-modal__close"
-        data-forma-login-close
-        aria-label="Close"
-      >
-        ×
-      </button>
-    </header>
-
-    <div class="forma-login-modal__content">
-      <h2
-        id="FormaLoginTitle"
-        class="forma-login-modal__title"
-      >
-        Welcome back.
-      </h2>
-
-      <p class="forma-login-modal__description">
-        Continue securely to access your personal Forma.
-      </p>
-
-      <a
-        href="/customer_authentication/login?return_to={{ '/pages/your-forma' | url_encode }}"
-        class="forma-login-modal__continue"
-      >
-        <span>Continue to sign in</span>
-        <span aria-hidden="true">→</span>
-      </a>
-
-      <div class="forma-login-modal__membership">
-        <span>New to Forma?</span>
-
-        <a href="/pages/your-forma?create-membership=1">
-  Create membership →
-</a>
-      </div>
-    </div>
-
-    <footer class="forma-login-modal__footer">
-      <span>Secure authentication by Shopify</span>
-    </footer>
-  </section>
-</div>
-
-
 
   <script>
     (() => {
-      const gateway = document.querySelector(
-        '[data-forma-account-gateway]'
-      );
-
-      if (!gateway) return;
-
-      const greeting = gateway.querySelector(
-        '[data-forma-account-greeting]'
-      );
-
-      if (greeting) {
-        const hour = new Date().getHours();
-
-        let message = 'Welcome.';
-
-        if (hour >= 5 && hour < 12) {
-          message = 'Good morning.';
-        } else if (hour >= 12 && hour < 18) {
-          message = 'Good afternoon.';
-        } else if (hour >= 18) {
-          message = 'Good evening.';
-        }
-
-        greeting.textContent = message;
-      }
-
-      requestAnimationFrame(() => {
-        gateway.classList.add('is-ready');
+      const root = document.querySelector('[data-fw]');
+      if (!root) return;
+      /* Switch between sign in and join without a reload */
+      root.addEventListener('click', (event) => {
+        const link = event.target.closest('[data-fw-switch]');
+        if (!link) return;
+        event.preventDefault();
+        const mode = link.dataset.fwSwitch;
+        root.dataset.mode = mode;
+        history.replaceState(null, '', mode === 'join' ? '?join' : location.pathname);
+        root.querySelector(`.fw-title[data-fw-show="${mode}"]`)?.focus({ preventScroll: true });
       });
     })();
   </script>
 
 {%- endif -%}
 
-{{ 'forma-account-gateway.js' | asset_url | script_tag }}
-
 {% schema %}
 {
-  "name": "Forma account gateway",
+  "name": "Forma welcome step",
   "settings": [],
   "presets": [
     {
-      "name": "Forma account gateway"
+      "name": "Forma welcome step"
     }
   ]
 }

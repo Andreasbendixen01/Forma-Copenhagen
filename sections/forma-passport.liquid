@@ -196,7 +196,8 @@
             <p class="pp-hero__text">
               Sign in to see your Passport, your membership level and the benefits waiting for you.
             </p>
-            <a class="pp-button pp-button--dark" href="{{ routes.account_login_url }}">
+            {%- capture forma_signin_url -%}{% render 'forma-auth-url', mode: 'signin' %}{%- endcapture -%}
+            <a class="pp-button pp-button--dark" href="{{ forma_signin_url }}">
               <span>Sign in</span>
               <span aria-hidden="true">→</span>
             </a>

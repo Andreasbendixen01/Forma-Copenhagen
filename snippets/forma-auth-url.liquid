@@ -1,0 +1,17 @@
+{%- comment -%}
+  FORMA — WHERE "SIGN IN" AND "BECOME A MEMBER" GO
+  Points at the welcome step (/pages/sign-in, template page.forma-login)
+  when that page exists, and straight to Shopify's sign-in when it does not.
+
+  Usage:
+    {%- capture url -%}{% render 'forma-auth-url', mode: 'join' %}{%- endcapture -%}
+  mode: 'join' or 'signin' (default)
+{%- endcomment -%}
+{%- assign forma_welcome = pages['sign-in'] -%}
+{%- if forma_welcome.handle != blank -%}
+  {{- forma_welcome.url -}}{%- if mode == 'join' -%}?join{%- endif -%}
+{%- elsif mode == 'join' -%}
+  {{- routes.account_register_url -}}
+{%- else -%}
+  {{- routes.account_login_url -}}
+{%- endif -%}

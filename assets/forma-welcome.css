@@ -1,0 +1,166 @@
+/* ==========================================================
+   FORMA — WELCOME STEP (sign in / become a member)
+   Builds on .fy / .fh from forma-for-you.css and forma-home.css,
+   so it reads like the rest of Your Forma.
+   ========================================================== */
+
+/* Show only the copy for the current mode */
+.fw[data-mode="signin"] [data-fw-show="join"],
+.fw[data-mode="join"] [data-fw-show="signin"] {
+  display: none !important;
+}
+
+.fw {
+  padding-top: clamp(8px, 2vw, 24px);
+}
+
+.fw-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(40px, 6vw, 112px);
+  align-items: start;
+}
+
+.fw-title {
+  margin-bottom: 24px;
+  outline: none;
+}
+
+.fw-lead {
+  margin-top: 0;
+  max-width: 560px;
+}
+
+.fw-actions {
+  margin-top: 34px;
+}
+
+.fw-switch {
+  margin: 26px 0 0;
+  color: var(--fh-muted);
+  font-size: 13px;
+}
+
+.fw-switch a {
+  display: inline-block;
+  padding: 10px 0;
+  color: var(--fh-ink);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  line-height: 1;
+}
+
+.fw-note a {
+  color: inherit;
+}
+
+/* ---------- How it works: a quiet white card ---------- */
+.fw-how {
+  padding: clamp(24px, 2.4vw, 36px);
+  border: 1px solid rgba(23, 23, 23, 0.1);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.fw-how__title {
+  margin: 0 0 clamp(20px, 2vw, 28px);
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.fw-how__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fw-how__list li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--fh-line);
+}
+
+.fw-how__no {
+  padding-top: 3px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  opacity: 0.5;
+}
+
+.fw-how__body {
+  display: grid;
+  gap: 4px;
+}
+
+.fw-how__body strong {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.fw-how__body span {
+  color: var(--fh-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---------- Join: what is included ---------- */
+.fw-included {
+  margin-top: clamp(64px, 7vw, 112px);
+}
+
+.fw-included__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(20px, 3vw, 48px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fw-included__list li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px 0 24px;
+  border-top: 1px solid var(--fh-line);
+}
+
+.fw-included__list strong {
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.fw-included__list span {
+  max-width: 340px;
+  color: var(--fh-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 899px) {
+  .fw-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fw-included__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .fw-actions .fh-button {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .fw-included__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
