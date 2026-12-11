@@ -439,63 +439,6 @@
   gap: clamp(12px, 1.2vw, 18px);
 }
 
-/* ---------- Dock: the menu, floating, once the big one scrolls away ---------- */
-.fh-dock {
-  position: fixed;
-  left: 50%;
-  bottom: max(18px, env(safe-area-inset-bottom));
-  z-index: 900;
-  display: flex;
-  gap: 2px;
-  max-width: calc(100vw - 24px);
-  padding: 5px;
-  overflow-x: auto;
-  border-radius: 999px;
-  background: rgba(21, 21, 20, 0.88);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  backdrop-filter: blur(14px) saturate(1.4);
-  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.5);
-  opacity: 0;
-  transform: translate(-50%, 140%);
-  transition: transform 0.55s var(--fh-ease), opacity 0.35s ease;
-  scrollbar-width: none;
-}
-
-.fh-dock::-webkit-scrollbar {
-  display: none;
-}
-
-.fh-dock.is-shown {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
-.fh-story-open .fh-dock {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.fh-dock__item {
-  flex-shrink: 0;
-  padding: 10px 16px;
-  border-radius: 999px;
-  color: rgba(245, 244, 239, 0.72);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background 0.25s ease, color 0.25s ease;
-}
-
-.fh-dock__item:hover,
-.fh-dock__item:focus-visible {
-  background: var(--forma-paper);
-  color: #151514;
-}
-
-.fh-dock__item--passport {
-  color: #d9c8a6;
-}
 
 /* ---------- Since your last visit: compact rows ---------- */
 .fh-news__grid {
@@ -1459,8 +1402,6 @@
     height: 100dvh;
     padding: max(14px, env(safe-area-inset-top)) 22px max(18px, env(safe-area-inset-bottom));
   }
-  .fh-dock { bottom: max(12px, env(safe-area-inset-bottom)); }
-  .fh-dock__item { padding: 9px 13px; }
 
   .fh--guest > * + * { margin-top: 64px; }
   .fh-guest-cta { padding: 40px 22px; }
@@ -1473,6 +1414,55 @@
   .fh-slide__word,
   .fh-story,
   .fh-story__panel,
-  .fh-dock { animation: none; transition: none; }
   .fh-reveal { opacity: 1; transform: none; }
+}
+
+
+/* ==========================================================
+   ROUND 2: one navigation
+   The overview opens with the same chapter row as every other
+   Your Forma page; the six chapter cards close the page.
+   ========================================================== */
+
+/* "Your Forma" is where you are: no arrow, marked like a current chapter */
+.fh-chapters .yff-chapters__home.is-here {
+  font-weight: 500;
+  cursor: default;
+}
+
+/* The chapter cards at the end: compact tiles on a phone, so the page
+   is about the content and the cards are a quick way on */
+@media (max-width: 599px) {
+  .fh-index .fh-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .fh-index .fh-choice {
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .fh-index .fh-choice__name {
+    margin-top: 18px;
+    font-size: 19px;
+  }
+
+  .fh-index .fh-choice__text,
+  .fh-index .fh-choice__cta {
+    display: none;
+  }
+
+  .fh-index .fh-choice__foot {
+    padding-top: 14px;
+  }
+
+  .fh-index .fh-nav__figure {
+    font-size: 22px;
+  }
+
+  .fh-index .fh-choice__icon {
+    transform: scale(0.85);
+    transform-origin: left top;
+  }
 }

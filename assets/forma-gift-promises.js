@@ -16,6 +16,8 @@
   const totalElement = section.querySelector("[data-promises-total]");
   const BUY_KEY = "formaPromiseBuying";
   let lists = [];
+  /* Which lists are unfolded; null until the first render picks the soonest */
+  let openKeys = null;
 
   const escapeHtml = value =>
     String(value ?? "")
@@ -135,23 +137,33 @@
       .filter(Boolean)
       .join(" · ");
 
+    /* Compact by default: only the soonest list with something left to buy
+       is unfolded, so the member's own collections stay close below */
+    if (!openKeys) {
+      const first = lists.find(list => list.items.some(item => item.status !== "bought"));
+      openKeys = new Set(first ? [first.s] : []);
+    }
+
     listsElement.innerHTML = lists
-      .map(
-        list => `
-        <article class="forma-promise-list">
-          <header class="forma-promise-list__header">
+      .map(list => {
+        const left = list.items.filter(item => item.status !== "bought").length;
+        const state = left ? `${left} to buy` : "All bought";
+        return `
+        <details class="forma-promise-list" data-promise-list="${escapeHtml(list.s)}"${openKeys.has(list.s) ? " open" : ""}>
+          <summary class="forma-promise-list__header">
             <div>
               <p class="forma-promise-list__for">For ${escapeHtml(list.owner || "a friend")}${occasionLine(list) ? ` · ${escapeHtml(occasionLine(list))}` : ""}</p>
               <h3 class="forma-promise-list__title">${escapeHtml(list.title)}</h3>
               ${countdownMarkup(list)}
             </div>
-            <a class="forma-promise-list__open" href="${escapeHtml(list.url)}">See the wish list <span aria-hidden="true">→</span></a>
-          </header>
+            <span class="forma-promise-list__state${left ? "" : " is-done"}">${escapeHtml(state)}<span class="forma-promise-list__chevron" aria-hidden="true"></span></span>
+          </summary>
           <ul class="forma-promise-list__items">
             ${list.items.map(item => itemMarkup(list, item)).join("")}
           </ul>
-        </article>`
-      )
+          <a class="forma-promise-list__open" href="${escapeHtml(list.url)}">See the whole wish list <span aria-hidden="true">→</span></a>
+        </details>`;
+      })
       .join("");
 
     section.hidden = false;
@@ -206,6 +218,17 @@
     render();
   }
 
+  listsElement.addEventListener(
+    "toggle",
+    event => {
+      const list = event.target.closest?.("[data-promise-list]");
+      if (!list || !openKeys) return;
+      if (list.open) openKeys.add(list.dataset.promiseList);
+      else openKeys.delete(list.dataset.promiseList);
+    },
+    true
+  );
+
   listsElement.addEventListener("click", event => {
     const row = event.target.closest("[data-promise]");
     if (!row) return;
@@ -246,6 +269,7 @@
     const { item } = find(row);
     if (!item || item.status === "bought") return;
     item.ask = true;
+    openKeys?.add(key.split("|")[0]);
     render();
   }
 

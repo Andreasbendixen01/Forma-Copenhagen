@@ -27,6 +27,24 @@
           data-logo="{{ 'forma-logo-mark.png' | asset_url }}"
         >
 
+          {%- comment -%} THE CHAPTERS: the same row that opens every Your Forma page {%- endcomment -%}
+          {%- liquid
+            assign yf_names = 'For You,My Desires,Collections,Passport,Activity,Membership' | split: ','
+            assign yf_urls = '/pages/your-forma-for-you,/pages/your-forma-my-desires,/pages/your-forma-collections,/pages/your-forma-passport,/pages/your-forma-activity,/pages/your-membership' | split: ','
+          -%}
+          {{ 'forma-yf-frame.css' | asset_url | stylesheet_tag }}
+          <nav class="yff-chapters fh-chapters" aria-label="Your Forma">
+            <span class="yff-chapters__home is-here" aria-current="page">Your Forma</span>
+            <div class="yff-chapters__list" data-yff-chapters>
+              {%- for name in yf_names -%}
+                <a class="yff-chapters__item" href="{{ yf_urls[forloop.index0] }}">
+                  <span class="yff-chapters__no">0{{ forloop.index }}</span>
+                  <span>{{ name }}</span>
+                </a>
+              {%- endfor -%}
+            </div>
+          </nav>
+
           {%- comment -%} GREETING + THIS WEEK'S STYLE EDITION {%- endcomment -%}
           <header class="fh-hero">
             <div class="fh-hero__intro">
@@ -47,12 +65,32 @@
             </div>
           </header>
 
-          {%- comment -%} YOUR FORMA: the index of everything, like a table of contents {%- endcomment -%}
+
+          {%- comment -%} SINCE YOUR LAST VISIT {%- endcomment -%}
+          <section class="fh-news" data-fh-news aria-label="Since your last visit" aria-live="polite" hidden></section>
+
+          {%- comment -%} TODAY'S EDIT {%- endcomment -%}
+          <section class="fh-edit" data-fh-edit aria-label="Today's edit">
+            <div class="fy-skeleton" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </section>
+
+          {%- comment -%} YOUR DESIRES {%- endcomment -%}
+          <section class="fh-desires" data-fh-desires aria-label="Your desires"></section>
+
+          {%- comment -%} NEW FROM YOUR BRANDS {%- endcomment -%}
+          <section class="fh-brands" data-fh-brands aria-label="New from your brands"></section>
+
+          {%- comment -%} THE HOUSES OF FORMA: the brands on Forma, as a closing signature {%- endcomment -%}
+          <section class="fh-houses" data-fh-houses aria-label="The houses of Forma" hidden></section>
+
+          {%- comment -%} EVERYTHING IN YOUR FORMA: the six chapters at a glance, after the content {%- endcomment -%}
           <nav class="fh-index" aria-label="Your Forma" data-fh-nav>
             <div class="fh-index__head">
               <p class="fy-eyebrow">Your Forma</p>
-              <h2 class="fh-index__title">Where would you like to go?</h2>
-              <p class="fh-index__lead">Six parts of your Forma. Each one does something different for you.</p>
+              <h2 class="fh-index__title">Everything in your Forma.</h2>
+              <p class="fh-index__lead">Everything you keep, follow and earn, one tap away.</p>
             </div>
             <div class="fh-choices">
               <a class="fh-choice" href="/pages/your-forma-for-you">
@@ -129,35 +167,6 @@
               </a>
             </div>
           </nav>
-
-          {%- comment -%} The same menu, always at hand once the main menu scrolls away {%- endcomment -%}
-          <nav class="fh-dock" data-fh-dock aria-label="Your Forma quick menu" inert>
-            <a class="fh-dock__item" href="/pages/your-forma-for-you">For You</a>
-            <a class="fh-dock__item" href="/pages/your-forma-my-desires">Desires</a>
-            <a class="fh-dock__item" href="/pages/your-forma-collections">Collections</a>
-            <a class="fh-dock__item fh-dock__item--passport" href="/pages/your-forma-passport">Passport</a>
-            <a class="fh-dock__item" href="/pages/your-forma-activity">Activity</a>
-            <a class="fh-dock__item" href="/pages/your-membership">Membership</a>
-          </nav>
-
-          {%- comment -%} SINCE YOUR LAST VISIT {%- endcomment -%}
-          <section class="fh-news" data-fh-news aria-label="Since your last visit" aria-live="polite" hidden></section>
-
-          {%- comment -%} TODAY'S EDIT {%- endcomment -%}
-          <section class="fh-edit" data-fh-edit aria-label="Today's edit">
-            <div class="fy-skeleton" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </div>
-          </section>
-
-          {%- comment -%} YOUR DESIRES {%- endcomment -%}
-          <section class="fh-desires" data-fh-desires aria-label="Your desires"></section>
-
-          {%- comment -%} NEW FROM YOUR BRANDS {%- endcomment -%}
-          <section class="fh-brands" data-fh-brands aria-label="New from your brands"></section>
-
-          {%- comment -%} THE HOUSES OF FORMA: the brands on Forma, as a closing signature {%- endcomment -%}
-          <section class="fh-houses" data-fh-houses aria-label="The houses of Forma" hidden></section>
 
           {%- comment -%} YOUR ACCOUNT: who is signed in, settings and log out {%- endcomment -%}
           <footer class="fh-account">

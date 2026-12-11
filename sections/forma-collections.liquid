@@ -14,6 +14,27 @@
     justify-content: flex-start;
   }
 
+  /* With My promises above, the member's own collections get their heading
+     back, so "Create collection" never reads as part of the gifts */
+  .forma-standalone-page--collections:has(.forma-promises:not([hidden])) .forma-wish-collections {
+    margin-top: clamp(36px, 4vw, 56px);
+    border-top: 1px solid var(--forma-line, rgba(23, 23, 23, 0.12));
+  }
+
+  .forma-standalone-page--collections:has(.forma-promises:not([hidden])) .forma-wish-collections .forma-dashboard-section__heading {
+    display: block;
+  }
+
+  .forma-standalone-page--collections:has(.forma-promises:not([hidden])) .forma-wish-collections .forma-dashboard-section__header {
+    justify-content: space-between;
+  }
+
+  @media (max-width: 749px) {
+    .forma-standalone-page--collections:has(.forma-promises:not([hidden])) .forma-wish-collections .forma-dashboard-section__header {
+      row-gap: 20px;
+    }
+  }
+
   /* Collections section: sits right under the header instead of far below it */
   .forma-standalone-page--collections .forma-wish-collections {
     margin-top: 0;

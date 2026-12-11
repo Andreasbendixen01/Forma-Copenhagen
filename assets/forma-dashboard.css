@@ -7305,3 +7305,61 @@ span:last-child {
   gap: 20px;
   opacity: 0.9;
 }
+
+/* My promises, compact: each list folds into one line */
+.forma-promise-list > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.forma-promise-list > summary::-webkit-details-marker {
+  display: none;
+}
+
+.forma-promise-list:not([open]) > .forma-promise-list__header {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.forma-promise-list__header {
+  align-items: center;
+}
+
+.forma-promise-list__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--forma-tap, 44px);
+  color: var(--forma-ink, #171717);
+  font-size: var(--forma-small, 12px);
+  letter-spacing: var(--forma-label-tracking, 0.14em);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.forma-promise-list__state.is-done {
+  color: var(--forma-muted, rgba(23, 23, 23, 0.56));
+}
+
+.forma-promise-list__chevron {
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.25s var(--forma-ease, ease);
+}
+
+.forma-promise-list[open] .forma-promise-list__chevron {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.forma-promise-list__open {
+  display: inline-block;
+  margin-top: 14px;
+}
+
+.forma-promise-list > summary:focus-visible {
+  outline: 1px solid var(--forma-ink, #171717);
+  outline-offset: 4px;
+}

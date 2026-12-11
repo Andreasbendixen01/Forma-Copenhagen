@@ -1032,7 +1032,7 @@
       eyebrow: "Your brands",
       title: `New from ${escapeHTML(listWords(names))}.`,
       meta: `<span>${escapeHTML(plural(person.followed.length, "brand followed", "brands followed"))}</span>`,
-      link: { label: "See all", href: "/pages/your-forma-for-you" },
+      link: { label: "Discover every brand", href: "/pages/brands" },
       arrows: products.length > 3,
       body: rail(products.map((product, index) => card(product, { index })).join(""), 3)
     });
@@ -1045,6 +1045,14 @@
   function renderHouses(person) {
     const element = root.querySelector("[data-fh-houses]");
     if (!element) return;
+
+    /* One brand section on the overview: when new pieces from followed
+       brands are showing, that section speaks for the brands */
+    const brands = root.querySelector("[data-fh-brands]");
+    if (brands && !brands.hidden) {
+      element.hidden = true;
+      return;
+    }
 
     /* The brands behind today's edit, with the first piece of each as its picture */
     const houses = new Map();
@@ -1169,24 +1177,6 @@
 
     const complete = profileCompleteness();
     figure("membership", complete == null ? null : `${complete}%`);
-  }
-
-  /* ========================================================
-     DOCK: the menu stays at hand once it scrolls away
-     ======================================================== */
-
-  function setupDock() {
-    const nav = root.querySelector("[data-fh-nav]");
-    const dock = root.querySelector("[data-fh-dock]");
-    if (!nav || !dock || !("IntersectionObserver" in window)) return;
-    new IntersectionObserver(
-      ([entry]) => {
-        const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-        dock.classList.toggle("is-shown", show);
-        dock.inert = !show;
-      },
-      { threshold: 0 }
-    ).observe(nav);
   }
 
   /* ========================================================
@@ -1591,7 +1581,7 @@
   window.addEventListener("forma:wishlists-updated", () => renderAll());
 
   setupReveal();
-  setupDock();
+  
   root.addEventListener("scroll", (event) => {
     if (event.target.matches?.("[data-fh-rail-track]")) updateArrows(event.target);
   }, true);
