@@ -1,0 +1,173 @@
+{%- comment -%}
+  FORMA DISCOVER — TRENDING NOW
+  The order comes from the collection itself. Give the collection the sort order
+  "Best selling" under Products › Collections, and the list follows real sales.
+  Each tab block is a department with its own collection.
+{%- endcomment -%}
+{%- render 'forma-discover-assets', section: section -%}
+
+{%- liquid
+  assign s = section.settings
+  assign now = 'now' | date: '%s' | plus: 0
+  assign new_after = s.new_days | times: 86400
+  assign tab_count = section.blocks.size
+  if tab_count == 0
+    assign tab_count = 1
+  endif
+  assign top = 3
+-%}
+
+<div class="fdx fdx-section" data-fdx-trend>
+  <div class="fdx-wrap" style="display:flex;flex-direction:column;gap:24px">
+
+    {%- if section.blocks.size > 1 -%}
+      <div class="fdx-chips" role="tablist" aria-label="{{ s.tabs_label | escape }}" data-fdx-tabs>
+        {%- for block in section.blocks -%}
+          <button type="button" class="fdx-chip" role="tab" id="fdx-tab-{{ section.id }}-{{ forloop.index }}"
+            aria-controls="fdx-panel-{{ section.id }}-{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            tabindex="{% if forloop.first %}0{% else %}-1{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- for i in (1..tab_count) -%}
+      {%- liquid
+        assign block = section.blocks[forloop.index0]
+        assign coll = block.settings.collection | default: collections.all
+        if block == blank
+          assign coll = s.collection | default: collections.all
+        endif
+      -%}
+      <div class="fdx-trend__panel" id="fdx-panel-{{ section.id }}-{{ i }}"
+        {% if section.blocks.size > 1 %}role="tabpanel" aria-labelledby="fdx-tab-{{ section.id }}-{{ i }}"{% endif %}
+        {% unless forloop.first %}hidden{% endunless %}>
+
+        {%- assign shown = 0 -%}
+        {%- capture ranks_top -%}
+          {%- for product in coll.products limit: top -%}
+            {%- render 'forma-trending-rank', product: product, n: forloop.index, now: now, new_after: new_after, show_new: s.show_new, new_label: s.new_label -%}
+            {%- assign shown = shown | plus: 1 -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- capture ranks_rest -%}
+          {%- assign rest = s.product_count | minus: top -%}
+          {%- for product in coll.products limit: rest offset: top -%}
+            {%- assign n = forloop.index | plus: top -%}
+            {%- render 'forma-trending-rank', product: product, n: n, now: now, new_after: new_after, show_new: s.show_new, new_label: s.new_label -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+
+        {%- if shown > 0 -%}
+          <ol class="fdx-rank-list fdx-rank-list--top" role="list">{{ ranks_top }}</ol>
+          {%- if ranks_rest != blank -%}
+            <ol class="fdx-rank-list" role="list" start="{{ top | plus: 1 }}">{{ ranks_rest }}</ol>
+          {%- endif -%}
+          {%- if s.more_label != blank -%}
+            <div class="fdx-trend__more">
+              <a class="fdx-pill fdx-pill--tone" href="{{ coll.url }}{% if coll.url contains '?' %}&{% else %}?{% endif %}sort_by=best-selling">{{ s.more_label | escape }}</a>
+            </div>
+          {%- endif -%}
+        {%- elsif request.design_mode -%}
+          <p class="fdx-text">Choose a collection with products for this tab.</p>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+
+    {%- comment -%} Brands on the rise: counted from the first tab's top products {%- endcomment -%}
+    {%- if s.show_rise -%}
+      {%- liquid
+        assign first = section.blocks.first
+        assign coll = first.settings.collection | default: s.collection | default: collections.all
+        assign all_vendors = ''
+        for product in coll.products limit: s.rise_depth
+          assign all_vendors = all_vendors | append: product.vendor | append: '§'
+        endfor
+        assign all_vendors = all_vendors | split: '§'
+        assign unique_vendors = all_vendors | uniq
+        assign entries = ''
+        for v in unique_vendors
+          if v == blank
+            continue
+          endif
+          assign c = 0
+          for w in all_vendors
+            if w == v
+              assign c = c | plus: 1
+            endif
+          endfor
+          assign key = c | plus: 1000
+          assign entries = entries | append: key | append: '¦' | append: v | append: '¶'
+        endfor
+        assign ranked = entries | split: '¶' | sort | reverse
+        assign brand_objects = shop.metaobjects.mega_menu_brand_logo.values
+      -%}
+      {%- if ranked.size > 0 -%}
+        <section class="fdx-rise" aria-label="{{ s.rise_label | escape }}">
+          <div class="fdx-rise__head">
+            {%- if s.rise_label != blank -%}<p class="fdx-label">{{ s.rise_label | escape }}</p>{%- endif -%}
+            {%- if s.rise_title != blank -%}<h2 class="fdx-serif fdx-rise__title">{{ s.rise_title | escape }}</h2>{%- endif -%}
+          </div>
+          <ol class="fdx-rise__list" role="list">
+            {%- for entry in ranked limit: s.rise_count -%}
+              {%- liquid
+                assign parts = entry | split: '¦'
+                assign count = parts[0] | minus: 1000
+                assign vendor = parts[1]
+                assign url = vendor | url_for_vendor
+                for b in brand_objects
+                  if b.name.value == vendor and b.collection.value != blank
+                    assign url = b.collection.value.url
+                  endif
+                endfor
+              -%}
+              <li>
+                <a class="fdx-row" href="{{ url }}">
+                  <span class="fdx-row__lead"><span class="fdx-row__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span class="fdx-row__name">{{ vendor | escape }}</span></span>
+                  <span class="fdx-row__note">{{ s.rise_note | replace: '[count]', count | replace: '[top]', s.rise_depth | escape }} <span aria-hidden="true">→</span></span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ol>
+        </section>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Trending now",
+  "settings": [
+    { "type": "paragraph", "content": "The list follows the order of the collection. Set the collection's sort order to \"Best selling\" (Products › Collections) and it shows what sells most, updated by Shopify." },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Used when there are no tabs. Empty: all products." },
+    { "type": "text", "id": "tabs_label", "label": "Tabs name for screen readers", "default": "Departments" },
+    { "type": "range", "id": "product_count", "label": "Products per tab", "min": 3, "max": 24, "step": 1, "default": 11 },
+    { "type": "text", "id": "more_label", "label": "Button text", "default": "See everything", "info": "Opens the collection sorted by best selling. Leave empty to hide." },
+    { "type": "header", "content": "New badge" },
+    { "type": "checkbox", "id": "show_new", "label": "Mark new pieces", "default": true },
+    { "type": "text", "id": "new_label", "label": "Badge text", "default": "New" },
+    { "type": "range", "id": "new_days", "label": "Counts as new for", "min": 3, "max": 60, "step": 1, "unit": "d", "default": 14 },
+    { "type": "header", "content": "Brands on the rise" },
+    { "type": "checkbox", "id": "show_rise", "label": "Show brands on the rise", "default": true, "info": "Counts which brands have most pieces among the first tab's best sellers." },
+    { "type": "text", "id": "rise_label", "label": "Small label", "default": "Brands on the rise" },
+    { "type": "text", "id": "rise_title", "label": "Title", "default": "The houses everyone is buying from." },
+    { "type": "text", "id": "rise_note", "label": "Line per brand", "default": "[count] in the top [top]", "info": "[count] and [top] are filled in." },
+    { "type": "range", "id": "rise_depth", "label": "Count among the top", "min": 10, "max": 50, "step": 5, "default": 50 },
+    { "type": "range", "id": "rise_count", "label": "Brands shown", "min": 2, "max": 8, "step": 1, "default": 4 },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 8 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Name", "default": "All" },
+        { "type": "collection", "id": "collection", "label": "Collection", "info": "Sort order \"Best selling\". Empty: all products." }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Trending now", "blocks": [{ "type": "tab", "settings": { "label": "All" } }] }]
+}
+{% endschema %}

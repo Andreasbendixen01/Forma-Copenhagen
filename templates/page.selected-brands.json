@@ -1,0 +1,81 @@
+{
+  "sections": {
+    "nav": {
+      "type": "forma-discover-nav",
+      "settings": {}
+    },
+    "intro": {
+      "type": "forma-discover-intro",
+      "settings": {
+        "label": "Selected brands",
+        "title": "The houses of Forma.",
+        "text": "<p>Every brand on Forma is chosen by hand. Few of them, each for a reason. Follow the ones you love and For You learns from it.</p>"
+      }
+    },
+    "portraits": {
+      "type": "forma-brand-portraits",
+      "blocks": {
+        "b1": {
+          "type": "brand",
+          "settings": {
+            "brand": "Les Deux",
+            "place": "Copenhagen · Wardrobe",
+            "departments": "Wardrobe",
+            "text": "<p>Classic menswear with a Copenhagen ease. We chose them for the wool, the fit and a price that respects you.</p>",
+            "products": [
+              "houndstooth-wool-coat",
+              "wool-rib-rollneck-knit",
+              "roi-washed-denim-jeans"
+            ]
+          }
+        },
+        "b2": {
+          "type": "brand",
+          "settings": {
+            "brand": "Sofie Schnoor",
+            "place": "Copenhagen · Wardrobe",
+            "departments": "Wardrobe",
+            "text": "<p>Soft shapes, honest materials and a feminine edge. The shirts alone are worth the visit.</p>",
+            "products": [
+              "alinasw-oversized-skjorte",
+              "maiasw-broderet-udskaret-blonde-top",
+              "icon-021-lirasw-laederskjorte"
+            ]
+          }
+        },
+        "b3": {
+          "type": "brand",
+          "settings": {
+            "brand": "Opera Sport",
+            "place": "Copenhagen · The Form",
+            "departments": "The Form",
+            "text": "<p>Sport for people who would rather walk than run. Caps and layers made to be worn every day.</p>",
+            "products": [
+              "rene-unisex-cap-grey",
+              "rio-unisex-cap-smoke-green",
+              "core-lamour-baseball-cap"
+            ]
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {}
+    },
+    "az": {
+      "type": "forma-brand-index",
+      "settings": {
+        "source": "menu"
+      }
+    }
+  },
+  "order": [
+    "nav",
+    "intro",
+    "portraits",
+    "az"
+  ]
+}

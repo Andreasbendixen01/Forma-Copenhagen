@@ -1,0 +1,84 @@
+{
+  "sections": {
+    "nav": {
+      "type": "forma-discover-nav",
+      "settings": {}
+    },
+    "hero": {
+      "type": "forma-edit-hero",
+      "settings": {
+        "label": "The Forma Edit · Winter 2026",
+        "title": "The quiet\nseason.",
+        "text": "<p>Wool, weight and calm colours. The pieces we would wear from the first frost to the first light evening.</p>",
+        "text_color": "dark",
+        "height": "medium"
+      }
+    },
+    "index": {
+      "type": "forma-edit-index",
+      "settings": {}
+    },
+    "chapter_coat": {
+      "type": "forma-edit-chapter",
+      "settings": {
+        "name": "The coat",
+        "title": "Wear it until spring.",
+        "text": "<p>One good coat does the work of five. Houndstooth, wool and a cut that sits as well over a knit as over a shirt.</p>",
+        "image_position": "left",
+        "products": [
+          "houndstooth-wool-coat",
+          "patchwork-wool-varsity-jacket",
+          "roi-washed-denim-jeans",
+          "wool-rib-rollneck-knit"
+        ],
+        "product_count": 4
+      }
+    },
+    "chapter_knit": {
+      "type": "forma-edit-chapter",
+      "settings": {
+        "name": "Knit season",
+        "title": "Close to the skin.",
+        "text": "<p>Rollnecks, soft wool and the shirts that go under them. Pieces you reach for every morning.</p>",
+        "image_position": "right",
+        "products": [
+          "wool-rib-rollneck-knit",
+          "alinasw-oversized-skjorte",
+          "icon-018-gavinasw-oversize-skjorte",
+          "pomona-hoodie"
+        ],
+        "product_count": 4
+      }
+    },
+    "chapter_details": {
+      "type": "forma-edit-chapter",
+      "settings": {
+        "name": "The details",
+        "title": "The last ten percent.",
+        "text": "<p>A good belt, warm socks and a cap for the grey days.</p>",
+        "image_position": "none",
+        "products": [
+          "baelte-black-leather",
+          "classic-cotton-socks-black",
+          "rene-unisex-cap-grey",
+          "baelte-roast-leather"
+        ],
+        "product_count": 4,
+        "columns_wide": 4
+      }
+    },
+    "cta": {
+      "type": "forma-member-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "nav",
+    "hero",
+    "index",
+    "chapter_coat",
+    "chapter_knit",
+    "chapter_details",
+    "cta"
+  ]
+}

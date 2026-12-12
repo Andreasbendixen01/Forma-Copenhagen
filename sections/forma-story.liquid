@@ -1,0 +1,151 @@
+{%- comment -%}
+  SHOP THE STORY — ONE STORY
+  A big image with numbered dots and the pieces in the picture next to it.
+  Add one section per story; stories are numbered in page order.
+  Each product block sets where its dot sits on the image.
+{%- endcomment -%}
+{%- render 'forma-discover-assets', section: section -%}
+
+{%- liquid
+  assign s = section.settings
+  assign layout = s.image_position
+  assign min_price = nil
+  assign count = 0
+  for block in section.blocks
+    assign p = block.settings.product
+    if p != blank
+      assign count = count | plus: 1
+      if min_price == nil or p.price < min_price
+        assign min_price = p.price
+      endif
+    endif
+  endfor
+  assign img_alt = s.image.alt | default: s.title
+  assign img_alt_m = s.mobile_image.alt | default: s.title
+  assign mobile_class = ''
+  if s.image != blank
+    assign mobile_class = 'fdx-story__img--mobile'
+  endif
+-%}
+
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <section class="fdx-story fdx-story--{{ layout }}" data-fdx-count="story" data-fdx-story aria-label="{{ s.title | escape }}">
+      <div class="fdx-story__media fdx-media">
+        {%- if s.mobile_image != blank -%}
+          {{- s.mobile_image | image_url: width: 1200 | image_tag: class: mobile_class, widths: '600,900,1200', sizes: '100vw', loading: 'lazy', alt: img_alt_m -}}
+        {%- endif -%}
+        {%- if s.image != blank -%}
+          {{- s.image | image_url: width: 2000 | image_tag: class: 'fdx-story__img--desktop', widths: '600,900,1200,1600,2000', sizes: '(max-width: 999px) 100vw, 58vw', loading: 'lazy', alt: img_alt -}}
+        {%- elsif s.mobile_image == blank -%}
+          <span class="fdx-placeholder">{%- if request.design_mode -%}{{ 'lifestyle-1' | placeholder_svg_tag }}{%- endif -%}</span>
+        {%- endif -%}
+
+        {%- if s.show_dots -%}
+          {%- assign n = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.product != blank -%}
+              {%- assign n = n | plus: 1 -%}
+              <button type="button" class="fdx-dot" data-fdx-key="{{ block.id }}"
+                style="left: {{ block.settings.x }}%; top: {{ block.settings.y }}%"
+                aria-label="{{ n }}. {{ block.settings.product.title | escape }}">{{ n }}</button>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      <div class="fdx-story__side">
+        <p class="fdx-label">{{ s.story_word | escape }} <span data-fdx-num></span>{% if s.place != blank %} · {{ s.place | escape }}{% endif %}</p>
+        {%- if s.title != blank -%}<h2 class="fdx-serif fdx-story__title">{{ s.title | escape }}</h2>{%- endif -%}
+        {%- if s.text != blank -%}<div class="fdx-text">{{ s.text }}</div>{%- endif -%}
+
+        {%- if count > 0 -%}
+          <ol class="fdx-story__items" role="list">
+            {%- assign n = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- assign product = block.settings.product -%}
+              {%- if product != blank -%}
+                {%- assign n = n | plus: 1 -%}
+                <li class="fdx-item" data-fdx-key="{{ block.id }}" {{ block.shopify_attributes }}>
+                  <a class="fdx-item__img" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+                    {%- if product.featured_media -%}
+                      {{- product.featured_media | image_url: width: 300 | image_tag: loading: 'lazy', sizes: '84px', widths: '150,300', alt: '' -}}
+                    {%- endif -%}
+                    {%- if s.show_dots -%}<span class="fdx-item__n">{{ n }}</span>{%- endif -%}
+                  </a>
+                  <a class="fdx-item__info" href="{{ product.url }}">
+                    <span class="fdx-item__brand">{{ product.vendor | escape }}</span>
+                    <span class="fdx-item__title">{{ product.title | escape }}</span>
+                    <span class="fdx-item__price">
+                      {%- if product.price_varies -%}{{ s.from_label | escape }} {{ product.price_min | money }}{%- else -%}{{ product.price | money }}{%- endif -%}
+                      {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money }}</s>{%- endif -%}
+                    </span>
+                  </a>
+                  <div class="fdx-item__save">{%- render 'forma-save-button', product: product, style: 'card' -%}</div>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ol>
+        {%- elsif request.design_mode -%}
+          <p class="fdx-text">Add product blocks for the pieces in the picture.</p>
+        {%- endif -%}
+
+        <div class="fdx-story__foot">
+          <span>
+            {%- if count > 0 -%}
+              {{ s.pieces_label | replace: '[count]', count | escape }}{% if min_price %} · {{ s.from_label | escape }} {{ min_price | money }}{% endif %}
+            {%- endif -%}
+          </span>
+          {%- if s.link_label != blank and s.link != blank -%}
+            <a class="fdx-link" href="{{ s.link }}"><span>{{ s.link_label | escape }}</span><span aria-hidden="true">→</span></a>
+          {%- endif -%}
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Shop the story: story",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "mobile_image", "label": "Image on phones", "info": "Optional. Dots use the same positions on both images." },
+    {
+      "type": "select", "id": "image_position", "label": "Image", "default": "left",
+      "options": [{ "value": "left", "label": "Image on the left" }, { "value": "right", "label": "Image on the right" }]
+    },
+    { "type": "checkbox", "id": "show_dots", "label": "Show numbered dots on the image", "default": true },
+    { "type": "text", "id": "story_word", "label": "Label word", "default": "Story", "info": "The number is added by itself, e.g. \"Story 01\"." },
+    { "type": "text", "id": "place", "label": "Department or place", "default": "Wardrobe" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Sunday in Nørrebro." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>A coat that has seen a few winters, a knit that never leaves the chair and jeans worn soft.</p>" },
+    { "type": "text", "id": "pieces_label", "label": "Pieces line", "default": "[count] pieces", "info": "[count] is filled in. The lowest price is added after it." },
+    { "type": "text", "id": "from_label", "label": "Word before the price", "default": "from" },
+    { "type": "text", "id": "link_label", "label": "Link text", "default": "Read the story" },
+    { "type": "url", "id": "link", "label": "Link", "info": "E.g. a Magazine article. Leave empty to hide." },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "range", "id": "x", "label": "Dot, from the left", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "range", "id": "y", "label": "Dot, from the top", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{
+    "name": "Shop the story: story",
+    "blocks": [
+      { "type": "product", "settings": { "x": 40, "y": 30 } },
+      { "type": "product", "settings": { "x": 55, "y": 60 } },
+      { "type": "product", "settings": { "x": 32, "y": 80 } }
+    ]
+  }]
+}
+{% endschema %}

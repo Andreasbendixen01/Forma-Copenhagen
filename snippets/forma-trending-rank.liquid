@@ -1,0 +1,22 @@
+{%- comment -%}
+  One place in Trending now: the number, a "New" badge for recent pieces and the theme's product card.
+  product, n, now (unix seconds), new_after (seconds), show_new, new_label
+{%- endcomment -%}
+{%- liquid
+  assign is_new = false
+  if show_new and product.published_at != blank
+    assign published = product.published_at | date: '%s' | plus: 0
+    assign age = now | minus: published
+    if age < new_after
+      assign is_new = true
+    endif
+  endif
+  assign num = n | prepend: '0' | slice: -2, 2
+-%}
+<li class="fdx-rank">
+  <div class="fdx-rank__meta">
+    <span class="fdx-rank__n" aria-label="Number {{ n }}">{{ num }}</span>
+    {%- if is_new -%}<span class="fdx-rank__badge">{{ new_label | escape }}</span>{%- endif -%}
+  </div>
+  {%- render 'product-card', product: product, position: n -%}
+</li>

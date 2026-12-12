@@ -1,0 +1,79 @@
+{%- comment -%}
+  FORMA EDIT — HERO
+  Campaign image with the season's label, title and intro.
+{%- endcomment -%}
+{%- render 'forma-discover-assets', section: section -%}
+
+{%- liquid
+  assign s = section.settings
+  assign image = s.image
+  assign mobile_image = s.mobile_image
+  assign title = s.title | default: page.title
+  if image == blank and mobile_image == blank
+    assign plain = true
+  endif
+  assign img_alt = image.alt | default: title | strip_newlines
+  assign img_alt_m = mobile_image.alt | default: title | strip_newlines
+  assign mobile_class = ''
+  if image != blank
+    assign mobile_class = 'fdx-hero__img--mobile'
+  endif
+-%}
+
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <section class="fdx-hero fdx-hero--{{ s.height }} fdx-hero--{{ s.text_color }}{% if plain and request.design_mode == false %} fdx-hero--plain{% endif %}"
+      style="--fdx-hero-h-m: {{ s.height_mobile }}px">
+      {%- unless plain and request.design_mode == false -%}
+        <div class="fdx-hero__media fdx-media">
+          {%- if mobile_image != blank -%}
+            {{- mobile_image | image_url: width: 1200 | image_tag: class: mobile_class, widths: '600,900,1200', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: img_alt_m -}}
+          {%- endif -%}
+          {%- if image != blank -%}
+            {{- image | image_url: width: 3000 | image_tag: class: 'fdx-hero__img--desktop', widths: '800,1200,1600,2000,2600,3000', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: img_alt -}}
+          {%- elsif mobile_image == blank -%}
+            <span class="fdx-placeholder">{%- if request.design_mode -%}{{ 'lifestyle-1' | placeholder_svg_tag }}{%- endif -%}</span>
+          {%- endif -%}
+          {%- if s.shade -%}<span class="fdx-hero__shade"></span>{%- endif -%}
+        </div>
+      {%- endunless -%}
+
+      <div class="fdx-hero__body">
+        {%- if s.label != blank -%}<p class="fdx-label">{{ s.label | escape }}</p>{%- endif -%}
+        {%- if title != blank -%}<h1 class="fdx-serif fdx-hero__title">{{ title | escape | newline_to_br }}</h1>{%- endif -%}
+        {%- if s.text != blank -%}<div class="fdx-text">{{ s.text }}</div>{%- endif -%}
+        {%- if s.button_label != blank and s.button_link != blank -%}
+          <div><a class="fdx-pill fdx-pill--paper" href="{{ s.button_link }}">{{ s.button_label | escape }} <span aria-hidden="true">→</span></a></div>
+        {%- endif -%}
+      </div>
+    </section>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Forma Edit: hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "mobile_image", "label": "Image on phones", "info": "Optional. A portrait image works best." },
+    { "type": "text", "id": "label", "label": "Small label", "default": "The Forma Edit · Winter 2026" },
+    { "type": "textarea", "id": "title", "label": "Title", "default": "The quiet\nseason.", "info": "Leave empty to use the page title. A new line starts a new line." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Wool, weight and calm colours. The pieces we would wear from the first frost to the first light evening.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button text" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    {
+      "type": "select", "id": "text_color", "label": "Text colour", "default": "dark",
+      "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }]
+    },
+    { "type": "checkbox", "id": "shade", "label": "Darken the bottom of the image", "default": false, "info": "Helps light text stand out." },
+    {
+      "type": "select", "id": "height", "label": "Height", "default": "medium",
+      "options": [{ "value": "small", "label": "Small" }, { "value": "medium", "label": "Medium" }, { "value": "large", "label": "Large" }]
+    },
+    { "type": "range", "id": "height_mobile", "label": "Height on phones", "min": 320, "max": 720, "step": 20, "unit": "px", "default": 460 },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 }
+  ],
+  "presets": [{ "name": "Forma Edit: hero" }]
+}
+{% endschema %}

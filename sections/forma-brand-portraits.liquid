@@ -1,0 +1,130 @@
+{%- comment -%}
+  SELECTED BRANDS — BRAND PORTRAITS
+  One block per brand: image, why Forma chose it, a few products and a Follow button.
+  The Follow button uses the same list as the product pages, so For You learns from it.
+{%- endcomment -%}
+{%- render 'forma-discover-assets', section: section -%}
+
+{%- liquid
+  assign s = section.settings
+  assign depts = ''
+  for block in section.blocks
+    assign parts = block.settings.departments | split: ','
+    for part in parts
+      assign d = part | strip
+      if d != blank
+        assign depts = depts | append: d | append: '¶'
+      endif
+    endfor
+  endfor
+  assign depts = depts | split: '¶' | uniq
+-%}
+
+{%- if section.blocks.size > 0 -%}
+<div class="fdx fdx-section" data-fdx-brands>
+  <div class="fdx-wrap" style="display:flex;flex-direction:column;gap:24px">
+    {%- if s.show_filter and depts.size > 1 -%}
+      <div class="fdx-chips" data-fdx-brand-filter role="group" aria-label="{{ s.filter_label | escape }}">
+        <button type="button" class="fdx-chip" data-fdx-filter="all" aria-pressed="true">{{ s.all_label | escape }}</button>
+        {%- for d in depts -%}
+          <button type="button" class="fdx-chip" data-fdx-filter="{{ d | handleize }}" aria-pressed="false">{{ d | escape }}</button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="fdx-brands">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign name = b.brand | strip
+          assign side = 'left'
+          assign odd = forloop.index0 | modulo: 2
+          if s.alternate and odd == 1
+            assign side = 'right'
+          endif
+          assign link = b.link
+          if link == blank
+            if b.collection != blank
+              assign link = b.collection.url
+            elsif name != blank
+              assign link = name | url_for_vendor
+            endif
+          endif
+          assign dept_keys = ''
+          assign parts = b.departments | split: ','
+          for part in parts
+            assign d = part | strip | handleize
+            assign dept_keys = dept_keys | append: d | append: '|'
+          endfor
+          assign img_alt = b.image.alt | default: name
+        -%}
+        <article class="fdx-brand fdx-brand--{{ side }}" data-fdx-dept="{{ dept_keys }}" {{ block.shopify_attributes }}>
+          <div class="fdx-brand__media fdx-media">
+            {%- if b.image != blank -%}
+              {{- b.image | image_url: width: 2000 | image_tag: widths: '600,900,1200,1600,2000', sizes: '(max-width: 999px) 100vw, 58vw', loading: 'lazy', alt: img_alt -}}
+            {%- else -%}
+              <span class="fdx-placeholder">{%- if request.design_mode -%}{{ 'lifestyle-1' | placeholder_svg_tag }}{%- endif -%}</span>
+            {%- endif -%}
+          </div>
+          <div class="fdx-brand__side">
+            <div class="fdx-brand__head">
+              {%- if b.place != blank -%}<p class="fdx-label">{{ b.place | escape }}</p>{%- endif -%}
+              <h2 class="fdx-serif fdx-brand__name">{{ name | escape }}</h2>
+              {%- if b.text != blank -%}<div class="fdx-text">{{ b.text }}</div>{%- endif -%}
+            </div>
+
+            {%- render 'forma-discover-products', products: b.products, collection: b.collection, limit: s.product_count, cols: s.product_count, cols_mobile: s.product_count -%}
+
+            <div class="fdx-brand__actions">
+              {%- if name != blank -%}
+                <button type="button" class="fdx-pill" data-forma-follow-brand
+                  data-brand-name="{{ name | escape }}" data-brand-handle="{{ name | handleize }}" aria-pressed="false">
+                  <span data-forma-follow-label>+ Follow brand</span>
+                </button>
+              {%- endif -%}
+              {%- if link != blank -%}
+                <a class="fdx-link" href="{{ link }}"><span>{{ s.explore_label | replace: '[brand]', name | escape }}</span><span aria-hidden="true">→</span></a>
+              {%- endif -%}
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Brands: portraits",
+  "settings": [
+    { "type": "range", "id": "product_count", "label": "Products per brand", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "checkbox", "id": "alternate", "label": "Alternate the image left and right", "default": true },
+    { "type": "text", "id": "explore_label", "label": "Link text", "default": "Explore [brand]", "info": "[brand] is filled in." },
+    { "type": "header", "content": "Filter" },
+    { "type": "checkbox", "id": "show_filter", "label": "Show department filter", "default": true, "info": "Built from the departments you give each brand." },
+    { "type": "text", "id": "all_label", "label": "\"All\" text", "default": "All" },
+    { "type": "text", "id": "filter_label", "label": "Filter name for screen readers", "default": "Filter brands by department" },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 8 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        { "type": "text", "id": "brand", "label": "Brand", "default": "Les Deux", "info": "Write it exactly as the vendor on the products, so Follow matches." },
+        { "type": "text", "id": "place", "label": "Small label", "default": "Copenhagen · Wardrobe" },
+        { "type": "text", "id": "departments", "label": "Departments", "default": "Wardrobe", "info": "For the filter. Separate several with a comma, e.g. Wardrobe, The Form" },
+        { "type": "richtext", "id": "text", "label": "Why Forma chose them", "default": "<p>A few honest lines about the brand and why it belongs on Forma.</p>" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "product_list", "id": "products", "label": "Products", "limit": 4, "info": "Pick by hand, or leave empty to use the collection." },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Leave empty to use the collection, or all products from the brand." }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [{ "name": "Brands: portraits", "blocks": [{ "type": "brand" }] }]
+}
+{% endschema %}

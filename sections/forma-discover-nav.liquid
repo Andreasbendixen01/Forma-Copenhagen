@@ -1,0 +1,59 @@
+{%- comment -%}
+  FORMA DISCOVER — NAVIGATION
+  The pill row that links the Discover pages together. Choose a menu under
+  Online Store › Navigation (e.g. "Discover"); without one, the four default pages are linked.
+{%- endcomment -%}
+{%- render 'forma-discover-assets', section: section -%}
+
+{%- liquid
+  assign menu = section.settings.menu
+  assign current_path = request.path | split: '?' | first
+-%}
+
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <nav class="fdx-nav" aria-label="{{ section.settings.label | escape }}">
+      {%- if menu != blank and menu.links.size > 0 -%}
+        {%- for link in menu.links -%}
+          {%- assign link_path = link.url | split: '?' | first -%}
+          <a class="fdx-nav__item" href="{{ link.url }}"{% if link.active or link.current or link_path == current_path %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign default_titles = 'The Forma Edit|Trending now|Shop the story|Selected brands' | split: '|' -%}
+        {%- assign default_urls = '/pages/the-forma-edit|/pages/trending-now|/pages/shop-the-story|/pages/selected-brands' | split: '|' -%}
+        {%- for title in default_titles -%}
+          {%- assign url = default_urls[forloop.index0] -%}
+          <a class="fdx-nav__item" href="{{ url }}"{% if current_path == url %} aria-current="page"{% endif %}>{{ title }}</a>
+        {%- endfor -%}
+      {%- endif -%}
+    </nav>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Discover: navigation",
+  "class": "shopify-section--fdx-nav",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Links the Discover pages together. Make a menu under Online Store › Navigation and pick it here. The page you are on is highlighted automatically."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "info": "Without a menu, links go to /pages/the-forma-edit, /pages/trending-now, /pages/shop-the-story and /pages/selected-brands."
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Name for screen readers",
+      "default": "Discover Forma"
+    },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "presets": [{ "name": "Discover: navigation" }]
+}
+{% endschema %}

@@ -1,0 +1,138 @@
+{
+  "sections": {
+    "nav": {
+      "type": "forma-discover-nav",
+      "settings": {}
+    },
+    "intro": {
+      "type": "forma-discover-intro",
+      "settings": {
+        "label": "Stories from Forma",
+        "title": "Shop the story.",
+        "text": "<p>Looks put together by the people we work with, from the street to the studio. Every piece in the picture, one tap away.</p>"
+      }
+    },
+    "story_1": {
+      "type": "forma-story",
+      "blocks": {
+        "p1": {
+          "type": "product",
+          "settings": {
+            "product": "houndstooth-wool-coat",
+            "x": 38,
+            "y": 30
+          }
+        },
+        "p2": {
+          "type": "product",
+          "settings": {
+            "product": "wool-rib-rollneck-knit",
+            "x": 55,
+            "y": 55
+          }
+        },
+        "p3": {
+          "type": "product",
+          "settings": {
+            "product": "roi-washed-denim-jeans",
+            "x": 42,
+            "y": 80
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "place": "Wardrobe",
+        "title": "Sunday in Nørrebro.",
+        "text": "<p>A coat that has seen a few winters, a knit that never leaves the chair and jeans worn soft.</p>",
+        "image_position": "left"
+      }
+    },
+    "story_2": {
+      "type": "forma-story",
+      "blocks": {
+        "p1": {
+          "type": "product",
+          "settings": {
+            "product": "alinasw-oversized-skjorte",
+            "x": 50,
+            "y": 32
+          }
+        },
+        "p2": {
+          "type": "product",
+          "settings": {
+            "product": "icon-021-lirasw-laederskjorte",
+            "x": 40,
+            "y": 55
+          }
+        },
+        "p3": {
+          "type": "product",
+          "settings": {
+            "product": "baelte-black-leather",
+            "x": 48,
+            "y": 62
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "place": "Wardrobe",
+        "title": "The studio shirt.",
+        "text": "<p>Oversized, pale and easy. Sofie Schnoor, worn the way the designers wear it.</p>",
+        "image_position": "right"
+      }
+    },
+    "more": {
+      "type": "forma-story-more",
+      "blocks": {
+        "s1": {
+          "type": "story",
+          "settings": {
+            "label": "The Home",
+            "title": "A table for six",
+            "caption": "5 pieces"
+          }
+        },
+        "s2": {
+          "type": "story",
+          "settings": {
+            "label": "The Lifestyle",
+            "title": "Weekend in Skagen",
+            "caption": "4 pieces"
+          }
+        },
+        "s3": {
+          "type": "story",
+          "settings": {
+            "label": "The Form",
+            "title": "Before the run",
+            "caption": "3 pieces"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "nav",
+    "intro",
+    "story_1",
+    "story_2",
+    "more"
+  ]
+}

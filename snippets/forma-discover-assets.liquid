@@ -1,0 +1,15 @@
+{%- comment -%}
+  Shared files and spacing for the Discover sections
+  (The Forma Edit, Trending now, Shop the story, Selected brands).
+  The script guards itself, so linking it from every section is safe.
+{%- endcomment -%}
+{{- 'forma-discover.css' | asset_url | stylesheet_tag -}}
+<script src="{{ 'forma-discover.js' | asset_url }}" defer></script>
+<style>
+  #shopify-section-{{ section.id }} {
+    --fdx-space-top: {{ section.settings.space_top | default: 24 }}px;
+    --fdx-space-bottom: {{ section.settings.space_bottom | default: 24 }}px;
+    --fdx-space-top-m: {{ section.settings.space_top | default: 24 | times: 0.6 | round }}px;
+    --fdx-space-bottom-m: {{ section.settings.space_bottom | default: 24 | times: 0.6 | round }}px;
+  }
+</style>

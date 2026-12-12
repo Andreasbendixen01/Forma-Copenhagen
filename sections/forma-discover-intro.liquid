@@ -1,0 +1,45 @@
+{%- comment -%}
+  FORMA DISCOVER — PAGE INTRO
+  Small label, big serif title and a short text. Empty fields fall back to
+  the page's own title and content, so the page can also be edited under Online Store › Pages.
+{%- endcomment -%}
+{%- render 'forma-discover-assets', section: section -%}
+
+{%- liquid
+  assign title = section.settings.title | default: page.title
+  assign text = section.settings.text
+  if text == blank and section.settings.use_page_content
+    assign text = page.content
+  endif
+-%}
+
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <header class="fdx-intro">
+      {%- if section.settings.label != blank -%}
+        <p class="fdx-label">{{ section.settings.label | escape }}</p>
+      {%- endif -%}
+      {%- if title != blank -%}
+        <h1 class="fdx-serif fdx-intro__title">{{ title | escape }}</h1>
+      {%- endif -%}
+      {%- if text != blank -%}
+        <div class="fdx-text">{{ text }}</div>
+      {%- endif -%}
+    </header>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Discover: page intro",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Small label", "default": "Discover Forma" },
+    { "type": "text", "id": "title", "label": "Title", "info": "Leave empty to use the page title." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "use_page_content", "label": "Use the page content when the text is empty", "default": true },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 }
+  ],
+  "presets": [{ "name": "Discover: page intro" }]
+}
+{% endschema %}

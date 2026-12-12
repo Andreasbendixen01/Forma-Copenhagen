@@ -1,0 +1,65 @@
+{%- comment -%}
+  FORMA DISCOVER — YOUR FORMA STRIP
+  Guests are invited to create their Forma; members are sent to My Desires.
+{%- endcomment -%}
+{%- render 'forma-discover-assets', section: section -%}
+
+{%- liquid
+  assign s = section.settings
+  if customer
+    assign label = s.member_label
+    assign title = s.member_title
+    assign text = s.member_text
+    assign button = s.member_button
+    assign url = s.member_link | default: '/pages/your-forma-my-desires'
+  else
+    assign label = s.guest_label
+    assign title = s.guest_title
+    assign text = s.guest_text
+    assign button = s.guest_button
+    capture join_url
+      render 'forma-auth-url', mode: 'join'
+    endcapture
+    assign url = s.guest_link | default: join_url
+  endif
+-%}
+
+{%- if title != blank -%}
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <aside class="fdx-cta">
+      <div>
+        {%- if label != blank -%}<p class="fdx-label">{{ label | escape }}</p>{%- endif -%}
+        <p class="fdx-serif fdx-cta__title">{{ title | escape }}</p>
+      </div>
+      {%- if text != blank -%}<p class="fdx-cta__text">{{ text | escape }}</p>{%- endif -%}
+      {%- if button != blank -%}
+        <a class="fdx-pill fdx-pill--paper" href="{{ url | strip }}">{{ button | escape }} <span aria-hidden="true">→</span></a>
+      {%- endif -%}
+    </aside>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Discover: Forma strip",
+  "settings": [
+    { "type": "header", "content": "For guests" },
+    { "type": "text", "id": "guest_label", "label": "Small label", "default": "Your Forma" },
+    { "type": "text", "id": "guest_title", "label": "Title", "default": "Save what you love. We keep an eye on it." },
+    { "type": "text", "id": "guest_text", "label": "Text", "default": "Tap ♡ and the piece lands in My Desires. We tell you when the price drops." },
+    { "type": "text", "id": "guest_button", "label": "Button text", "default": "Create your Forma" },
+    { "type": "url", "id": "guest_link", "label": "Button link", "info": "Leave empty to open sign-up." },
+    { "type": "header", "content": "For members" },
+    { "type": "text", "id": "member_label", "label": "Small label", "default": "Your Forma" },
+    { "type": "text", "id": "member_title", "label": "Title", "default": "Saw something you love?" },
+    { "type": "text", "id": "member_text", "label": "Text", "default": "Everything you tap ♡ on waits for you in My Desires." },
+    { "type": "text", "id": "member_button", "label": "Button text", "default": "Go to My Desires" },
+    { "type": "url", "id": "member_link", "label": "Button link" },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "presets": [{ "name": "Discover: Forma strip" }]
+}
+{% endschema %}

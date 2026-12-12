@@ -1,0 +1,32 @@
+{%- comment -%}
+  Product grid for the Discover sections, using the theme's own product card (with the heart).
+
+  products   – a product list setting (optional)
+  collection – used when products is empty (optional)
+  limit      – how many products
+  cols       – columns on desktop
+  cols_mobile – columns on phones (default 2)
+{%- endcomment -%}
+{%- liquid
+  assign cols_mobile = cols_mobile | default: 2
+  assign shown = 0
+-%}
+<div class="product-list fdx-products" style="--fdx-cols: {{ cols }}; --fdx-cols-mobile: {{ cols_mobile }}">
+  {%- if products != blank and products.size > 0 -%}
+    {%- for product in products limit: limit -%}
+      {%- render 'product-card', product: product, position: forloop.index -%}
+      {%- assign shown = shown | plus: 1 -%}
+    {%- endfor -%}
+  {%- elsif collection != blank -%}
+    {%- for product in collection.products limit: limit -%}
+      {%- render 'product-card', product: product, position: forloop.index -%}
+      {%- assign shown = shown | plus: 1 -%}
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- if shown == 0 and request.design_mode -%}
+    {%- for i in (1..limit) -%}
+      {%- render 'product-card-placeholder', loop_index: forloop.index0 -%}
+    {%- endfor -%}
+  {%- endif -%}
+</div>

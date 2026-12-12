@@ -1,0 +1,75 @@
+{%- comment -%}
+  SELECTED BRANDS — EVERY BRAND, A–Z
+  Fills itself: either from the brands in the menu (Content › Metaobjects › Mega menu brand logo)
+  or from every vendor in the shop. Brands the visitor follows are marked.
+{%- endcomment -%}
+{%- render 'forma-discover-assets', section: section -%}
+
+{%- liquid
+  assign s = section.settings
+  assign entries = ''
+  if s.source == 'menu'
+    for b in shop.metaobjects.mega_menu_brand_logo.values
+      assign name = b.name.value | strip
+      if name == blank
+        continue
+      endif
+      assign url = name | url_for_vendor
+      if b.collection.value != blank
+        assign url = b.collection.value.url
+      endif
+      assign entries = entries | append: name | append: '¦' | append: url | append: '¶'
+    endfor
+  else
+    for vendor in shop.vendors
+      assign url = vendor | url_for_vendor
+      assign entries = entries | append: vendor | append: '¦' | append: url | append: '¶'
+    endfor
+  endif
+  assign entries = entries | split: '¶' | uniq | sort_natural
+-%}
+
+{%- if entries.size > 0 -%}
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <section class="fdx-az" aria-label="{{ s.heading | escape }}">
+      <div class="fdx-az__head">
+        {%- if s.heading != blank -%}<h2 class="fdx-serif fdx-az__title">{{ s.heading | escape }}</h2>{%- endif -%}
+        {%- if s.count_label != blank -%}<p class="fdx-label">{{ s.count_label | replace: '[count]', entries.size | escape }}</p>{%- endif -%}
+      </div>
+      <ul class="fdx-az__list" role="list">
+        {%- for entry in entries -%}
+          {%- assign parts = entry | split: '¦' -%}
+          <li>
+            <a class="fdx-row" href="{{ parts[1] }}">
+              <span class="fdx-row__name">{{ parts[0] | escape }}</span>
+              <span class="fdx-row__note" data-fdx-follow-mark="{{ parts[0] | handleize }}">→</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Brands: A–Z",
+  "settings": [
+    {
+      "type": "select", "id": "source", "label": "Brands", "default": "menu",
+      "options": [
+        { "value": "menu", "label": "The brands in the menu" },
+        { "value": "vendors", "label": "Every vendor in the shop" }
+      ],
+      "info": "Menu brands are edited under Content › Metaobjects › Mega menu brand logo."
+    },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Every brand, A–Z" },
+    { "type": "text", "id": "count_label", "label": "Count", "default": "[count] houses", "info": "[count] is filled in. Leave empty to hide." },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "presets": [{ "name": "Brands: A–Z" }]
+}
+{% endschema %}
