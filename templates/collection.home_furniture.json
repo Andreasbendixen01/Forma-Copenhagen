@@ -1,0 +1,216 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "color_scheme": "",
+        "image_size": "auto",
+        "allow_transparent_header": false,
+        "show_image": false,
+        "reveal": true,
+        "enable_parallax": true,
+        "show_collection_title": false,
+        "show_collection_description": false,
+        "show_breadcrumb": false,
+        "content_width": "md",
+        "text_alignment": "center",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "collection_list_4RbACp": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_zFWWJG": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "scheme-6d7fbbd5-e9b9-4f26-a9f4-3af9c4eb667b",
+            "collection": "mens-t-shirt",
+            "image": "shopify://shop_images/19777534_1002172_844-Delicioso-Brown_01_31e23f95-4970-42c8-8fff-dbea9b203964.png",
+            "expand_collection": false,
+            "content_position": "place-self-center text-center",
+            "subheading": "T-Shirt",
+            "title": "",
+            "button_text": "",
+            "button_link": "",
+            "button_style": "solid",
+            "overlay_color": "#000000",
+            "overlay_opacity": 10
+          }
+        },
+        "collection_qUq6JE": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "scheme-6d7fbbd5-e9b9-4f26-a9f4-3af9c4eb667b",
+            "collection": "mens-shirt",
+            "image": "shopify://shop_images/19777534_1002172_844-Delicioso-Brown_01_64e42fbb-2e93-453f-9e95-56aef4b9697f.png",
+            "expand_collection": false,
+            "content_position": "place-self-center text-center",
+            "subheading": "Shirt",
+            "title": "",
+            "button_text": "",
+            "button_link": "",
+            "button_style": "solid",
+            "overlay_color": "#000000",
+            "overlay_opacity": 10
+          }
+        },
+        "collection_RNVNAn": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "scheme-6d7fbbd5-e9b9-4f26-a9f4-3af9c4eb667b",
+            "collection": "mens-knitwear",
+            "image": "shopify://shop_images/19777534_1002172_844-Delicioso-Brown_01_698022e5-f40c-4ee2-8e03-34dbe67c96b0.png",
+            "expand_collection": false,
+            "content_position": "place-self-center text-center",
+            "subheading": "Knitwear",
+            "title": "",
+            "button_text": "",
+            "button_link": "",
+            "button_style": "solid",
+            "overlay_color": "#000000",
+            "overlay_opacity": 10
+          }
+        },
+        "collection_kL8jgt": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "scheme-6d7fbbd5-e9b9-4f26-a9f4-3af9c4eb667b",
+            "collection": "mens-sweatshirt-hoodies",
+            "image": "shopify://shop_images/19777534_1002172_844-Delicioso-Brown_01_8a0e2cca-e122-4f68-b97b-00d9adfa0a2d.png",
+            "expand_collection": false,
+            "content_position": "place-self-center text-center",
+            "subheading": "Sweatshirt & hoodies",
+            "title": "",
+            "button_text": "",
+            "button_link": "",
+            "button_style": "solid",
+            "overlay_color": "#000000",
+            "overlay_opacity": 10
+          }
+        },
+        "collection_V9jf3q": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "scheme-6d7fbbd5-e9b9-4f26-a9f4-3af9c4eb667b",
+            "collection": "mens-jackets-coats",
+            "image": "shopify://shop_images/19777534_1002172_844-Delicioso-Brown_01_e05ba559-78cf-4687-9ccc-5244a5480929.png",
+            "expand_collection": false,
+            "content_position": "place-self-center text-center",
+            "subheading": "Jackets & Coats",
+            "title": "",
+            "button_text": "",
+            "button_link": "",
+            "button_style": "solid",
+            "overlay_color": "#000000",
+            "overlay_opacity": 10
+          }
+        },
+        "collection_8C8YLJ": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "scheme-6d7fbbd5-e9b9-4f26-a9f4-3af9c4eb667b",
+            "collection": "mens-shoes",
+            "image": "shopify://shop_images/19777534_1002172_844-Delicioso-Brown_01_c4801256-5e75-4959-87c3-27a22b769a43.png",
+            "expand_collection": false,
+            "content_position": "place-self-center text-center",
+            "subheading": "Shoes",
+            "title": "",
+            "button_text": "",
+            "button_link": "",
+            "button_style": "solid",
+            "overlay_color": "#000000",
+            "overlay_opacity": 10
+          }
+        }
+      },
+      "block_order": [
+        "collection_zFWWJG",
+        "collection_qUq6JE",
+        "collection_RNVNAn",
+        "collection_kL8jgt",
+        "collection_V9jf3q",
+        "collection_8C8YLJ"
+      ],
+      "name": "t:sections.collection_list.presets.collection_list.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "image_size": "xs",
+        "show_text_outside": false,
+        "space_items": false,
+        "stack_collections": false,
+        "collections_per_row_desktop": 4,
+        "stack_collections_mobile": false,
+        "collections_per_row_mobile": "1",
+        "subheading": "",
+        "title": "",
+        "content": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "push_promo_kwdrGx": {
+          "type": "push_promo",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "bordered": false,
+            "position": 5,
+            "size": "2",
+            "media_type": "video",
+            "video": "shopify://files/videos/Les deux.mp4",
+            "mobile_video": "shopify://files/videos/LD_PS27_campaign_film_final_9x16.mp4",
+            "overlay_color": "#0000004d",
+            "content_position": "align-self-center",
+            "alignment": "center",
+            "subheading": "",
+            "heading": "",
+            "heading_tag": "h4",
+            "style": "solid",
+            "link_text": "",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "push_promo_kwdrGx"
+      ],
+      "settings": {
+        "show_collection_breadcrumb": true,
+        "show_collection_intro": true,
+        "show_collection_seo_text": true,
+        "color_scheme": "",
+        "hide_product_information": false,
+        "products_per_page": 48,
+        "products_per_row_mobile": "2",
+        "products_size_desktop": "medium",
+        "show_grid_mode_selector": true,
+        "horizontal_spacing_factor": 0.2,
+        "vertical_spacing_factor": 0.2,
+        "filter_layout": "drawer",
+        "quick_links_menu": "",
+        "show_sort_by": true,
+        "show_filters": false,
+        "show_results_count": false,
+        "show_filter_group_name": false,
+        "show_filter_values_count": false,
+        "open_filters_by_default": false
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "collection_list_4RbACp",
+    "main"
+  ]
+}
