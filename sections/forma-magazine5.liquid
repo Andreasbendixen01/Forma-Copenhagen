@@ -663,11 +663,10 @@
     }
 
     window.FormaMagazine5 = { init: init, initAll: initAll };
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function () { initAll(); });
-    } else {
-      initAll();
-    }
+    // Run right away: this script sits directly after the section's markup, so the
+    // cards get their featured layout before the first paint instead of jumping into
+    // place after DOMContentLoaded.
+    initAll();
     document.addEventListener('shopify:section:load', function (event) { initAll(event.target); });
   })();
 </script>
