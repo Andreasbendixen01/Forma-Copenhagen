@@ -75,10 +75,13 @@
   .fm5-card__media { display: block; overflow: hidden; aspect-ratio: 4 / 5; background: var(--fm-card, #f4f3f0); }
   .fm5-card.is-lead .fm5-card__media { aspect-ratio: 3 / 2; }
   .fm5-card.is-side .fm5-card__media { aspect-ratio: 3 / 4; }
-  /* Dynamic small cards: tall portrait + square, tops aligned (mirrored on row 2) */
-  .fm5-card.is-side.is-r2 .fm5-card__media { aspect-ratio: 1 / 1; }
-  .fm5-card.is-side.is-alt .fm5-card__media { aspect-ratio: 1 / 1; }
-  .fm5-card.is-side.is-r2.is-alt .fm5-card__media { aspect-ratio: 3 / 4; }
+  /* Featured rows: every image in a row has the same height. On desktop the
+     lead story (6 of 12 columns, 3:2) sets the height and the two small cards match it. */
+  @media (min-width: 1200px) {
+    .fm5-grid { container-type: inline-size; }
+    .fm5-card.is-lead .fm5-card__media,
+    .fm5-card.is-side .fm5-card__media { aspect-ratio: auto; height: calc((50cqw - var(--fm5-gap-x, 24px) / 2) * 2 / 3); }
+  }
   .fm5-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
   .fm5-card__link:hover .fm5-card__media img { transform: scale(1.025); }
   .fm5-card__kicker { margin-top: 6px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--fm-muted, #5e5e5e); }
@@ -753,3 +756,4 @@
   ]
 }
 {% endschema %}
+
