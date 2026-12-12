@@ -11,14 +11,14 @@
   "sections": {
     "hero": {
       "type": "forma-edit-hero",
-      "disabled": true,
       "settings": {
+        "image": "shopify://shop_images/Skaermbillede_2026-12-12_kl._14.10.44.png",
         "label": "The Forma Edit · Winter 2026",
         "title": "The quiet\nseason.",
         "text": "<p>Wool, weight and calm colours. The pieces we would wear from the first frost to the first light evening.</p>",
         "button_label": "",
         "button_link": "",
-        "text_color": "dark",
+        "text_color": "light",
         "shade": false,
         "height": "medium",
         "height_mobile": 460,
