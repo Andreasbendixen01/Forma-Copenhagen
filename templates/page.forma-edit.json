@@ -11,6 +11,7 @@
   "sections": {
     "hero": {
       "type": "forma-edit-hero",
+      "disabled": true,
       "settings": {
         "label": "The Forma Edit · Winter 2026",
         "title": "The quiet\nseason.",
