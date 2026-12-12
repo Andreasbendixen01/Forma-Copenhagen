@@ -213,6 +213,11 @@
     const collections =
       window.Forma.wishlists.getAll();
 
+    const count = document.querySelector("[data-wish-collections-count]");
+    if (count) {
+      count.textContent = collections.length ? ` · ${collections.length}` : "";
+    }
+
     if (!collections.length) {
       grid.hidden = true;
       grid.innerHTML = "";

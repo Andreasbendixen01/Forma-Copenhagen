@@ -43,37 +43,13 @@
           {% render 'forma-yf-frame',
             chapter: 'passport',
             title: yf_title,
-            text: 'One membership for the brands, places and experiences you discover. The more you explore, the more it opens.'
+            text: 'One membership for the brands, places and experiences you discover. Collect points as you explore. Plus and Privé benefits open as our partners join Forma.'
           %}
 
-          {%- comment -%} HERO: card + identity {%- endcomment -%}
-          <section class="pp-hero">
-            <div class="pp-hero__intro">
-              <p class="fy-eyebrow">Your Passport</p>
-              <p class="pp-hero__text" data-pp-hero-text>
-                Follow brands and save the pieces you love: every step brings you closer to the next level.
-              </p>
-
-              <div class="pp-hero__actions">
-                <button class="pp-button pp-button--dark" type="button" data-pp-present>
-                  <span>Show my Passport</span>
-                  <span aria-hidden="true">→</span>
-                </button>
-
-                <button class="pp-wallet" type="button" disabled aria-disabled="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-                    <rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
-                    <path d="M3 9.5h18" stroke="currentColor" stroke-width="1.4"/>
-                    <circle cx="16.5" cy="14" r="1.3" fill="currentColor"/>
-                  </svg>
-                  <span class="pp-wallet__label">
-                    <span>Add to Wallet</span>
-                    <small>Apple &amp; Google Wallet · Coming soon</small>
-                  </span>
-                </button>
-              </div>
-            </div>
-
+          {%- comment -%}
+            THE TOP: the member card (tap to show it at a partner) and the level box
+          {%- endcomment -%}
+          <div class="pp-top">
             <div class="pp-hero__stage">
               <article
                 class="pp-card"
@@ -95,26 +71,26 @@
                 </div>
 
                 <div class="pp-card__bottom">
-                  <div class="pp-card__meta">
+                  <div class="pp-card__meta pp-card__meta--since">
                     <span>Member since</span>
                     <strong data-pp-card-since>{{ 'now' | date: '%B %Y' }}</strong>
                   </div>
-                  <div class="pp-card__meta">
+                  <div class="pp-card__meta pp-card__meta--points">
                     <span>Points</span>
                     <strong data-pp-card-points>—</strong>
                   </div>
                   <p class="pp-card__number" data-pp-card-number data-raw="{{ customer.id }}">{{ customer.id }}</p>
                 </div>
               </article>
+              <span class="pp-card__ring" aria-hidden="true"></span>
+              <button class="pp-show" type="button" data-pp-present>
+                <span>Show my Passport</span>
+                <span aria-hidden="true">→</span>
+              </button>
             </div>
-          </section>
 
-          {%- comment -%} ON THIS PAGE: everything the Passport holds, at a glance {%- endcomment -%}
-          <nav class="fpi" data-forma-page-index aria-label="On this page" hidden
-            data-items='[["[data-pp-level]","Your level"],["[data-pp-earn]","Ways to earn"],["[data-pp-history]","History"],["[data-pp-tiers]","Levels"],["[data-pp-benefits]","Benefits"]]'></nav>
-
-          {%- comment -%} LEVEL + POINTS {%- endcomment -%}
-          <section class="pp-level" data-pp-level aria-label="Your membership level" aria-live="polite"></section>
+            <section class="pp-level" data-pp-level aria-label="Your membership level" aria-live="polite"></section>
+          </div>
 
           {%- comment -%} WAYS TO EARN + HISTORY {%- endcomment -%}
           <section class="pp-split">
@@ -122,11 +98,22 @@
             <div class="pp-history" data-pp-history></div>
           </section>
 
-          {%- comment -%} LEVELS {%- endcomment -%}
-          <section class="pp-tiers" data-pp-tiers aria-label="Membership levels"></section>
+          {%- comment -%} LEVELS, then what is coming to Forma {%- endcomment -%}
+          <div class="pp-levels">
+            <section class="pp-tiers" data-pp-tiers aria-label="Membership levels"></section>
+            <section class="pp-benefits" data-pp-benefits aria-label="Passport benefits"></section>
+          </div>
 
-          {%- comment -%} PARTNER BENEFITS {%- endcomment -%}
-          <section class="pp-benefits" data-pp-benefits aria-label="Passport benefits"></section>
+          {%- comment -%} WALLET: not live yet, and it says so {%- endcomment -%}
+          <p class="pp-wallet-note">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+              <rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M3 9.5h18" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="16.5" cy="14" r="1.3" fill="currentColor"/>
+            </svg>
+            <span>Apple &amp; Google Wallet</span>
+            <span class="pp-soon">Coming soon</span>
+          </p>
 
           {%- comment -%} PRESENTATION MODE {%- endcomment -%}
           <div class="pp-present" data-pp-present-layer hidden>
@@ -181,7 +168,6 @@
             }
           </script>
 
-          {% render 'forma-yf-next', chapter: 'passport' %}
 
         {%- else -%}
 
@@ -213,7 +199,6 @@
 
 {%- if customer -%}
   <script src="{{ 'forma-passport-page.js' | asset_url }}" defer></script>
-  <script src="{{ 'forma-page-index.js' | asset_url }}" defer></script>
 {%- endif -%}
 
 {% schema %}

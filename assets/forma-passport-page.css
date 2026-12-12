@@ -1306,10 +1306,6 @@
 }
 
 
-/* Shared Your Forma frame: room between the Passport actions and "On this page" */
-.pp-hero + .fpi {
-  margin-top: clamp(32px, 4vw, 56px);
-}
 
 
 /* Perks that open as partners join: shown plainly, a step quieter */

@@ -1,109 +1,9 @@
 {%- comment -%}
-  Compact layout for the Collections page only: same texts and buttons, less empty space,
-  so the collections themselves are visible without scrolling far.
+  FORMA — COLLECTIONS
+  My promises (gifts the member is getting) in a champagne box, then
+  the member's own collections as boxes. Styles: forma-yf-boxes.css.
 {%- endcomment -%}
 {{ 'forma-for-you.css' | asset_url | stylesheet_tag }}
-
-<style>
-  /* The page header already says what Collections are: keep only the action here */
-  .forma-standalone-page--collections .forma-wish-collections .forma-dashboard-section__heading {
-    display: none;
-  }
-
-  .forma-standalone-page--collections .forma-wish-collections .forma-dashboard-section__header {
-    justify-content: flex-start;
-  }
-
-  /* With My promises above, the member's own collections get their heading
-     back, so "Create collection" never reads as part of the gifts */
-  .forma-standalone-page--collections:has(.forma-promises:not([hidden])) .forma-wish-collections {
-    margin-top: clamp(36px, 4vw, 56px);
-    border-top: 1px solid var(--forma-line, rgba(23, 23, 23, 0.12));
-  }
-
-  .forma-standalone-page--collections:has(.forma-promises:not([hidden])) .forma-wish-collections .forma-dashboard-section__heading {
-    display: block;
-  }
-
-  .forma-standalone-page--collections:has(.forma-promises:not([hidden])) .forma-wish-collections .forma-dashboard-section__header {
-    justify-content: space-between;
-  }
-
-  @media (max-width: 749px) {
-    .forma-standalone-page--collections:has(.forma-promises:not([hidden])) .forma-wish-collections .forma-dashboard-section__header {
-      row-gap: 20px;
-    }
-  }
-
-  /* Collections section: sits right under the header instead of far below it */
-  .forma-standalone-page--collections .forma-wish-collections {
-    margin-top: 0;
-    padding: clamp(28px, 3vw, 44px) 0 clamp(56px, 6vw, 96px);
-  }
-
-  .forma-standalone-page--collections .forma-wish-collections .forma-dashboard-section__header {
-    margin-bottom: clamp(24px, 2.5vw, 36px);
-    align-items: flex-end;
-  }
-
-  .forma-standalone-page--collections .forma-wish-collections .forma-dashboard-section__eyebrow {
-    margin-bottom: 12px;
-  }
-
-  .forma-standalone-page--collections .forma-wish-collections .forma-dashboard-section__title {
-    font-size: clamp(28px, 2.6vw, 40px);
-  }
-
-  .forma-standalone-page--collections .forma-wish-collections .forma-dashboard-section__description {
-    margin-top: 10px;
-    font-size: 14px;
-  }
-
-  /* Cards: four per row on wide screens so each card is less tall */
-  @media screen and (min-width: 1200px) {
-    .forma-standalone-page--collections .forma-wish-collections__grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  .forma-standalone-page--collections .forma-wish-card__content {
-    padding-top: 16px;
-  }
-
-  .forma-standalone-page--collections .forma-wish-card__occasion {
-    margin-bottom: 8px;
-  }
-
-  .forma-standalone-page--collections .forma-wish-card__title {
-    font-size: clamp(24px, 2vw, 32px);
-  }
-
-  .forma-standalone-page--collections .forma-wish-card__meta {
-    margin-top: 16px;
-    padding-top: 14px;
-  }
-
-  /* Empty state: not a tall empty block either */
-  .forma-standalone-page--collections .forma-wish-collections__empty {
-    min-height: 0;
-    padding: 40px 0;
-  }
-
-  .forma-standalone-page--collections .forma-wish-collections__empty-index {
-    margin-bottom: 24px;
-  }
-
-  /* Phones: landscape covers, so two collections fit on one screen */
-  @media screen and (max-width: 599px) {
-    .forma-standalone-page--collections .forma-wish-card__cover {
-      aspect-ratio: 4 / 3;
-    }
-
-    .forma-standalone-page--collections .forma-wish-card__title {
-      font-size: 24px;
-    }
-  }
-</style>
 
 <section class="forma-standalone-page forma-standalone-page--collections">
 
@@ -111,14 +11,12 @@
 
     {% render 'forma-yf-frame',
       chapter: 'collections',
-      title: 'Your own worlds within Forma.',
+      title: 'Your worlds, {name}.',
       text: 'Gather the pieces you love into your own worlds: a season, a trip, a wedding, a home. Plan them, keep them private or share them.'
     %}
 
     {% render 'forma-gift-promises' %}
     {% render 'forma-wish-collections' %}
-
-    {% render 'forma-yf-next', chapter: 'collections' %}
 
   </div>
 

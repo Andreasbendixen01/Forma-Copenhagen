@@ -1,0 +1,1821 @@
+/* ==========================================================
+   FORMA — YOUR FORMA BOXES
+   The box layout shared by every Your Forma page: toned surfaces
+   (paper ground, image tone, ink for the key box, champagne for
+   the personal one), 8px between boxes, sharp corners, pills for
+   controls. Product photos sit in the tone: their light studio
+   background melts into it (multiply), so pieces read as objects
+   on the surface. Loaded by snippets/forma-yf-frame.liquid.
+   Colours and type only from assets/forma-system.css.
+   ========================================================== */
+
+:root {
+  --yfb-paper: var(--forma-paper, #f6f6f2);
+  --yfb-ink: var(--forma-ink, #171717);
+  --yfb-tone: var(--forma-image, #ecebe6);
+  --yfb-champagne: var(--forma-champagne, #d9c8a6);
+  --yfb-on-champagne: #3f3a30;
+  --yfb-muted: rgba(23, 23, 23, 0.66);
+  --yfb-line: rgba(23, 23, 23, 0.12);
+  --yfb-gap: 8px;
+  --yfb-pad: clamp(16px, 2vw, 24px);
+}
+
+/* ---------- Product cards: one box each ---------- */
+
+.fy-card {
+  background: var(--yfb-tone);
+}
+
+.fy-card__media {
+  background: var(--yfb-tone);
+}
+
+.fy-card__img {
+  inset: clamp(12px, 1.6vw, 20px);
+  width: calc(100% - 2 * clamp(12px, 1.6vw, 20px));
+  height: calc(100% - 2 * clamp(12px, 1.6vw, 20px));
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: brightness(1.045);
+}
+
+.fy-card__body {
+  padding: 0 clamp(12px, 1.4vw, 16px) clamp(12px, 1.4vw, 16px);
+}
+
+.fy-card__badges span {
+  border-radius: var(--forma-radius-pill, 999px);
+  background: var(--yfb-paper);
+}
+
+.fy-card__save,
+.fy-card__dismiss {
+  background: transparent;
+}
+
+.fy-card__save:hover,
+.fy-card__dismiss:hover {
+  background: var(--yfb-paper);
+}
+
+/* ---------- Pill bars (filters, views, sort) ---------- */
+
+.yfb-pills {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+  border-radius: var(--forma-radius-pill, 999px);
+  background: var(--yfb-tone);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.yfb-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.yfb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--forma-radius-pill, 999px);
+  background: transparent;
+  color: var(--yfb-ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.yfb-pill:hover {
+  background: rgba(23, 23, 23, 0.06);
+}
+
+.yfb-pill.is-active,
+.yfb-pill[aria-pressed="true"],
+.yfb-pill[aria-selected="true"] {
+  background: var(--yfb-ink);
+  color: #fff;
+}
+
+/* ---------- My Desires ---------- */
+
+.md-summary {
+  padding: var(--yfb-pad);
+  background: var(--yfb-champagne);
+  color: var(--yfb-ink);
+}
+
+.md-summary__headline {
+  font-size: clamp(22px, 2.2vw, 32px);
+}
+
+.md-summary__headline em {
+  border-bottom-color: rgba(23, 23, 23, 0.35);
+}
+
+.md-summary__tiles {
+  margin-top: clamp(18px, 2vw, 28px);
+  border-top: 1px solid rgba(23, 23, 23, 0.18);
+}
+
+.md-stat + .md-stat {
+  border-left-color: rgba(23, 23, 23, 0.18);
+}
+
+.md-stat__label,
+.md-stat__note {
+  color: var(--yfb-on-champagne);
+}
+
+.md-stat--action.is-active .md-stat__label {
+  color: var(--yfb-ink);
+}
+
+.md-toolbar {
+  margin: clamp(16px, 2vw, 24px) 0;
+}
+
+.md-toolbar__inner {
+  padding: 6px;
+  border: 0;
+  background: var(--yfb-tone);
+  box-shadow: none;
+}
+
+.md-chip {
+  height: 40px;
+  background: transparent;
+}
+
+.md-chip:hover {
+  background: rgba(23, 23, 23, 0.06);
+}
+
+.md-density {
+  background: var(--yfb-paper);
+}
+
+.md-sort__button {
+  height: 40px;
+}
+
+.md-grid {
+  gap: var(--yfb-gap);
+}
+
+[data-md-inspired]:not([hidden]) {
+  margin-top: clamp(24px, 3vw, 40px);
+  padding: var(--yfb-pad);
+  background: var(--yfb-tone);
+}
+
+/* "Add to collection": a paper pill on the box (a round + on a phone) */
+.fy-card__top .md-collect {
+  min-height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--forma-radius-pill, 999px);
+  background: var(--yfb-paper);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.fy-card__top .md-collect:hover {
+  background: var(--yfb-ink);
+  color: #fff;
+}
+
+.fy-card__top .md-collect.is-added {
+  background: var(--yfb-ink);
+  color: #fff;
+}
+
+@media (max-width: 599px) {
+  .fy-card__top .md-collect {
+    min-height: 0;
+    padding: 0;
+  }
+}
+
+[data-md-inspired] .fy-card,
+[data-md-inspired] .fy-card__media {
+  background: var(--yfb-paper);
+}
+
+@media screen and (max-width: 699px) {
+  .md-summary__headline {
+    font-size: 21px;
+  }
+
+  .md-summary__tiles {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 16px;
+  }
+
+  .md-stat,
+  .md-stat + .md-stat {
+    gap: 4px;
+    padding: 14px 12px 14px 0;
+    border-left: 0;
+  }
+
+  .md-stat:nth-child(even) {
+    padding-left: 12px;
+    border-left: 1px solid rgba(23, 23, 23, 0.18);
+  }
+
+  .md-stat:nth-child(n + 3) {
+    border-top: 1px solid rgba(23, 23, 23, 0.18);
+  }
+
+  .md-stat__value {
+    font-size: 16px;
+  }
+
+  .md-stat__note {
+    font-size: 11px;
+  }
+}
+
+/* ---------- Grids of boxes ---------- */
+
+.fy-grid {
+  gap: var(--yfb-gap);
+}
+
+/* ---------- For You ---------- */
+
+.fyx-top {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: var(--yfb-gap);
+}
+
+.fyx-hero,
+.fyx-style {
+  min-height: 560px;
+}
+
+.fyx-hero {
+  background: var(--yfb-tone);
+}
+
+.fyx-hero[hidden] {
+  display: none;
+}
+
+.fyx-hero[hidden] + .fyx-style {
+  grid-column: 1 / -1;
+  min-height: 0;
+}
+
+.fyx-hero__skeleton {
+  height: 100%;
+  min-height: 560px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent) var(--yfb-tone);
+  background-size: 200% 100%;
+  animation: fyx-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes fyx-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+.fyx-hero__piece {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  height: 100%;
+  min-height: 560px;
+}
+
+.fyx-hero__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fyx-hero__count {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  z-index: 2;
+  margin: 0;
+  color: var(--yfb-muted);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fyx-hero__media {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-height: 0;
+  margin: 44px 28px 0;
+}
+
+.fyx-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: brightness(1.045);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fyx-hero__media:hover .fyx-hero__img {
+  transform: scale(1.03);
+}
+
+.fyx-hero .forma-save-button--card {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--yfb-ink);
+}
+
+.fyx-hero .forma-save-button--card svg {
+  width: 20px;
+  height: 20px;
+}
+
+.fyx-hero__thumbs {
+  display: flex;
+  gap: 4px;
+  padding: 12px 24px 20px;
+}
+
+.fyx-hero__thumb {
+  width: 48px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  background: var(--yfb-paper);
+  cursor: pointer;
+}
+
+.fyx-hero__thumb.is-current {
+  outline: 1px solid var(--yfb-ink);
+  outline-offset: -1px;
+}
+
+.fyx-hero__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: brightness(1.045);
+}
+
+.fyx-hero__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 0;
+  padding: 28px 24px 24px;
+  border-left: var(--yfb-gap) solid var(--yfb-paper);
+}
+
+.fyx-hero__brand {
+  margin: 28px 0 0;
+  color: var(--yfb-muted);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fyx-hero__title {
+  margin: 8px 0 0;
+  font-size: clamp(24px, 2.3vw, 30px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.fyx-hero__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.fyx-hero__price {
+  margin: 10px 0 0;
+  font-size: 15px;
+}
+
+.fyx-hero__price s {
+  margin-right: 6px;
+  color: var(--yfb-muted);
+}
+
+.fyx-hero__match {
+  margin: 0 0 6px;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.fyx-hero__reason {
+  margin: 0 0 18px;
+  color: var(--yfb-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.fyx-hero__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.fyx-round {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--yfb-paper);
+  color: var(--yfb-ink);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.fyx-round:hover {
+  background: var(--yfb-ink);
+  color: #fff;
+}
+
+.fyx-cta {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--forma-radius-pill, 999px);
+  background: var(--yfb-ink);
+  color: #fff;
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.fyx-cta:hover {
+  color: #fff;
+  opacity: 0.88;
+}
+
+.fyx-hero__quiet {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.fyx-hero__quiet button {
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--yfb-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.fyx-hero__quiet button:hover {
+  color: var(--yfb-ink);
+}
+
+/* The champagne box: the Style Edition above, what Forma knows below */
+.fyx-style {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px;
+  background: var(--yfb-champagne);
+  color: var(--yfb-ink);
+}
+
+.fyx-taste {
+  padding-top: 14px;
+  border-top: 1px solid rgba(23, 23, 23, 0.2);
+}
+
+.fyx-taste:empty {
+  display: none;
+}
+
+.fyx-taste__words {
+  margin: 10px 0 0;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.fyx-taste__words--soft {
+  color: var(--yfb-on-champagne);
+  font-size: 16px;
+}
+
+.fyx-word {
+  display: inline;
+  padding: 8px 0; /* inline: a taller tap area without moving the text */
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.fyx-word:hover,
+.fyx-word.is-active {
+  text-decoration-color: currentColor;
+}
+
+.fyx-taste__price {
+  white-space: nowrap;
+}
+
+.fyx-tune {
+  margin-top: 12px;
+  color: var(--yfb-on-champagne);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.fyx-tune p {
+  margin: 0;
+}
+
+.fyx-tune[hidden] {
+  display: none;
+}
+
+.fyx-taste__actions {
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+/* The view bar and the grid */
+.fyx-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin: 12px 0 var(--yfb-gap);
+  scroll-margin-top: calc(var(--sticky-area-height, 0px) + 16px);
+}
+
+.fyx-bar[hidden] {
+  display: none;
+}
+
+.fyx-tabs {
+  max-width: 100%;
+}
+
+.fyx-count {
+  margin: 0;
+  color: var(--yfb-muted);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fyx-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: var(--yfb-gap);
+  padding: 8px 8px 8px 16px;
+  background: var(--yfb-tone);
+  font-size: 13px;
+}
+
+.fyx-brands {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--yfb-gap);
+}
+
+.fyx-brands .fy-brand {
+  padding-bottom: 12px;
+  background: var(--yfb-tone);
+}
+
+.fyx-brands .fy-brand__foot,
+.fyx-brands .fy-brand__picks {
+  padding-right: 12px;
+  padding-left: 12px;
+}
+
+.fyx-view__foot {
+  margin: 16px 0 0;
+}
+
+@media screen and (max-width: 1199px) {
+  .fyx-brands { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 899px) {
+  .fyx-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fyx-hero,
+  .fyx-style,
+  .fyx-hero__piece,
+  .fyx-hero__skeleton {
+    min-height: 0;
+  }
+
+  .fyx-hero__skeleton {
+    height: 520px;
+  }
+
+  .fyx-hero__piece {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fyx-hero__media {
+    flex: none;
+    height: 300px;
+    margin: 40px 24px 0;
+  }
+
+  .fyx-hero__thumbs {
+    padding: 12px 16px;
+  }
+
+  .fyx-hero__thumb {
+    flex: 1;
+    width: auto;
+    height: 56px;
+  }
+
+  .fyx-hero__info {
+    gap: 14px;
+    padding: 16px;
+    border-top: var(--yfb-gap) solid var(--yfb-paper);
+    border-left: 0;
+  }
+
+  .fyx-hero__brand {
+    margin-top: 0;
+  }
+
+  .fyx-hero__title {
+    font-size: 22px;
+  }
+
+  .fyx-hero__match {
+    font-size: 16px;
+  }
+
+  .fyx-hero__reason {
+    margin-bottom: 14px;
+  }
+
+  .fyx-style {
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .fse-word {
+    font-size: 40px;
+  }
+
+  .fse-word br {
+    display: none;
+  }
+
+  .fyx-taste__words {
+    font-size: 18px;
+  }
+
+  .fyx-bar {
+    margin-top: 12px;
+  }
+
+  .fyx-tabs {
+    width: 100%;
+  }
+
+  .fyx-brands {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Your Forma: the overview ---------- */
+
+.fho-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: 296px;
+  gap: var(--yfb-gap);
+}
+
+.fho-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 20px;
+  background: var(--yfb-tone);
+  color: var(--yfb-ink);
+  text-decoration: none;
+}
+
+.fho-box:hover {
+  color: var(--yfb-ink);
+}
+
+.fho-box:focus-visible {
+  outline: 2px solid var(--yfb-ink);
+  outline-offset: 2px;
+}
+
+.fho-box--for-you {
+  grid-column: span 6;
+  grid-row: span 2;
+  padding: 24px;
+}
+
+.fho-box--desires,
+.fho-box--collections {
+  grid-column: span 3;
+}
+
+.fho-box--passport {
+  grid-column: span 6;
+  padding: 24px;
+  background: var(--yfb-ink);
+  color: #fff;
+}
+
+.fho-box--passport:hover {
+  color: #fff;
+}
+
+.fho-label {
+  color: var(--yfb-muted);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fho-label--gold {
+  color: var(--yfb-champagne);
+}
+
+.fho-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.fho-arrow,
+.fho-go span[aria-hidden] {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fho-box:hover .fho-arrow,
+.fho-box:hover .fho-go span[aria-hidden] {
+  transform: translateX(4px);
+}
+
+.fho-fill {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 0;
+}
+
+.fho-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: brightness(1.045);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fho-box:hover .fho-img {
+  transform: scale(1.04);
+}
+
+.fho-media {
+  display: block;
+  flex: 1;
+  min-height: 0;
+}
+
+.fho-media--hero {
+  margin: 24px 56px 0;
+}
+
+.fho-media--empty,
+.fho-thumbs--empty {
+  display: grid;
+  place-items: center;
+  background: var(--yfb-paper);
+  color: rgba(23, 23, 23, 0.35);
+  font-size: 28px;
+}
+
+.fho-thumbs {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  min-height: 0;
+}
+
+.fho-thumbs--empty {
+  grid-template-columns: 1fr;
+}
+
+.fho-thumb {
+  display: block;
+  min-height: 0;
+  background: var(--yfb-paper);
+}
+
+.fho-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fho-name {
+  overflow: hidden;
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.fho-line {
+  color: var(--yfb-muted);
+  font-size: 12px;
+}
+
+.fho-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.fho-big {
+  font-size: clamp(28px, 2.8vw, 36px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.fho-go {
+  flex: none;
+  font-size: 13px;
+}
+
+/* The member card */
+.fho-card__ring {
+  position: absolute;
+  top: -80px;
+  right: -60px;
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(217, 200, 166, 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.fho-card__top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.fho-card__mark {
+  font-size: 13px;
+  letter-spacing: 0.3em;
+}
+
+.fho-card__body {
+  position: relative;
+  display: block;
+}
+
+.fho-card__name {
+  display: block;
+  overflow: hidden;
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.fho-card__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+}
+
+.fho-bar {
+  display: block;
+  height: 2px;
+  margin-top: 16px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.fho-bar span {
+  display: block;
+  height: 2px;
+  background: var(--yfb-champagne);
+}
+
+.fho-card__line {
+  display: block;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+}
+
+/* Before the script: quiet boxes, no layout jump */
+.fho.is-loading .fho-fill:empty,
+.fho.is-loading .fho-box--passport:empty {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  background-size: 200% 100%;
+  animation: fyx-shimmer 1.4s ease-in-out infinite;
+}
+
+/* Activity and Membership: two quiet rows */
+.fho-rows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+  margin-top: 4px;
+  border-top: 1px solid var(--yfb-line);
+}
+
+.fho-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--yfb-line);
+  color: var(--yfb-ink);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.fho-row__meta {
+  color: var(--yfb-muted);
+  font-size: 13px;
+}
+
+.fho-row:hover .fho-row__meta {
+  color: var(--yfb-ink);
+}
+
+@media screen and (max-width: 899px) {
+  .fho-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+
+  .fho-box {
+    padding: 14px;
+  }
+
+  .fho-box--for-you {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    height: 320px;
+    padding: 16px;
+  }
+
+  .fho-box--desires,
+  .fho-box--collections {
+    grid-column: span 1;
+    height: 230px;
+  }
+
+  .fho-box--passport {
+    grid-column: 1 / -1;
+    height: 184px;
+    padding: 18px;
+  }
+
+  .fho-label {
+    font-size: 10px;
+  }
+
+  .fho-media--hero {
+    margin: 12px 8px 0;
+  }
+
+  .fho-big {
+    font-size: 24px;
+    line-height: 1.05;
+  }
+
+  .fho-go__text {
+    display: none;
+  }
+
+  .fho-go {
+    font-size: 20px;
+  }
+
+  .fho-name {
+    font-size: 17px;
+  }
+
+  .fho-line {
+    font-size: 11px;
+  }
+
+  .fho-card__ring {
+    top: -40px;
+    right: -30px;
+    width: 180px;
+    height: 180px;
+  }
+
+  .fho-card__mark {
+    font-size: 12px;
+  }
+
+  .fho-card__name {
+    font-size: 26px;
+  }
+
+  .fho-card__meta {
+    margin-top: 6px;
+    font-size: 12px;
+  }
+
+  .fho-bar {
+    margin-top: 12px;
+  }
+
+  .fho-card__line {
+    margin-top: 6px;
+    font-size: 11px;
+  }
+
+  .fho-rows {
+    grid-template-columns: 1fr;
+    margin-top: 12px;
+  }
+
+  .fho-row {
+    min-height: 52px;
+  }
+}
+
+/* ---------- Every Your Forma page sits on paper ---------- */
+
+body:has([data-yf-frame]),
+.forma-standalone-page:has([data-yf-frame]) {
+  background-color: var(--yfb-paper);
+}
+
+/* ---------- Collections ---------- */
+
+/* My promises: the gifts the member is getting, in champagne */
+.forma-standalone-page--collections .forma-promises:not([hidden]) {
+  margin: 0;
+  padding: var(--yfb-pad);
+  background: var(--yfb-champagne);
+  color: var(--yfb-ink);
+}
+
+.forma-promises .forma-dashboard-section__header {
+  margin-bottom: 14px;
+}
+
+.forma-promises .forma-dashboard-section__eyebrow {
+  margin: 0 0 6px;
+  color: var(--yfb-on-champagne);
+}
+
+.forma-promises .forma-dashboard-section__title {
+  font-size: clamp(22px, 2vw, 28px);
+}
+
+.forma-promises .forma-dashboard-section__description {
+  max-width: 52ch;
+  margin-top: 6px;
+  color: var(--yfb-on-champagne);
+  font-size: 13px;
+}
+
+.forma-promises__total {
+  color: var(--yfb-on-champagne);
+  font-size: 12px;
+}
+
+.forma-promises__lists {
+  gap: var(--yfb-gap);
+}
+
+.forma-promises .forma-promise-list {
+  padding: 16px 18px;
+  border: 0;
+  background: var(--yfb-paper);
+}
+
+.forma-promises .forma-promise__image {
+  background: var(--yfb-tone);
+}
+
+.forma-promises .forma-promise__image img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: brightness(1.045);
+}
+
+/* Your collections: a small label, the action as an ink pill */
+.forma-standalone-page--collections .forma-wish-collections {
+  margin-top: 0;
+  padding: 20px 0 clamp(40px, 5vw, 72px);
+  border-top: 0;
+}
+
+.forma-standalone-page--collections .forma-wish-collections .forma-dashboard-section__header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: var(--yfb-gap);
+}
+
+.forma-wish-collections__label {
+  margin: 0;
+  color: var(--yfb-muted);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.forma-standalone-page--collections .forma-wish-collections__create {
+  align-self: center;
+}
+
+.forma-standalone-page--collections .forma-wish-collections__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--yfb-gap);
+}
+
+/* Each collection is one box */
+.forma-standalone-page--collections .forma-wish-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--yfb-tone);
+}
+
+.forma-standalone-page--collections .forma-wish-card__cover {
+  aspect-ratio: auto;
+  height: 300px;
+  margin: var(--yfb-gap) var(--yfb-gap) 0;
+  background: var(--yfb-paper);
+}
+
+.forma-standalone-page--collections .forma-wish-card__cover > img {
+  padding: 24px;
+  background: var(--yfb-tone);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: brightness(1.045);
+}
+
+.forma-standalone-page--collections .forma-wish-card__mosaic {
+  gap: 4px;
+  background: var(--yfb-paper);
+}
+
+.forma-standalone-page--collections .forma-wish-card__mosaic img {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  background: var(--yfb-tone);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: brightness(1.045);
+}
+
+.forma-standalone-page--collections .forma-wish-card__mosaic img:first-child {
+  padding: 16px;
+}
+
+.forma-standalone-page--collections .forma-wish-card__index {
+  top: 12px;
+  left: 12px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.forma-standalone-page--collections .forma-wish-card__visibility {
+  top: 10px;
+  right: 10px;
+  padding: 4px 9px;
+  border-radius: var(--forma-radius-pill, 999px);
+  background: var(--yfb-paper);
+  letter-spacing: 0.1em;
+}
+
+.forma-standalone-page--collections .forma-wish-card__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px 20px 20px;
+}
+
+.forma-standalone-page--collections .forma-wish-card__occasion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: var(--yfb-muted);
+}
+
+.forma-standalone-page--collections .forma-wish-card__countdown {
+  margin-left: 0;
+}
+
+.forma-standalone-page--collections .forma-wish-card__title {
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.forma-standalone-page--collections .forma-wish-card__meta {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 0;
+  color: var(--yfb-muted);
+  font-size: 13px;
+}
+
+.forma-standalone-page--collections .forma-wish-card__meta a {
+  gap: 8px;
+}
+
+.forma-standalone-page--collections .forma-wish-collections__empty {
+  min-height: 0;
+  padding: var(--yfb-pad);
+  border: 0;
+  background: var(--yfb-tone);
+}
+
+@media screen and (max-width: 899px) {
+  .forma-standalone-page--collections .forma-wish-collections__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .forma-standalone-page--collections .forma-wish-card__cover {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .forma-standalone-page--collections .forma-wish-card__content {
+    padding: 12px 12px 14px;
+  }
+
+  .forma-standalone-page--collections .forma-wish-card__mosaic img {
+    padding: 4px;
+  }
+
+  .forma-standalone-page--collections .forma-wish-card__mosaic img:first-child,
+  .forma-standalone-page--collections .forma-wish-card__cover > img {
+    padding: 10px;
+  }
+
+  .forma-standalone-page--collections .forma-wish-card__title {
+    font-size: 19px;
+  }
+
+  .forma-standalone-page--collections .forma-wish-card__meta {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 12px;
+  }
+
+  .forma-standalone-page--collections .forma-wish-card__meta a span:first-child {
+    display: none;
+  }
+}
+
+/* ---------- Passport ---------- */
+
+.pp > section + section {
+  margin-top: 0;
+}
+
+.pp-top {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--yfb-gap);
+}
+
+.pp-top .pp-hero__stage {
+  position: relative;
+  min-height: 380px;
+  padding: 0;
+  overflow: hidden;
+  perspective: none;
+}
+
+/* The member card, flat in its box. Presentation mode keeps the full card. */
+.pp-top .pp-card {
+  height: 100%;
+  min-height: 380px;
+  aspect-ratio: auto;
+  padding: 28px;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  animation: none;
+}
+
+.pp-top .pp-card[data-tier="member"] {
+  --card-bg: var(--yfb-ink);
+}
+
+.pp-top .pp-card::after,
+.pp-top .pp-card__sheen,
+.pp-top .pp-card__meta--points {
+  display: none;
+}
+
+.pp-top .pp-card__tier {
+  padding: 0;
+  border: 0;
+  color: var(--yfb-champagne);
+}
+
+.pp-top .pp-card[data-tier="plus"] .pp-card__tier {
+  color: var(--yfb-on-champagne);
+}
+
+.pp-top .pp-card__name {
+  font-size: clamp(36px, 3.4vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.pp-top .pp-card__bottom {
+  align-items: flex-end;
+  padding-right: 200px;
+}
+
+.pp-card__ring {
+  position: absolute;
+  top: -90px;
+  right: -60px;
+  width: 360px;
+  height: 360px;
+  border: 1px solid rgba(217, 200, 166, 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.pp-show {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--forma-radius-pill, 999px);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.pp-show:hover {
+  background: #fff;
+  color: var(--yfb-ink);
+}
+
+.pp-top .pp-card[data-tier="plus"] ~ .pp-show {
+  border-color: rgba(23, 23, 23, 0.35);
+  color: var(--yfb-ink);
+}
+
+/* The level box: big points, one line, the ladder */
+.pp-top .pp-level {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  text-align: left;
+  gap: 16px;
+  padding: 28px;
+  background: var(--yfb-tone);
+  color: var(--yfb-ink);
+}
+
+.pp-top .pp-level__eyebrow {
+  margin: 0;
+  color: var(--yfb-muted);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.pp-top .pp-level__value {
+  font-size: clamp(56px, 5.6vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.pp-top .pp-level__intro {
+  margin-top: 6px;
+  color: var(--yfb-ink);
+  font-size: 13px;
+}
+
+.pp-top .pp-level__track {
+  height: 4px;
+  margin: 0 0 8px;
+  border-radius: 2px;
+  background: rgba(23, 23, 23, 0.12);
+}
+
+.pp-top .pp-level__fill {
+  border-radius: 2px;
+  background: var(--yfb-ink);
+}
+
+.pp-top .pp-level__steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+}
+
+.pp-top .pp-level__step {
+  display: block;
+  color: var(--yfb-muted);
+  font-size: 11px;
+}
+
+.pp-top .pp-level__step b {
+  font-weight: 400;
+}
+
+.pp-top .pp-level__step.is-current b {
+  color: var(--yfb-ink);
+}
+
+.pp-top .pp-level__source {
+  margin: 10px 0 0;
+  color: var(--yfb-muted);
+}
+
+/* Ways to earn and history, side by side */
+.pp .pp-split {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: var(--yfb-gap);
+  margin-top: var(--yfb-gap);
+}
+
+.pp-earn,
+.pp-history {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background: var(--yfb-tone);
+}
+
+.pp-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pp-box-head__title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.pp-box-head__note {
+  margin: 0;
+  color: var(--yfb-muted);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pp-box-head__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--yfb-ink);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.pp-earn__row,
+.pp-history__row {
+  border-color: rgba(23, 23, 23, 0.12);
+}
+
+.pp-earn .pp-more {
+  align-self: stretch;
+  min-height: 44px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: var(--forma-radius-pill, 999px);
+  background: var(--yfb-paper);
+  font-size: 13px;
+}
+
+.pp-earn .pp-more:hover {
+  background: var(--yfb-ink);
+  color: #fff;
+}
+
+/* Three levels, then what is coming, in one box */
+.pp-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: var(--yfb-gap);
+  padding: 28px;
+  background: var(--yfb-tone);
+}
+
+.pp .pp-levels > section + section {
+  margin-top: 0;
+}
+
+.pp-levels .pp-tiers__grid {
+  gap: var(--yfb-gap);
+  border: 0;
+  background: transparent;
+}
+
+.pp-levels .pp-tier {
+  gap: 10px;
+  min-height: 0;
+  padding: 20px;
+  background: var(--yfb-paper);
+}
+
+.pp-levels .pp-tier.is-current {
+  background: var(--yfb-ink);
+  box-shadow: none;
+  color: #fff;
+}
+
+.pp-levels .pp-tier__top {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.pp-levels .pp-tier.is-current .pp-tier__top,
+.pp-levels .pp-tier.is-current .pp-tier__intro {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.pp-levels .pp-tier.is-current .pp-tier__state {
+  color: var(--yfb-champagne);
+}
+
+.pp-levels .pp-tier__name {
+  font-size: 28px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.pp-levels .pp-tier--prive .pp-tier__name {
+  font-size: 27px;
+  font-style: italic;
+  letter-spacing: 0;
+}
+
+.pp-levels .pp-tier__intro {
+  margin: 0;
+  font-size: 12px;
+}
+
+.pp-levels .pp-tier__perks li {
+  padding: 6px 0;
+  border-top: 0;
+}
+
+.pp-levels .pp-tier.is-current .pp-tier__perks li,
+.pp-levels .pp-tier.is-current .pp-tier__perks a {
+  color: #fff;
+}
+
+.pp-levels .pp-coming {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--yfb-line);
+  background: transparent;
+}
+
+.pp-coming__label {
+  margin: 0;
+  color: var(--yfb-muted);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pp-levels .pp-coming__list {
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: var(--yfb-muted);
+  font-size: 13px;
+}
+
+.pp-wallet-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 0;
+  color: var(--yfb-muted);
+  font-size: 12px;
+}
+
+@media screen and (max-width: 899px) {
+  .pp-top,
+  .pp .pp-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pp-top .pp-hero__stage,
+  .pp-top .pp-card {
+    min-height: 0;
+  }
+
+  .pp-top .pp-card {
+    height: auto;
+    min-height: 300px;
+    gap: 22px;
+    padding: 20px;
+  }
+
+  .pp-top .pp-card__name {
+    font-size: 32px;
+  }
+
+  .pp-top .pp-card__bottom {
+    padding-right: 0;
+    padding-bottom: 56px;
+  }
+
+  .pp-card__ring {
+    top: -40px;
+    right: -30px;
+    width: 200px;
+    height: 200px;
+  }
+
+  .pp-show {
+    right: 20px;
+    bottom: 18px;
+  }
+
+  .pp-top .pp-level,
+  .pp-earn,
+  .pp-history,
+  .pp-levels {
+    padding: 18px;
+  }
+
+  .pp-top .pp-level__value {
+    font-size: 56px;
+  }
+
+  .pp-levels .pp-tiers__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pp-box-head__title {
+    font-size: 22px;
+  }
+}
+
+/* ---------- Activity: each day a box ---------- */
+
+.forma-standalone-page--activity .forma-activity-feed {
+  gap: var(--yfb-gap);
+}
+
+.forma-standalone-page--activity .forma-activity-group {
+  gap: clamp(16px, 3vw, 48px);
+  padding: var(--yfb-pad);
+  background: var(--yfb-tone);
+}
+
+.forma-standalone-page--activity .forma-activity-group__header {
+  padding-top: 4px;
+  border-top: 0;
+}
+
+.forma-standalone-page--activity .forma-activity-group__list {
+  border-top: 0;
+}
+
+.forma-standalone-page--activity .forma-activity-card {
+  min-height: 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--yfb-line);
+}
+
+.forma-standalone-page--activity .forma-activity-card:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.forma-standalone-page--activity .forma-activity-card__icon {
+  border: 0;
+  background: var(--yfb-paper);
+}
+
+/* ---------- Membership: the signed-in box ---------- */
+
+.forma-account {
+  border: 0;
+  border-radius: 0;
+  background: var(--yfb-tone);
+}
+
+.forma-account__icon {
+  background: var(--yfb-paper);
+}

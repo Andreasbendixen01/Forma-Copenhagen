@@ -7,6 +7,7 @@
 {%- endcomment -%}
 
 {{ 'forma-for-you.css' | asset_url | stylesheet_tag }}
+{{ 'forma-style-edition.css' | asset_url | stylesheet_tag }}
 
 <section class="forma-dashboard">
   <main class="forma-dashboard__content">
@@ -14,50 +15,67 @@
 
       <div class="fy is-loading" data-forma-for-you>
 
-        {%- liquid
-          if customer.first_name != blank
-            assign yf_title = 'Made for you, ' | append: customer.first_name | escape | append: '.'
-          else
-            assign yf_title = 'Made for you.'
-          endif
-        -%}
+        {%- assign yf_title = 'For you, {name}.' -%}
         {% render 'forma-yf-frame',
           chapter: 'for-you',
           title: yf_title,
-          text: 'A personal edit shaped by what you follow, save, explore and discover. It learns with every visit.'
+          text: 'Your own edit of Forma. It learns from what you save, view and follow, and every piece tells you why it is here. Your style gets a new name every Monday.'
         %}
 
-        {%- comment -%} ON THIS PAGE: the whole edit at a glance {%- endcomment -%}
-        <nav class="fpi" data-forma-page-index aria-label="On this page" hidden
-          data-items='[["[data-fy-today]","Today’s edit"],["[data-fy-rail-section=because]","Similar pieces"],["[data-fy-rail-section=new-from-followed]","Your brands"],["[data-fy-rail-section=discover-again]","Discover again"],["[data-fy-rail-section=new-brands]","New brands"],["[data-fy-more]","More for you"]]'></nav>
+        {%- comment -%}
+          THE TOP: today's edit as one big box, and "Your style this week"
+          (the weekly Style Edition + what Forma knows you love) in champagne
+        {%- endcomment -%}
+        <div class="fyx-top">
+          <section class="fyx-hero" data-fy-today aria-label="Today's edit" aria-live="polite">
+            <div class="fyx-hero__skeleton" aria-hidden="true"></div>
+          </section>
 
-        <section class="fy-taste" data-fy-taste aria-label="Your taste profile" aria-live="polite">
-          <div class="fy-taste__score">
-            <span class="fy-ring fy-ring--placeholder" aria-hidden="true"></span>
-            <div>
-              <p class="fy-taste__label">Your taste profile</p>
-              <p class="fy-taste__value">Reading your taste…</p>
+          <aside
+            class="fyx-style is-loading"
+            aria-label="Your style this week"
+            data-forma-style-edition
+            data-first-name="{{ customer.first_name | escape }}"
+            data-logo="{{ 'forma-logo-mark.png' | asset_url }}"
+          >
+            <div class="fse-card" data-fse-card aria-live="polite"></div>
+            <div class="fyx-taste" data-fy-taste aria-live="polite"></div>
+
+            {%- comment -%} THE STYLE EDITION AS A STORY {%- endcomment -%}
+            <div class="fh-story" data-fh-story hidden>
+              <div class="fh-story__panel" role="dialog" aria-modal="true" aria-label="Your Style Edition">
+                <div class="fh-story__bar">
+                  <div class="fh-story__progress" data-fh-story-progress aria-hidden="true"></div>
+                  <span class="fh-story__count" data-fh-story-count></span>
+                  <button class="fh-story__close" type="button" data-fh-story-close aria-label="Close">×</button>
+                </div>
+                <div class="fh-story__content" data-fh-story-content></div>
+                <div class="fh-story__nav">
+                  <button type="button" data-fh-story-prev aria-label="Previous">←</button>
+                  <button type="button" data-fh-story-next aria-label="Next">→</button>
+                </div>
+              </div>
             </div>
-          </div>
-        </section>
-
-        <div class="fy-skeleton" data-fy-skeleton aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
+          </aside>
         </div>
 
-        <section class="fy-section" data-fy-today hidden></section>
+        {%- comment -%} THE VIEWS: one pill bar, one grid, all on this page {%- endcomment -%}
+        <div class="fyx-bar" data-fy-bar hidden>
+          <div class="yfb-pills fyx-tabs" role="group" aria-label="Show" data-fy-tabs></div>
+          <p class="fyx-count" data-fy-count aria-live="polite"></p>
+        </div>
 
-        <div data-fy-rails></div>
-
-        <section class="fy-section" data-fy-more hidden></section>
+        <section class="fyx-view" data-fy-view aria-live="polite">
+          <div class="fy-skeleton" data-fy-skeleton aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </section>
 
         <div class="fy-empty" data-fy-empty hidden>
           <h2>Your edit is on its way.</h2>
           <p>We could not load the products right now. Please try again in a moment.</p>
           <a class="fy-link" href="/collections/all">Explore all products<span aria-hidden="true">→</span></a>
         </div>
-
-        {% render 'forma-yf-next', chapter: 'for-you' %}
 
       </div>
 
@@ -83,7 +101,7 @@
 
 <script src="{{ 'forma-for-you-engine.js' | asset_url }}" defer></script>
 <script src="{{ 'forma-for-you.js' | asset_url }}" defer></script>
-<script src="{{ 'forma-page-index.js' | asset_url }}" defer></script>
+<script src="{{ 'forma-style-edition.js' | asset_url }}" defer></script>
 
 {% schema %}
 {

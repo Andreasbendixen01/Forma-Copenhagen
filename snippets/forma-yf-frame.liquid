@@ -1,95 +1,128 @@
 {%- comment -%}
-  FORMA — YOUR FORMA FRAME (top)
-  The same opening on every Your Forma page, so the journey feels like one:
-  1. the six chapters, with the current one marked
-  2. chapter number, title and one line on what the page is for
-  3. three live figures for this chapter (filled by assets/forma-yf-frame.js)
+  FORMA — YOUR FORMA FRAME (top of every Your Forma page)
+  The same opening everywhere, with the member at the centre:
+  1. the member (initial, first name, level), linking to Membership
+  2. the menu: a capsule on desktop, a floating dock on phones
+  3. the page title, with an (i) that explains the page on request
 
   Usage:
-    {% render 'forma-yf-frame', chapter: 'my-desires', title: 'Everything you decided to keep.', text: '…' %}
+    {% render 'forma-yf-frame', chapter: 'my-desires', title: 'Your desires, {name}.', text: '…' %}
 
-  Chapters: for-you, my-desires, collections, passport, activity, membership
-  compact: true shows only the chapters row, for pages inside a chapter
-  (e.g. one collection), which bring their own heading.
-  The bottom of the page closes with {% render 'forma-yf-next', chapter: '…' %}.
+  chapter: home, for-you, my-desires, collections, passport, activity, membership
+  title:   {name} is replaced by the member's first name (left out when unknown)
+  text:    what the page is for, shown under the (i)
+  compact: true shows only the member and the menu (pages inside a chapter)
 {%- endcomment -%}
 
 {%- liquid
-  assign chapters = 'for-you,my-desires,collections,passport,activity,membership' | split: ','
-  assign names = 'For You,My Desires,Collections,Passport,Activity,Membership' | split: ','
-  assign urls = '/pages/your-forma-for-you,/pages/your-forma-my-desires,/pages/your-forma-collections,/pages/your-forma-passport,/pages/your-forma-activity,/pages/your-membership' | split: ','
+  assign ids = 'home,for-you,my-desires,collections,passport' | split: ','
+  assign names = 'Your Forma,For You,My Desires,Collections,Passport' | split: ','
+  assign short = 'Your Forma,For You,Desires,Collections,Passport' | split: ','
+  assign urls = '/pages/your-forma,/pages/your-forma-for-you,/pages/your-forma-my-desires,/pages/your-forma-collections,/pages/your-forma-passport' | split: ','
 
-  case chapter
-    when 'for-you'
-      assign stats = 'followed:Brands you follow|saved:Pieces saved|viewed:Viewed this week'
-    when 'my-desires'
-      assign stats = 'saved:Pieces saved|saved-week:Saved this week|collected:In your collections'
-    when 'collections'
-      assign stats = 'collections:Collections|collected:Pieces collected|shared:Shared'
-    when 'passport'
-      assign stats = 'points:Points|level:Level|to-next:To the next level'
-    when 'activity'
-      assign stats = 'week:This week|days:Active days|total:Moments in total'
-    when 'membership'
-      assign stats = 'complete:Profile complete|styles:Styles chosen|followed:Brands you follow'
+  assign first_name = customer.first_name | strip | escape
+  if first_name == blank
+    assign heading = title | replace: ', {name}', '' | replace: ' {name}', '' | replace: '{name}', ''
+  else
+    assign heading = title | replace: '{name}', first_name
+  endif
+
+  assign initial = first_name | slice: 0 | upcase
+  if initial == blank
+    assign initial = customer.email | slice: 0 | upcase | default: 'F'
+  endif
+
+  case customer.metafields.forma.tier.value
+    when 'plus'
+      assign tier_name = 'Forma Plus'
+    when 'prive'
+      assign tier_name = 'Forma Privé'
+    else
+      assign tier_name = 'Forma Member'
   endcase
-  assign stats = stats | split: '|'
 -%}
 
 {{ 'forma-yf-frame.css' | asset_url | stylesheet_tag }}
+{{ 'forma-yf-boxes.css' | asset_url | stylesheet_tag }}
 
 <div
-  class="yff"
+  class="yff{% if compact %} yff--compact{% endif %}"
   data-yf-frame
   data-chapter="{{ chapter }}"
   data-points="{{ customer.metafields.forma.points.value }}"
   data-tier="{{ customer.metafields.forma.tier.value | default: 'member' }}"
 >
-  <nav class="yff-chapters" aria-label="Your Forma">
-    <a class="yff-chapters__home" href="/pages/your-forma">
-      <span aria-hidden="true">←</span>
-      <span>Your Forma</span>
+  <div class="yff-bar">
+    <a class="yff-me" href="/pages/your-membership" aria-label="Your membership">
+      <span class="yff-me__initial" aria-hidden="true">{{ initial }}</span>
+      <span class="yff-me__text">
+        <span class="yff-me__name">{{ first_name | default: 'Your Forma' }}</span>
+        <span class="yff-me__tier" data-yff-tier>{{ tier_name }}</span>
+      </span>
     </a>
-    <div class="yff-chapters__list" data-yff-chapters>
-      {%- for id in chapters -%}
+
+    <nav class="yff-menu" aria-label="Your Forma">
+      {%- for id in ids -%}
         {%- assign i = forloop.index0 -%}
         <a
-          class="yff-chapters__item{% if id == chapter %} is-current{% endif %}"
+          class="yff-menu__item{% if id == chapter %} is-current{% endif %}"
           href="{{ urls[i] }}"
           {% if id == chapter %}aria-current="page"{% endif %}
-        >
-          <span class="yff-chapters__no">0{{ forloop.index }}</span>
-          <span>{{ names[i] }}</span>
-        </a>
+        >{{ names[i] }}</a>
       {%- endfor -%}
-    </div>
-  </nav>
+    </nav>
+  </div>
 
   {%- unless compact -%}
-  <header class="yff-head">
-    <div class="yff-head__intro">
-      {%- for id in chapters -%}
-        {%- if id == chapter -%}
-          <p class="yff-eyebrow"><span>0{{ forloop.index }} / 06</span><span>{{ names[forloop.index0] }}</span></p>
-        {%- endif -%}
-      {%- endfor -%}
-      <h1 class="yff-head__title">{{ title }}</h1>
+    <div class="yff-title">
+      <h1 class="yff-title__text">{{ heading }}</h1>
       {%- if text != blank -%}
-        <p class="yff-head__text">{{ text }}</p>
+        <button
+          type="button"
+          class="yff-info"
+          aria-expanded="false"
+          aria-controls="YffInfo"
+          aria-label="What is this page?"
+          data-yff-info
+        >
+          <span aria-hidden="true">i</span>
+        </button>
       {%- endif -%}
     </div>
-
-    <dl class="yff-stats" aria-label="At a glance">
-      {%- for stat in stats -%}
-        {%- assign parts = stat | split: ':' -%}
-        <div class="yff-stats__item">
-          <dt>{{ parts[1] }}</dt>
-          <dd class="is-empty" data-yff-stat="{{ parts[0] }}"></dd>
-        </div>
-      {%- endfor -%}
-    </dl>
-  </header>
+    {%- if text != blank -%}
+      <div class="yff-info-panel" id="YffInfo" data-yff-info-panel hidden>
+        <p>{{ text }}</p>
+        <button type="button" class="yff-info-panel__close" data-yff-info-close>Close</button>
+      </div>
+    {%- endif -%}
   {%- endunless -%}
+
+  {%- comment -%} Phones: the menu as a floating dock, always within reach {%- endcomment -%}
+  <nav class="yff-dock" aria-label="Your Forma">
+    {%- for id in ids -%}
+      {%- assign i = forloop.index0 -%}
+      <a
+        class="yff-dock__item{% if id == chapter %} is-current{% endif %}"
+        href="{{ urls[i] }}"
+        {% if id == chapter %}aria-current="page"{% endif %}
+        aria-label="{{ names[i] }}"
+      >
+        {%- case id -%}
+          {%- when 'home' -%}
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><rect x="3" y="3" width="6" height="6"/><rect x="11" y="3" width="6" height="6"/><rect x="3" y="11" width="6" height="6"/><rect x="11" y="11" width="6" height="6"/></svg>
+          {%- when 'for-you' -%}
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2.5l2 5.2 5.5.3-4.3 3.5 1.5 5.3L10 13.8 5.3 16.8l1.5-5.3L2.5 8l5.5-.3z"/></svg>
+          {%- when 'my-desires' -%}
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 17s-6.5-4-6.5-8.6A3.6 3.6 0 0 1 10 6a3.6 3.6 0 0 1 6.5 2.4C16.5 13 10 17 10 17z"/></svg>
+          {%- when 'collections' -%}
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><rect x="3" y="6" width="14" height="11"/><path d="M6 3.5h8"/></svg>
+          {%- when 'passport' -%}
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="15" height="10" rx="1"/><path d="M5.5 11.5h5"/></svg>
+        {%- endcase -%}
+        <span class="yff-dock__label">{{ short[i] }}</span>
+      </a>
+    {%- endfor -%}
+  </nav>
 </div>
 
 <script src="{{ 'forma-yf-frame.js' | asset_url }}" defer></script>

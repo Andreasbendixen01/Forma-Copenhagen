@@ -1,569 +1,273 @@
 /* ==========================================================
    FORMA — YOUR FORMA FRAME
-   The shared opening and closing of every Your Forma page:
-   chapters, header with three live figures, and the next chapter.
-   Uses the same ink, paper and type as Your Forma itself.
+   The member, the menu (capsule on desktop, dock on phones) and
+   the page title with its (i). Shared by every Your Forma page.
+   Colours and type come from assets/forma-system.css.
    ========================================================== */
 
-.yff,
-.yff-next {
-  --yff-ink: var(--forma-ink);
-  --yff-muted: var(--forma-muted);
-  --yff-line: var(--forma-line);
-  --yff-ease: var(--forma-ease);
-  color: var(--yff-ink);
-}
-
 .yff {
-  margin-bottom: clamp(40px, 4.4vw, 68px);
-}
-
-.yff-eyebrow {
-  display: flex;
-  gap: 14px;
-  margin: 0 0 clamp(18px, 2vw, 28px);
-  font-size: 11px;
-  line-height: 1;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.yff-eyebrow span + span::before {
-  content: "—";
-  margin-right: 14px;
-  color: var(--yff-muted);
-}
-
-/* ---------- 1. Chapters ---------- */
-.yff-chapters {
-  display: flex;
-  align-items: center;
-  gap: clamp(20px, 3vw, 48px);
-  margin-bottom: clamp(40px, 5vw, 80px);
-  border-bottom: 1px solid var(--yff-line);
-}
-
-.yff-chapters__home {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 0;
-  color: var(--yff-ink);
-  font-size: 13px;
-  text-decoration: none;
-}
-
-.yff-chapters__home span:first-child {
-  transition: transform 0.35s var(--yff-ease);
-}
-
-.yff-chapters__home:hover span:first-child {
-  transform: translateX(-4px);
-}
-
-.yff-chapters__list {
-  display: flex;
-  flex: 1;
-  justify-content: flex-end;
-  gap: clamp(18px, 2.4vw, 36px);
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.yff-chapters__list::-webkit-scrollbar {
-  display: none;
-}
-
-.yff-chapters__item {
-  position: relative;
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: baseline;
-  gap: 8px;
-  padding: 16px 0;
-  color: var(--yff-muted);
-  font-size: 13px;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.25s ease;
-}
-
-.yff-chapters__item::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 1px;
-  background: var(--yff-ink);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.5s var(--yff-ease);
-}
-
-.yff-chapters__item:hover,
-.yff-chapters__item.is-current {
+  --yff-ink: var(--forma-ink, #171717);
+  --yff-paper: var(--forma-paper, #f6f6f2);
+  --yff-tone: var(--forma-image, #ecebe6);
+  --yff-muted: rgba(23, 23, 23, 0.66);
+  --yff-ease: var(--forma-ease, cubic-bezier(0.22, 1, 0.36, 1));
   color: var(--yff-ink);
 }
 
-.yff-chapters__item:hover::after,
-.yff-chapters__item.is-current::after {
-  transform: scaleX(1);
-}
+/* ---------- The member + the menu ---------- */
 
-.yff-chapters__no {
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  opacity: 0.6;
-}
-
-/* ---------- 2. Header ---------- */
-.yff-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  align-items: end;
-  gap: clamp(32px, 5vw, 90px);
-}
-
-.yff-head__title {
-  max-width: 900px;
-  margin: 0;
-  font-size: clamp(40px, 5vw, 76px);
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.055em;
-}
-
-.yff-head__text {
-  max-width: 560px;
-  margin: 18px 0 0;
-  color: var(--yff-muted);
-  font-size: 16px;
-  line-height: 1.6;
-}
-
-/* Three live figures, like the Your Forma index */
-.yff-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 28px);
-  margin: 0;
-}
-
-.yff-stats__item {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: 8px;
-  padding-top: 14px;
-  border-top: 1px solid var(--yff-ink);
-}
-
-.yff-stats dt {
-  color: var(--yff-muted);
-  font-size: 10px;
-  line-height: 1.3;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.yff-stats dd {
-  margin: 0;
-  font-size: clamp(26px, 2.4vw, 38px);
-  font-weight: 300;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.yff-stats dd.is-empty::before {
-  content: "—";
-  opacity: 0.25;
-}
-
-/* ---------- The choice card, shared by Your Forma and every page ---------- */
-.fh-choice {
-  --fh-choice-ink: #171717;
-  --fh-choice-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --fh-choice-bg: #fff;
-  --fh-choice-fg: var(--fh-choice-ink);
-  --fh-choice-soft: rgba(23, 23, 23, 0.56);
-  --fh-choice-line: rgba(23, 23, 23, 0.1);
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  min-height: clamp(260px, 20vw, 300px);
-  padding: clamp(20px, 1.8vw, 28px);
-  overflow: hidden;
-  border: 1px solid var(--fh-choice-line);
-  border-radius: 4px;
-  background: var(--fh-choice-bg);
-  color: var(--fh-choice-fg);
-  text-decoration: none;
-  transition: color 0.45s var(--fh-choice-ease), border-color 0.45s var(--fh-choice-ease), transform 0.45s var(--fh-choice-ease), box-shadow 0.45s var(--fh-choice-ease);
-}
-
-/* Ink rises from the bottom on hover */
-.fh-choice::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--fh-choice-ink, #171717);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 0.55s var(--fh-choice-ease);
-}
-
-.fh-choice:hover,
-.fh-choice:focus-visible {
-  --fh-choice-fg: var(--forma-paper);
-  --fh-choice-soft: rgba(245, 244, 239, 0.66);
-  --fh-choice-line: rgba(245, 244, 239, 0.2);
-  border-color: var(--fh-choice-ink, #171717);
-  transform: translateY(-3px);
-  box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.45);
-}
-
-.fh-choice:hover::before,
-.fh-choice:focus-visible::before {
-  transform: scaleY(1);
-}
-
-.fh-choice:focus-visible {
-  outline: 2px solid var(--fh-choice-ink, #171717);
-  outline-offset: 3px;
-}
-
-.fh-choice__top {
+.yff-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
 }
 
-.fh-choice__icon {
+.yff-me {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--yff-ink);
+  text-decoration: none;
+}
+
+.yff-me__initial {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--yff-ink);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.yff-me__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.yff-me__name {
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.yff-me__tier {
+  color: var(--yff-muted);
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.yff-menu {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+  border-radius: var(--forma-radius-pill, 999px);
+  background: var(--yff-ink);
+  box-shadow: 0 10px 30px rgba(23, 23, 23, 0.14);
+}
+
+.yff-menu__item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--forma-radius-pill, 999px);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.yff-menu__item:hover,
+.yff-menu__item:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.yff-menu__item.is-current {
+  padding: 0 18px;
+  background: var(--yff-paper);
+  color: var(--yff-ink);
+}
+
+.yff-menu__item:focus-visible,
+.yff-me:focus-visible,
+.yff-info:focus-visible,
+.yff-dock__item:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- Title + (i) ---------- */
+
+.yff-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: clamp(18px, 2.4vw, 32px) 0 clamp(16px, 2vw, 24px);
+}
+
+.yff-title__text {
+  margin: 0;
+  font-size: clamp(34px, 4.4vw, 56px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.yff-info {
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--fh-choice-line);
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--yff-ink);
+  cursor: pointer;
+}
+
+.yff-info span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid currentColor;
   border-radius: 50%;
-  transition: border-color 0.45s var(--fh-choice-ease);
-}
-
-.fh-choice__no {
-  color: var(--fh-choice-soft);
+  font-family: Georgia, "Times New Roman", serif;
   font-size: 12px;
-  letter-spacing: 0.18em;
+  font-style: italic;
+  line-height: 1;
 }
 
-.fh-choice__name {
-  margin-top: clamp(22px, 2.4vw, 34px);
-  font-size: clamp(24px, 2vw, 30px);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+.yff-info[aria-expanded="true"] span {
+  background: var(--yff-ink);
+  color: #fff;
 }
 
-.fh-choice__text {
-  max-width: 360px;
-  margin-top: 10px;
-  color: var(--fh-choice-soft);
+.yff-info-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 0 clamp(16px, 2vw, 24px);
+  padding: 16px 20px;
+  background: var(--yff-ink);
+  color: #fff;
+}
+
+.yff-info-panel[hidden] {
+  display: none;
+}
+
+.yff-info-panel p {
+  max-width: 640px;
+  margin: 0;
   font-size: 14px;
   line-height: 1.5;
 }
 
-.fh-choice__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 14px;
-  margin-top: auto;
-  padding-top: 22px;
+.yff-info-panel__close {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
 }
 
-.fh-choice__stat {
-  display: grid;
-  gap: 4px;
-}
+/* ---------- The dock (phones) ---------- */
 
-.fh-nav__figure {
-  font-size: clamp(24px, 2vw, 30px);
-  font-weight: 300;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  font-variant-numeric: tabular-nums;
-}
-
-.fh-nav__figure.is-empty::before {
-  content: "—";
-  opacity: 0.25;
-}
-
-.fh-choice__unit {
-  color: var(--fh-choice-soft);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.fh-nav__figure.is-empty + .fh-choice__unit {
+.yff-dock {
   display: none;
 }
 
-/* The action, clearly a button */
-.fh-choice__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 40px;
-  padding: 0 16px 0 18px;
-  border-radius: 999px;
-  background: var(--fh-choice-ink, #171717);
-  color: var(--forma-paper);
-  font-size: 12px;
-  white-space: nowrap;
-  transition: background 0.45s var(--fh-choice-ease), color 0.45s var(--fh-choice-ease), gap 0.3s ease;
-}
-
-.fh-choice:hover .fh-choice__cta,
-.fh-choice:focus-visible .fh-choice__cta {
-  gap: 18px;
-  background: var(--forma-paper);
-  color: var(--fh-choice-ink, #171717);
-}
-
-/* Passport carries the card: graphite, like the member card itself */
-.fh-choice--passport {
-  --fh-choice-bg: transparent;
-  --fh-choice-fg: var(--forma-paper);
-  --fh-choice-soft: rgba(245, 244, 239, 0.62);
-  --fh-choice-line: rgba(245, 244, 239, 0.18);
-  border-color: transparent;
-  background: radial-gradient(130% 120% at 0% 0%, #3a3934 0%, #1c1c1a 48%, #111110 100%);
-}
-
-.fh-choice--passport::before {
-  background: radial-gradient(130% 120% at 100% 100%, #4a4842 0%, #22221f 60%, #151514 100%);
-}
-
-.fh-choice--passport .fh-choice__cta {
-  background: var(--forma-paper);
-  color: var(--fh-choice-ink, #171717);
-}
-
-/* ---------- 3. Next chapter: the same choice card as on Your Forma ---------- */
-.yff-next {
-  margin-top: clamp(64px, 7vw, 120px);
-  padding-top: 14px;
-  border-top: 1px solid var(--yff-ink);
-}
-
-.yff-next .yff-eyebrow {
-  justify-content: space-between;
-  margin-bottom: clamp(18px, 2vw, 26px);
-}
-
-.yff-next .yff-eyebrow span + span::before {
-  content: none;
-}
-
-.yff-next .yff-eyebrow span + span {
-  color: var(--yff-muted);
-}
-
-/* One wide card: who it is, what you get, and the way in */
-.fh-choice--wide {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-areas:
-    "top name foot"
-    "top text foot";
-  align-items: center;
-  column-gap: clamp(20px, 3vw, 48px);
-  row-gap: 8px;
-  min-height: 0;
-  padding: clamp(22px, 2.4vw, 34px);
-}
-
-.fh-choice--wide .fh-choice__top {
-  grid-area: top;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  align-self: start;
-}
-
-.fh-choice--wide .fh-choice__name {
-  grid-area: name;
-  margin-top: 0;
-  font-size: clamp(28px, 3vw, 44px);
-}
-
-.fh-choice--wide .fh-choice__text {
-  grid-area: text;
-  max-width: 560px;
-  margin-top: 0;
-}
-
-.fh-choice--wide .fh-choice__foot {
-  grid-area: foot;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: clamp(20px, 2.4vw, 36px);
-  margin-top: 0;
-  padding-top: 0;
-}
-
-.yff-next__home {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 18px;
-  padding: 10px 0;
-  color: var(--yff-muted);
-  font-size: 13px;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.yff-next__home:hover {
-  color: var(--yff-ink);
-}
-
-/* ---------- Responsive ---------- */
-@media screen and (max-width: 1099px) {
-  .yff-chapters__home span:last-child {
+@media screen and (max-width: 899px) {
+  .yff-menu {
     display: none;
   }
-}
 
-@media screen and (max-width: 899px) {
-  .yff-head {
-    grid-template-columns: 1fr;
-  }
-
-  /* The wide card becomes a normal card */
-  .fh-choice--wide {
+  .yff-dock {
+    position: fixed;
+    z-index: 40;
+    left: 12px;
+    right: 12px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     display: flex;
-    align-items: stretch;
-  }
-
-  .fh-choice--wide .fh-choice__top {
-    flex-direction: row;
-    align-self: stretch;
     align-items: center;
-    justify-content: space-between;
+    gap: 2px;
+    height: 60px;
+    padding: 6px;
+    box-sizing: border-box;
+    border-radius: 30px;
+    background: var(--yff-ink);
+    box-shadow: 0 10px 30px rgba(23, 23, 23, 0.2);
+    transition: opacity 0.2s ease;
   }
 
-  .fh-choice--wide .fh-choice__name {
-    margin-top: 22px;
+  .yff-dock__item {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    height: 48px;
+    border-radius: 24px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: flex 0.35s var(--yff-ease), background 0.25s ease, color 0.25s ease;
   }
 
-  .fh-choice--wide .fh-choice__text {
-    margin-top: 10px;
+  .yff-dock__item svg {
+    flex: none;
   }
 
-  .fh-choice--wide .fh-choice__foot {
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    margin-top: auto;
-    padding-top: 22px;
-  }
-}
-
-@media screen and (max-width: 749px) {
-  /* Chapters become a swipeable row under the back link */
-  .yff-chapters {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    margin-bottom: 36px;
-    border-bottom: 0;
+  .yff-dock__label {
+    display: none;
   }
 
-  .yff-chapters__home {
-    padding: 4px 0 14px;
+  .yff-dock__item.is-current {
+    flex: 2.6 1 0;
+    padding: 0 16px;
+    background: var(--yff-paper);
+    color: var(--yff-ink);
   }
 
-  .yff-chapters__home span:last-child {
+  .yff-dock__item.is-current .yff-dock__label {
     display: inline;
   }
 
-  .yff-chapters__list {
-    justify-content: flex-start;
-    gap: 22px;
-    margin-right: -20px;
-    padding-right: 20px;
-    border-bottom: 1px solid var(--yff-line);
-    /* A soft edge shows the row continues */
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
-    mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+  /* Room at the bottom, so the dock never covers the last thing on the page */
+  body:has(.yff-dock) {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
 
-  .yff-chapters__list.is-end {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .yff-chapters__item {
-    padding: 12px 0 14px;
-  }
-
-  .yff-head__title {
-    font-size: clamp(38px, 11vw, 52px);
-  }
-
-  .yff-head__text {
-    margin-top: 14px;
-    font-size: 15px;
-  }
-
-  .yff-stats dd {
-    font-size: 26px;
-  }
-
-  /* Cards on phones: compact, still clearly a button */
-  .fh-choice {
-    min-height: 0;
-    padding: 18px;
-  }
-
-  .fh-choice__icon {
-    width: 38px;
-    height: 38px;
-  }
-
-  .fh-choice__name {
-    margin-top: 16px;
-    font-size: 23px;
-  }
-
-  .fh-choice__text {
-    font-size: 13px;
-  }
-
-  .fh-choice__foot {
-    padding-top: 16px;
-  }
-
-  .fh-nav__figure {
-    font-size: 22px;
+  /* The dock steps aside while a dialog, drawer or modal is open */
+  body.is-yff-covered .yff-dock {
+    opacity: 0;
+    pointer-events: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .yff-chapters__item::after,
-  .fh-choice,
-  .fh-choice::before,
-  .fh-choice__cta {
+  .yff-dock__item,
+  .yff-menu__item {
     transition: none;
   }
 }

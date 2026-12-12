@@ -438,29 +438,6 @@
     }
   }
 
-  /* Subtle 3D tilt that follows the pointer */
-  function setupTilt() {
-    const stage = root.querySelector(".pp-hero__stage");
-    if (!stage || !card) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!window.matchMedia("(hover: hover)").matches) return;
-
-    stage.addEventListener("pointermove", (event) => {
-      const rect = card.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      card.style.setProperty("--pp-ry", `${(x * 10).toFixed(2)}deg`);
-      card.style.setProperty("--pp-rx", `${(-y * 8).toFixed(2)}deg`);
-      card.style.setProperty("--pp-sx", `${((x + 0.5) * 100).toFixed(1)}%`);
-      card.style.setProperty("--pp-sy", `${((y + 0.5) * 100).toFixed(1)}%`);
-    });
-
-    stage.addEventListener("pointerleave", () => {
-      card.style.setProperty("--pp-ry", "0deg");
-      card.style.setProperty("--pp-rx", "0deg");
-    });
-  }
-
   /* ========================================================
      RENDER: LEVEL
      ======================================================== */
@@ -470,47 +447,34 @@
     if (!element) return;
 
     const remaining = state.next ? state.next.points - state.points : 0;
-    const steps = TIERS.map((tier, index) => {
-      const reached = index <= state.tierIndex;
-      const current = index === state.tierIndex;
-      return `
-        <li class="pp-level__step${reached ? " is-reached" : ""}${current ? " is-current" : ""}">
-          <span class="pp-level__dot" aria-hidden="true"></span>
-          <span class="pp-level__step-name">${escapeHTML(tier.short)}</span>
-          <span class="pp-level__step-points">${tier.points ? formatNumber(tier.points) : "Start"}</span>
-        </li>`;
-    }).join("");
 
     /* Position along the whole ladder, not just the current segment */
     const ladder = (state.tierIndex + state.progress) / (TIERS.length - 1);
+    const steps = TIERS.map((tier, index) => {
+      const current = index === state.tierIndex;
+      return `<li class="pp-level__step${index <= state.tierIndex ? " is-reached" : ""}${current ? " is-current" : ""}"><b>${escapeHTML(tier.short)}</b> · ${tier.points ? formatNumber(tier.points) : "start"}</li>`;
+    }).join("");
 
     element.innerHTML = `
-      <div class="pp-level__now">
-        <p class="pp-level__eyebrow">Your level</p>
-        <p class="pp-level__tier">${escapeHTML(state.tier.name)}</p>
-        <p class="pp-level__intro">${escapeHTML(state.tier.intro)}</p>
-      </div>
-
+      <p class="pp-level__eyebrow">Your level · ${escapeHTML(state.tier.name)}</p>
       <div class="pp-level__points">
-        <p class="pp-level__eyebrow">Forma points</p>
         <p class="pp-level__value" data-pp-count="${state.points}">${formatNumber(state.points)}</p>
-        <p class="pp-level__intro">${
+        <p class="pp-level__intro">Forma points · ${
           state.next
-            ? `${formatNumber(remaining)} points to ${escapeHTML(state.next.name)}`
-            : "You have reached the highest level"
-        }</p>
-        <p class="pp-level__source">${
-          state.source === "account"
-            ? "Saved to your Forma account"
-            : "Syncing with your Forma account…"
+            ? `${formatNumber(remaining)} to ${escapeHTML(state.next.name)}`
+            : "the highest level"
         }</p>
       </div>
-
       <div class="pp-level__ladder">
         <div class="pp-level__track" aria-hidden="true">
           <span class="pp-level__fill" style="--pp-fill:${(ladder * 100).toFixed(2)}%"></span>
         </div>
         <ol class="pp-level__steps">${steps}</ol>
+        <p class="pp-level__source">${
+          state.source === "account"
+            ? "Saved to your Forma account"
+            : "Syncing with your Forma account…"
+        }</p>
       </div>
     `;
 
@@ -588,14 +552,14 @@
       .join("");
 
     element.innerHTML = `
-      <div class="pp-section-head">
-        <p class="fy-eyebrow">Ways to earn</p>
-        <h2 class="pp-section-head__title">Every step counts.</h2>
+      <div class="pp-box-head">
+        <h2 class="pp-box-head__title">Ways to earn</h2>
+        <p class="pp-box-head__note">Every step counts</p>
       </div>
       <ul class="pp-earn__list">${rows}</ul>
       ${
         hidden > 0 || showAllEarn
-          ? `<button type="button" class="pp-link pp-more" data-pp-earn-toggle>${
+          ? `<button type="button" class="pp-more" data-pp-earn-toggle>${
               showAllEarn ? "Show less" : `Show all ways to earn (${sorted.length})`
             } <span aria-hidden="true">${showAllEarn ? "↑" : "↓"}</span></button>`
           : ""
@@ -637,16 +601,15 @@
       .join("");
 
     element.innerHTML = `
-      <div class="pp-section-head">
-        <p class="fy-eyebrow">History</p>
-        <h2 class="pp-section-head__title">Your latest moves.</h2>
+      <div class="pp-box-head">
+        <h2 class="pp-box-head__title">History</h2>
+        <a class="pp-box-head__link" href="/pages/your-forma-activity">All activity <span aria-hidden="true">→</span></a>
       </div>
       ${
         rows
           ? `<ul class="pp-history__list">${rows}</ul>`
           : `<p class="pp-empty">Your history starts with the first brand you follow or the first piece you save.</p>`
       }
-      <a class="pp-link" href="/pages/your-forma-activity">See all activity <span aria-hidden="true">→</span></a>
     `;
   }
 
@@ -688,21 +651,18 @@
         <article class="pp-tier pp-tier--${tier.id}${current ? " is-current" : ""}${reached ? " is-reached" : ""}">
           <div class="pp-tier__top">
             <p class="pp-tier__index">0${index + 1}</p>
-            <p class="pp-tier__state">${current ? "Your level" : reached ? "Reached" : `${formatNumber(tier.points)} points`}</p>
+            <p class="pp-tier__state">${current ? "Your level" : reached ? "Reached" : `${formatNumber(tier.points - state.points)} points away`}</p>
           </div>
           <h3 class="pp-tier__name">${escapeHTML(tier.name)}</h3>
-          <p class="pp-tier__intro">${escapeHTML(tier.intro)}</p>
+          <p class="pp-tier__intro">${tier.points ? `From ${formatNumber(tier.points)} points` : "From your first day"} · ${escapeHTML(tier.intro)}</p>
           <ul class="pp-tier__perks">${perks}</ul>
         </article>`;
     }).join("");
 
     element.innerHTML = `
-      <div class="pp-section-head pp-section-head--row">
-        <div>
-          <p class="fy-eyebrow">Membership levels</p>
-          <h2 class="pp-section-head__title">Three levels. One Passport.</h2>
-        </div>
-        <p class="pp-section-head__text">Your level follows how you use Forma: what you follow, save, collect and come back to. Plus and Privé benefits open as our partners join Forma.</p>
+      <div class="pp-box-head">
+        <h2 class="pp-box-head__title">Three levels. One Passport.</h2>
+        <p class="pp-box-head__note">Benefits open as partners join</p>
       </div>
       <div class="pp-tiers__grid">${cards}</div>
     `;
@@ -738,25 +698,12 @@
 
     /* No partners published yet: one compact, honest "Coming to Forma" block */
     if (!benefits.length) {
-      const rows = Object.values(CATEGORIES)
-        .map(
-          (category, index) => `
-          <li class="pp-coming__row">
-            <span class="pp-coming__index">0${index + 1}</span>
-            <span class="pp-coming__label">${escapeHTML(category.label)}</span>
-            <span class="pp-coming__text">${escapeHTML(category.text)}</span>
-          </li>`
-        )
-        .join("");
-
       element.innerHTML = `
         <div class="pp-coming">
-          <div class="pp-coming__head">
-            <p class="fy-eyebrow">Coming to Forma</p>
-            <h2 class="pp-section-head__title">Where your Passport opens doors.</h2>
-            <p class="pp-coming__intro">We are handpicking the brands, cafés, restaurants and hotels that will welcome Forma members. Your benefits appear here the moment they open.</p>
-          </div>
-          <ul class="pp-coming__list">${rows}</ul>
+          <p class="pp-coming__label">Coming to Forma</p>
+          <p class="pp-coming__list">${Object.values(CATEGORIES)
+            .map((category) => `<span title="${escapeHTML(category.text)}">${escapeHTML(category.label)}</span>`)
+            .join('<span aria-hidden="true"> · </span>')}</p>
         </div>
       `;
       return;
@@ -1087,7 +1034,6 @@
   };
 
   render();
-  setupTilt();
 
   /* Fetch the latest from the account when the Passport opens */
   const syncNow = () => Forma.passportSync?.sync?.({ force: true });
