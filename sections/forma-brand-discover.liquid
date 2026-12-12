@@ -1,396 +1,253 @@
 {% comment %}
   FORMA — Brand Discover
-  Editorial brand discovery + Brands A-Z
+  Magazine-style masthead + "All brands" grid (4 per row) + "A–Z" (featured + index list)
 {% endcomment %}
 
-<section
-  id="forma-brand-discover-{{ section.id }}"
-  class="forma-brand-discover"
-  style="
+{%- liquid
+  assign title_font = section.settings.title_font
+  assign alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' | split: ''
+
+  comment
+    Sorted A–Z list: "NAME::index" strings, sorted, then looked up by index
+  endcomment
+  assign sort_keys = ''
+  assign used_letters = ''
+  assign featured_count = 0
+  for block in section.blocks
+    if block.settings.brand_name != blank
+      assign key_name = block.settings.brand_name | upcase | strip
+      assign sort_keys = sort_keys | append: key_name | append: '::' | append: forloop.index0 | append: '~~'
+      assign first_letter = key_name | slice: 0
+      assign used_letters = used_letters | append: first_letter
+      if block.settings.featured
+        assign featured_count = featured_count | plus: 1
+      endif
+    endif
+  endfor
+  assign sorted_keys = sort_keys | split: '~~' | sort
+-%}
+
+
+<style>
+  {{ title_font | font_face: font_display: 'swap' }}
+  #forma-brand-discover-{{ section.id }} {
+    --bd-bg: {{ section.settings.background }};
     --bd-pad-top: {{ section.settings.top_padding }}px;
     --bd-pad-bottom: {{ section.settings.bottom_padding }}px;
     --bd-pad-side: {{ section.settings.side_padding }}px;
     --bd-pad-top-mobile: {{ section.settings.mobile_top_padding }}px;
     --bd-pad-bottom-mobile: {{ section.settings.mobile_bottom_padding }}px;
-    --bd-heading-size: {{ section.settings.heading_size }}px;
+    --bd-display: {{ title_font.family }}, {{ title_font.fallback_families }};
+    --bd-display-weight: {{ title_font.weight }};
     --bd-card-gap: {{ section.settings.card_gap }}px;
-    --bd-card-width: {{ section.settings.card_width }}%;
-    --bd-card-width-tablet: {{ section.settings.card_width_tablet }}%;
-    --bd-card-width-mobile: {{ section.settings.card_width_mobile }}%;
+    --bd-row-gap: {{ section.settings.row_gap }}px;
+    --bd-cols: {{ section.settings.columns_desktop }};
+    --bd-cols-tablet: {{ section.settings.columns_tablet }};
+    --bd-cols-mobile: {{ section.settings.columns_mobile }};
     --bd-image-ratio: {{ section.settings.image_ratio }};
-  "
+  }
+</style>
+<section
+  id="forma-brand-discover-{{ section.id }}"
+  class="forma-brand-discover"
 >
 
-  <div class="forma-bd-header">
-    <div class="forma-bd-heading">
-      <h1>{{ section.settings.heading }}</h1>
-      {% if section.settings.intro != blank %}
-        <p>{{ section.settings.intro }}</p>
-      {% endif %}
-    </div>
+  <header class="forma-bd-mast">
+    {% if section.settings.heading != blank %}
+      <h1 class="forma-bd-mast__title">{{ section.settings.heading | escape }}</h1>
+    {% endif %}
+    {% if section.settings.tagline != blank %}
+      <p class="forma-bd-mast__tagline">{{ section.settings.tagline | escape }}</p>
+    {% endif %}
+    {% if section.settings.intro != blank %}
+      <p class="forma-bd-mast__text">{{ section.settings.intro | escape }}</p>
+    {% endif %}
+  </header>
 
-    <div class="forma-bd-search">
-      <input
-        type="search"
-        class="forma-bd-search-input"
-        placeholder="{{ section.settings.search_placeholder }}"
-        aria-label="Search brands"
-      >
-      <span class="forma-bd-search-label">SEARCH</span>
-    </div>
-  </div>
-
-  <div class="forma-bd-navigation">
-    <button class="forma-bd-tab is-active" data-tab="discover">
-      Discover
+  <div class="forma-bd-navigation" role="tablist" aria-label="{{ section.settings.heading | escape }}">
+    <button type="button" class="forma-bd-tab is-active" role="tab" aria-selected="true" aria-controls="bd-discover-{{ section.id }}" data-tab="discover">
+      {{ section.settings.discover_label | escape }}
     </button>
-    <button class="forma-bd-tab" data-tab="az">
-      Brands A–Z
+    <button type="button" class="forma-bd-tab" role="tab" aria-selected="false" aria-controls="bd-az-{{ section.id }}" data-tab="az">
+      {{ section.settings.az_label | escape }}
     </button>
   </div>
 
-  {% assign categories = "Wardrobe,Footwear,Accessories,The Home,The Lifestyle,The Form" | split: "," %}
-
-  <div class="forma-bd-discover-panel">
-
-    {% for category in categories %}
-
-      {% assign category_has_brands = false %}
-
+  {%- comment -%} ================= ALL BRANDS ================= {%- endcomment -%}
+  <div class="forma-bd-discover-panel" id="bd-discover-{{ section.id }}" role="tabpanel">
+    <div class="forma-bd-grid">
       {% for block in section.blocks %}
-        {% if block.settings.category == category and block.settings.brand_name != blank %}
-          {% assign category_has_brands = true %}
+        {% if block.settings.brand_name != blank %}
+          {% render 'forma-brand-discover-card', block: block, show_meta: section.settings.show_meta, attrs: true %}
         {% endif %}
       {% endfor %}
-
-      {% if category_has_brands %}
-
-        <div class="forma-bd-category" data-category="{{ category | escape }}">
-
-          <div class="forma-bd-category-header">
-            <h2>{{ category }}</h2>
-
-            <div class="forma-bd-controls">
-              <button class="forma-bd-arrow forma-bd-prev" aria-label="Previous">
-                &#8592;
-              </button>
-              <button class="forma-bd-arrow forma-bd-next" aria-label="Next">
-                &#8594;
-              </button>
-            </div>
-          </div>
-
-          <div class="forma-bd-track">
-
-            {% for block in section.blocks %}
-
-              {% if block.settings.category == category and block.settings.brand_name != blank %}
-
-                <a
-                  href="{{ block.settings.brand_link | default: '#' }}"
-                  class="forma-bd-card"
-                  data-brand="{{ block.settings.brand_name | downcase | escape }}"
-                  data-letter="{{ block.settings.brand_name | slice: 0 | downcase }}"
-                  {{ block.shopify_attributes }}
-                >
-
-                  <div class="forma-bd-image">
-
-                    {% if block.settings.image != blank %}
-                      {{
-                        block.settings.image
-                        | image_url: width: 1600
-                        | image_tag:
-                          loading: 'lazy',
-                          class: 'forma-bd-img',
-                          alt: block.settings.brand_name
-                      }}
-                    {% else %}
-                      <div class="forma-bd-placeholder"></div>
-                    {% endif %}
-
-                    {% if block.settings.logo != blank %}
-                      <div class="forma-bd-logo">
-                        {{
-                          block.settings.logo
-                          | image_url: width: 600
-                          | image_tag:
-                            loading: 'lazy',
-                            alt: block.settings.brand_name
-                        }}
-                      </div>
-                    {% elsif block.settings.overlay_name %}
-                      <div class="forma-bd-brand-overlay">
-                        {{ block.settings.brand_name }}
-                      </div>
-                    {% endif %}
-
-                  </div>
-
-                  <div class="forma-bd-card-meta">
-                    <span class="forma-bd-brand-name">
-                      {{ block.settings.brand_name }}
-                    </span>
-
-                    <span class="forma-bd-card-category">
-                      {{ category | upcase }}
-                    </span>
-                  </div>
-
-                </a>
-
-              {% endif %}
-
-            {% endfor %}
-
-          </div>
-        </div>
-
-      {% endif %}
-
-    {% endfor %}
-
+    </div>
   </div>
 
-  <div class="forma-bd-az-panel" hidden>
+  {%- comment -%} ================= A–Z ================= {%- endcomment -%}
+  <div class="forma-bd-az-panel" id="bd-az-{{ section.id }}" role="tabpanel" hidden>
+
+    <div class="forma-bd-grid forma-bd-featured">
+      {%- assign shown = 0 -%}
+      {% for block in section.blocks %}
+        {%- if shown >= 4 -%}{%- break -%}{%- endif -%}
+        {%- if block.settings.brand_name == blank -%}{%- continue -%}{%- endif -%}
+        {%- if featured_count > 0 and block.settings.featured != true -%}{%- continue -%}{%- endif -%}
+        {% render 'forma-brand-discover-card', block: block, show_meta: section.settings.show_meta, attrs: false %}
+        {%- assign shown = shown | plus: 1 -%}
+      {% endfor %}
+    </div>
 
     <div class="forma-bd-alphabet">
-      <span class="forma-bd-index-label">INDEX</span>
-
-      {% assign alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ" | split: "" %}
-
-      {% for letter in alphabet %}
-        <button class="forma-bd-letter" data-letter-filter="{{ letter | downcase }}">
-          {{ letter }}
+      <span class="forma-bd-index-label">{{ section.settings.index_label | escape }}</span>
+      <div class="forma-bd-letters">
+        {% for letter in alphabet %}
+          {%- assign has_letter = false -%}
+          {%- if used_letters contains letter -%}{%- assign has_letter = true -%}{%- endif -%}
+          <button
+            type="button"
+            class="forma-bd-letter"
+            data-letter-filter="{{ letter | downcase }}"
+            {% unless has_letter %}disabled{% endunless %}
+          >{{ letter }}</button>
+        {% endfor %}
+        <button type="button" class="forma-bd-letter forma-bd-all is-active" data-letter-filter="all">
+          {{ section.settings.all_label | escape }}
         </button>
-      {% endfor %}
-
-      <button class="forma-bd-letter forma-bd-all is-active" data-letter-filter="all">
-        ALL
-      </button>
+      </div>
     </div>
 
-    <div class="forma-bd-az-results">
-
-      {% for block in section.blocks %}
-
-        {% if block.settings.brand_name != blank %}
-
-          <a
-            href="{{ block.settings.brand_link | default: '#' }}"
-            class="forma-bd-az-brand"
-            data-brand="{{ block.settings.brand_name | downcase | escape }}"
-            data-letter="{{ block.settings.brand_name | slice: 0 | downcase }}"
-          >
-            {{ block.settings.brand_name }}
+    <ul class="forma-bd-az-results" role="list">
+      {% for key in sorted_keys %}
+        {%- if key == blank -%}{%- continue -%}{%- endif -%}
+        {%- assign idx = key | split: '::' | last | plus: 0 -%}
+        {%- assign b = section.blocks[idx] -%}
+        <li class="forma-bd-az-item" data-letter="{{ b.settings.brand_name | strip | slice: 0 | downcase }}">
+          <a href="{{ b.settings.brand_link | default: '#' }}" class="forma-bd-az-brand">
+            {{ b.settings.brand_name | escape }}
           </a>
-
-        {% endif %}
-
+        </li>
       {% endfor %}
+    </ul>
 
-    </div>
-
-    <div class="forma-bd-no-results" hidden>
-      No brands found.
-    </div>
-
+    <p class="forma-bd-no-results" hidden>{{ section.settings.empty_text | escape }}</p>
   </div>
 
 </section>
 
-{% stylesheet %}
+<style>
 .forma-brand-discover {
-  background: #ffffff;
+  background: var(--bd-bg, #f7f5f1);
   color: #111111;
   width: 100%;
   padding: var(--bd-pad-top) var(--bd-pad-side) var(--bd-pad-bottom);
   font-family: inherit;
 }
 
-/* HEADER */
-
-.forma-brand-discover .forma-bd-header {
+/* MASTHEAD — matches Forma Magazine */
+.forma-brand-discover .forma-bd-mast {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 40px;
-  margin-bottom: 35px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  margin-bottom: 28px;
 }
-
-.forma-brand-discover .forma-bd-heading h1 {
-  font-size: var(--bd-heading-size);
-  line-height: 1.1;
-  letter-spacing: -0.04em;
-  font-weight: 400;
+.forma-brand-discover .forma-bd-mast__title {
   margin: 0;
+  font-family: var(--bd-display) !important;
+  font-weight: var(--bd-display-weight, 400);
+  font-size: clamp(48px, 6.6vw, 104px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: inherit;
 }
-
-.forma-brand-discover .forma-bd-heading p {
-  margin: 14px 0 0;
-  font-size: 14px;
-  color: #777777;
-  max-width: 500px;
-  line-height: 1.6;
-}
-
-.forma-brand-discover .forma-bd-search {
-  width: 300px;
-  max-width: 100%;
-  position: relative;
-  border-bottom: 1px solid #cccccc;
+.forma-brand-discover .forma-bd-mast__tagline {
   display: flex;
   align-items: center;
-  flex-shrink: 0;
+  justify-content: center;
+  gap: 24px;
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #6f6c68;
 }
-
-.forma-brand-discover .forma-bd-search-input {
-  width: 100%;
-  border: none;
-  background: transparent;
-  padding: 12px 10px 12px 0;
+.forma-brand-discover .forma-bd-mast__tagline::before,
+.forma-brand-discover .forma-bd-mast__tagline::after {
+  content: "";
+  width: 64px;
+  height: 1px;
+  background: #b9b5ae;
+}
+.forma-brand-discover .forma-bd-mast__text {
+  margin: 4px 0 0;
+  max-width: 560px;
   font-size: 14px;
-  outline: none;
-  color: #111;
+  line-height: 1.6;
+  color: #777;
 }
 
-.forma-brand-discover .forma-bd-search-input::placeholder {
-  color: #999999;
-}
-
-.forma-brand-discover .forma-bd-search-label {
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  color: #999;
-  white-space: nowrap;
-}
-
-/* NAVIGATION */
-
+/* PILLS */
 .forma-brand-discover .forma-bd-navigation {
   display: flex;
   justify-content: center;
   gap: 12px;
-  margin: 0 0 45px;
+  margin: 0 0 40px;
 }
-
 .forma-brand-discover .forma-bd-tab {
   appearance: none;
-  border: 1px solid #e3e3e3;
-  background: white;
+  border: 1px solid #d9d5ce;
+  background: transparent;
   color: #111;
   padding: 13px 27px;
   border-radius: 50px;
   font-size: 12px;
+  line-height: 1;
   cursor: pointer;
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
+.forma-brand-discover .forma-bd-tab:hover { border-color: #111; }
+.forma-brand-discover .forma-bd-tab.is-active { background: #111; color: #fff; border-color: #111; }
+.forma-brand-discover .forma-bd-tab:focus-visible,
+.forma-brand-discover .forma-bd-letter:focus-visible,
+.forma-brand-discover .forma-bd-card:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
 
-.forma-brand-discover .forma-bd-tab:hover {
-  border-color: #111;
+/* GRID */
+.forma-brand-discover .forma-bd-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--bd-cols, 4), minmax(0, 1fr));
+  column-gap: var(--bd-card-gap);
+  row-gap: var(--bd-row-gap);
+  align-items: start;
 }
 
-.forma-brand-discover .forma-bd-tab.is-active {
-  background: #111;
-  color: #fff;
-  border-color: #111;
-}
-
-/* CATEGORY */
-
-.forma-brand-discover .forma-bd-category {
-  margin-bottom: 52px;
-}
-
-.forma-brand-discover .forma-bd-category-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 18px;
-}
-
-.forma-brand-discover .forma-bd-category-header h2 {
-  font-size: 19px;
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  margin: 0;
-}
-
-.forma-brand-discover .forma-bd-controls {
-  display: flex;
-  gap: 8px;
-}
-
-.forma-brand-discover .forma-bd-arrow {
-  border: 1px solid #e5e5e5;
-  background: white;
-  color: #111;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  font-size: 15px;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.forma-brand-discover .forma-bd-arrow:hover {
-  background: #111;
-  color: white;
-}
-
-/* CAROUSEL */
-
-.forma-brand-discover .forma-bd-track {
-  display: flex;
-  gap: var(--bd-card-gap);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.forma-brand-discover .forma-bd-track::-webkit-scrollbar {
-  display: none;
-}
-
+/* CARD */
 .forma-brand-discover .forma-bd-card {
-  flex: 0 0 var(--bd-card-width);
+  display: block;
   min-width: 0;
-  scroll-snap-align: start;
   text-decoration: none;
   color: #111;
 }
-
 .forma-brand-discover .forma-bd-image {
   position: relative;
   overflow: hidden;
   width: 100%;
   aspect-ratio: var(--bd-image-ratio);
-  background: #f5f5f5;
+  background: #efece6;
 }
-
-.forma-brand-discover .forma-bd-img {
+.forma-brand-discover .forma-bd-image .forma-bd-img {
+  position: absolute;
+  inset: 0;
+  max-width: none;
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
   transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-
-.forma-brand-discover .forma-bd-card:hover .forma-bd-img {
-  transform: scale(1.035);
-}
-
-.forma-brand-discover .forma-bd-placeholder {
-  width: 100%;
-  height: 100%;
-  background: #f5f5f5;
-}
-
+.forma-brand-discover .forma-bd-card:hover .forma-bd-img { transform: scale(1.035); }
+.forma-brand-discover .forma-bd-placeholder { width: 100%; height: 100%; background: #efece6; }
 .forma-brand-discover .forma-bd-logo {
   position: absolute;
   inset: 0;
@@ -399,7 +256,6 @@
   align-items: center;
   padding: 12%;
 }
-
 .forma-brand-discover .forma-bd-logo img {
   max-width: 80%;
   max-height: 45%;
@@ -407,7 +263,6 @@
   height: auto;
   object-fit: contain;
 }
-
 .forma-brand-discover .forma-bd-brand-overlay {
   position: absolute;
   inset: 0;
@@ -415,7 +270,7 @@
   align-items: center;
   justify-content: center;
   color: white;
-  font-size: clamp(20px, 3vw, 42px);
+  font-size: clamp(20px, 2.4vw, 38px);
   font-weight: 400;
   text-align: center;
   padding: 20px;
@@ -423,7 +278,6 @@
   text-transform: uppercase;
   text-shadow: 0 1px 15px rgba(0, 0, 0, 0.15);
 }
-
 .forma-brand-discover .forma-bd-card-meta {
   display: flex;
   justify-content: space-between;
@@ -431,298 +285,173 @@
   gap: 15px;
   padding-top: 10px;
 }
-
-.forma-brand-discover .forma-bd-brand-name {
-  font-size: 13px;
-  color: #111;
-}
-
+.forma-brand-discover .forma-bd-brand-name { font-size: 13px; color: #111; }
 .forma-brand-discover .forma-bd-card-category {
   font-size: 9px;
   letter-spacing: 0.08em;
-  color: #999;
+  color: #8a8680;
   text-align: right;
+  text-transform: uppercase;
 }
 
-/* A-Z */
-
+/* A–Z */
+.forma-brand-discover .forma-bd-featured { margin-bottom: 64px; }
 .forma-brand-discover .forma-bd-alphabet {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin: 0 0 45px;
+  gap: 24px;
+  max-width: 1240px;
+  margin: 0 auto 36px;
+  padding: 0 clamp(0px, 3vw, 40px) 22px;
+  border-bottom: 1px solid #e3e0db;
 }
-
 .forma-brand-discover .forma-bd-index-label {
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  color: #999;
-  margin-right: 12px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6f6c68;
+  flex-shrink: 0;
 }
-
+.forma-brand-discover .forma-bd-letters {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
 .forma-brand-discover .forma-bd-letter {
+  appearance: none;
   border: none;
   background: transparent;
-  color: #999;
-  padding: 5px;
-  font-size: 10px;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.forma-brand-discover .forma-bd-letter:hover {
   color: #111;
-}
-
-.forma-brand-discover .forma-bd-letter.is-active {
-  background: #111;
-  color: white;
-  border-radius: 50%;
-  width: 30px;
+  min-width: 30px;
   height: 30px;
+  padding: 0 4px;
+  border-radius: 50px;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
 }
+.forma-brand-discover .forma-bd-letter:hover:not(:disabled):not(.is-active) { background: #e9e6e0; }
+.forma-brand-discover .forma-bd-letter:disabled { color: #c3bfb8; cursor: default; }
+.forma-brand-discover .forma-bd-letter.is-active { background: #111; color: #fff; }
+.forma-brand-discover .forma-bd-all { min-width: 38px; height: 38px; font-size: 11px; letter-spacing: 0.04em; }
 
 .forma-brand-discover .forma-bd-az-results {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-flow: row;
   column-gap: 40px;
-  row-gap: 14px;
+  row-gap: 22px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(0px, 3vw, 40px);
+  list-style: none;
 }
-
+.forma-brand-discover .forma-bd-az-item { margin: 0; }
 .forma-brand-discover .forma-bd-az-brand {
   color: #111;
   text-decoration: none;
-  font-size: 13px;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   transition: opacity 0.2s ease;
 }
-
-.forma-brand-discover .forma-bd-az-brand:hover {
-  opacity: 0.5;
-}
-
+.forma-brand-discover .forma-bd-az-brand:hover { opacity: 0.5; }
 .forma-brand-discover .forma-bd-no-results {
-  padding: 30px 0;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px clamp(0px, 3vw, 40px);
   font-size: 13px;
   color: #777;
 }
-
-.forma-brand-discover [hidden] {
-  display: none !important;
-}
+.forma-brand-discover [hidden] { display: none !important; }
 
 /* RESPONSIVE */
-
 @media screen and (max-width: 990px) {
-  .forma-brand-discover {
-    padding-left: 25px;
-    padding-right: 25px;
-  }
-
-  .forma-brand-discover .forma-bd-card {
-    flex-basis: var(--bd-card-width-tablet);
-  }
-
-  .forma-brand-discover .forma-bd-az-results {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  .forma-brand-discover .forma-bd-grid { grid-template-columns: repeat(var(--bd-cols-tablet, 2), minmax(0, 1fr)); }
+  .forma-brand-discover .forma-bd-az-results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .forma-brand-discover .forma-bd-alphabet { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .forma-brand-discover .forma-bd-letters { justify-content: flex-start; }
 }
 
 @media screen and (max-width: 749px) {
-  .forma-brand-discover {
-    padding: var(--bd-pad-top-mobile) 16px var(--bd-pad-bottom-mobile);
-  }
-
-  .forma-brand-discover .forma-bd-header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 25px;
-    margin-bottom: 30px;
-  }
-
-  .forma-brand-discover .forma-bd-heading h1 {
-    font-size: 32px;
-  }
-
-  .forma-brand-discover .forma-bd-search {
-    width: 100%;
-  }
-
-  .forma-brand-discover .forma-bd-navigation {
-    justify-content: flex-start;
-    margin-bottom: 35px;
-  }
-
-  .forma-brand-discover .forma-bd-tab {
-    padding: 11px 20px;
-  }
-
-  .forma-brand-discover .forma-bd-category {
-    margin-bottom: 38px;
-  }
-
-  .forma-brand-discover .forma-bd-category-header h2 {
-    font-size: 17px;
-  }
-
-  .forma-brand-discover .forma-bd-controls {
-    display: none;
-  }
-
-  .forma-brand-discover .forma-bd-track {
-    gap: 10px;
-  }
-
-  .forma-brand-discover .forma-bd-card {
-    flex-basis: var(--bd-card-width-mobile);
-  }
-
-  .forma-brand-discover .forma-bd-card-meta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-  }
-
-  .forma-brand-discover .forma-bd-card-category {
-    text-align: left;
-  }
-
-  .forma-brand-discover .forma-bd-alphabet {
-    gap: 7px;
-    margin-bottom: 30px;
-  }
-
-  .forma-brand-discover .forma-bd-index-label {
-    width: 100%;
-    margin-bottom: 5px;
-  }
-
-  .forma-brand-discover .forma-bd-letter {
-    font-size: 10px;
-  }
-
-  .forma-brand-discover .forma-bd-az-results {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 20px;
-    row-gap: 18px;
-  }
+  .forma-brand-discover { padding: var(--bd-pad-top-mobile) var(--bd-pad-side) var(--bd-pad-bottom-mobile); }
+  .forma-brand-discover .forma-bd-mast { gap: 14px; margin-bottom: 22px; }
+  .forma-brand-discover .forma-bd-mast__title { font-size: 44px; }
+  .forma-brand-discover .forma-bd-mast__tagline { gap: 14px; font-size: 11px; letter-spacing: 0.2em; }
+  .forma-brand-discover .forma-bd-mast__tagline::before,
+  .forma-brand-discover .forma-bd-mast__tagline::after { width: 28px; }
+  .forma-brand-discover .forma-bd-mast__text { font-size: 13px; padding: 0 12px; }
+  .forma-brand-discover .forma-bd-navigation { margin-bottom: 28px; }
+  .forma-brand-discover .forma-bd-tab { padding: 11px 22px; }
+  .forma-brand-discover .forma-bd-grid { grid-template-columns: repeat(var(--bd-cols-mobile, 1), minmax(0, 1fr)); }
+  .forma-brand-discover .forma-bd-card-meta { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .forma-brand-discover .forma-bd-card-category { text-align: left; }
+  .forma-brand-discover .forma-bd-featured { margin-bottom: 40px; }
+  .forma-brand-discover .forma-bd-alphabet { padding: 0 6px 16px; margin-bottom: 26px; }
+  .forma-brand-discover .forma-bd-letters { gap: 2px; }
+  .forma-brand-discover .forma-bd-letter { min-width: 28px; height: 28px; font-size: 11px; }
+  .forma-brand-discover .forma-bd-az-results { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 18px; padding: 0 6px; }
+  .forma-brand-discover .forma-bd-az-brand { font-size: 13px; }
 }
-{% endstylesheet %}
+</style>
 
-{% javascript %}
+<script>
 (function () {
   function initFormaBrandDiscover(root) {
     if (!root || root.dataset.initialized === 'true') return;
     root.dataset.initialized = 'true';
 
-    const tabs = root.querySelectorAll('.forma-bd-tab');
-    const discoverPanel = root.querySelector('.forma-bd-discover-panel');
-    const azPanel = root.querySelector('.forma-bd-az-panel');
-    const searchInput = root.querySelector('.forma-bd-search-input');
-    const letters = root.querySelectorAll('.forma-bd-letter');
-    const azBrands = root.querySelectorAll('.forma-bd-az-brand');
-    const azResults = root.querySelector('.forma-bd-az-results');
-    const noResults = root.querySelector('.forma-bd-no-results');
+    var tabs = root.querySelectorAll('.forma-bd-tab');
+    var discoverPanel = root.querySelector('.forma-bd-discover-panel');
+    var azPanel = root.querySelector('.forma-bd-az-panel');
+    var letters = root.querySelectorAll('.forma-bd-letter');
+    var items = root.querySelectorAll('.forma-bd-az-item');
+    var results = root.querySelector('.forma-bd-az-results');
+    var noResults = root.querySelector('.forma-bd-no-results');
 
-    let activeLetter = 'all';
-
-    /* A-Z FILTER */
-
-    function filterBrands() {
-      const query = searchInput.value.trim().toLowerCase();
-      let visibleCount = 0;
-
-      azBrands.forEach(function (brand) {
-        const name = brand.dataset.brand || '';
-        const letter = brand.dataset.letter || '';
-
-        const matchesSearch = name.includes(query);
-        const matchesLetter = activeLetter === 'all' || letter === activeLetter;
-        const visible = matchesSearch && matchesLetter;
-
-        brand.style.display = visible ? '' : 'none';
-
-        if (visible) visibleCount++;
+    function showTab(name) {
+      tabs.forEach(function (t) {
+        var active = t.dataset.tab === name;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
       });
-
-      noResults.hidden = visibleCount > 0;
-      azResults.hidden = visibleCount === 0;
+      discoverPanel.hidden = name !== 'discover';
+      azPanel.hidden = name !== 'az';
     }
 
-    /* TABS */
+    function filter(letter) {
+      var count = 0;
+      items.forEach(function (item) {
+        var visible = letter === 'all' || item.dataset.letter === letter;
+        item.hidden = !visible;
+        if (visible) count++;
+      });
+      results.hidden = count === 0;
+      noResults.hidden = count > 0;
+    }
 
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
-        tabs.forEach(function (t) {
-          t.classList.remove('is-active');
-        });
-        tab.classList.add('is-active');
-
-        if (tab.dataset.tab === 'discover') {
-          discoverPanel.hidden = false;
-          azPanel.hidden = true;
-        } else {
-          discoverPanel.hidden = true;
-          azPanel.hidden = false;
-          filterBrands();
+        showTab(tab.dataset.tab);
+        if (history.replaceState) {
+          history.replaceState(null, '', tab.dataset.tab === 'az' ? '#a-z' : location.pathname + location.search);
         }
       });
     });
 
-    /* LETTER FILTER */
-
     letters.forEach(function (button) {
       button.addEventListener('click', function () {
-        letters.forEach(function (letter) {
-          letter.classList.remove('is-active');
-        });
+        letters.forEach(function (l) { l.classList.remove('is-active'); });
         button.classList.add('is-active');
-
-        activeLetter = button.dataset.letterFilter;
-        filterBrands();
+        filter(button.dataset.letterFilter);
       });
     });
 
-    /* CAROUSEL CONTROLS */
-
-    root.querySelectorAll('.forma-bd-category').forEach(function (category) {
-      const track = category.querySelector('.forma-bd-track');
-      const prev = category.querySelector('.forma-bd-prev');
-      const next = category.querySelector('.forma-bd-next');
-
-      if (!track || !prev || !next) return;
-
-      prev.addEventListener('click', function () {
-        track.scrollBy({ left: -track.clientWidth * 0.8, behavior: 'smooth' });
-      });
-
-      next.addEventListener('click', function () {
-        track.scrollBy({ left: track.clientWidth * 0.8, behavior: 'smooth' });
-      });
-    });
-
-    /* SEARCH (A-Z + DISCOVER) */
-
-    searchInput.addEventListener('input', function () {
-      const query = searchInput.value.trim().toLowerCase();
-
-      filterBrands();
-
-      root.querySelectorAll('.forma-bd-category').forEach(function (category) {
-        let categoryHasVisibleCards = false;
-
-        category.querySelectorAll('.forma-bd-card').forEach(function (card) {
-          const name = card.dataset.brand || '';
-          const visible = name.includes(query);
-
-          card.style.display = visible ? '' : 'none';
-
-          if (visible) categoryHasVisibleCards = true;
-        });
-
-        category.style.display = categoryHasVisibleCards ? '' : 'none';
-      });
-    });
+    if (location.hash === '#a-z') showTab('az');
   }
 
   function initAll() {
@@ -735,84 +464,35 @@
     initAll();
   }
 
-  /* Shopify theme editor */
   document.addEventListener('shopify:section:load', function (event) {
-    const root = event.target.querySelector('.forma-brand-discover');
-    initFormaBrandDiscover(root);
+    initFormaBrandDiscover(event.target.querySelector('.forma-brand-discover'));
   });
 })();
-{% endjavascript %}
+</script>
 
 {% schema %}
 {
   "name": "Forma Brand Discover",
   "settings": [
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Heading",
-      "default": "Explore all brands"
-    },
-    {
-      "type": "textarea",
-      "id": "intro",
-      "label": "Introduction",
-    },
-    {
-      "type": "text",
-      "id": "search_placeholder",
-      "label": "Search placeholder",
-      "default": "Find a brand"
-    },
-    {
-      "type": "header",
-      "content": "Layout"
-    },
-    {
-      "type": "range",
-      "id": "heading_size",
-      "label": "Heading size",
-      "min": 24,
-      "max": 60,
-      "step": 2,
-      "default": 36
-    },
-    {
-      "type": "range",
-      "id": "card_width",
-      "label": "Desktop card width (%)",
-      "min": 20,
-      "max": 80,
-      "step": 1,
-      "default": 32
-    },
-    {
-      "type": "range",
-      "id": "card_width_tablet",
-      "label": "Tablet card width (%)",
-      "min": 30,
-      "max": 90,
-      "step": 1,
-      "default": 45
-    },
-    {
-      "type": "range",
-      "id": "card_width_mobile",
-      "label": "Mobile card width (%)",
-      "min": 60,
-      "max": 100,
-      "step": 1,
-      "default": 85
-    },
-    {
-      "type": "range",
-      "id": "card_gap",
-      "label": "Card spacing",
-      "min": 0,
-      "max": 20,
-      "step": 1,
-      "default": 4
-    },
+    { "type": "header", "content": "Masthead" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Forma Brands" },
+    { "type": "font_picker", "id": "title_font", "label": "Heading font", "default": "playfair_display_n4" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Discover our brands" },
+    { "type": "textarea", "id": "intro", "label": "Introduction", "default": "Explore a curated selection of brands, each chosen for their quality, aesthetics and timeless appeal." },
+    { "type": "header", "content": "Tabs & labels" },
+    { "type": "text", "id": "discover_label", "label": "All brands tab", "default": "All brands" },
+    { "type": "text", "id": "az_label", "label": "A–Z tab", "default": "A–Z" },
+    { "type": "text", "id": "index_label", "label": "Index label", "default": "Index" },
+    { "type": "text", "id": "all_label", "label": "All letters button", "default": "ALL" },
+    { "type": "text", "id": "empty_text", "label": "No brands text", "default": "No brands under this letter yet." },
+    { "type": "paragraph", "content": "A–Z shows the brands ticked as \"Featured in A–Z\" at the top (max 4). If none are ticked, the first four brands are shown." },
+    { "type": "header", "content": "Cards" },
+    { "type": "checkbox", "id": "show_meta", "label": "Show name and category under cards", "default": true },
+    { "type": "range", "id": "columns_desktop", "label": "Cards per row (desktop)", "min": 2, "max": 6, "step": 1, "default": 4 },
+    { "type": "range", "id": "columns_tablet", "label": "Cards per row (tablet)", "min": 1, "max": 4, "step": 1, "default": 2 },
+    { "type": "select", "id": "columns_mobile", "label": "Cards per row (mobile)", "options": [ { "value": "1", "label": "1" }, { "value": "2", "label": "2" } ], "default": "1" },
+    { "type": "range", "id": "card_gap", "label": "Card spacing", "min": 0, "max": 30, "step": 1, "unit": "px", "default": 5 },
+    { "type": "range", "id": "row_gap", "label": "Row spacing", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 24 },
     {
       "type": "select",
       "id": "image_ratio",
@@ -824,67 +504,20 @@
       ],
       "default": "4/5"
     },
-    {
-      "type": "header",
-      "content": "Spacing"
-    },
-    {
-      "type": "range",
-      "id": "top_padding",
-      "label": "Desktop top spacing",
-      "min": 0,
-      "max": 100,
-      "step": 5,
-      "default": 30
-    },
-    {
-      "type": "range",
-      "id": "bottom_padding",
-      "label": "Desktop bottom spacing",
-      "min": 0,
-      "max": 100,
-      "step": 5,
-      "default": 40
-    },
-    {
-      "type": "range",
-      "id": "side_padding",
-      "label": "Desktop side spacing",
-      "min": 10,
-      "max": 100,
-      "step": 5,
-      "default": 50
-    },
-    {
-      "type": "range",
-      "id": "mobile_top_padding",
-      "label": "Mobile top spacing",
-      "min": 0,
-      "max": 60,
-      "step": 5,
-      "default": 20
-    },
-    {
-      "type": "range",
-      "id": "mobile_bottom_padding",
-      "label": "Mobile bottom spacing",
-      "min": 0,
-      "max": 60,
-      "step": 5,
-      "default": 30
-    }
+    { "type": "header", "content": "Colours & spacing" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#f7f5f1" },
+    { "type": "range", "id": "top_padding", "label": "Desktop top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 52 },
+    { "type": "range", "id": "bottom_padding", "label": "Desktop bottom spacing", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "side_padding", "label": "Side spacing", "min": 0, "max": 80, "step": 1, "unit": "px", "default": 6 },
+    { "type": "range", "id": "mobile_top_padding", "label": "Mobile top spacing", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "mobile_bottom_padding", "label": "Mobile bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
   ],
   "blocks": [
     {
       "type": "brand",
       "name": "Brand",
       "settings": [
-        {
-          "type": "text",
-          "id": "brand_name",
-          "label": "Brand name",
-          "default": "Brand name"
-        },
+        { "type": "text", "id": "brand_name", "label": "Brand name", "default": "Brand name" },
         {
           "type": "select",
           "id": "category",
@@ -899,27 +532,11 @@
           ],
           "default": "Wardrobe"
         },
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Brand editorial image"
-        },
-        {
-          "type": "image_picker",
-          "id": "logo",
-          "label": "Brand logo (optional)"
-        },
-        {
-          "type": "checkbox",
-          "id": "overlay_name",
-          "label": "Show brand name over image if no logo",
-          "default": true
-        },
-        {
-          "type": "url",
-          "id": "brand_link",
-          "label": "Brand link"
-        }
+        { "type": "checkbox", "id": "featured", "label": "Featured in A–Z", "default": false },
+        { "type": "image_picker", "id": "image", "label": "Brand editorial image" },
+        { "type": "image_picker", "id": "logo", "label": "Brand logo (optional)" },
+        { "type": "checkbox", "id": "overlay_name", "label": "Show brand name over image if no logo", "default": true },
+        { "type": "url", "id": "brand_link", "label": "Brand link" }
       ]
     }
   ],
@@ -927,7 +544,6 @@
     {
       "name": "Forma Brand Discover",
       "blocks": [
-        { "type": "brand" },
         { "type": "brand" },
         { "type": "brand" },
         { "type": "brand" },
