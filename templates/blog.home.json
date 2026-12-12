@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "magazine": {
@@ -74,7 +83,15 @@
         "line": "#e3e0db",
         "card_background": "#efece6",
         "magazine_page": "magazine",
-        "view": "all"
+        "view": "all",
+        "pad_top": 52,
+        "pad_top_mobile": 24,
+        "pad_bottom": 64,
+        "pad_bottom_mobile": 64,
+        "pad_side": 6,
+        "pad_side_mobile": 6,
+        "gap_x": 6,
+        "gap_y": 48
       }
     }
   },
