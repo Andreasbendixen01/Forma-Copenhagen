@@ -1,0 +1,41 @@
+{%- comment -%}
+  Brand card for the Forma Brand Discover section.
+  Accepts: block, show_meta (bool), attrs (bool: add theme-editor attributes)
+{%- endcomment -%}
+<a
+  href="{{ block.settings.brand_link | default: '#' }}"
+  class="forma-bd-card"
+  {% if attrs %}{{ block.shopify_attributes }}{% endif %}
+>
+  <div class="forma-bd-image">
+    {% if block.settings.image != blank %}
+      {{
+        block.settings.image
+        | image_url: width: 1400
+        | image_tag:
+          loading: 'lazy',
+          widths: '500, 800, 1100, 1400',
+          sizes: '(max-width: 749px) 100vw, (max-width: 990px) 50vw, 25vw',
+          class: 'forma-bd-img',
+          alt: block.settings.brand_name
+      }}
+    {% else %}
+      <div class="forma-bd-placeholder"></div>
+    {% endif %}
+
+    {% if block.settings.logo != blank %}
+      <div class="forma-bd-logo">
+        {{ block.settings.logo | image_url: width: 600 | image_tag: loading: 'lazy', alt: block.settings.brand_name }}
+      </div>
+    {% elsif block.settings.overlay_name %}
+      <div class="forma-bd-brand-overlay">{{ block.settings.brand_name | escape }}</div>
+    {% endif %}
+  </div>
+
+  {% if show_meta %}
+    <div class="forma-bd-card-meta">
+      <span class="forma-bd-brand-name">{{ block.settings.brand_name | escape }}</span>
+      <span class="forma-bd-card-category">{{ block.settings.category }}</span>
+    </div>
+  {% endif %}
+</a>
