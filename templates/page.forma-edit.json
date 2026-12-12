@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -6,14 +15,23 @@
         "label": "The Forma Edit · Winter 2026",
         "title": "The quiet\nseason.",
         "text": "<p>Wool, weight and calm colours. The pieces we would wear from the first frost to the first light evening.</p>",
+        "button_label": "",
+        "button_link": "",
         "text_color": "dark",
+        "shade": false,
         "height": "medium",
-        "space_top": 32
+        "height_mobile": 460,
+        "space_top": 32,
+        "space_bottom": 24
       }
     },
     "index": {
       "type": "forma-edit-index",
-      "settings": {}
+      "settings": {
+        "heading": "In this edit",
+        "space_top": 0,
+        "space_bottom": 24
+      }
     },
     "chapter_coat": {
       "type": "forma-edit-chapter",
@@ -21,6 +39,7 @@
         "name": "The coat",
         "title": "Wear it until spring.",
         "text": "<p>One good coat does the work of five. Houndstooth, wool and a cut that sits as well over a knit as over a shirt.</p>",
+        "image": "shopify://shop_images/Skaermbillede_2026-12-12_kl._14.01.28.png",
         "image_position": "left",
         "products": [
           "houndstooth-wool-coat",
@@ -28,7 +47,14 @@
           "roi-washed-denim-jeans",
           "wool-rib-rollneck-knit"
         ],
-        "product_count": 4
+        "collection": "",
+        "product_count": 4,
+        "columns": 2,
+        "columns_wide": 4,
+        "link_label": "Shop the chapter",
+        "link": "",
+        "space_top": 24,
+        "space_bottom": 24
       }
     },
     "chapter_knit": {
@@ -37,14 +63,22 @@
         "name": "Knit season",
         "title": "Close to the skin.",
         "text": "<p>Rollnecks, soft wool and the shirts that go under them. Pieces you reach for every morning.</p>",
+        "image": "shopify://shop_images/Skaermbillede_2026-12-12_kl._14.05.58.png",
         "image_position": "right",
         "products": [
           "wool-rib-rollneck-knit",
-          "alinasw-oversized-skjorte",
-          "icon-018-gavinasw-oversize-skjorte",
-          "pomona-hoodie"
+          "waffle-knit-beanie-1",
+          "waffle-knit-beanie",
+          "signature-patchwork-check-scarf"
         ],
-        "product_count": 4
+        "collection": "",
+        "product_count": 4,
+        "columns": 2,
+        "columns_wide": 4,
+        "link_label": "Shop the chapter",
+        "link": "",
+        "space_top": 24,
+        "space_bottom": 24
       }
     },
     "chapter_details": {
@@ -60,13 +94,32 @@
           "rene-unisex-cap-grey",
           "baelte-roast-leather"
         ],
+        "collection": "",
         "product_count": 4,
-        "columns_wide": 4
+        "columns": 2,
+        "columns_wide": 4,
+        "link_label": "Shop the chapter",
+        "link": "",
+        "space_top": 24,
+        "space_bottom": 24
       }
     },
     "cta": {
       "type": "forma-member-cta",
-      "settings": {}
+      "settings": {
+        "guest_label": "Your Forma",
+        "guest_title": "Save what you love. We keep an eye on it.",
+        "guest_text": "Tap ♡ and the piece lands in My Desires. We tell you when the price drops.",
+        "guest_button": "Create your Forma",
+        "guest_link": "",
+        "member_label": "Your Forma",
+        "member_title": "Saw something you love?",
+        "member_text": "Everything you tap ♡ on waits for you in My Desires.",
+        "member_button": "Go to My Desires",
+        "member_link": "",
+        "space_top": 24,
+        "space_bottom": 48
+      }
     }
   },
   "order": [
