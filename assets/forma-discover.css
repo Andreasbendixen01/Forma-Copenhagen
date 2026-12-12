@@ -17,11 +17,12 @@
 }
 
 .fdx-wrap {
-  max-width: 1680px;
   margin-inline: auto;
-  padding-inline: var(--container-gutter, 24px);
+  padding-inline: 5px;
   box-sizing: border-box;
 }
+/* The page title keeps the same inset as the collection page titles */
+.fdx-wrap--text { padding-inline: var(--container-gutter, 24px); }
 
 .fdx-section {
   padding-block: var(--fdx-space-top, 24px) var(--fdx-space-bottom, 24px);

@@ -22,7 +22,7 @@
         "shade": false,
         "height": "medium",
         "height_mobile": 460,
-        "space_top": 32,
+        "space_top": 5,
         "space_bottom": 24
       }
     },

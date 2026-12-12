@@ -5,11 +5,23 @@
 {%- endcomment -%}
 {{- 'forma-discover.css' | asset_url | stylesheet_tag -}}
 <script src="{{ 'forma-discover.js' | asset_url }}" defer></script>
+{%- liquid
+  assign fdx_top = section.settings.space_top | default: 24
+  assign fdx_bottom = section.settings.space_bottom | default: 24
+  assign fdx_top_m = fdx_top | times: 0.6 | round
+  assign fdx_bottom_m = fdx_bottom | times: 0.6 | round
+  if fdx_top <= 8
+    assign fdx_top_m = fdx_top
+  endif
+  if fdx_bottom <= 8
+    assign fdx_bottom_m = fdx_bottom
+  endif
+-%}
 <style>
   #shopify-section-{{ section.id }} {
-    --fdx-space-top: {{ section.settings.space_top | default: 24 }}px;
-    --fdx-space-bottom: {{ section.settings.space_bottom | default: 24 }}px;
-    --fdx-space-top-m: {{ section.settings.space_top | default: 24 | times: 0.6 | round }}px;
-    --fdx-space-bottom-m: {{ section.settings.space_bottom | default: 24 | times: 0.6 | round }}px;
+    --fdx-space-top: {{ fdx_top }}px;
+    --fdx-space-bottom: {{ fdx_bottom }}px;
+    --fdx-space-top-m: {{ fdx_top_m }}px;
+    --fdx-space-bottom-m: {{ fdx_bottom_m }}px;
   }
 </style>
