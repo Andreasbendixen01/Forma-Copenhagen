@@ -1,15 +1,12 @@
 {
   "sections": {
-    "nav": {
-      "type": "forma-discover-nav",
-      "settings": {}
-    },
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
         "label": "Stories from Forma",
         "title": "Shop the story.",
-        "text": "<p>Looks put together by the people we work with, from the street to the studio. Every piece in the picture, one tap away.</p>"
+        "text": "<p>Looks put together by the people we work with, from the street to the studio. Every piece in the picture, one tap away.</p>",
+        "space_top": 32
       }
     },
     "story_1": {
@@ -129,7 +126,6 @@
     }
   },
   "order": [
-    "nav",
     "intro",
     "story_1",
     "story_2",

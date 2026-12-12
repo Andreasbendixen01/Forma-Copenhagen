@@ -40,7 +40,7 @@
 
       <div class="fdx-hero__body">
         {%- if s.label != blank -%}<p class="fdx-label">{{ s.label | escape }}</p>{%- endif -%}
-        {%- if title != blank -%}<h1 class="fdx-serif fdx-hero__title">{{ title | escape | newline_to_br }}</h1>{%- endif -%}
+        {%- if title != blank -%}<h1 class="fdx-top-title fdx-hero__title">{{ title | escape | newline_to_br }}</h1>{%- endif -%}
         {%- if s.text != blank -%}<div class="fdx-text">{{ s.text }}</div>{%- endif -%}
         {%- if s.button_label != blank and s.button_link != blank -%}
           <div><a class="fdx-pill fdx-pill--paper" href="{{ s.button_link }}">{{ s.button_label | escape }} <span aria-hidden="true">→</span></a></div>

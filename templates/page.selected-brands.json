@@ -1,15 +1,12 @@
 {
   "sections": {
-    "nav": {
-      "type": "forma-discover-nav",
-      "settings": {}
-    },
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
         "label": "Selected brands",
         "title": "The houses of Forma.",
-        "text": "<p>Every brand on Forma is chosen by hand. Few of them, each for a reason. Follow the ones you love and For You learns from it.</p>"
+        "text": "<p>Every brand on Forma is chosen by hand. Few of them, each for a reason. Follow the ones you love and For You learns from it.</p>",
+        "space_top": 32
       }
     },
     "portraits": {
@@ -73,7 +70,6 @@
     }
   },
   "order": [
-    "nav",
     "intro",
     "portraits",
     "az"

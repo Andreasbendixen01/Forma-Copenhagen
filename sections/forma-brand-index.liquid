@@ -10,7 +10,7 @@
   assign entries = ''
   if s.source == 'menu'
     for b in shop.metaobjects.mega_menu_brand_logo.values
-      assign name = b.name.value | strip
+      assign name = b.name.value | default: b.collection.value.title | strip
       if name == blank
         continue
       endif
@@ -21,6 +21,12 @@
       assign entries = entries | append: name | append: '¦' | append: url | append: '¶'
     endfor
   else
+    for vendor in shop.vendors
+      assign url = vendor | url_for_vendor
+      assign entries = entries | append: vendor | append: '¦' | append: url | append: '¶'
+    endfor
+  endif
+  if entries == blank
     for vendor in shop.vendors
       assign url = vendor | url_for_vendor
       assign entries = entries | append: vendor | append: '¦' | append: url | append: '¶'
@@ -63,7 +69,7 @@
         { "value": "menu", "label": "The brands in the menu" },
         { "value": "vendors", "label": "Every vendor in the shop" }
       ],
-      "info": "Menu brands are edited under Content › Metaobjects › Mega menu brand logo."
+      "info": "Menu brands are edited under Content › Metaobjects › Mega menu brand logo. If none have a name or collection, every vendor is shown."
     },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Every brand, A–Z" },
     { "type": "text", "id": "count_label", "label": "Count", "default": "[count] houses", "info": "[count] is filled in. Leave empty to hide." },

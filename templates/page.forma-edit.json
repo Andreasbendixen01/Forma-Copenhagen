@@ -1,9 +1,5 @@
 {
   "sections": {
-    "nav": {
-      "type": "forma-discover-nav",
-      "settings": {}
-    },
     "hero": {
       "type": "forma-edit-hero",
       "settings": {
@@ -11,7 +7,8 @@
         "title": "The quiet\nseason.",
         "text": "<p>Wool, weight and calm colours. The pieces we would wear from the first frost to the first light evening.</p>",
         "text_color": "dark",
-        "height": "medium"
+        "height": "medium",
+        "space_top": 32
       }
     },
     "index": {
@@ -73,7 +70,6 @@
     }
   },
   "order": [
-    "nav",
     "hero",
     "index",
     "chapter_coat",

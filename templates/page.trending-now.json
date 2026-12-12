@@ -1,15 +1,12 @@
 {
   "sections": {
-    "nav": {
-      "type": "forma-discover-nav",
-      "settings": {}
-    },
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
         "label": "Best sellers right now",
         "title": "Trending now.",
-        "text": "<p>The pieces people are buying most on Forma right now. Nothing sponsored, nothing paid for: just what people chose.</p>"
+        "text": "<p>The pieces people are buying most on Forma right now. Nothing sponsored, nothing paid for: just what people chose.</p>",
+        "space_top": 32
       }
     },
     "trending": {
@@ -33,7 +30,6 @@
     }
   },
   "order": [
-    "nav",
     "intro",
     "trending",
     "cta"
