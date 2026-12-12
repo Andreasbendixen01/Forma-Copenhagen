@@ -26,10 +26,10 @@
           "settings": {
             "brand_name": "SOFIE SCHNOOR",
             "category": "Wardrobe",
+            "featured": true,
             "image": "shopify://shop_images/Product_background_43871d62-6f9c-41e7-b8c2-1befd6fef155.png",
             "overlay_name": false,
-            "brand_link": "",
-            "featured": true
+            "brand_link": ""
           }
         },
         "brand_REkatU": {
@@ -37,10 +37,10 @@
           "settings": {
             "brand_name": "DEYS",
             "category": "Wardrobe",
+            "featured": true,
             "image": "shopify://shop_images/Ikke-navngivet-2_09fc0ab4-4d15-41dc-8af2-04f540e2d8e6.png",
             "overlay_name": false,
-            "brand_link": "shopify://collections/deys",
-            "featured": true
+            "brand_link": "shopify://collections/deys"
           }
         },
         "brand_cHcwNk": {
@@ -48,10 +48,10 @@
           "settings": {
             "brand_name": "OPERA SPORT",
             "category": "Wardrobe",
+            "featured": true,
             "image": "shopify://shop_images/Ikke-navngivet-2.png",
             "overlay_name": false,
-            "brand_link": "shopify://collections/opera-sport",
-            "featured": true
+            "brand_link": "shopify://collections/opera-sport"
           }
         },
         "brand_RyrmyJ": {
@@ -59,10 +59,10 @@
           "settings": {
             "brand_name": "ERRANT",
             "category": "Wardrobe",
+            "featured": true,
             "image": "shopify://shop_images/Ikke-navngivet-1-Gendannet_fcd954c8-9e3c-433b-a2a0-b83056bdc3ec.png",
             "overlay_name": false,
-            "brand_link": "shopify://collections/errant",
-            "featured": true
+            "brand_link": "shopify://collections/errant"
           }
         },
         "brand_nJDQCi": {
@@ -70,6 +70,7 @@
           "settings": {
             "brand_name": "LES DEUX",
             "category": "Wardrobe",
+            "featured": false,
             "image": "shopify://shop_images/Les_Deux_2b53d354-4d52-4242-a537-bd5454768d99.png",
             "overlay_name": false,
             "brand_link": "shopify://collections/les-deux"
@@ -80,6 +81,7 @@
           "settings": {
             "brand_name": "ESMEE",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-21.png",
             "overlay_name": false,
             "brand_link": ""
@@ -90,6 +92,7 @@
           "settings": {
             "brand_name": "THE MARKET ITALIAN",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-2_e4cc28ec-5d9a-4715-ab37-39fb4bc05051.png",
             "overlay_name": false,
             "brand_link": ""
@@ -100,6 +103,7 @@
           "settings": {
             "brand_name": "AMBRA",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-2_dcdb7e5a-b0f6-47dd-bf49-25811e8439b4.png",
             "overlay_name": false,
             "brand_link": ""
@@ -110,6 +114,7 @@
           "settings": {
             "brand_name": "REVAGE",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-2_289b99bc-be2c-4ce0-81d9-8ae413bb78ce.png",
             "overlay_name": false,
             "brand_link": ""
@@ -120,6 +125,7 @@
           "settings": {
             "brand_name": "Trattoria FIAT",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-2_24105aaa-3ef2-4f83-9388-ce7c63bf2408.png",
             "overlay_name": false,
             "brand_link": ""
@@ -130,6 +136,7 @@
           "settings": {
             "brand_name": "SUGO",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-3.png",
             "overlay_name": false,
             "brand_link": ""
@@ -140,6 +147,7 @@
           "settings": {
             "brand_name": "Kinyōbi",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-2_90ffcd5a-e39f-493a-a194-0ce75f9489ac.png",
             "overlay_name": false,
             "brand_link": ""
@@ -150,6 +158,7 @@
           "settings": {
             "brand_name": "MOTHER CITY",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-2_6f58d519-edab-4f7d-9d80-0077aa146914.png",
             "overlay_name": false,
             "brand_link": ""
@@ -160,6 +169,7 @@
           "settings": {
             "brand_name": "Le Grand Rouge",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-2_53d6d2b3-2950-49b5-9b1c-a8670c304f3c.png",
             "overlay_name": false,
             "brand_link": ""
@@ -170,6 +180,7 @@
           "settings": {
             "brand_name": "CAMOUR",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-2_b22453a6-2552-4cee-818e-19ef0ad834e2.png",
             "overlay_name": false,
             "brand_link": ""
@@ -180,6 +191,7 @@
           "settings": {
             "brand_name": "SK12",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-2_f8e8a39d-a073-4ce7-942c-cce85d3e95d4.png",
             "overlay_name": false,
             "brand_link": ""
@@ -190,6 +202,7 @@
           "settings": {
             "brand_name": "SOMMERSKO",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-2_559d7079-357c-465c-9b4d-8fa3219f56c2.png",
             "overlay_name": false,
             "brand_link": ""
@@ -200,6 +213,7 @@
           "settings": {
             "brand_name": "Le Petit Rouge",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-2_63800de9-7530-4747-8311-3eb13e1c8251.png",
             "overlay_name": false,
             "brand_link": ""
@@ -210,6 +224,7 @@
           "settings": {
             "brand_name": "Tavola Di Masseria",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-2_60f9fede-166d-48da-8f15-9f31c0bdc18b.png",
             "overlay_name": false,
             "brand_link": ""
@@ -220,6 +235,7 @@
           "settings": {
             "brand_name": "Goldfinch",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-2_906f76eb-e381-4b42-9751-f8cdee6db6cb.png",
             "overlay_name": false,
             "brand_link": ""
@@ -230,6 +246,7 @@
           "settings": {
             "brand_name": "Bistro Central",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-2_6eef2b11-46aa-42c8-a9c7-5abf5ff3b045.png",
             "overlay_name": false,
             "brand_link": ""
@@ -240,6 +257,7 @@
           "settings": {
             "brand_name": "KANALEN",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-2_cb6b7f30-b59d-4176-9eb5-9a19e3ee4504.png",
             "overlay_name": false,
             "brand_link": ""
@@ -250,6 +268,7 @@
           "settings": {
             "brand_name": "SALON",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-2_1ab246a5-5f72-4988-b007-2080dd8f7ad6.png",
             "overlay_name": false,
             "brand_link": ""
@@ -260,6 +279,7 @@
           "settings": {
             "brand_name": "PS BAR & GRILL",
             "category": "The Form",
+            "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-2_70d4a8a6-ec3d-4246-9e96-1cab8faf0e60.png",
             "overlay_name": false,
             "brand_link": ""
@@ -297,7 +317,7 @@
         "heading": "Forma Brands",
         "title_font": "playfair_display_n4",
         "tagline": "Discover our brands",
-        "intro": "Explore a curated selection of brands, each chosen for their quality, aesthetics and timeless appeal.",
+        "intro": "",
         "discover_label": "All brands",
         "az_label": "A–Z",
         "index_label": "Index",
