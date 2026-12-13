@@ -1,0 +1,44 @@
+{%- comment -%}
+  DISCOVER — QUOTE
+  One big sentence on a toned band, e.g. a line from one of the films.
+  Hidden when the quote is empty.
+{%- endcomment -%}
+{%- render 'forma-discover-assets', section: section -%}
+{%- assign s = section.settings -%}
+
+{%- if s.quote != blank -%}
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <figure class="fdx-pq" style="margin:0">
+      {%- if s.label != blank -%}<p class="fdx-label">{{ s.label | escape }}</p>{%- endif -%}
+      <blockquote class="fdx-pq__quote" style="margin:0">“{{ s.quote | escape }}”</blockquote>
+      {%- if s.person != blank -%}<figcaption class="fdx-meta">{{ s.person | escape }}</figcaption>{%- endif -%}
+      {%- if s.link_label != blank and s.link != blank -%}
+        <a class="fdx-play" href="{{ s.link }}">
+          {%- if s.show_play -%}<span class="fdx-play__icon">{%- render 'forma-play-icon' -%}</span>{%- endif -%}
+          <span>{{ s.link_label | escape }}</span>
+        </a>
+      {%- endif -%}
+    </figure>
+  </div>
+</div>
+{%- elsif request.design_mode -%}
+<div class="fdx fdx-section"><div class="fdx-wrap">{%- render 'forma-discover-empty', label: 'Quote', title: 'Write a quote to show this section.', text: 'Nothing is shown to visitors while the quote is empty.' -%}</div></div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Discover: quote",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Small label", "default": "From the films" },
+    { "type": "textarea", "id": "quote", "label": "Quote", "info": "Without quotation marks. Leave empty to hide the section." },
+    { "type": "text", "id": "person", "label": "Who said it", "placeholder": "Jens Hald, ceramicist · Hald Objects" },
+    { "type": "text", "id": "link_label", "label": "Link text", "placeholder": "Watch from 06:12" },
+    { "type": "url", "id": "link", "label": "Link", "info": "E.g. a film: /pages/behind-the-brands#film-hald-objects" },
+    { "type": "checkbox", "id": "show_play", "label": "Show a play icon", "default": true },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 }
+  ],
+  "presets": [{ "name": "Discover: quote" }]
+}
+{% endschema %}

@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "intro": {
+      "type": "forma-discover-intro",
+      "settings": {
+        "label": "The Form",
+        "title": "Behind the Brands.",
+        "text": "<p>Films with the people who make the things. Founders, designers and makers, in their own words and their own studios.</p>",
+        "space_top": 32
+      }
+    },
+    "films": {
+      "type": "forma-films",
+      "settings": {}
+    },
+    "quote": {
+      "type": "forma-pull-quote",
+      "settings": {}
+    },
+    "series": {
+      "type": "forma-link-cards",
+      "settings": {
+        "heading": "Series",
+        "note": "Recurring formats",
+        "style": "image",
+        "columns": 2
+      }
+    },
+    "cta": {
+      "type": "forma-member-cta",
+      "settings": {
+        "guest_title": "Never miss a new film.",
+        "guest_text": "Follow a brand and we’ll let you know when a new film about it is released.",
+        "member_title": "Never miss a new film.",
+        "member_text": "Follow the brands in the films and For You keeps you posted.",
+        "member_button": "Go to For You",
+        "member_link": "shopify://pages/your-forma-for-you"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "films",
+    "quote",
+    "series",
+    "cta"
+  ]
+}

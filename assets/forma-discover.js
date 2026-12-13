@@ -157,12 +157,110 @@
     });
   }
 
+  /* Behind the Brands: every film opens in its own player.
+     Chapters jump to their time. A #film- link opens the film
+     straight away, so other pages can link to it. */
+  function playAt(dialog, seconds) {
+    const player = dialog.querySelector("[data-fdx-player]");
+    if (!player) return;
+
+    const video = player.querySelector("video");
+    if (video) {
+      try { video.currentTime = seconds; } catch (e) { /* not loaded yet */ }
+      const p = video.play();
+      if (p && p.catch) p.catch(() => {});
+      return;
+    }
+
+    const kind = player.dataset.kind;
+    const id = player.dataset.id;
+    if (!kind || !id) return;
+
+    const t = Math.max(0, Math.floor(seconds || 0));
+    const src = kind === "youtube"
+      ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1&start=${t}`
+      : `https://player.vimeo.com/video/${encodeURIComponent(id)}?autoplay=1#t=${t}s`;
+
+    let frame = player.querySelector("iframe");
+    if (!frame) {
+      frame = document.createElement("iframe");
+      frame.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+      frame.allowFullscreen = true;
+      frame.title = player.dataset.title || "";
+      player.append(frame);
+    }
+    frame.src = src;
+  }
+
+  function stopFilm(dialog) {
+    const player = dialog.querySelector("[data-fdx-player]");
+    if (player) {
+      const video = player.querySelector("video");
+      if (video) video.pause();
+      const frame = player.querySelector("iframe");
+      if (frame) frame.remove();
+    }
+    if (location.hash === `#${dialog.id}`) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  }
+
+  function openFilm(id, seconds) {
+    const dialog = document.getElementById(id);
+    if (!dialog || dialog.tagName !== "DIALOG") return;
+    if (!dialog.open) {
+      if (dialog.showModal) dialog.showModal();
+      else dialog.setAttribute("open", "");
+    }
+    playAt(dialog, seconds || 0);
+    if (location.hash !== `#${id}`) history.replaceState(null, "", `#${id}`);
+  }
+
+  function initFilms(root) {
+    const sections = root.matches && root.matches("[data-fdx-films]")
+      ? [root]
+      : [...root.querySelectorAll("[data-fdx-films]")];
+
+    sections.forEach(section => {
+      if (section.dataset.fdxReady) return;
+      section.dataset.fdxReady = "1";
+
+      section.addEventListener("click", event => {
+        const opener = event.target.closest("[data-fdx-film-open]");
+        if (!opener || !section.contains(opener)) return;
+        event.preventDefault();
+        openFilm(opener.dataset.fdxFilmOpen, Number(opener.dataset.fdxT || 0));
+      });
+
+      section.querySelectorAll("dialog.fdx-film").forEach(dialog => {
+        dialog.addEventListener("close", () => stopFilm(dialog));
+        dialog.addEventListener("click", event => {
+          if (event.target === dialog) dialog.close();
+        });
+        dialog.querySelectorAll("[data-fdx-film-close]").forEach(button => {
+          button.addEventListener("click", () => dialog.close());
+        });
+      });
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        section.querySelectorAll("[data-fdx-teaser] video").forEach(video => {
+          video.removeAttribute("autoplay");
+          video.pause();
+        });
+      }
+    });
+
+    const match = location.hash.match(/^#(film-[\w-]+)$/);
+    if (match) openFilm(match[1], 0);
+  }
+
   function init(root = document) {
     numberAll();
     buildIndex();
     initTabs(root);
     initBrandFilter(root);
     initDots(root);
+    initFilms(root);
     markFollowing();
   }
 
@@ -177,6 +275,12 @@
       // unload fires before the section is gone
       setTimeout(() => init(event.target && event.target.querySelectorAll ? event.target : document), 0);
     });
+  });
+
+  // A link to a film on the same page (e.g. from the quote) opens it.
+  window.addEventListener("hashchange", () => {
+    const match = location.hash.match(/^#(film-[\w-]+)$/);
+    if (match) openFilm(match[1], 0);
   });
 
   const events = window.Forma && window.Forma.events;

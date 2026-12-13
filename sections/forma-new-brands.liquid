@@ -1,0 +1,220 @@
+{%- comment -%}
+  THE FORM — NEW ON FORMA
+  One block per brand. The date it joined Forma decides everything:
+  - the newest brand is shown big at the top,
+  - brands newer than "Show a brand as new for" are introduced below,
+  - every dated brand stays in the arrival log, grouped by month.
+  Brands leave the top of the page by themselves when they are no longer new.
+{%- endcomment -%}
+{%- render 'forma-discover-assets', section: section -%}
+
+{%- liquid
+  assign s = section.settings
+  assign now = 'now' | date: '%s' | plus: 0
+  assign window = s.new_days | times: 86400
+  assign cutoff = now | minus: window
+
+  comment
+    Sort the blocks newest first. Dates are written as 2026-12-09,
+    so the timestamp sorts correctly as text.
+  endcomment
+  assign keys = ''
+  for block in section.blocks
+    assign ts = 0
+    if block.settings.joined != blank
+      assign ts = block.settings.joined | strip | date: '%s' | plus: 0
+    endif
+    assign key = ts | prepend: '0000000000' | slice: -10, 10
+    assign keys = keys | append: key | append: '|' | append: forloop.index0 | append: ','
+  endfor
+  assign keys = keys | split: ',' | sort | reverse
+
+  assign new_list = ''
+  assign log_list = ''
+  for key in keys
+    assign kp = key | split: '|'
+    assign ts = kp[0] | plus: 0
+    assign i = kp[1]
+    if ts >= cutoff and ts > 0
+      assign new_list = new_list | append: i | append: ','
+    elsif ts == 0 and request.design_mode
+      assign new_list = new_list | append: i | append: ','
+    endif
+    if ts > 0
+      assign log_list = log_list | append: i | append: ','
+    endif
+  endfor
+  assign new_list = new_list | split: ','
+  assign log_list = log_list | split: ','
+-%}
+
+<div class="fdx fdx-section">
+  <div class="fdx-wrap fdx-stack" style="gap: 56px">
+
+    {%- if new_list.size == 0 and s.empty_title != blank -%}
+      {%- render 'forma-discover-empty', label: s.empty_label, title: s.empty_title, text: s.empty_text, button: s.empty_button, link: s.empty_link -%}
+    {%- endif -%}
+
+    {%- liquid
+      assign first = 0
+      if s.show_hero and new_list.size > 0
+        assign first = 1
+        assign hero_idx = new_list[0] | plus: 0
+        render 'forma-new-brand', block: section.blocks[hero_idx], s: s, style: 'hero'
+      endif
+      assign rest = new_list.size | minus: first
+    -%}
+
+    {%- if rest > 0 -%}
+      <section class="fdx-na__group" aria-label="{{ s.arrivals_heading | escape }}">
+        <div class="fdx-na__head">
+          <h2 class="fdx-serif fdx-na__title">{{ s.arrivals_heading | escape }}</h2>
+          {%- if s.arrivals_note != blank -%}<p class="fdx-na__note">{{ s.arrivals_note | replace: '[count]', rest }}</p>{%- endif -%}
+        </div>
+        <div class="fdx-nb-list">
+          {%- for i in new_list offset: first -%}
+            {%- liquid
+              assign idx = i | plus: 0
+              assign odd = forloop.index | modulo: 2
+              assign side = 'left'
+              if odd == 0
+                assign side = 'right'
+              endif
+              render 'forma-new-brand', block: section.blocks[idx], s: s, style: 'module', pos: forloop.index, side: side
+            -%}
+          {%- endfor -%}
+        </div>
+      </section>
+    {%- endif -%}
+
+    {%- if s.show_log and log_list.size > 0 -%}
+      {%- liquid
+        assign months = ''
+        for i in log_list limit: s.log_limit
+          assign idx = i | plus: 0
+          assign m = section.blocks[idx].settings.joined | strip | date: '%B %Y'
+          assign months = months | append: m | append: '¶'
+        endfor
+        assign months = months | split: '¶' | uniq
+      -%}
+      <section class="fdx-log" aria-label="{{ s.log_heading | escape }}">
+        <div class="fdx-na__head">
+          <h2 class="fdx-serif fdx-na__title">{{ s.log_heading | escape }}</h2>
+          {%- if s.log_note != blank -%}<p class="fdx-na__note">{{ s.log_note | escape }}</p>{%- endif -%}
+        </div>
+        {%- for month in months -%}
+          <h3 class="fdx-log__month">{{ month }}</h3>
+          <ul class="fdx-log__list" role="list">
+            {%- for i in log_list limit: s.log_limit -%}
+              {%- liquid
+                assign idx = i | plus: 0
+                assign block = section.blocks[idx]
+                assign b = block.settings
+                assign this_month = b.joined | strip | date: '%B %Y'
+                if this_month != month
+                  continue
+                endif
+                assign name = b.brand | strip
+                assign link = b.link
+                if link == blank
+                  if b.collection != blank
+                    assign link = b.collection.url
+                  elsif name != blank
+                    assign link = name | url_for_vendor
+                  endif
+                endif
+              -%}
+              <li class="fdx-log__row">
+                <span>
+                  <a class="fdx-log__name" href="{{ link }}">{{ name | escape }}</a>
+                  <span class="fdx-log__sub">{{ b.place | escape }}{% if b.place != blank and b.category != blank %} · {% endif %}{{ b.category | escape }}</span>
+                </span>
+                <span class="fdx-log__cell--place fdx-log__muted">{{ b.place | escape }}</span>
+                <span class="fdx-log__cell--cat fdx-log__muted">{{ b.category | escape }}</span>
+                <span class="fdx-log__cell--date fdx-log__muted">{{ b.joined | strip | date: '%-d %b' }}</span>
+                <span class="fdx-log__cell--follow">
+                  {%- if name != blank -%}
+                    <button type="button" class="fdx-pill fdx-pill--sm fdx-pill--quiet" data-forma-follow-brand data-brand-name="{{ name | escape }}" data-brand-handle="{{ name | handleize }}" aria-pressed="false"><span data-forma-follow-label>+ Follow brand</span></button>
+                  {%- endif -%}
+                </span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endfor -%}
+        {%- if s.log_more_label != blank and s.log_more_link != blank -%}
+          <div class="fdx-log__more"><a class="fdx-link" href="{{ s.log_more_link }}"><span>{{ s.log_more_label | escape }}</span><span aria-hidden="true">→</span></a></div>
+        {%- endif -%}
+      </section>
+    {%- endif -%}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "The Form: new brands",
+  "settings": [
+    { "type": "paragraph", "content": "Add one block per brand and write the date it joined Forma. The newest brand is shown at the top. Brands leave the top by themselves when they are no longer new, and stay in the arrival log." },
+    { "type": "range", "id": "new_days", "label": "Show a brand as new for", "min": 14, "max": 364, "step": 7, "unit": "d", "default": 91 },
+    { "type": "checkbox", "id": "show_hero", "label": "Show the newest brand big at the top", "default": true },
+    { "type": "text", "id": "hero_label", "label": "Label at the top", "default": "Latest arrival" },
+    { "type": "text", "id": "joined_label", "label": "Joined text", "default": "Joined [date]", "info": "[date] is filled in." },
+    { "type": "text", "id": "founded_label", "label": "Founded text", "default": "Founded [year]", "info": "[year] is filled in." },
+    { "type": "text", "id": "founder_label", "label": "Founder text", "default": "Founded by [founder].", "info": "[founder] is filled in." },
+    { "type": "header", "content": "New brands" },
+    { "type": "text", "id": "arrivals_heading", "label": "Heading", "default": "This season’s arrivals" },
+    { "type": "text", "id": "arrivals_note", "label": "Note", "default": "[count] brands", "info": "[count] is filled in." },
+    { "type": "text", "id": "behind_label", "label": "\"Behind it\" label", "default": "Behind it" },
+    { "type": "text", "id": "aesthetic_label", "label": "\"Aesthetic\" label", "default": "Aesthetic" },
+    { "type": "text", "id": "story_label", "label": "\"The story\" label", "default": "The story" },
+    { "type": "range", "id": "product_count", "label": "Products per brand", "min": 2, "max": 4, "step": 1, "default": 4 },
+    { "type": "text", "id": "soon_title", "label": "When a brand has no products yet", "default": "On Forma soon", "info": "Leave empty to show nothing." },
+    { "type": "text", "id": "soon_text", "label": "Text", "default": "The first pieces are on their way. Follow [brand] to hear the day they land." },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "discover_label", "label": "Brand link", "default": "Discover the brand" },
+    { "type": "text", "id": "webshop_label", "label": "Webshop link", "default": "Visit webshop" },
+    { "type": "text", "id": "film_label", "label": "Film link", "default": "Watch the interview" },
+    { "type": "header", "content": "Arrival log" },
+    { "type": "checkbox", "id": "show_log", "label": "Show the arrival log", "default": true },
+    { "type": "text", "id": "log_heading", "label": "Heading", "default": "Arrival log" },
+    { "type": "text", "id": "log_note", "label": "Note", "default": "Every brand that joined Forma" },
+    { "type": "range", "id": "log_limit", "label": "Brands in the log", "min": 5, "max": 50, "step": 5, "default": 30 },
+    { "type": "text", "id": "log_more_label", "label": "Link under the log", "default": "See every brand" },
+    { "type": "url", "id": "log_more_link", "label": "Link", "info": "Leave empty to hide the link." },
+    { "type": "header", "content": "When no brand is new" },
+    { "type": "text", "id": "empty_label", "label": "Small label", "default": "New on Forma" },
+    { "type": "text", "id": "empty_title", "label": "Title", "default": "New brands are on their way.", "info": "Leave empty to show nothing." },
+    { "type": "text", "id": "empty_text", "label": "Text", "default": "Follow the brands you love and we’ll tell you when someone new joins Forma." },
+    { "type": "text", "id": "empty_button", "label": "Button text" },
+    { "type": "url", "id": "empty_link", "label": "Button link" },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 5 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        { "type": "text", "id": "brand", "label": "Brand", "info": "Write it exactly as the vendor on the products, so Follow matches." },
+        { "type": "text", "id": "joined", "label": "Joined Forma", "placeholder": "2026-12-09", "info": "Year-month-day. Decides the order and when the brand is no longer new." },
+        { "type": "text", "id": "place", "label": "City", "placeholder": "Copenhagen" },
+        { "type": "text", "id": "founded", "label": "Founded", "placeholder": "2019" },
+        { "type": "text", "id": "category", "label": "Category", "placeholder": "Womenswear" },
+        { "type": "text", "id": "founder", "label": "Who is behind it", "placeholder": "Ida Arken, founder & designer" },
+        { "type": "text", "id": "aesthetic", "label": "Aesthetic in a few words", "placeholder": "Quiet, Tailored, Undyed", "info": "Separate with a comma." },
+        { "type": "text", "id": "line", "label": "The brand in one line", "info": "Shown as a quote at the top." },
+        { "type": "richtext", "id": "story", "label": "The story" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "product_list", "id": "products", "label": "Selected products", "limit": 4, "info": "Pick by hand, or leave empty to use the collection." },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "url", "id": "link", "label": "Brand link", "info": "Leave empty to use the collection, or all products from the brand." },
+        { "type": "url", "id": "webshop", "label": "The brand's own webshop" },
+        { "type": "url", "id": "film_link", "label": "Interview link", "info": "E.g. /pages/behind-the-brands#film-studio-arken" },
+        { "type": "text", "id": "film_length", "label": "Interview length", "placeholder": "12 min" }
+      ]
+    }
+  ],
+  "max_blocks": 50,
+  "presets": [{ "name": "The Form: new brands" }]
+}
+{% endschema %}

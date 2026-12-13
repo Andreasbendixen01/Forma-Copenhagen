@@ -1,0 +1,97 @@
+{
+  "sections": {
+    "intro": {
+      "type": "forma-discover-intro",
+      "settings": {
+        "label": "The Form",
+        "title": "Independent Brands.",
+        "text": "<p>Founder-led houses with a look of their own. Brands that answer to their makers, and deserve your attention.</p>",
+        "space_top": 32
+      }
+    },
+    "manifest": {
+      "type": "forma-manifest",
+      "settings": {
+        "layout": "grid",
+        "label": "What independent means to us",
+        "statement": "Not just small. Independent brands make their own decisions, and it shows in everything they make.",
+        "note": ""
+      },
+      "blocks": {
+        "c1": {
+          "type": "point",
+          "settings": {
+            "title": "Founder-led",
+            "text": "Run by the people who started it. No investors deciding the collection."
+          }
+        },
+        "c2": {
+          "type": "point",
+          "settings": {
+            "title": "Distinct aesthetic",
+            "text": "A look of its own, held over years, not seasons."
+          }
+        },
+        "c3": {
+          "type": "point",
+          "settings": {
+            "title": "Quality & craft",
+            "text": "Materials and making you can feel, built to last."
+          }
+        },
+        "c4": {
+          "type": "point",
+          "settings": {
+            "title": "Small design house",
+            "text": "A team you could fit around one table."
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    "portraits": {
+      "type": "forma-brand-portraits",
+      "settings": {
+        "product_count": 4,
+        "show_badges": true,
+        "explore_label": "Discover [brand]",
+        "all_label": "All",
+        "filter_label": "Filter brands by criteria",
+        "space_top": 40,
+        "heading": "Portraits",
+        "note": "[count] independent brands"
+      }
+    },
+    "az": {
+      "type": "forma-brand-index",
+      "settings": {
+        "source": "list",
+        "heading": "The Independent Index",
+        "count_label": "[count] independent brands"
+      }
+    },
+    "cta": {
+      "type": "forma-member-cta",
+      "settings": {
+        "guest_title": "Support the makers you believe in.",
+        "guest_text": "Follow an independent brand and see its new pieces first in For You.",
+        "member_title": "Support the makers you believe in.",
+        "member_text": "Follow an independent brand and see its new pieces first in For You.",
+        "member_button": "Go to For You",
+        "member_link": "shopify://pages/your-forma-for-you"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "manifest",
+    "portraits",
+    "az",
+    "cta"
+  ]
+}

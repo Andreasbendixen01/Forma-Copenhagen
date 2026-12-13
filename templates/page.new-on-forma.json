@@ -1,0 +1,33 @@
+{
+  "sections": {
+    "intro": {
+      "type": "forma-discover-intro",
+      "settings": {
+        "label": "The Form",
+        "title": "New on Forma.",
+        "text": "<p>The newest brands to join Forma, and the people behind them. Not new products: new names, each with a story worth knowing.</p>",
+        "space_top": 32
+      }
+    },
+    "brands": {
+      "type": "forma-new-brands",
+      "settings": {}
+    },
+    "cta": {
+      "type": "forma-member-cta",
+      "settings": {
+        "guest_title": "Follow the brands you discover.",
+        "guest_text": "Follow a brand and you’ll hear first when it releases something new on Forma.",
+        "member_title": "Follow the brands you discover.",
+        "member_text": "Brands you follow shape what you see in For You.",
+        "member_button": "Go to For You",
+        "member_link": "shopify://pages/your-forma-for-you"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "brands",
+    "cta"
+  ]
+}

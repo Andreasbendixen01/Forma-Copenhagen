@@ -1,0 +1,84 @@
+{%- comment -%}
+  DISCOVER — LINK CARDS
+  A row of cards that link on: series of films (with images),
+  or earlier watchlists (text only). Hidden when there are no cards.
+{%- endcomment -%}
+{%- render 'forma-discover-assets', section: section -%}
+{%- assign s = section.settings -%}
+
+{%- if section.blocks.size > 0 -%}
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <section class="fdx-na__group" aria-label="{{ s.heading | escape }}">
+      {%- if s.heading != blank -%}
+        <div class="fdx-na__head">
+          <h2 class="fdx-serif fdx-na__title">{{ s.heading | escape }}</h2>
+          {%- if s.note != blank -%}<p class="fdx-na__note">{{ s.note | escape }}</p>{%- endif -%}
+        </div>
+      {%- endif -%}
+      <ul class="fdx-cards" role="list" style="--fdx-cards-cols: {{ s.columns }}">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          <li {{ block.shopify_attributes }}>
+            {%- if s.style == 'image' -%}
+              <a class="fdx-icard" href="{{ b.link | default: '#' }}">
+                <span class="fdx-media">
+                  {%- if b.image != blank -%}
+                    {{- b.image | image_url: width: 1600 | image_tag: widths: '600,900,1200,1600', sizes: '(max-width: 699px) 100vw, 50vw', loading: 'lazy', alt: '' -}}
+                  {%- elsif request.design_mode -%}
+                    <span class="fdx-placeholder">{{ 'lifestyle-1' | placeholder_svg_tag }}</span>
+                  {%- endif -%}
+                </span>
+                <span class="fdx-icard__shade"></span>
+                <span class="fdx-icard__body">
+                  {%- if b.label != blank -%}<span class="fdx-label">{{ b.label | escape }}</span>{%- endif -%}
+                  <span class="fdx-icard__title">{{ b.title | escape }}</span>
+                  {%- if b.text != blank -%}<span class="fdx-icard__text">{{ b.text | escape }}</span>{%- endif -%}
+                </span>
+              </a>
+            {%- else -%}
+              <a class="fdx-tcard" href="{{ b.link | default: '#' }}">
+                {%- if b.label != blank -%}<span class="fdx-label">{{ b.label | escape }}</span>{%- endif -%}
+                <span class="fdx-tcard__title">{{ b.title | escape }}</span>
+                {%- if b.text != blank -%}<span class="fdx-tcard__text">{{ b.text | escape }} <span aria-hidden="true">→</span></span>{%- endif -%}
+              </a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Discover: link cards",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Series" },
+    { "type": "text", "id": "note", "label": "Note", "default": "Recurring formats" },
+    { "type": "select", "id": "style", "label": "Style", "default": "image", "options": [
+      { "value": "image", "label": "Big image with text" },
+      { "value": "text", "label": "Text only" }
+    ] },
+    { "type": "range", "id": "columns", "label": "Cards per row", "min": 2, "max": 4, "step": 1, "default": 2 },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Small label", "placeholder": "Series · 3 films" },
+        { "type": "text", "id": "title", "label": "Title", "default": "In the studio" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Used with the image style." },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Discover: link cards" }]
+}
+{% endschema %}

@@ -1,0 +1,62 @@
+{%- comment -%}
+  DISCOVER — MANIFESTO
+  What a page stands for: one statement and a few numbered points.
+  "Split" puts them side by side on a toned box (Emerging),
+  "Boxes" puts each point in its own box (Independent).
+{%- endcomment -%}
+{%- render 'forma-discover-assets', section: section -%}
+{%- assign s = section.settings -%}
+
+{%- if s.statement != blank or section.blocks.size > 0 -%}
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <section class="fdx-mf fdx-mf--{{ s.layout }}" aria-label="{{ s.label | default: s.statement | escape }}" style="--fdx-mf-cols: {{ section.blocks.size | at_least: 1 | at_most: 4 }}">
+      <div class="fdx-mf__head">
+        {%- if s.label != blank -%}<p class="fdx-label">{{ s.label | escape }}</p>{%- endif -%}
+        {%- if s.statement != blank -%}<p class="fdx-mf__statement">{{ s.statement | escape }}</p>{%- endif -%}
+        {%- if s.note != blank -%}<p class="fdx-meta">{{ s.note | escape }}</p>{%- endif -%}
+      </div>
+      {%- if section.blocks.size > 0 -%}
+        <ol class="fdx-mf__points" role="list">
+          {%- for block in section.blocks -%}
+            <li class="fdx-mf__point" {{ block.shopify_attributes }}>
+              <span class="fdx-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+              <h3 class="fdx-mf__title">{{ block.settings.title | escape }}</h3>
+              {%- if block.settings.text != blank -%}<p class="fdx-mf__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+    </section>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Discover: manifesto",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "default": "split", "options": [
+      { "value": "split", "label": "Statement and points side by side" },
+      { "value": "grid", "label": "Statement above, a box per point" }
+    ] },
+    { "type": "text", "id": "label", "label": "Small label", "default": "How we choose" },
+    { "type": "textarea", "id": "statement", "label": "Statement" },
+    { "type": "text", "id": "note", "label": "Note" },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 5 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "A clear point of view" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Discover: manifesto", "blocks": [{ "type": "point" }] }]
+}
+{% endschema %}

@@ -1,0 +1,61 @@
+{%- comment -%}
+  THE FORM — SIGNALS
+  Short news from brands we follow: a debut, a prize, a collaboration.
+  Newest first, in the order of the blocks. Hidden when empty.
+{%- endcomment -%}
+{%- render 'forma-discover-assets', section: section -%}
+{%- assign s = section.settings -%}
+
+{%- if section.blocks.size > 0 -%}
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <section aria-label="{{ s.heading | escape }}">
+      <div class="fdx-na__head">
+        <h2 class="fdx-serif fdx-na__title">{{ s.heading | escape }}</h2>
+        {%- if s.note != blank -%}<p class="fdx-na__note">{{ s.note | escape }}</p>{%- endif -%}
+      </div>
+      <ul class="fdx-sig" role="list" style="margin-top:14px">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          <li {{ block.shopify_attributes }}>
+            {%- if b.link != blank -%}<a class="fdx-sig__row" href="{{ b.link }}">{%- else -%}<div class="fdx-sig__row">{%- endif -%}
+              <span class="fdx-log__muted">{{ b.date | escape }}</span>
+              <span class="fdx-sig__type">{{ b.type | escape }}</span>
+              <span class="fdx-sig__brand">{{ b.brand | escape }}</span>
+              <span class="fdx-sig__text fdx-log__muted">{{ b.text | escape }}</span>
+              <span class="fdx-sig__arrow" aria-hidden="true">{% if b.link != blank %}→{% endif %}</span>
+            {%- if b.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "The Form: signals",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Signals" },
+    { "type": "text", "id": "note", "label": "Note", "default": "Small news from the watchlist" },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 }
+  ],
+  "blocks": [
+    {
+      "type": "signal",
+      "name": "Signal",
+      "settings": [
+        { "type": "text", "id": "date", "label": "Date", "placeholder": "2 Dec" },
+        { "type": "text", "id": "type", "label": "Type", "placeholder": "Debut, Award, Collaboration" },
+        { "type": "text", "id": "brand", "label": "Brand" },
+        { "type": "text", "id": "text", "label": "What happened" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [{ "name": "The Form: signals" }]
+}
+{% endschema %}

@@ -1,0 +1,44 @@
+{%- comment -%}
+  Chapter list for a film. One chapter per line in the theme editor:
+    00:00 The kitchen table
+    03:40 Finding the wool
+  Each chapter opens the film at that time.
+
+  chapters – the text from the film block
+  film_id  – the id of the film's player
+  style    – 'dark' (default) or 'light'
+{%- endcomment -%}
+{%- liquid
+  assign lines = chapters | newline_to_br | split: '<br />'
+  assign shown = 0
+-%}
+<ol class="fdx-chapters{% if style == 'light' %} fdx-chapters--light{% endif %}" role="list">
+  {%- for line in lines -%}
+    {%- liquid
+      assign l = line | strip
+      if l == blank
+        continue
+      endif
+      assign t = l | split: ' ' | first
+      assign parts = t | split: ':'
+      assign secs = 0
+      assign name = l
+      if parts.size > 1
+        assign name = l | remove_first: t | strip
+        for p in parts
+          assign n = p | plus: 0
+          assign secs = secs | times: 60 | plus: n
+        endfor
+      else
+        assign t = ''
+      endif
+      assign shown = shown | plus: 1
+    -%}
+    <li>
+      <button type="button" class="fdx-chapters__btn" data-fdx-film-open="{{ film_id }}" data-fdx-t="{{ secs }}">
+        <span class="fdx-chapters__t">{{ t | escape }}</span>
+        <span>{{ name | escape }}</span>
+      </button>
+    </li>
+  {%- endfor -%}
+</ol>

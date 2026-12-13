@@ -1,0 +1,86 @@
+{
+  "sections": {
+    "intro": {
+      "type": "forma-discover-intro",
+      "settings": {
+        "label": "The Form",
+        "title": "Emerging Brands.",
+        "text": "<p>The names we’re watching. Upcoming designers and small studios from across Europe, chosen by the Forma editors.</p>",
+        "space_top": 32
+      }
+    },
+    "manifest": {
+      "type": "forma-manifest",
+      "settings": {
+        "layout": "split",
+        "label": "How we choose",
+        "statement": "Emerging isn’t about being new. It’s about where a brand is going.",
+        "note": "Selected by the Forma editors. Updated every season."
+      },
+      "blocks": {
+        "p1": {
+          "type": "point",
+          "settings": {
+            "title": "A clear point of view",
+            "text": "You can recognise the work without reading the label."
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "title": "Made with intent",
+            "text": "Considered materials, honest production, no shortcuts."
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "title": "Early in the story",
+            "text": "A few collections in, with the best still ahead."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    },
+    "watchlist": {
+      "type": "forma-watchlist",
+      "settings": {}
+    },
+    "signals": {
+      "type": "forma-signals",
+      "settings": {}
+    },
+    "archive": {
+      "type": "forma-link-cards",
+      "settings": {
+        "heading": "Earlier watchlists",
+        "note": "Where are they now?",
+        "style": "text",
+        "columns": 3
+      }
+    },
+    "cta": {
+      "type": "forma-member-cta",
+      "settings": {
+        "guest_title": "Be early.",
+        "guest_text": "Follow a brand on the watchlist and we’ll tell you the day it arrives on Forma.",
+        "member_title": "Be early.",
+        "member_text": "Follow a brand on the watchlist and we’ll tell you the day it arrives on Forma.",
+        "member_button": "Go to For You",
+        "member_link": "shopify://pages/your-forma-for-you"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "manifest",
+    "watchlist",
+    "signals",
+    "archive",
+    "cta"
+  ]
+}

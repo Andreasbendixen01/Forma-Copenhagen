@@ -1,0 +1,301 @@
+{%- comment -%}
+  THE FORM — BEHIND THE BRANDS
+  Video interviews with the people behind the brands. One block per film.
+  The featured film fills the top (with an optional silent loop), the rest
+  sit in a grid. Every film opens in a player with chapters, the brand and
+  the pieces seen in the film.
+
+  Each film has its own link: /pages/<this page>#film-<link name>,
+  so New on Forma and the brand pages can point straight to it.
+  Video: upload it to Shopify, or paste a YouTube / Vimeo link for long interviews.
+{%- endcomment -%}
+{%- render 'forma-discover-assets', section: section -%}
+
+{%- liquid
+  assign s = section.settings
+  assign featured_index = -1
+  for block in section.blocks
+    if block.settings.featured
+      assign featured_index = forloop.index0
+      break
+    endif
+  endfor
+  if featured_index == -1 and section.blocks.size > 0
+    assign featured_index = 0
+  endif
+
+  assign cats = ''
+  for block in section.blocks
+    if forloop.index0 == featured_index
+      continue
+    endif
+    assign c = block.settings.category | strip
+    if c != blank
+      assign cats = cats | append: c | append: '¶'
+    endif
+  endfor
+  assign cats = cats | split: '¶' | uniq
+  assign others = section.blocks.size | minus: 1
+-%}
+
+<div class="fdx fdx-section" data-fdx-films>
+  <div class="fdx-wrap fdx-stack" style="gap: 64px">
+
+    {%- if section.blocks.size == 0 -%}
+      {%- if s.empty_title != blank -%}
+        {%- render 'forma-discover-empty', label: s.empty_label, title: s.empty_title, text: s.empty_text, button: s.empty_button, link: s.empty_link -%}
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- comment -%} The featured film {%- endcomment -%}
+    {%- if featured_index > -1 -%}
+      {%- liquid
+        assign block = section.blocks[featured_index]
+        assign b = block.settings
+        assign anchor = b.anchor | default: b.brand | default: b.person | default: block.id | handleize
+        assign film_id = 'film-' | append: anchor
+        assign name = b.brand | strip
+        assign link = b.link
+        if link == blank and name != blank
+          assign link = name | url_for_vendor
+        endif
+        assign img_alt = b.image.alt | default: b.person
+      -%}
+      <section class="fdx-feature" aria-label="{{ s.featured_label | escape }}" {{ block.shopify_attributes }}>
+        <div class="fdx-feature__media">
+          {%- if b.teaser != blank -%}
+            <span data-fdx-teaser>{{- b.teaser | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '1800x' -}}</span>
+          {%- elsif b.image != blank -%}
+            {{- b.image | image_url: width: 2000 | image_tag: widths: '800,1200,1600,2000', sizes: '(max-width: 999px) 100vw, 72vw', alt: img_alt, fetchpriority: 'high' -}}
+          {%- elsif request.design_mode -%}
+            <span class="fdx-placeholder">{{ 'lifestyle-1' | placeholder_svg_tag }}</span>
+          {%- endif -%}
+          <span class="fdx-feature__shade"></span>
+          <div class="fdx-feature__body">
+            <div class="fdx-feature__text">
+              <p class="fdx-label">{{ s.featured_label | escape }}{% if b.episode != blank %} · {{ b.episode | escape }}{% endif %}</p>
+              <h2 class="fdx-serif fdx-feature__title">{{ b.title | escape }}</h2>
+              <p class="fdx-feature__by">
+                {{- b.person | escape -}}
+                {%- if b.role != blank %}, {{ b.role | downcase | escape }}{% endif -%}
+                {%- if name != blank %} · {{ name | escape }}{% endif -%}
+                {%- if b.duration != blank %} · {{ b.duration | escape }}{% endif -%}
+              </p>
+            </div>
+            <a class="fdx-feature__play" href="#{{ film_id }}" data-fdx-film-open="{{ film_id }}" aria-label="{{ s.play_label | escape }}: {{ b.title | escape }}">{%- render 'forma-play-icon' -%}</a>
+          </div>
+        </div>
+        <aside class="fdx-feature__aside">
+          {%- if b.chapters != blank -%}
+            <p class="fdx-label">{{ s.chapters_label | escape }}</p>
+            {%- render 'forma-film-chapters', chapters: b.chapters, film_id: film_id -%}
+          {%- endif -%}
+          {%- if name != blank -%}
+            <div class="fdx-feature__brand">
+              <p class="fdx-label">{{ s.brand_label | escape }}</p>
+              <p class="fdx-name">{{ name | escape }}</p>
+              {%- if b.place != blank -%}<p class="fdx-meta">{{ b.place | escape }}</p>{%- endif -%}
+              <div class="fdx-actions">
+                {%- if link != blank -%}<a class="fdx-pill fdx-pill--paper fdx-pill--sm" href="{{ link }}">{{ s.discover_label | escape }} <span aria-hidden="true">→</span></a>{%- endif -%}
+                <button type="button" class="fdx-pill fdx-pill--sm" data-forma-follow-brand data-brand-name="{{ name | escape }}" data-brand-handle="{{ name | handleize }}" aria-pressed="false"><span data-forma-follow-label>+ Follow brand</span></button>
+              </div>
+            </div>
+          {%- endif -%}
+        </aside>
+      </section>
+    {%- endif -%}
+
+    {%- comment -%} The other films {%- endcomment -%}
+    {%- if others > 0 -%}
+      <section class="fdx-na__group" data-fdx-brands aria-label="{{ s.grid_heading | escape }}">
+        <div class="fdx-na__head">
+          <h2 class="fdx-serif fdx-na__title">{{ s.grid_heading | escape }}</h2>
+          {%- if s.grid_note != blank -%}<p class="fdx-na__note">{{ s.grid_note | replace: '[count]', section.blocks.size }}</p>{%- endif -%}
+        </div>
+        {%- if s.show_filter and cats.size > 1 -%}
+          <div class="fdx-chips fdx-na__tabs" data-fdx-brand-filter role="group" aria-label="{{ s.filter_label | escape }}">
+            <button type="button" class="fdx-chip" data-fdx-filter="all" aria-pressed="true">{{ s.all_label | escape }}</button>
+            {%- for c in cats -%}
+              <button type="button" class="fdx-chip" data-fdx-filter="{{ c | handleize }}" aria-pressed="false">{{ c | escape }}</button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        <ul class="fdx-films" role="list">
+          {%- for block in section.blocks -%}
+            {%- if forloop.index0 == featured_index -%}{%- continue -%}{%- endif -%}
+            {%- liquid
+              assign b = block.settings
+              assign anchor = b.anchor | default: b.brand | default: b.person | default: block.id | handleize
+              assign film_id = 'film-' | append: anchor
+              assign img_alt = b.image.alt | default: b.person
+              assign cat = b.category | strip | handleize
+            -%}
+            <li data-fdx-dept="{{ cat }}|" {{ block.shopify_attributes }}>
+              <a class="fdx-film-card" href="#{{ film_id }}" data-fdx-film-open="{{ film_id }}">
+                <span class="fdx-media" style="display:block">
+                  {%- if b.image != blank -%}
+                    {{- b.image | image_url: width: 1000 | image_tag: widths: '400,600,800,1000', sizes: '(max-width: 699px) 50vw, 33vw', loading: 'lazy', alt: img_alt -}}
+                  {%- elsif request.design_mode -%}
+                    <span class="fdx-placeholder">{{ 'lifestyle-2' | placeholder_svg_tag }}</span>
+                  {%- endif -%}
+                  <span class="fdx-film-card__dur"><span class="fdx-play__icon">{%- render 'forma-play-icon' -%}</span>{{ b.duration | default: s.play_label | escape }}</span>
+                </span>
+                <span class="fdx-film-card__info">
+                  <span class="fdx-film-card__person">{{ b.person | escape }}</span>
+                  <span class="fdx-meta" style="font-size:12px">{{ b.role | escape }}{% if b.role != blank and b.brand != blank %} · {% endif %}{{ b.brand | escape }}</span>
+                  <span class="fdx-film-card__title">{{ b.title | escape }}</span>
+                </span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </section>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} One player per film. Opens on click, or straight away from a #film- link. {%- endcomment -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign b = block.settings
+      assign anchor = b.anchor | default: b.brand | default: b.person | default: block.id | handleize
+      assign film_id = 'film-' | append: anchor
+      assign name = b.brand | strip
+      assign link = b.link
+      if link == blank and name != blank
+        assign link = name | url_for_vendor
+      endif
+      assign kind = ''
+      assign vid = ''
+      if b.video == blank and b.video_url != blank
+        assign kind = b.video_url.type
+        assign vid = b.video_url.id
+      endif
+      assign has_products = false
+      if b.products != blank and b.products.size > 0
+        assign has_products = true
+      elsif b.collection != blank and b.collection.products_count > 0
+        assign has_products = true
+      endif
+    -%}
+    <dialog class="fdx-film" id="{{ film_id }}" aria-label="{{ b.title | escape }}">
+      <button type="button" class="fdx-film__close" data-fdx-film-close aria-label="{{ s.close_label | escape }}">×</button>
+      <div class="fdx-film__player" data-fdx-player data-kind="{{ kind }}" data-id="{{ vid | escape }}" data-title="{{ b.title | escape }}">
+        {%- if b.video != blank -%}
+          {{- b.video | video_tag: controls: true, preload: 'none', playsinline: true, image_size: '1600x' -}}
+        {%- elsif b.image != blank -%}
+          {{- b.image | image_url: width: 1600 | image_tag: loading: 'lazy', alt: '' -}}
+        {%- endif -%}
+      </div>
+      <div class="fdx-film__body">
+        <div class="fdx-film__main">
+          <p class="fdx-label">
+            {{- b.episode | escape -}}
+            {%- if b.category != blank %}{% if b.episode != blank %} · {% endif %}{{ b.category | escape }}{% endif -%}
+            {%- if b.duration != blank %} · {{ b.duration | escape }}{% endif -%}
+          </p>
+          <h2 class="fdx-serif fdx-film__title">{{ b.title | escape }}</h2>
+          <p class="fdx-meta" style="font-size:15px">{{ b.person | escape }}{% if b.role != blank %}, {{ b.role | downcase | escape }}{% endif %}{% if name != blank %} · {{ name | escape }}{% endif %}</p>
+          {%- if b.quote != blank -%}
+            <p class="fdx-quote fdx-film__quote">“{{ b.quote | escape }}”</p>
+          {%- endif -%}
+          {%- if b.excerpt != blank -%}<div class="fdx-text">{{ b.excerpt }}</div>{%- endif -%}
+          {%- if b.credits != blank -%}<p class="fdx-film__credits">{{ b.credits | escape }}</p>{%- endif -%}
+        </div>
+        <div class="fdx-film__aside">
+          {%- if b.chapters != blank -%}
+            <div>
+              <p class="fdx-label" style="margin-bottom:8px">{{ s.chapters_label | escape }}</p>
+              {%- render 'forma-film-chapters', chapters: b.chapters, film_id: film_id, style: 'light' -%}
+            </div>
+          {%- endif -%}
+          {%- if name != blank -%}
+            <div class="fdx-film__brand">
+              <p class="fdx-label">{{ s.brand_label | escape }}</p>
+              <p class="fdx-name" style="font-size:30px">{{ name | escape }}</p>
+              {%- if b.place != blank -%}<p class="fdx-meta">{{ b.place | escape }}</p>{%- endif -%}
+              <div class="fdx-actions">
+                {%- if link != blank -%}<a class="fdx-pill fdx-pill--ink fdx-pill--sm" href="{{ link }}">{{ s.discover_label | escape }} <span aria-hidden="true">→</span></a>{%- endif -%}
+                {%- if b.webshop != blank -%}<a class="fdx-pill fdx-pill--sm" href="{{ b.webshop }}" target="_blank" rel="noopener">{{ s.webshop_label | escape }} <span aria-hidden="true">↗</span></a>{%- endif -%}
+                <button type="button" class="fdx-pill fdx-pill--sm fdx-pill--quiet" data-forma-follow-brand data-brand-name="{{ name | escape }}" data-brand-handle="{{ name | handleize }}" aria-pressed="false"><span data-forma-follow-label>+ Follow brand</span></button>
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+      {%- if has_products -%}
+        <div class="fdx-film__products">
+          <div class="fdx-na__head">
+            <h3 class="fdx-serif fdx-na__title">{{ s.seen_label | escape }}</h3>
+          </div>
+          {%- render 'forma-discover-products', products: b.products, collection: b.collection, limit: 4, cols: 4, cols_mobile: 2 -%}
+        </div>
+      {%- endif -%}
+    </dialog>
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "The Form: films",
+  "settings": [
+    { "type": "paragraph", "content": "One block per film. Tick \"Featured\" on the film that should fill the top; otherwise the first film is used." },
+    { "type": "text", "id": "featured_label", "label": "Featured label", "default": "Featured film" },
+    { "type": "text", "id": "chapters_label", "label": "Chapters heading", "default": "In this film" },
+    { "type": "text", "id": "brand_label", "label": "Brand heading", "default": "The brand" },
+    { "type": "text", "id": "play_label", "label": "Play text", "default": "Play" },
+    { "type": "text", "id": "close_label", "label": "Close text (screen readers)", "default": "Close" },
+    { "type": "text", "id": "seen_label", "label": "Products heading", "default": "Seen in the film" },
+    { "type": "text", "id": "discover_label", "label": "Brand link", "default": "Discover the brand" },
+    { "type": "text", "id": "webshop_label", "label": "Webshop link", "default": "Visit webshop" },
+    { "type": "header", "content": "More films" },
+    { "type": "text", "id": "grid_heading", "label": "Heading", "default": "Now showing" },
+    { "type": "text", "id": "grid_note", "label": "Note", "default": "[count] films", "info": "[count] is filled in." },
+    { "type": "checkbox", "id": "show_filter", "label": "Show filter", "default": true, "info": "Built from each film's category, e.g. Founders, In the studio." },
+    { "type": "text", "id": "all_label", "label": "\"All\" text", "default": "All films" },
+    { "type": "text", "id": "filter_label", "label": "Filter name for screen readers", "default": "Filter films" },
+    { "type": "header", "content": "Before the first film" },
+    { "type": "text", "id": "empty_label", "label": "Small label", "default": "Behind the Brands" },
+    { "type": "text", "id": "empty_title", "label": "Title", "default": "The first films are being made.", "info": "Leave empty to show nothing." },
+    { "type": "text", "id": "empty_text", "label": "Text", "default": "Interviews with the people behind the brands on Forma. Follow a brand to hear when its film is out." },
+    { "type": "text", "id": "empty_button", "label": "Button text" },
+    { "type": "url", "id": "empty_link", "label": "Button link" },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 5 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "film",
+      "name": "Film",
+      "settings": [
+        { "type": "checkbox", "id": "featured", "label": "Featured", "default": false },
+        { "type": "text", "id": "title", "label": "Title", "placeholder": "We only make what we would keep" },
+        { "type": "text", "id": "person", "label": "Person", "placeholder": "Ida Arken" },
+        { "type": "text", "id": "role", "label": "Role", "placeholder": "Founder & designer" },
+        { "type": "text", "id": "brand", "label": "Brand", "info": "Write it exactly as the vendor on the products, so Follow matches." },
+        { "type": "text", "id": "place", "label": "Brand city and category", "placeholder": "Copenhagen · Womenswear" },
+        { "type": "text", "id": "category", "label": "Category", "placeholder": "Founders", "info": "Used for the filter." },
+        { "type": "text", "id": "episode", "label": "Episode", "placeholder": "Episode 04" },
+        { "type": "text", "id": "duration", "label": "Length", "placeholder": "14:32" },
+        { "type": "image_picker", "id": "image", "label": "Portrait / cover image" },
+        { "type": "header", "content": "Video" },
+        { "type": "video", "id": "video", "label": "Film uploaded to Shopify" },
+        { "type": "video_url", "id": "video_url", "label": "Or a YouTube / Vimeo link", "accept": ["youtube", "vimeo"], "info": "For long interviews. Used when no film is uploaded." },
+        { "type": "video", "id": "teaser", "label": "Silent loop for the top", "info": "A few seconds, no sound. Only used when the film is featured." },
+        { "type": "textarea", "id": "chapters", "label": "Chapters", "placeholder": "00:00 The kitchen table\n03:40 Finding the wool", "info": "One per line: time, then the name." },
+        { "type": "header", "content": "Text" },
+        { "type": "text", "id": "quote", "label": "Key quote" },
+        { "type": "richtext", "id": "excerpt", "label": "From the conversation" },
+        { "type": "text", "id": "credits", "label": "Credits", "placeholder": "Film: … · Interview: … · December 2026" },
+        { "type": "header", "content": "Brand and products" },
+        { "type": "url", "id": "link", "label": "Brand link", "info": "Leave empty to use all products from the brand." },
+        { "type": "url", "id": "webshop", "label": "The brand's own webshop" },
+        { "type": "product_list", "id": "products", "label": "Seen in the film", "limit": 4 },
+        { "type": "collection", "id": "collection", "label": "Or a collection" },
+        { "type": "text", "id": "anchor", "label": "Link name", "info": "The film's own link is this page + #film-[link name]. Leave empty to use the brand." }
+      ]
+    }
+  ],
+  "max_blocks": 40,
+  "presets": [{ "name": "The Form: films" }]
+}
+{% endschema %}
