@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "intro": {
@@ -6,22 +15,92 @@
         "label": "The Form",
         "title": "New on Forma.",
         "text": "<p>The newest brands to join Forma, and the people behind them. Not new products: new names, each with a story worth knowing.</p>",
-        "space_top": 32
+        "use_page_content": true,
+        "space_top": 32,
+        "space_bottom": 24
       }
     },
     "brands": {
       "type": "forma-new-brands",
-      "settings": {}
+      "blocks": {
+        "brand_twR4nC": {
+          "type": "brand",
+          "settings": {
+            "brand": "Les Deux",
+            "joined": "2026-12-01",
+            "place": "Copenhagen",
+            "founded": "2011",
+            "category": "Wardrobe",
+            "founder": "Andreas Von Der Heide",
+            "aesthetic": "",
+            "line": "",
+            "story": "",
+            "image": "shopify://shop_images/Skaermbillede_2026-12-12_kl._14.01.28.png",
+            "products": [
+              "houndstooth-wool-coat",
+              "waffle-knit-beanie-1",
+              "wool-rib-rollneck-knit",
+              "woodland-weekend-bag"
+            ],
+            "collection": "les-deux",
+            "link": "",
+            "webshop": "https://www.lesdeux.dk",
+            "film_link": "",
+            "film_length": ""
+          }
+        }
+      },
+      "block_order": [
+        "brand_twR4nC"
+      ],
+      "settings": {
+        "new_days": 91,
+        "show_hero": true,
+        "hero_label": "Latest arrival",
+        "joined_label": "Joined [date]",
+        "founded_label": "Founded [year]",
+        "founder_label": "Founded by [founder].",
+        "arrivals_heading": "This season’s arrivals",
+        "arrivals_note": "[count] brands",
+        "behind_label": "Behind it",
+        "aesthetic_label": "Aesthetic",
+        "story_label": "The story",
+        "product_count": 4,
+        "soon_title": "On Forma soon",
+        "soon_text": "The first pieces are on their way. Follow [brand] to hear the day they land.",
+        "discover_label": "Discover the brand",
+        "webshop_label": "Visit webshop",
+        "film_label": "Watch the interview",
+        "show_log": true,
+        "log_heading": "Arrival log",
+        "log_note": "Every brand that joined Forma",
+        "log_limit": 30,
+        "log_more_label": "See every brand",
+        "log_more_link": "",
+        "empty_label": "New on Forma",
+        "empty_title": "New brands are on their way.",
+        "empty_text": "Follow the brands you love and we’ll tell you when someone new joins Forma.",
+        "empty_button": "",
+        "empty_link": "",
+        "space_top": 5,
+        "space_bottom": 48
+      }
     },
     "cta": {
       "type": "forma-member-cta",
       "settings": {
+        "guest_label": "Your Forma",
         "guest_title": "Follow the brands you discover.",
         "guest_text": "Follow a brand and you’ll hear first when it releases something new on Forma.",
+        "guest_button": "Create your Forma",
+        "guest_link": "",
+        "member_label": "Your Forma",
         "member_title": "Follow the brands you discover.",
         "member_text": "Brands you follow shape what you see in For You.",
         "member_button": "Go to For You",
-        "member_link": "shopify://pages/your-forma-for-you"
+        "member_link": "shopify://pages/your-forma-for-you",
+        "space_top": 24,
+        "space_bottom": 48
       }
     }
   },
