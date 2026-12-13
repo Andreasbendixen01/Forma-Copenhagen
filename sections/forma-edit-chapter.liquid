@@ -31,7 +31,16 @@
     assign anchor = section.id
   endif
   assign img_alt = s.image.alt | default: s.title
+
+  assign product_total = 0
+  if s.products != blank and s.products.size > 0
+    assign product_total = s.products.size
+  elsif s.collection != blank
+    assign product_total = s.collection.products_count
+  endif
 -%}
+
+{%- if product_total > 0 or request.design_mode -%}
 
 <div class="fdx fdx-section">
   <div class="fdx-wrap">
@@ -67,6 +76,7 @@
     </section>
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {
@@ -86,7 +96,7 @@
     },
     { "type": "header", "content": "Products" },
     { "type": "product_list", "id": "products", "label": "Products", "limit": 12, "info": "Pick the pieces by hand. Or leave empty and choose a collection below." },
-    { "type": "collection", "id": "collection", "label": "Collection", "info": "Used when no products are picked." },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Used when no products are picked. A chapter without products is hidden on the shop until it gets some." },
     { "type": "range", "id": "product_count", "label": "Products shown", "min": 2, "max": 12, "step": 1, "default": 4 },
     { "type": "range", "id": "columns", "label": "Columns next to the image", "min": 1, "max": 3, "step": 1, "default": 2 },
     { "type": "range", "id": "columns_wide", "label": "Columns without image", "min": 2, "max": 6, "step": 1, "default": 4 },

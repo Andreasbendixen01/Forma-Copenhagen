@@ -8,7 +8,27 @@
 {%- liquid
   assign s = section.settings
   assign entries = ''
-  if s.source == 'menu'
+  if s.source == 'collections'
+    assign vendor_names = ''
+    for c in s.collections
+      for product in c.products
+        assign vendor_names = vendor_names | append: product.vendor | append: '§'
+      endfor
+    endfor
+    assign vendor_names = vendor_names | split: '§' | uniq
+    for vendor in vendor_names
+      if vendor == blank
+        continue
+      endif
+      assign url = vendor | url_for_vendor
+      for b in shop.metaobjects.mega_menu_brand_logo.values
+        if b.name.value == vendor and b.collection.value != blank
+          assign url = b.collection.value.url
+        endif
+      endfor
+      assign entries = entries | append: vendor | append: '¦' | append: url | append: '¶'
+    endfor
+  elsif s.source == 'menu'
     for b in shop.metaobjects.mega_menu_brand_logo.values
       assign name = b.name.value | default: b.collection.value.title | strip
       if name == blank
@@ -26,7 +46,7 @@
       assign entries = entries | append: vendor | append: '¦' | append: url | append: '¶'
     endfor
   endif
-  if entries == blank
+  if entries == blank and s.source == 'menu'
     for vendor in shop.vendors
       assign url = vendor | url_for_vendor
       assign entries = entries | append: vendor | append: '¦' | append: url | append: '¶'
@@ -57,6 +77,12 @@
     </section>
   </div>
 </div>
+{%- elsif s.empty_title != blank -%}
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    {%- render 'forma-discover-empty', label: s.empty_label, title: s.empty_title, text: s.empty_text, button: s.empty_button, link: s.empty_link -%}
+  </div>
+</div>
 {%- endif -%}
 
 {% schema %}
@@ -67,12 +93,20 @@
       "type": "select", "id": "source", "label": "Brands", "default": "menu",
       "options": [
         { "value": "menu", "label": "The brands in the menu" },
-        { "value": "vendors", "label": "Every vendor in the shop" }
+        { "value": "vendors", "label": "Every vendor in the shop" },
+        { "value": "collections", "label": "Brands in the collections below" }
       ],
       "info": "Menu brands are edited under Content › Metaobjects › Mega menu brand logo. If none have a name or collection, every vendor is shown."
     },
+    { "type": "collection_list", "id": "collections", "label": "Collections", "limit": 10, "info": "Used with \"Brands in the collections below\", e.g. every Lifestyle collection." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Every brand, A–Z" },
     { "type": "text", "id": "count_label", "label": "Count", "default": "[count] houses", "info": "[count] is filled in. Leave empty to hide." },
+    { "type": "header", "content": "When there are no brands yet" },
+    { "type": "text", "id": "empty_label", "label": "Small label", "default": "Coming soon" },
+    { "type": "text", "id": "empty_title", "label": "Title", "info": "Leave empty to hide the section when there are no brands." },
+    { "type": "text", "id": "empty_text", "label": "Text" },
+    { "type": "text", "id": "empty_button", "label": "Button text" },
+    { "type": "url", "id": "empty_link", "label": "Button link" },
     { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 },
     { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
   ],

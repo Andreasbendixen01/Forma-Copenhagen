@@ -1,0 +1,57 @@
+{
+  "sections": {
+    "intro": {
+      "type": "forma-discover-intro",
+      "settings": {
+        "label": "The Lifestyle",
+        "title": "Trending now.",
+        "text": "<p>The skincare, body and scent people are buying most on Forma right now. Nothing sponsored, just what people chose.</p>",
+        "space_top": 32
+      }
+    },
+    "trending": {
+      "type": "forma-trending",
+      "blocks": {
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "label": "Skincare",
+            "collection": "shop-all-skincare"
+          }
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "label": "Body & Hair",
+            "collection": "shop-all-body-hair"
+          }
+        },
+        "tab_3": {
+          "type": "tab",
+          "settings": {
+            "label": "Grooming & Fragrance",
+            "collection": "shop-all-grooming-fragrance"
+          }
+        }
+      },
+      "block_order": [
+        "tab_1",
+        "tab_2",
+        "tab_3"
+      ],
+      "settings": {
+        "empty_button": "Shop Skincare",
+        "empty_link": "shopify://collections/shop-all-skincare"
+      }
+    },
+    "cta": {
+      "type": "forma-member-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "intro",
+    "trending",
+    "cta"
+  ]
+}

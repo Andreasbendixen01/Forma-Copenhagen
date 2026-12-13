@@ -1,0 +1,57 @@
+{
+  "sections": {
+    "intro": {
+      "type": "forma-discover-intro",
+      "settings": {
+        "label": "The Lifestyle",
+        "title": "New arrivals.",
+        "text": "<p>Skincare, body and scent, newest first. Everything here arrived on Forma in the last few weeks.</p>",
+        "space_top": 32
+      }
+    },
+    "new_arrivals": {
+      "type": "forma-new-arrivals",
+      "blocks": {
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "label": "Skincare",
+            "collection": "shop-all-skincare"
+          }
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "label": "Body & Hair",
+            "collection": "shop-all-body-hair"
+          }
+        },
+        "tab_3": {
+          "type": "tab",
+          "settings": {
+            "label": "Grooming & Fragrance",
+            "collection": "shop-all-grooming-fragrance"
+          }
+        }
+      },
+      "block_order": [
+        "tab_1",
+        "tab_2",
+        "tab_3"
+      ],
+      "settings": {
+        "empty_button": "Shop Skincare",
+        "empty_link": "shopify://collections/shop-all-skincare"
+      }
+    },
+    "cta": {
+      "type": "forma-member-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "intro",
+    "new_arrivals",
+    "cta"
+  ]
+}

@@ -1,0 +1,14 @@
+{%- comment -%}
+  Shown when a Discover section has nothing to show yet.
+  title, text, button, link
+{%- endcomment -%}
+<div class="fdx-empty">
+  <div>
+    {%- if label != blank -%}<p class="fdx-label">{{ label | escape }}</p>{%- endif -%}
+    <p class="fdx-serif fdx-empty__title">{{ title | escape }}</p>
+  </div>
+  {%- if text != blank -%}<p class="fdx-empty__text">{{ text | escape }}</p>{%- endif -%}
+  {%- if button != blank and link != blank -%}
+    <a class="fdx-pill" href="{{ link }}">{{ button | escape }} <span aria-hidden="true">→</span></a>
+  {%- endif -%}
+</div>

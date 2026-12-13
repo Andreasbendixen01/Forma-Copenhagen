@@ -1,0 +1,246 @@
+{%- comment -%}
+  FORMA DISCOVER — NEW ARRIVALS
+  Newest first, grouped by when each piece was published: this week, this month, earlier.
+  Each tab block is a category with its own collection. The "All" tab joins every tab's collection.
+  The order always comes from the publish date, so the collections' own sort order does not matter.
+{%- endcomment -%}
+{%- render 'forma-discover-assets', section: section -%}
+
+{%- liquid
+  assign s = section.settings
+  assign now = 'now' | date: '%s' | plus: 0
+  assign week = s.week_days | times: 86400
+  assign month = s.month_days | times: 86400
+  assign empty_list = '' | split: ''
+
+  comment
+    Tab keys: 0 = All (if shown), then one per block.
+  endcomment
+  assign tab_keys = ''
+  if s.show_all
+    assign tab_keys = 'all,'
+  endif
+  for block in section.blocks
+    assign tab_keys = tab_keys | append: forloop.index0 | append: ','
+  endfor
+  if section.blocks.size == 0
+    assign tab_keys = 'single,'
+  endif
+  assign tab_keys = tab_keys | split: ','
+-%}
+
+{%- capture tabs_html -%}{%- endcapture -%}
+{%- capture panels_html -%}{%- endcapture -%}
+{%- assign visible_tabs = 0 -%}
+
+{%- for key in tab_keys -%}
+  {%- liquid
+    assign merged = empty_list
+    if key == 'all'
+      assign label = s.all_label
+      for block in section.blocks
+        if block.settings.collection != blank
+          assign merged = merged | concat: block.settings.collection.products
+        endif
+      endfor
+    elsif key == 'single'
+      assign label = s.all_label
+      assign coll = s.collection | default: collections.all
+      assign merged = coll.products
+    else
+      assign i = key | plus: 0
+      assign block = section.blocks[i]
+      assign label = block.settings.label
+      if block.settings.collection != blank
+        assign merged = block.settings.collection.products
+      endif
+    endif
+    assign sorted = merged | sort: 'published_at' | reverse
+
+    comment
+      Pass 1: unique products, their group and the date span of each group.
+    endcomment
+    assign seen = ','
+    assign count = 0
+    assign c1 = 0
+    assign c2 = 0
+    assign c3 = 0
+    for p in sorted
+      if count >= s.limit
+        break
+      endif
+      assign pid = ',' | append: p.id | append: ','
+      if seen contains pid or p.published_at == blank
+        continue
+      endif
+      assign seen = seen | append: p.id | append: ','
+      assign count = count | plus: 1
+      assign published = p.published_at | date: '%s' | plus: 0
+      assign age = now | minus: published
+      assign day = p.published_at | date: '%-d %b'
+      if age < week
+        assign c1 = c1 | plus: 1
+        if c1 == 1
+          assign new1 = day
+        endif
+        assign old1 = day
+      elsif age < month
+        assign c2 = c2 | plus: 1
+        if c2 == 1
+          assign new2 = day
+        endif
+        assign old2 = day
+      else
+        assign c3 = c3 | plus: 1
+        if c3 == 1
+          assign new3 = day
+        endif
+        assign old3 = day
+      endif
+    endfor
+  -%}
+
+  {%- if count > 0 -%}
+    {%- assign visible_tabs = visible_tabs | plus: 1 -%}
+    {%- capture tabs_html -%}{{ tabs_html }}<button type="button" class="fdx-chip" role="tab" id="fdx-tab-{{ section.id }}-{{ forloop.index }}" aria-controls="fdx-panel-{{ section.id }}-{{ forloop.index }}" aria-selected="{% if visible_tabs == 1 %}true{% else %}false{% endif %}" tabindex="{% if visible_tabs == 1 %}0{% else %}-1{% endif %}">{{ label | escape }} <span class="fdx-chip__count">{{ count }}</span></button>{%- endcapture -%}
+
+    {%- capture panel -%}
+      <div class="fdx-trend__panel fdx-na__panel" id="fdx-panel-{{ section.id }}-{{ forloop.index }}" role="tabpanel" aria-labelledby="fdx-tab-{{ section.id }}-{{ forloop.index }}"{% if visible_tabs > 1 %} hidden{% endif %}>
+        {%- assign lead_done = false -%}
+        {%- for g in (1..3) -%}
+          {%- liquid
+            case g
+              when 1
+                assign gc = c1
+                assign gtitle = s.week_title
+                assign gnew = new1
+                assign gold = old1
+              when 2
+                assign gc = c2
+                assign gtitle = s.month_title
+                assign gnew = new2
+                assign gold = old2
+              else
+                assign gc = c3
+                assign gtitle = s.earlier_title
+                assign gnew = new3
+                assign gold = old3
+            endcase
+          -%}
+          {%- if gc > 0 -%}
+            {%- liquid
+              assign span = gold
+              if gold != gnew
+                assign span = gold | append: ' – ' | append: gnew
+              endif
+              assign note = s.group_note | replace: '[count]', gc | replace: '[dates]', span
+            -%}
+            <section class="fdx-na__group" aria-label="{{ gtitle | escape }}">
+              <div class="fdx-na__head">
+                <h2 class="fdx-serif fdx-na__title">{{ gtitle | escape }}</h2>
+                {%- if s.group_note != blank -%}<p class="fdx-na__note">{{ note | escape }}</p>{%- endif -%}
+              </div>
+              <ul class="fdx-na__grid" role="list">
+                {%- assign seen2 = ',' -%}
+                {%- assign shown = 0 -%}
+                {%- for p in sorted -%}
+                  {%- if shown >= s.limit -%}{%- break -%}{%- endif -%}
+                  {%- assign pid = ',' | append: p.id | append: ',' -%}
+                  {%- if seen2 contains pid or p.published_at == blank -%}{%- continue -%}{%- endif -%}
+                  {%- assign seen2 = seen2 | append: p.id | append: ',' -%}
+                  {%- assign shown = shown | plus: 1 -%}
+                  {%- liquid
+                    assign published = p.published_at | date: '%s' | plus: 0
+                    assign age = now | minus: published
+                    assign pg = 3
+                    if age < week
+                      assign pg = 1
+                    elsif age < month
+                      assign pg = 2
+                    endif
+                  -%}
+                  {%- if pg == g -%}
+                    {%- liquid
+                      assign is_lead = false
+                      if s.lead and lead_done == false
+                        assign is_lead = true
+                        assign lead_done = true
+                      endif
+                      if g == 1
+                        assign tag = s.new_label
+                      else
+                        assign tag = p.published_at | date: '%-d %b'
+                      endif
+                    -%}
+                    <li class="fdx-na__item{% if is_lead %} fdx-na__item--lead{% endif %}">
+                      <div class="fdx-rank__meta"><span class="fdx-rank__badge">{{ tag | escape }}</span></div>
+                      {%- render 'product-card', product: p, position: shown -%}
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </section>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endcapture -%}
+    {%- capture panels_html -%}{{ panels_html }}{{ panel }}{%- endcapture -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<div class="fdx fdx-section" data-fdx-trend>
+  <div class="fdx-wrap fdx-na">
+    {%- if visible_tabs > 1 -%}
+      <div class="fdx-chips fdx-na__tabs" role="tablist" aria-label="{{ s.tabs_label | escape }}" data-fdx-tabs>{{ tabs_html }}</div>
+    {%- endif -%}
+
+    {%- if visible_tabs > 0 -%}
+      {{ panels_html }}
+    {%- else -%}
+      {%- render 'forma-discover-empty', label: s.empty_label, title: s.empty_title, text: s.empty_text, button: s.empty_button, link: s.empty_link -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "New arrivals",
+  "settings": [
+    { "type": "paragraph", "content": "Shows the newest pieces first, grouped by publish date. Add a tab per category and pick its collection. \"All\" joins every tab." },
+    { "type": "checkbox", "id": "show_all", "label": "Show an \"All\" tab", "default": true },
+    { "type": "text", "id": "all_label", "label": "\"All\" text", "default": "All" },
+    { "type": "collection", "id": "collection", "label": "Collection without tabs", "info": "Used only when there are no tabs. Empty: all products." },
+    { "type": "text", "id": "tabs_label", "label": "Tabs name for screen readers", "default": "Categories" },
+    { "type": "range", "id": "limit", "label": "Products per tab", "min": 4, "max": 48, "step": 1, "default": 24 },
+    { "type": "checkbox", "id": "lead", "label": "Show the newest piece twice as wide", "default": true },
+    { "type": "header", "content": "Groups" },
+    { "type": "text", "id": "week_title", "label": "Newest group", "default": "This week" },
+    { "type": "range", "id": "week_days", "label": "Newest group covers", "min": 1, "max": 14, "step": 1, "unit": "d", "default": 7 },
+    { "type": "text", "id": "new_label", "label": "Badge in the newest group", "default": "New", "info": "Older pieces show their publish date." },
+    { "type": "text", "id": "month_title", "label": "Second group", "default": "This month" },
+    { "type": "range", "id": "month_days", "label": "Second group covers up to", "min": 14, "max": 90, "step": 1, "unit": "d", "default": 31 },
+    { "type": "text", "id": "earlier_title", "label": "Last group", "default": "Earlier" },
+    { "type": "text", "id": "group_note", "label": "Line next to each group", "default": "[count] pieces · [dates]", "info": "[count] and [dates] are filled in. Leave empty to hide." },
+    { "type": "header", "content": "When there is nothing new" },
+    { "type": "text", "id": "empty_label", "label": "Small label", "default": "Coming soon" },
+    { "type": "text", "id": "empty_title", "label": "Title", "default": "New pieces are on their way." },
+    { "type": "text", "id": "empty_text", "label": "Text", "default": "We add new pieces all the time. Have a look at everything we have right now." },
+    { "type": "text", "id": "empty_button", "label": "Button text", "default": "Shop all" },
+    { "type": "url", "id": "empty_link", "label": "Button link" },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 8 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Name", "default": "Skincare" },
+        { "type": "collection", "id": "collection", "label": "Collection" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "New arrivals", "blocks": [{ "type": "tab" }] }]
+}
+{% endschema %}

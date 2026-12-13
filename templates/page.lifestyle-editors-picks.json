@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "hero": {
+      "type": "forma-edit-hero",
+      "settings": {
+        "label": "The Lifestyle · Editor's picks",
+        "title": "Editor's\npicks.",
+        "text": "<p>The skincare, body and scent we keep reaching for. Chosen by the people behind Forma.</p>",
+        "text_color": "dark",
+        "height": "small",
+        "space_top": 5
+      }
+    },
+    "index": {
+      "type": "forma-edit-index",
+      "settings": {}
+    },
+    "chapter_skin": {
+      "type": "forma-edit-chapter",
+      "settings": {
+        "name": "Skincare",
+        "title": "The morning routine.",
+        "text": "<p>Clean, calm and done in five minutes. What we put on before the day starts.</p>",
+        "image_position": "left",
+        "collection": "shop-all-skincare",
+        "product_count": 4
+      }
+    },
+    "chapter_body": {
+      "type": "forma-edit-chapter",
+      "settings": {
+        "name": "Body & Hair",
+        "title": "Under the shower.",
+        "text": "<p>Body wash, oils and the hair care that makes a difference you can feel.</p>",
+        "image_position": "right",
+        "collection": "shop-all-body-hair",
+        "product_count": 4
+      }
+    },
+    "chapter_scent": {
+      "type": "forma-edit-chapter",
+      "settings": {
+        "name": "Grooming & Fragrance",
+        "title": "The last thing you put on.",
+        "text": "<p>Scent, shaving and the small rituals that finish the look.</p>",
+        "image_position": "left",
+        "collection": "shop-all-grooming-fragrance",
+        "product_count": 4
+      }
+    },
+    "cta": {
+      "type": "forma-member-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "index",
+    "chapter_skin",
+    "chapter_body",
+    "chapter_scent",
+    "cta"
+  ]
+}
