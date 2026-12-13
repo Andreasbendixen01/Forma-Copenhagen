@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "intro": {
@@ -6,16 +15,48 @@
         "label": "The Form",
         "title": "Behind the Brands.",
         "text": "<p>Films with the people who make the things. Founders, designers and makers, in their own words and their own studios.</p>",
-        "space_top": 32
+        "use_page_content": true,
+        "space_top": 32,
+        "space_bottom": 24
       }
     },
     "films": {
       "type": "forma-films",
-      "settings": {}
+      "settings": {
+        "featured_label": "Featured film",
+        "chapters_label": "In this film",
+        "brand_label": "Les Deux",
+        "play_label": "Play",
+        "close_label": "Close",
+        "seen_label": "Seen in the film",
+        "discover_label": "Discover the brand",
+        "webshop_label": "Visit webshop",
+        "grid_heading": "Now showing",
+        "grid_note": "[count] films",
+        "show_filter": true,
+        "all_label": "All films",
+        "filter_label": "Filter films",
+        "empty_label": "Behind the Brands",
+        "empty_title": "The first films are being made.",
+        "empty_text": "Interviews with the people behind the brands on Forma. Follow a brand to hear when its film is out.",
+        "empty_button": "",
+        "empty_link": "",
+        "space_top": 5,
+        "space_bottom": 48
+      }
     },
     "quote": {
       "type": "forma-pull-quote",
-      "settings": {}
+      "settings": {
+        "label": "From the films",
+        "quote": "",
+        "person": "",
+        "link_label": "",
+        "link": "",
+        "show_play": true,
+        "space_top": 24,
+        "space_bottom": 24
+      }
     },
     "series": {
       "type": "forma-link-cards",
@@ -23,18 +64,26 @@
         "heading": "Series",
         "note": "Recurring formats",
         "style": "image",
-        "columns": 2
+        "columns": 2,
+        "space_top": 24,
+        "space_bottom": 24
       }
     },
     "cta": {
       "type": "forma-member-cta",
       "settings": {
+        "guest_label": "Your Forma",
         "guest_title": "Never miss a new film.",
         "guest_text": "Follow a brand and we’ll let you know when a new film about it is released.",
+        "guest_button": "Create your Forma",
+        "guest_link": "",
+        "member_label": "Your Forma",
         "member_title": "Never miss a new film.",
         "member_text": "Follow the brands in the films and For You keeps you posted.",
         "member_button": "Go to For You",
-        "member_link": "shopify://pages/your-forma-for-you"
+        "member_link": "shopify://pages/your-forma-for-you",
+        "space_top": 24,
+        "space_bottom": 48
       }
     }
   },
