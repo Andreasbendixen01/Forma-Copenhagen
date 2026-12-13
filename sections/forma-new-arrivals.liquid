@@ -42,6 +42,9 @@
         if block.settings.collection != blank
           assign merged = merged | concat: block.settings.collection.products
         endif
+        for c in block.settings.collections
+          assign merged = merged | concat: c.products
+        endfor
       endfor
     elsif key == 'single'
       assign label = s.all_label
@@ -54,6 +57,9 @@
       if block.settings.collection != blank
         assign merged = block.settings.collection.products
       endif
+      for c in block.settings.collections
+        assign merged = merged | concat: c.products
+      endfor
     endif
     assign sorted = merged | sort: 'published_at' | reverse
 
@@ -236,7 +242,8 @@
       "name": "Tab",
       "settings": [
         { "type": "text", "id": "label", "label": "Name", "default": "Skincare" },
-        { "type": "collection", "id": "collection", "label": "Collection" }
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "collection_list", "id": "collections", "label": "More collections", "limit": 8, "info": "Optional. Joined with the collection above, e.g. every lamp collection under Lighting." }
       ]
     }
   ],

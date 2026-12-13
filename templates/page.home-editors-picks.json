@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "hero": {
+      "type": "forma-edit-hero",
+      "settings": {
+        "label": "The Home · Editor's picks",
+        "title": "Editor's\npicks.",
+        "text": "<p>The furniture, light and objects we would live with. Chosen by the people behind Forma.</p>",
+        "text_color": "dark",
+        "height": "small",
+        "space_top": 5
+      }
+    },
+    "index": {
+      "type": "forma-edit-index",
+      "settings": {}
+    },
+    "chapter_furniture": {
+      "type": "forma-edit-chapter",
+      "settings": {
+        "name": "Furniture",
+        "title": "Pieces to keep.",
+        "text": "<p>Chairs, tables and storage made to last longer than the next move.</p>",
+        "image_position": "left",
+        "product_count": 4,
+        "collection": "shop-all-furniture"
+      }
+    },
+    "chapter_lighting": {
+      "type": "forma-edit-chapter",
+      "settings": {
+        "name": "Lighting",
+        "title": "Light, not lamps.",
+        "text": "<p>The light that changes a room in the evening. Pick the lamps for this chapter in the theme editor.</p>",
+        "image_position": "right",
+        "product_count": 4
+      }
+    },
+    "chapter_objects": {
+      "type": "forma-edit-chapter",
+      "settings": {
+        "name": "Home Accessories",
+        "title": "The small things.",
+        "text": "<p>Ceramics, textiles and objects that make a room yours.</p>",
+        "image_position": "left",
+        "product_count": 4,
+        "collection": "shop-all-home-accessories"
+      }
+    },
+    "cta": {
+      "type": "forma-member-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "index",
+    "chapter_furniture",
+    "chapter_lighting",
+    "chapter_objects",
+    "cta"
+  ]
+}

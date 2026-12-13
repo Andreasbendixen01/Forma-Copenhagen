@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "intro": {
+      "type": "forma-discover-intro",
+      "settings": {
+        "label": "The Home",
+        "title": "All Home brands.",
+        "text": "<p>The houses behind our furniture, lighting and objects. Each one chosen by hand, for a reason. Follow the ones you love and For You learns from it.</p>",
+        "space_top": 32
+      }
+    },
+    "portraits": {
+      "type": "forma-brand-portraits",
+      "blocks": {},
+      "block_order": [],
+      "settings": {}
+    },
+    "az": {
+      "type": "forma-brand-index",
+      "settings": {
+        "source": "collections",
+        "collections": [
+          "shop-all-furniture",
+          "floor-lamps",
+          "pendant-lights",
+          "table-lamps",
+          "wall-lights",
+          "shop-all-home-accessories"
+        ],
+        "heading": "Every Home brand, A–Z",
+        "empty_title": "The first Home brands are on their way.",
+        "empty_text": "We are choosing the houses for furniture, lighting and objects right now.",
+        "empty_button": "Shop Furniture",
+        "empty_link": "shopify://collections/shop-all-furniture"
+      }
+    },
+    "cta": {
+      "type": "forma-member-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "intro",
+    "portraits",
+    "az",
+    "cta"
+  ]
+}

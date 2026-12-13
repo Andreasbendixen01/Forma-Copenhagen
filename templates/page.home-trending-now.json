@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "intro": {
+      "type": "forma-discover-intro",
+      "settings": {
+        "label": "The Home",
+        "title": "Trending now.",
+        "text": "<p>The furniture, lighting and objects people are buying most on Forma right now. Nothing sponsored, just what people chose.</p>",
+        "space_top": 32
+      }
+    },
+    "trending": {
+      "type": "forma-trending",
+      "blocks": {
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "label": "Furniture",
+            "collection": "shop-all-furniture"
+          }
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "label": "Home Accessories",
+            "collection": "shop-all-home-accessories"
+          }
+        }
+      },
+      "block_order": [
+        "tab_1",
+        "tab_2"
+      ],
+      "settings": {
+        "empty_title": "The first best sellers for the home are on their way.",
+        "empty_button": "Shop Furniture",
+        "empty_link": "shopify://collections/shop-all-furniture"
+      }
+    },
+    "cta": {
+      "type": "forma-member-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "intro",
+    "trending",
+    "cta"
+  ]
+}

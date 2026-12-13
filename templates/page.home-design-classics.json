@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "hero": {
+      "type": "forma-edit-hero",
+      "settings": {
+        "label": "The Home · Design classics",
+        "title": "Design\nclassics.",
+        "text": "<p>Pieces that were right the day they were drawn and still are. The designs we think every home deserves.</p>",
+        "text_color": "dark",
+        "height": "small",
+        "space_top": 5
+      }
+    },
+    "index": {
+      "type": "forma-edit-index",
+      "settings": {}
+    },
+    "chapter_chair": {
+      "type": "forma-edit-chapter",
+      "settings": {
+        "name": "The chair",
+        "title": "Sit with history.",
+        "text": "<p>Chairs and sofas that have outlived every trend around them.</p>",
+        "image_position": "left",
+        "product_count": 4,
+        "collection": "chairs-sofas"
+      }
+    },
+    "chapter_lamp": {
+      "type": "forma-edit-chapter",
+      "settings": {
+        "name": "The lamp",
+        "title": "Icons of light.",
+        "text": "<p>Lamps that are as much sculpture as light.</p>",
+        "image_position": "right",
+        "product_count": 4,
+        "collection": "pendant-lights"
+      }
+    },
+    "chapter_object": {
+      "type": "forma-edit-chapter",
+      "settings": {
+        "name": "The object",
+        "title": "Made to be handed down.",
+        "text": "<p>Ceramics and objects that get better with every year.</p>",
+        "image_position": "left",
+        "product_count": 4,
+        "collection": "vases-ceramics"
+      }
+    },
+    "cta": {
+      "type": "forma-member-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "index",
+    "chapter_chair",
+    "chapter_lamp",
+    "chapter_object",
+    "cta"
+  ]
+}

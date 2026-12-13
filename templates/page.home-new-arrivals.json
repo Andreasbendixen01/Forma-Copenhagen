@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "intro": {
+      "type": "forma-discover-intro",
+      "settings": {
+        "label": "The Home",
+        "title": "New arrivals.",
+        "text": "<p>Furniture, lighting and objects for the home, newest first. Everything here arrived on Forma in the last few weeks.</p>",
+        "space_top": 32
+      }
+    },
+    "new_arrivals": {
+      "type": "forma-new-arrivals",
+      "blocks": {
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "label": "Furniture",
+            "collection": "shop-all-furniture"
+          }
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "label": "Lighting",
+            "collections": [
+              "floor-lamps",
+              "pendant-lights",
+              "table-lamps",
+              "wall-lights"
+            ]
+          }
+        },
+        "tab_3": {
+          "type": "tab",
+          "settings": {
+            "label": "Home Accessories",
+            "collection": "shop-all-home-accessories"
+          }
+        }
+      },
+      "block_order": [
+        "tab_1",
+        "tab_2",
+        "tab_3"
+      ],
+      "settings": {
+        "empty_button": "Shop Furniture",
+        "empty_link": "shopify://collections/shop-all-furniture"
+      }
+    },
+    "cta": {
+      "type": "forma-member-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "intro",
+    "new_arrivals",
+    "cta"
+  ]
+}
