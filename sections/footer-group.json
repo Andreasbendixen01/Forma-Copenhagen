@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "footer",
   "name": "Footer group",
@@ -13,12 +22,12 @@
         "social_mobile_menu": "socials",
         "information_heading": "Information",
         "forma_heading": "Forma",
-        "social_heading": "Social",
+        "social_heading": "Sociale medier",
         "show_payment_icons": false,
         "show_powered_by_shopify": false,
         "bottom_link_1_label": "Blogs",
         "bottom_link_1_url": "shopify://pages/blogs",
-        "bottom_link_2_label": "Collections",
+        "bottom_link_2_label": "Kollektioner",
         "bottom_link_2_url": "shopify://collections",
         "show_country_selector": true,
         "show_country_name": true,
