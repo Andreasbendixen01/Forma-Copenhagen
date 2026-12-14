@@ -15,28 +15,28 @@
         "category": {
           "type": "category",
           "settings": {
-            "title": "Order"
+            "title": "Bestilling"
           }
         },
         "question-1": {
           "type": "question",
           "settings": {
-            "question": "Do you ship overseas?",
-            "answer": "<p>Yes, we ship all over the world. Shipping costs will apply, and will be added at checkout. We run discounts and promotions all year, so stay tuned for exclusive deals.</p>"
+            "question": "Sender I til udlandet?",
+            "answer": "<p>Ja, vi sender til hele verden. Fragten bliver lagt til, når du betaler. Vi har rabatter og kampagner hele året, så hold øje med eksklusive tilbud.</p>"
           }
         },
         "question-2": {
           "type": "question",
           "settings": {
-            "question": "How long will it take to get my orders?",
-            "answer": "<p>It depends on where you are. Orders processed here will take 5-7 business days to arrive. Overseas deliveries can take anywhere from 7-16 days. Delivery details will be provided in your confirmation email.</p>"
+            "question": "Hvor lang tid går der, før jeg får min ordre?",
+            "answer": "<p>Det afhænger af, hvor du bor. Ordrer i Danmark er typisk fremme på 5–7 hverdage. Levering til udlandet kan tage 7–16 dage. Du får leveringsdetaljerne i din ordrebekræftelse.</p>"
           }
         },
         "question-3": {
           "type": "question",
           "settings": {
-            "question": "Any question?",
-            "answer": "<p>You can contact us through our contact page! We will be happy to assist you.</p>"
+            "question": "Har du spørgsmål?",
+            "answer": "<p>Du kan kontakte os via vores kontaktside. Vi hjælper gerne.</p>"
           }
         }
       },

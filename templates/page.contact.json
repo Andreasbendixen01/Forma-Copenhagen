@@ -21,9 +21,9 @@
     "contact-form": {
       "type": "contact",
       "settings": {
-        "eyebrow": "WE WOULD LOVE TO HEAR FROM YOU",
-        "heading": "Every good thing starts with a conversation.",
-        "intro": "A question, a collaboration or an idea worth sharing. Whatever brings you here, there's a place for it at Forma.",
+        "eyebrow": "VI VIL GERNE HØRE FRA DIG",
+        "heading": "Alt godt starter med en samtale.",
+        "intro": "Et spørgsmål, et samarbejde eller en idé, der er værd at dele. Uanset hvad du har på hjertet, er der plads til det hos Forma.",
         "contact_email": "Info@formacopenhagen.com"
       }
     }

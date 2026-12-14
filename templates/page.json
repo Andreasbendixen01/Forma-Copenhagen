@@ -112,7 +112,7 @@
         "brand_TVWceP": {
           "type": "brand",
           "settings": {
-            "brand_name": "REVAGE",
+            "brand_name": "RAVAGE",
             "category": "The Form",
             "featured": false,
             "image": "shopify://shop_images/Ikke-navngivet-2_289b99bc-be2c-4ce0-81d9-8ae413bb78ce.png",
@@ -316,13 +316,13 @@
       "settings": {
         "heading": "Forma Brands",
         "title_font": "playfair_display_n4",
-        "tagline": "Discover our brands",
+        "tagline": "Opdag vores brands",
         "intro": "",
-        "discover_label": "All brands",
-        "az_label": "A–Z",
-        "index_label": "Index",
-        "all_label": "ALL",
-        "empty_text": "No brands under this letter yet.",
+        "discover_label": "Alle brands",
+        "az_label": "A–Å",
+        "index_label": "Oversigt",
+        "all_label": "ALLE",
+        "empty_text": "Der er endnu ingen brands under dette bogstav.",
         "show_meta": true,
         "columns_desktop": 4,
         "columns_tablet": 2,

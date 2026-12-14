@@ -1,1 +1,65 @@
-{"sections":{"main":{"type":"main-page","disabled":true,"settings":{"color_scheme":"","show_title":true,"page_width":"xs"}},"forma_careers_V8TqiV":{"type":"forma-careers","blocks":{"job_t783qX":{"type":"job","settings":{"title":"Brand Partnerships Manager","location":"Copenhagen, Denmark","employment_type":"Full-time","short_description":"<p>Help us build meaningful relationships with the brands shaping the future of Scandinavian lifestyle.<\/p>","button_label":"View position","introduction":"<p>We are looking for a talented person to join Forma Copenhagen and help us grow our platform and brand partnerships.<\/p>","responsibilities_heading":"The role","responsibilities":"<ul><li>Build and maintain relationships with partner brands.<\/li><li>Identify new opportunities and support Forma's growth.<\/li><li>Work closely with the team on partnerships and initiatives.<\/li><\/ul>","qualifications_heading":"What we're looking for","qualifications":"<ul><li>Strong communication and relationship-building skills.<\/li><li>A proactive and structured approach to work.<\/li><li>An interest in fashion, design and lifestyle brands.<\/li><\/ul>","offer_heading":"What we offer","offer":"<p>The opportunity to help shape an ambitious platform, take ownership and make a meaningful impact as Forma grows.<\/p>","apply_label":"Apply for this position"}}},"block_order":["job_t783qX"],"name":"Forma Careers","settings":{"eyebrow":"FORMA COPENHAGEN \/ CAREERS","heading":"Join Forma.","intro":"<p>We're always interested in meeting talented people who share our passion for brands, creativity and building something meaningful.<\/p>","positions_heading":"Open Positions","empty_heading":"No open positions at the moment","empty_text":"We don't have any open positions right now, but you're welcome to send us an unsolicited application below.","application_eyebrow":"MAKE YOUR INTRODUCTION","application_heading":"Unsolicited Applications","application_text":"<p>Don't see a role that fits? Tell us a little about yourself, your experience and how you could contribute to Forma.<\/p><p>We look forward to hearing from you.<\/p>","webhook_url":"https:\/\/hook.eu1.make.com\/vg1u8994i7f4g4eleta5aajm2uba8uqa"}}},"order":["main","forma_careers_V8TqiV"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "show_title": true,
+        "page_width": "xs"
+      }
+    },
+    "forma_careers_V8TqiV": {
+      "type": "forma-careers",
+      "blocks": {
+        "job_t783qX": {
+          "type": "job",
+          "settings": {
+            "title": "Brand Partnerships Manager",
+            "location": "København, Danmark",
+            "employment_type": "Fuldtid",
+            "short_description": "<p>Hjælp os med at opbygge stærke relationer til de brands, der sætter retningen for skandinavisk livsstil.</p>",
+            "button_label": "Se stillingen",
+            "introduction": "<p>Vi søger en dygtig person, der vil være med til at udvikle Forma Copenhagens platform og vores samarbejder med brands.</p>",
+            "responsibilities_heading": "Stillingen",
+            "responsibilities": "<ul><li>Opbygge og pleje relationer til vores partnerbrands.</li><li>Finde nye muligheder og bidrage til Formas vækst.</li><li>Arbejde tæt sammen med teamet om samarbejder og nye initiativer.</li></ul>",
+            "qualifications_heading": "Det søger vi",
+            "qualifications": "<ul><li>Du er god til at kommunikere og skabe relationer.</li><li>Du er proaktiv og struktureret.</li><li>Du interesserer dig for mode, design og livsstilsbrands.</li></ul>",
+            "offer_heading": "Det tilbyder vi",
+            "offer": "<p>Muligheden for at være med til at forme en ambitiøs platform, tage ansvar og gøre en reel forskel, mens Forma vokser.</p>",
+            "apply_label": "Søg stillingen"
+          }
+        }
+      },
+      "block_order": [
+        "job_t783qX"
+      ],
+      "name": "Forma Careers",
+      "settings": {
+        "eyebrow": "FORMA COPENHAGEN / JOB",
+        "heading": "Bliv en del af Forma.",
+        "intro": "<p>Vi vil altid gerne møde dygtige mennesker, der brænder for brands og kreativitet og vil være med til at bygge noget op.</p>",
+        "positions_heading": "Ledige stillinger",
+        "empty_heading": "Ingen ledige stillinger lige nu",
+        "empty_text": "Vi har ingen ledige stillinger lige nu, men du er velkommen til at sende en uopfordret ansøgning nedenfor.",
+        "application_eyebrow": "PRÆSENTÉR DIG SELV",
+        "application_heading": "Uopfordrede ansøgninger",
+        "application_text": "<p>Kan du ikke finde en stilling, der passer? Fortæl os lidt om dig selv, din erfaring, og hvad du kan bidrage med hos Forma.</p><p>Vi glæder os til at høre fra dig.</p>",
+        "webhook_url": "https://hook.eu1.make.com/vg1u8994i7f4g4eleta5aajm2uba8uqa"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "forma_careers_V8TqiV"
+  ]
+}

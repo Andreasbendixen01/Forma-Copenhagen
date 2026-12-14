@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "magazine": {
@@ -9,7 +18,7 @@
             "label": "Wardrobe",
             "blog": "wardrobe",
             "tag": "Wardrobe",
-            "description": "Wardrobe staples, new arrivals and how to wear them."
+            "description": "Garderobens klassikere, nyheder og hvordan du styler dem."
           }
         },
         "lifestyle": {
@@ -18,7 +27,7 @@
             "label": "The Lifestyle",
             "blog": "lifestyle",
             "tag": "The Lifestyle",
-            "description": "Skincare, grooming, fragrance and the small rituals of everyday life."
+            "description": "Hudpleje, grooming, duft og hverdagens små ritualer."
           }
         },
         "home": {
@@ -27,7 +36,7 @@
             "label": "The Home",
             "blog": "home",
             "tag": "The Home",
-            "description": "Furniture, lighting and objects for a home with form."
+            "description": "Møbler, belysning og objekter til et hjem med form."
           }
         },
         "the_form": {
@@ -36,14 +45,14 @@
             "label": "The Form",
             "blog": "forma-places-1",
             "tag": "The Form",
-            "description": "Restaurants, places and the people behind them."
+            "description": "Restauranter, steder og menneskene bag dem."
           }
         },
         "brands": {
           "type": "brands",
           "settings": {
             "label": "Brands",
-            "description": "Stories from the brands we carry. Pick a brand to read more about it."
+            "description": "Historier fra de brands, vi forhandler. Vælg et brand for at læse mere."
           }
         }
       },
@@ -57,7 +66,7 @@
       "settings": {
         "heading": "Forma Magazine",
         "title_font": "playfair_display_n4",
-        "tagline": "Fashion. Design. Lifestyle.",
+        "tagline": "Mode. Design. Livsstil.",
         "intro": "",
         "blog_1": "forma-journal",
         "blog_2": "",
@@ -65,18 +74,18 @@
         "more_only_blog": "",
         "view": "all",
         "magazine_page": "magazine",
-        "sections_label": "Sections",
-        "all_label": "All articles",
-        "all_description": "Everything from Forma, from wardrobe staples and the way we live to the homes and brands behind it, in one place.",
-        "more_heading": "More stories",
+        "sections_label": "Kategorier",
+        "all_label": "Alle artikler",
+        "all_description": "Alle artikler fra Forma samlet ét sted – om tøj, bolig, livsstil og de brands, der står bag.",
+        "more_heading": "Flere historier",
         "brand_card_ratio": "3 / 2",
-        "discover_label": "Discover",
-        "read_label": "Read the article",
+        "discover_label": "Opdag",
+        "read_label": "Læs artiklen",
         "per_page": 15,
         "placeholder_count": 0,
-        "load_more_label": "Load more articles",
+        "load_more_label": "Vis flere artikler",
         "show_intro": false,
-        "empty_text": "No articles here yet. Check back soon.",
+        "empty_text": "Der er ingen artikler her endnu. Kig forbi igen snart.",
         "pad_side": 6,
         "pad_side_mobile": 6,
         "pad_top": 52,
