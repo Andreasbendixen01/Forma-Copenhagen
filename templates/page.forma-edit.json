@@ -13,9 +13,9 @@
       "type": "forma-edit-hero",
       "settings": {
         "image": "shopify://shop_images/Skaermbillede_2026-12-12_kl._14.10.44.png",
-        "label": "The Forma Edit · Winter 2026",
-        "title": "The quiet\nseason.",
-        "text": "<p>Wool, weight and calm colours. The pieces we would wear from the first frost to the first light evening.</p>",
+        "label": "The Forma Edit · Vinter 2026",
+        "title": "Den stille\nsæson.",
+        "text": "<p>Uld, tyngde og rolige farver. Det, vi selv ville gå i fra den første frost til de første lyse aftener.</p>",
         "button_label": "",
         "button_link": "",
         "text_color": "light",
@@ -29,7 +29,7 @@
     "index": {
       "type": "forma-edit-index",
       "settings": {
-        "heading": "In this edit",
+        "heading": "I dette udvalg",
         "space_top": 0,
         "space_bottom": 24
       }
@@ -37,9 +37,9 @@
     "chapter_coat": {
       "type": "forma-edit-chapter",
       "settings": {
-        "name": "The coat",
-        "title": "Wear it until spring.",
-        "text": "<p>One good coat does the work of five. Houndstooth, wool and a cut that sits as well over a knit as over a shirt.</p>",
+        "name": "Frakken",
+        "title": "Brug den helt til foråret.",
+        "text": "<p>Du behøver kun én god frakke. Hanefjed, uld og et snit, der sidder lige så godt over en strik som over en skjorte.</p>",
         "image": "shopify://shop_images/Skaermbillede_2026-12-12_kl._14.01.28.png",
         "image_position": "left",
         "products": [
@@ -52,7 +52,7 @@
         "product_count": 4,
         "columns": 2,
         "columns_wide": 4,
-        "link_label": "Shop the chapter",
+        "link_label": "Shop kapitlet",
         "link": "",
         "space_top": 24,
         "space_bottom": 24
@@ -61,9 +61,9 @@
     "chapter_knit": {
       "type": "forma-edit-chapter",
       "settings": {
-        "name": "Knit season",
-        "title": "Close to the skin.",
-        "text": "<p>Rollnecks, soft wool and the shirts that go under them. Pieces you reach for every morning.</p>",
+        "name": "Striksæson",
+        "title": "Tæt på huden.",
+        "text": "<p>Rullekraver, blød uld og skjorterne, der passer under. Dem, du tager på hver morgen.</p>",
         "image": "shopify://shop_images/Skaermbillede_2026-12-12_kl._14.05.58.png",
         "image_position": "right",
         "products": [
@@ -76,7 +76,7 @@
         "product_count": 4,
         "columns": 2,
         "columns_wide": 4,
-        "link_label": "Shop the chapter",
+        "link_label": "Shop kapitlet",
         "link": "",
         "space_top": 24,
         "space_bottom": 24
@@ -85,9 +85,9 @@
     "chapter_details": {
       "type": "forma-edit-chapter",
       "settings": {
-        "name": "The details",
-        "title": "The last ten percent.",
-        "text": "<p>A good belt, warm socks and a cap for the grey days.</p>",
+        "name": "Detaljerne",
+        "title": "Det, der gør forskellen.",
+        "text": "<p>Et godt bælte, varme strømper og en kasket til de grå dage.</p>",
         "image_position": "none",
         "products": [
           "baelte-black-leather",
@@ -99,7 +99,7 @@
         "product_count": 4,
         "columns": 2,
         "columns_wide": 4,
-        "link_label": "Shop the chapter",
+        "link_label": "Shop kapitlet",
         "link": "",
         "space_top": 24,
         "space_bottom": 24
@@ -108,15 +108,15 @@
     "cta": {
       "type": "forma-member-cta",
       "settings": {
-        "guest_label": "Your Forma",
-        "guest_title": "Save what you love. We keep an eye on it.",
-        "guest_text": "Tap ♡ and the piece lands in My Desires. We tell you when the price drops.",
-        "guest_button": "Create your Forma",
+        "guest_label": "Din Forma",
+        "guest_title": "Gem det, du elsker. Vi holder øje med det.",
+        "guest_text": "Tryk på ♡, så lander det i Mine ønsker. Vi giver besked, når prisen falder.",
+        "guest_button": "Opret din Forma",
         "guest_link": "",
-        "member_label": "Your Forma",
-        "member_title": "Saw something you love?",
-        "member_text": "Everything you tap ♡ on waits for you in My Desires.",
-        "member_button": "Go to My Desires",
+        "member_label": "Din Forma",
+        "member_title": "Har du set noget, du kan lide?",
+        "member_text": "Alt, du trykker ♡ på, venter i Mine ønsker.",
+        "member_button": "Gå til Mine ønsker",
         "member_link": "",
         "space_top": 24,
         "space_bottom": 48

@@ -12,9 +12,9 @@
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
-        "label": "The Form · Cities & Places",
-        "title": "City Guides.",
-        "text": "<p>Routes through the cities we love, stop by stop. Places from Forma, put in the order we’d walk them.</p>",
+        "label": "The Form · Byer & steder",
+        "title": "Byguides.",
+        "text": "<p>Ruter gennem de byer, vi holder af, stop for stop. Steder fra Forma i den rækkefølge, vi selv ville gå dem.</p>",
         "use_page_content": true,
         "space_top": 32,
         "space_bottom": 0
@@ -26,7 +26,7 @@
         "city_copenhagen": {
           "type": "city",
           "settings": {
-            "name": "Copenhagen",
+            "name": "København",
             "active": true,
             "link": "",
             "soon": ""
@@ -38,7 +38,7 @@
             "name": "Stockholm",
             "active": false,
             "link": "",
-            "soon": "Soon"
+            "soon": "Snart"
           }
         },
         "city_oslo": {
@@ -47,7 +47,7 @@
             "name": "Oslo",
             "active": false,
             "link": "",
-            "soon": "Soon"
+            "soon": "Snart"
           }
         },
         "city_berlin": {
@@ -56,7 +56,7 @@
             "name": "Berlin",
             "active": false,
             "link": "",
-            "soon": "Soon"
+            "soon": "Snart"
           }
         }
       },
@@ -67,7 +67,7 @@
         "city_berlin"
       ],
       "settings": {
-        "label": "City",
+        "label": "By",
         "space_top": 20,
         "space_bottom": 40
       }
@@ -78,14 +78,14 @@
         "stat_0": {
           "type": "stat",
           "settings": {
-            "label": "Stops",
+            "label": "Stop",
             "value": ""
           }
         },
         "stat_1": {
           "type": "stat",
           "settings": {
-            "label": "Time",
+            "label": "Tid",
             "value": ""
           }
         }
@@ -96,12 +96,12 @@
       ],
       "settings": {
         "image": "shopify://shop_images/Skaermbillede_2026-12-14_kl._17.54.13.png",
-        "label": "The guide · Copenhagen",
-        "title": "City guide",
+        "label": "Guiden · København",
+        "title": "Byguide",
         "is_page_title": false,
         "text": "",
         "link": "",
-        "button": "Open the guide →",
+        "button": "Åbn guiden →",
         "space_top": 0,
         "space_bottom": 64
       }
@@ -115,11 +115,11 @@
             "image": "shopify://shop_images/Ikke-navngivet-2_662c535f-b0fc-4c46-92b9-a16ba7e89037.png",
             "name": "Ambra",
             "kind": "Restaurant",
-            "area": "Copenhagen",
+            "area": "København",
             "meta": "",
-            "text": "The perfect restaurant for every accommodation.",
+            "text": "Den perfekte restaurant til enhver anledning.",
             "geo": "55.684333902361864, 12.587495626454448",
-            "tags": "Dinner, Date night",
+            "tags": "Middag, Date night",
             "action": "",
             "link": "",
             "new_tab": false
@@ -130,12 +130,12 @@
           "settings": {
             "image": "shopify://shop_images/ed8d1fdd94b55aa4c7c8e126b5ac76d9f698b788-1920x1080_jpg.avif",
             "name": "Les Deux",
-            "kind": "Shop",
-            "area": "Copenhagen",
-            "meta": "One quick stop",
-            "text": "The perfect menswear store in copenhagen.",
+            "kind": "Butik",
+            "area": "København",
+            "meta": "Et hurtigt stop",
+            "text": "Den perfekte herrebutik i København.",
             "geo": "55.68082611359532, 12.579798412962546",
-            "tags": "Menswear, Shop",
+            "tags": "Herretøj, Butik",
             "action": "",
             "link": "",
             "new_tab": false
@@ -148,31 +148,31 @@
       ],
       "settings": {
         "style": "place",
-        "heading": "Guides to Copenhagen",
+        "heading": "Guides til København",
         "note": "[count] guides",
         "columns": 3,
         "ratio": "3-2",
         "show_first": 0,
-        "more_label": "Show all [count] places",
+        "more_label": "Se alle [count] steder",
         "show_map": false,
-        "map_heading": "On the map",
+        "map_heading": "På kortet",
         "map_note": "[count] places in Copenhagen",
-        "map_place_label": "See the place",
+        "map_place_label": "Se stedet",
         "map_style": "light",
         "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
         "tiles_credit": "© OpenStreetMap contributors",
         "show_kind_filter": false,
         "kind_label": "",
-        "all_label": "All",
+        "all_label": "Alle",
         "show_tag_filter": true,
-        "tag_label": "Time",
-        "any_label": "Any time",
-        "none_text": "Nothing here yet. Try another filter.",
+        "tag_label": "Tid",
+        "any_label": "Når som helst",
+        "none_text": "Her er ikke noget endnu. Prøv et andet filter.",
         "show_areas": false,
-        "areas_heading": "By neighbourhood",
-        "areas_note": "Copenhagen",
-        "empty_title": "The first guides are being written.",
-        "empty_text": "Routes through Copenhagen, stop by stop, from the places on Forma.",
+        "areas_heading": "Efter bydel",
+        "areas_note": "København",
+        "empty_title": "De første guides er ved at blive skrevet.",
+        "empty_text": "Ruter gennem København, stop for stop, med steder fra Forma.",
         "empty_button": "",
         "empty_link": "",
         "space_top": 0,
@@ -185,27 +185,27 @@
         "card_cafes": {
           "type": "card",
           "settings": {
-            "label": "Cafés & Restaurants",
-            "title": "Where to eat and drink",
-            "text": "Open",
+            "label": "Caféer & restauranter",
+            "title": "Hvor du kan spise og drikke",
+            "text": "Åbn",
             "link": "/pages/cafes-restaurants"
           }
         },
         "card_hotels": {
           "type": "card",
           "settings": {
-            "label": "Hotels & Stays",
-            "title": "Where to stay",
-            "text": "Open",
+            "label": "Hoteller & ophold",
+            "title": "Hvor du kan overnatte",
+            "text": "Åbn",
             "link": "/pages/hotels-stays"
           }
         },
         "card_shops": {
           "type": "card",
           "settings": {
-            "label": "Shops & Studios",
-            "title": "Where to shop",
-            "text": "Open",
+            "label": "Butikker & studioer",
+            "title": "Hvor du kan shoppe",
+            "text": "Åbn",
             "link": "/pages/shops-studios"
           }
         }
@@ -216,7 +216,7 @@
         "card_shops"
       ],
       "settings": {
-        "heading": "Also in Cities & Places",
+        "heading": "Mere fra Byer & steder",
         "note": "",
         "style": "text",
         "columns": 3,

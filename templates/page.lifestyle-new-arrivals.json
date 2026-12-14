@@ -1,11 +1,20 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
         "label": "The Lifestyle",
-        "title": "New arrivals.",
-        "text": "<p>Skincare, body and scent, newest first. Everything here arrived on Forma in the last few weeks.</p>",
+        "title": "Nyheder.",
+        "text": "<p>Det nyeste inden for hudpleje, kropspleje og duft, der løbende kommer på Forma.</p>",
         "space_top": 32
       }
     },
@@ -15,21 +24,21 @@
         "tab_1": {
           "type": "tab",
           "settings": {
-            "label": "Skincare",
+            "label": "Hudpleje",
             "collection": "shop-all-skincare"
           }
         },
         "tab_2": {
           "type": "tab",
           "settings": {
-            "label": "Body & Hair",
+            "label": "Krop & hår",
             "collection": "shop-all-body-hair"
           }
         },
         "tab_3": {
           "type": "tab",
           "settings": {
-            "label": "Grooming & Fragrance",
+            "label": "Grooming & duft",
             "collection": "shop-all-grooming-fragrance"
           }
         }
@@ -40,7 +49,7 @@
         "tab_3"
       ],
       "settings": {
-        "empty_button": "Shop Skincare",
+        "empty_button": "Se hudpleje",
         "empty_link": "shopify://collections/shop-all-skincare"
       }
     },

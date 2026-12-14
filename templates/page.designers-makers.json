@@ -12,9 +12,9 @@
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
-        "label": "The Form · People",
-        "title": "Designers & Makers.",
-        "text": "<p>The hands behind the things. Tailors, ceramicists, weavers and furniture makers: how they work, and where to find what they make.</p>",
+        "label": "The Form · Mennesker",
+        "title": "Designere & skabere.",
+        "text": "<p>Skabt med hænderne. Skræddere, keramikere, vævere og møbelsnedkere – hvordan de arbejder, og hvor du finder det, de laver.</p>",
         "use_page_content": true,
         "space_top": 32,
         "space_bottom": 0
@@ -24,12 +24,12 @@
       "type": "forma-places-feature",
       "settings": {
         "side": "right",
-        "label": "In the studio · This season",
+        "label": "I studioet · Denne sæson",
         "name": "",
         "text": "",
-        "button_1": "Shop the work",
+        "button_1": "Shop værkerne",
         "new_tab_1": false,
-        "button_2": "Visit the studio",
+        "button_2": "Besøg studioet",
         "new_tab_2": true,
         "space_top": 64,
         "space_bottom": 4
@@ -38,21 +38,21 @@
         "fact_0": {
           "type": "fact",
           "settings": {
-            "label": "Craft",
+            "label": "Håndværk",
             "value": ""
           }
         },
         "fact_1": {
           "type": "fact",
           "settings": {
-            "label": "Works in",
+            "label": "Arbejder med",
             "value": ""
           }
         },
         "fact_2": {
           "type": "fact",
           "settings": {
-            "label": "Made in",
+            "label": "Lavet i",
             "value": ""
           }
         }
@@ -112,8 +112,8 @@
     "made_by": {
       "type": "forma-places-products",
       "settings": {
-        "heading": "Made in the studio",
-        "note": "On Forma",
+        "heading": "Lavet i studioet",
+        "note": "På Forma",
         "count": 4,
         "columns": 4,
         "space_top": 0,
@@ -133,18 +133,18 @@
         "show_areas": false,
         "space_top": 0,
         "space_bottom": 64,
-        "heading": "The studios",
+        "heading": "Studioer",
         "note": "[count] makers",
-        "kind_label": "Craft",
-        "empty_title": "The first makers are being picked.",
-        "empty_text": "Designers and makers whose work is on Forma, visited in their own studios. They are on their way.",
-        "none_text": "No maker in this craft yet."
+        "kind_label": "Håndværk",
+        "empty_title": "Vi er ved at finde de første skabere.",
+        "empty_text": "Designere og skabere, hvis arbejde er på Forma, besøgt i deres egne studioer. De er på vej.",
+        "none_text": "Der er endnu ingen inden for dette håndværk."
       }
     },
     "links": {
       "type": "forma-link-cards",
       "settings": {
-        "heading": "More from People",
+        "heading": "Mere fra Mennesker",
         "note": "",
         "style": "text",
         "columns": 3,
@@ -155,18 +155,18 @@
         "card_0": {
           "type": "card",
           "settings": {
-            "label": "People",
-            "title": "Founder Stories",
-            "text": "Open",
+            "label": "Mennesker",
+            "title": "Grundlæggerhistorier",
+            "text": "Åbn",
             "link": "/pages/founder-stories"
           }
         },
         "card_1": {
           "type": "card",
           "settings": {
-            "label": "People",
-            "title": "Meet the Creatives",
-            "text": "Open",
+            "label": "Mennesker",
+            "title": "Mød de kreative",
+            "text": "Åbn",
             "link": "/pages/meet-the-creatives"
           }
         },
@@ -174,8 +174,8 @@
           "type": "card",
           "settings": {
             "label": "The Form",
-            "title": "Behind the Brands",
-            "text": "Open",
+            "title": "Bag om brands",
+            "text": "Åbn",
             "link": "/pages/behind-the-brands"
           }
         }

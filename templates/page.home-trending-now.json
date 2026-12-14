@@ -1,11 +1,20 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
         "label": "The Home",
-        "title": "Trending now.",
-        "text": "<p>The furniture, lighting and objects people are buying most on Forma right now. Nothing sponsored, just what people chose.</p>",
+        "title": "Populært lige nu.",
+        "text": "<p>De møbler, lamper og ting, folk køber mest på Forma lige nu. Intet er sponsoreret – det er bare det, folk selv har valgt.</p>",
         "space_top": 32
       }
     },
@@ -15,14 +24,14 @@
         "tab_1": {
           "type": "tab",
           "settings": {
-            "label": "Furniture",
+            "label": "Møbler",
             "collection": "shop-all-furniture"
           }
         },
         "tab_2": {
           "type": "tab",
           "settings": {
-            "label": "Home Accessories",
+            "label": "Boligtilbehør",
             "collection": "shop-all-home-accessories"
           }
         }
@@ -32,8 +41,8 @@
         "tab_2"
       ],
       "settings": {
-        "empty_title": "The first best sellers for the home are on their way.",
-        "empty_button": "Shop Furniture",
+        "empty_title": "De første bestsellere til hjemmet er på vej.",
+        "empty_button": "Se møbler",
         "empty_link": "shopify://collections/shop-all-furniture"
       }
     },

@@ -12,7 +12,7 @@
     "cover": {
       "type": "forma-places-cover",
       "settings": {
-        "label": "Founder story",
+        "label": "Grundlæggerhistorie",
         "title": "",
         "is_page_title": true,
         "text": "",
@@ -24,7 +24,7 @@
         "stat_0": {
           "type": "stat",
           "settings": {
-            "label": "Founder",
+            "label": "Grundlægger",
             "value": ""
           }
         },
@@ -38,14 +38,14 @@
         "stat_2": {
           "type": "stat",
           "settings": {
-            "label": "Founded",
+            "label": "Grundlagt",
             "value": ""
           }
         },
         "stat_3": {
           "type": "stat",
           "settings": {
-            "label": "Read",
+            "label": "Læs",
             "value": ""
           }
         }
@@ -68,7 +68,7 @@
     "film": {
       "type": "forma-people-film",
       "settings": {
-        "heading": "Watch the story",
+        "heading": "Se historien",
         "note": "",
         "label": "Film",
         "duration": "",
@@ -82,7 +82,7 @@
     "timeline": {
       "type": "forma-people-timeline",
       "settings": {
-        "heading": "The story so far",
+        "heading": "Historien indtil nu",
         "note": "",
         "space_top": 0,
         "space_bottom": 64
@@ -131,7 +131,7 @@
     "chapter_1": {
       "type": "forma-people-chapter",
       "settings": {
-        "label": "Chapter 1",
+        "label": "Kapitel 1",
         "title": "",
         "text": "",
         "side": "left",
@@ -154,7 +154,7 @@
     "chapter_2": {
       "type": "forma-people-chapter",
       "settings": {
-        "label": "Chapter 2",
+        "label": "Kapitel 2",
         "title": "",
         "text": "",
         "side": "right",
@@ -165,7 +165,7 @@
     "chapter_3": {
       "type": "forma-people-chapter",
       "settings": {
-        "label": "Chapter 3",
+        "label": "Kapitel 3",
         "title": "",
         "text": "",
         "side": "left",
@@ -176,8 +176,8 @@
     "questions": {
       "type": "forma-people-questions",
       "settings": {
-        "heading": "The same five questions",
-        "note": "Asked in every story",
+        "heading": "De samme fem spørgsmål",
+        "note": "Stillet i hver historie",
         "intro": "",
         "show_answers": true,
         "toned": false,
@@ -188,35 +188,35 @@
         "q_0": {
           "type": "question",
           "settings": {
-            "question": "What did you almost not do?",
+            "question": "Hvad var du lige ved ikke at gøre?",
             "answer": ""
           }
         },
         "q_1": {
           "type": "question",
           "settings": {
-            "question": "The first thing you made, and where is it now?",
+            "question": "Hvad var det første, du lavede, og hvor er det i dag?",
             "answer": ""
           }
         },
         "q_2": {
           "type": "question",
           "settings": {
-            "question": "The hardest year, and what got you through it?",
+            "question": "Hvad var det hårdeste år, og hvad fik dig igennem?",
             "answer": ""
           }
         },
         "q_3": {
           "type": "question",
           "settings": {
-            "question": "What would you tell yourself on day one?",
+            "question": "Hvad ville du sige til dig selv på dag ét?",
             "answer": ""
           }
         },
         "q_4": {
           "type": "question",
           "settings": {
-            "question": "What are you building next?",
+            "question": "Hvad er det næste, du vil skabe?",
             "answer": ""
           }
         }
@@ -232,8 +232,8 @@
     "shop": {
       "type": "forma-places-products",
       "settings": {
-        "heading": "Shop the brand",
-        "note": "On Forma",
+        "heading": "Shop brandet",
+        "note": "På Forma",
         "count": 4,
         "columns": 4,
         "space_top": 0,
@@ -243,7 +243,7 @@
     "links": {
       "type": "forma-link-cards",
       "settings": {
-        "heading": "More from People",
+        "heading": "Mere fra Mennesker",
         "note": "",
         "style": "text",
         "columns": 3,
@@ -254,18 +254,18 @@
         "card_0": {
           "type": "card",
           "settings": {
-            "label": "People",
-            "title": "All founder stories",
-            "text": "Open",
+            "label": "Mennesker",
+            "title": "Alle grundlæggerhistorier",
+            "text": "Åbn",
             "link": "/pages/founder-stories"
           }
         },
         "card_1": {
           "type": "card",
           "settings": {
-            "label": "People",
-            "title": "Designers & Makers",
-            "text": "Open",
+            "label": "Mennesker",
+            "title": "Designere & skabere",
+            "text": "Åbn",
             "link": "/pages/designers-makers"
           }
         },
@@ -273,8 +273,8 @@
           "type": "card",
           "settings": {
             "label": "The Form",
-            "title": "Behind the Brands · on film",
-            "text": "Open",
+            "title": "Bag om brands · på film",
+            "text": "Åbn",
             "link": "/pages/behind-the-brands"
           }
         }

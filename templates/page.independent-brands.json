@@ -1,11 +1,20 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
         "label": "The Form",
-        "title": "Independent Brands.",
-        "text": "<p>Founder-led houses with a look of their own. Brands that answer to their makers, and deserve your attention.</p>",
+        "title": "Uafhængige brands.",
+        "text": "<p>Brands, der stadig drives af dem, der startede dem, og som har deres helt egen stil. De er din opmærksomhed værd.</p>",
         "space_top": 32
       }
     },
@@ -13,37 +22,37 @@
       "type": "forma-manifest",
       "settings": {
         "layout": "grid",
-        "label": "What independent means to us",
-        "statement": "Not just small. Independent brands make their own decisions, and it shows in everything they make.",
+        "label": "Hvad uafhængig betyder for os",
+        "statement": "Det handler ikke kun om at være lille. Uafhængige brands træffer deres egne beslutninger, og det kan ses i alt, hvad de laver.",
         "note": ""
       },
       "blocks": {
         "c1": {
           "type": "point",
           "settings": {
-            "title": "Founder-led",
-            "text": "Run by the people who started it. No investors deciding the collection."
+            "title": "Drevet af grundlæggeren",
+            "text": "Drevet af dem, der startede det. Ingen investorer bestemmer kollektionen."
           }
         },
         "c2": {
           "type": "point",
           "settings": {
-            "title": "Distinct aesthetic",
-            "text": "A look of its own, held over years, not seasons."
+            "title": "Egen stil",
+            "text": "Et udtryk, der holder i årevis, ikke kun en sæson."
           }
         },
         "c3": {
           "type": "point",
           "settings": {
-            "title": "Quality & craft",
-            "text": "Materials and making you can feel, built to last."
+            "title": "Kvalitet & håndværk",
+            "text": "Materialer og håndværk, du kan mærke, og som holder."
           }
         },
         "c4": {
           "type": "point",
           "settings": {
-            "title": "Small design house",
-            "text": "A team you could fit around one table."
+            "title": "Lille designstudio",
+            "text": "Et team, der kan sidde om ét bord."
           }
         }
       },
@@ -59,11 +68,11 @@
       "settings": {
         "product_count": 4,
         "show_badges": true,
-        "explore_label": "Discover [brand]",
-        "all_label": "All",
-        "filter_label": "Filter brands by criteria",
+        "explore_label": "Opdag [brand]",
+        "all_label": "Alle",
+        "filter_label": "Filtrér brands efter kriterier",
         "space_top": 40,
-        "heading": "Portraits",
+        "heading": "Portrætter",
         "note": "[count] independent brands"
       }
     },
@@ -78,11 +87,11 @@
     "cta": {
       "type": "forma-member-cta",
       "settings": {
-        "guest_title": "Support the makers you believe in.",
-        "guest_text": "Follow an independent brand and see its new pieces first in For You.",
-        "member_title": "Support the makers you believe in.",
-        "member_text": "Follow an independent brand and see its new pieces first in For You.",
-        "member_button": "Go to For You",
+        "guest_title": "Støt dem, du tror på.",
+        "guest_text": "Følg et uafhængigt brand, så ser du dets nyheder først i dine anbefalinger.",
+        "member_title": "Støt dem, du tror på.",
+        "member_text": "Følg et uafhængigt brand, så ser du dets nyheder først i dine anbefalinger.",
+        "member_button": "Se dine anbefalinger",
         "member_link": "shopify://pages/your-forma-for-you"
       }
     }

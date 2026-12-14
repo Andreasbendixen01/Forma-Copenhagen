@@ -1,11 +1,20 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
-        "label": "Stories from Forma",
-        "title": "Shop the story.",
-        "text": "<p>Looks put together by the people we work with, from the street to the studio. Every piece in the picture, one tap away.</p>",
+        "label": "Historier fra Forma",
+        "title": "Køb looket.",
+        "text": "<p>Looks sat sammen af de mennesker, vi arbejder med – fra gaden til studioet. Alt på billedet er kun ét klik væk.</p>",
         "space_top": 32
       }
     },
@@ -44,8 +53,8 @@
       ],
       "settings": {
         "place": "Wardrobe",
-        "title": "Sunday in Nørrebro.",
-        "text": "<p>A coat that has seen a few winters, a knit that never leaves the chair and jeans worn soft.</p>",
+        "title": "Søndag på Nørrebro.",
+        "text": "<p>En frakke, der har været med i et par vintre, en strik, der altid hænger på stolen, og jeans, der er slidt bløde.</p>",
         "image_position": "left"
       }
     },
@@ -84,8 +93,8 @@
       ],
       "settings": {
         "place": "Wardrobe",
-        "title": "The studio shirt.",
-        "text": "<p>Oversized, pale and easy. Sofie Schnoor, worn the way the designers wear it.</p>",
+        "title": "Studioskjorten.",
+        "text": "<p>Oversized, lys og afslappet. Sofie Schnoor, som designerne selv går med den.</p>",
         "image_position": "right"
       }
     },
@@ -96,24 +105,24 @@
           "type": "story",
           "settings": {
             "label": "The Home",
-            "title": "A table for six",
-            "caption": "5 pieces"
+            "title": "Et bord til seks",
+            "caption": "5 produkter"
           }
         },
         "s2": {
           "type": "story",
           "settings": {
             "label": "The Lifestyle",
-            "title": "Weekend in Skagen",
-            "caption": "4 pieces"
+            "title": "Weekend i Skagen",
+            "caption": "4 produkter"
           }
         },
         "s3": {
           "type": "story",
           "settings": {
             "label": "The Form",
-            "title": "Before the run",
-            "caption": "3 pieces"
+            "title": "Før løbeturen",
+            "caption": "3 produkter"
           }
         }
       },

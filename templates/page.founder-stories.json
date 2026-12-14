@@ -12,9 +12,9 @@
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
-        "label": "The Form · People",
-        "title": "Founder Stories.",
-        "text": "<p>How a brand begins, told by the person who started it. Long reads about the choices, the hard years and the first things they made.</p>",
+        "label": "The Form · Mennesker",
+        "title": "Grundlæggerhistorier.",
+        "text": "<p>Sådan starter et brand, fortalt af den, der startede det. Lange historier om valgene, de svære år og de første ting, de lavede.</p>",
         "use_page_content": true,
         "space_top": 32,
         "space_bottom": 0
@@ -26,14 +26,14 @@
         "stat_0": {
           "type": "stat",
           "settings": {
-            "label": "Founded",
+            "label": "Grundlagt",
             "value": ""
           }
         },
         "stat_1": {
           "type": "stat",
           "settings": {
-            "label": "Read",
+            "label": "Læs",
             "value": ""
           }
         },
@@ -52,14 +52,14 @@
       ],
       "settings": {
         "image": "shopify://shop_images/Skaermbillede_2026-12-14_kl._18.51.28.png",
-        "label": "The story behind the creatives",
-        "title": "Founder Stories",
+        "label": "Historien bag de kreative",
+        "title": "Grundlæggerhistorier",
         "is_page_title": false,
         "text": "",
         "link": "",
-        "button": "Read the story",
+        "button": "Læs historien",
         "video_url": "",
-        "film_button": "Watch the film",
+        "film_button": "Se filmen",
         "space_top": 64,
         "space_bottom": 64
       }
@@ -70,35 +70,35 @@
         "q_0": {
           "type": "question",
           "settings": {
-            "question": "What did you almost not do?",
+            "question": "Hvad var du lige ved ikke at gøre?",
             "answer": ""
           }
         },
         "q_1": {
           "type": "question",
           "settings": {
-            "question": "The first thing you made, and where is it now?",
+            "question": "Hvad var det første, du lavede, og hvor er det i dag?",
             "answer": ""
           }
         },
         "q_2": {
           "type": "question",
           "settings": {
-            "question": "The hardest year, and what got you through it?",
+            "question": "Hvad var det hårdeste år, og hvad fik dig igennem?",
             "answer": ""
           }
         },
         "q_3": {
           "type": "question",
           "settings": {
-            "question": "What would you tell yourself on day one?",
+            "question": "Hvad ville du sige til dig selv på dag ét?",
             "answer": ""
           }
         },
         "q_4": {
           "type": "question",
           "settings": {
-            "question": "What are you building next?",
+            "question": "Hvad er det næste, du vil skabe?",
             "answer": ""
           }
         }
@@ -111,9 +111,9 @@
         "q_4"
       ],
       "settings": {
-        "heading": "The same five questions",
-        "note": "Asked in every story",
-        "intro": "Every founder answers the same five questions. Read one story, or read the answers side by side and see how differently a brand can begin.",
+        "heading": "De samme fem spørgsmål",
+        "note": "Stillet i hver historie",
+        "intro": "Alle grundlæggere svarer på de samme fem spørgsmål. Læs én historie, eller sammenlign svarene, og se, hvor forskelligt et brand kan begynde.",
         "show_answers": false,
         "toned": true,
         "space_top": 0,
@@ -144,31 +144,31 @@
       ],
       "settings": {
         "style": "guide",
-        "heading": "All stories",
+        "heading": "Alle historier",
         "note": "[count] founders",
         "columns": 3,
         "ratio": "3-2",
         "show_first": 0,
-        "more_label": "Show all [count] places",
+        "more_label": "Se alle [count] steder",
         "show_map": false,
-        "map_heading": "On the map",
+        "map_heading": "På kortet",
         "map_note": "[count] places in Copenhagen",
-        "map_place_label": "See the place",
+        "map_place_label": "Se stedet",
         "map_style": "light",
         "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
         "tiles_credit": "© OpenStreetMap contributors",
         "show_kind_filter": true,
-        "kind_label": "Category",
-        "all_label": "All",
+        "kind_label": "Kategori",
+        "all_label": "Alle",
         "show_tag_filter": false,
-        "tag_label": "Good for",
-        "any_label": "Any time",
-        "none_text": "No story in this category yet.",
+        "tag_label": "Godt til",
+        "any_label": "Når som helst",
+        "none_text": "Der er endnu ingen historier i denne kategori.",
         "show_areas": false,
-        "areas_heading": "By neighbourhood",
-        "areas_note": "Copenhagen",
-        "empty_title": "The first stories are being written.",
-        "empty_text": "Founders of brands on Forma, in their own words. Follow a brand to hear when its story is out.",
+        "areas_heading": "Efter bydel",
+        "areas_note": "København",
+        "empty_title": "De første historier er ved at blive skrevet.",
+        "empty_text": "Grundlæggerne bag brands på Forma, med deres egne ord. Følg et brand, så får du besked, når historien udkommer.",
         "empty_button": "",
         "empty_link": "",
         "space_top": 0,
@@ -181,18 +181,18 @@
         "card_0": {
           "type": "card",
           "settings": {
-            "label": "People",
-            "title": "Designers & Makers",
-            "text": "Open",
+            "label": "Mennesker",
+            "title": "Designere & skabere",
+            "text": "Åbn",
             "link": "/pages/designers-makers"
           }
         },
         "card_1": {
           "type": "card",
           "settings": {
-            "label": "People",
-            "title": "Meet the Creatives",
-            "text": "Open",
+            "label": "Mennesker",
+            "title": "Mød de kreative",
+            "text": "Åbn",
             "link": "/pages/meet-the-creatives"
           }
         },
@@ -200,8 +200,8 @@
           "type": "card",
           "settings": {
             "label": "The Form",
-            "title": "Behind the Brands · on film",
-            "text": "Open",
+            "title": "Bag om brands · på film",
+            "text": "Åbn",
             "link": "/pages/behind-the-brands"
           }
         }
@@ -212,7 +212,7 @@
         "card_2"
       ],
       "settings": {
-        "heading": "More from People",
+        "heading": "Mere fra Mennesker",
         "note": "",
         "style": "text",
         "columns": 3,

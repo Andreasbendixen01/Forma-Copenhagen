@@ -1,11 +1,20 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
         "label": "The Form",
-        "title": "Emerging Brands.",
-        "text": "<p>The names we’re watching. Upcoming designers and small studios from across Europe, chosen by the Forma editors.</p>",
+        "title": "Brands på vej frem.",
+        "text": "<p>Dem, vi holder øje med. Lovende designere og små studioer fra hele Europa, udvalgt af Formas redaktion.</p>",
         "space_top": 32
       }
     },
@@ -13,30 +22,30 @@
       "type": "forma-manifest",
       "settings": {
         "layout": "split",
-        "label": "How we choose",
-        "statement": "Emerging isn’t about being new. It’s about where a brand is going.",
-        "note": "Selected by the Forma editors. Updated every season."
+        "label": "Sådan vælger vi",
+        "statement": "Det handler ikke om at være ny, men om, hvor et brand er på vej hen.",
+        "note": "Udvalgt af Formas redaktion. Opdateres hver sæson."
       },
       "blocks": {
         "p1": {
           "type": "point",
           "settings": {
-            "title": "A clear point of view",
-            "text": "You can recognise the work without reading the label."
+            "title": "Et klart udtryk",
+            "text": "Du kan genkende dem uden at kigge på mærket."
           }
         },
         "p2": {
           "type": "point",
           "settings": {
-            "title": "Made with intent",
-            "text": "Considered materials, honest production, no shortcuts."
+            "title": "Gennemtænkt",
+            "text": "Velvalgte materialer, ærlig produktion og ingen genveje."
           }
         },
         "p3": {
           "type": "point",
           "settings": {
-            "title": "Early in the story",
-            "text": "A few collections in, with the best still ahead."
+            "title": "Kun lige begyndt",
+            "text": "De er kun lige begyndt, og det bliver kun bedre."
           }
         }
       },
@@ -57,8 +66,8 @@
     "archive": {
       "type": "forma-link-cards",
       "settings": {
-        "heading": "Earlier watchlists",
-        "note": "Where are they now?",
+        "heading": "Tidligere udvalg",
+        "note": "Hvor er de nu?",
         "style": "text",
         "columns": 3
       }
@@ -66,11 +75,11 @@
     "cta": {
       "type": "forma-member-cta",
       "settings": {
-        "guest_title": "Be early.",
-        "guest_text": "Follow a brand on the watchlist and we’ll tell you the day it arrives on Forma.",
-        "member_title": "Be early.",
-        "member_text": "Follow a brand on the watchlist and we’ll tell you the day it arrives on Forma.",
-        "member_button": "Go to For You",
+        "guest_title": "Vær først.",
+        "guest_text": "Følg et brand på listen, så giver vi besked, den dag det kommer på Forma.",
+        "member_title": "Vær først.",
+        "member_text": "Følg et brand på listen, så giver vi besked, den dag det kommer på Forma.",
+        "member_button": "Se dine anbefalinger",
         "member_link": "shopify://pages/your-forma-for-you"
       }
     }

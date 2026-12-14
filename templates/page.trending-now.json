@@ -1,11 +1,20 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
-        "label": "Best sellers right now",
-        "title": "Trending now.",
-        "text": "<p>The pieces people are buying most on Forma right now. Nothing sponsored, nothing paid for: just what people chose.</p>",
+        "label": "Mest solgte lige nu",
+        "title": "Populært lige nu.",
+        "text": "<p>Det, folk køber mest på Forma lige nu. Intet er sponsoreret eller betalt for – det er bare det, folk selv har valgt.</p>",
         "space_top": 32
       }
     },
@@ -15,7 +24,7 @@
         "tab_all": {
           "type": "tab",
           "settings": {
-            "label": "All"
+            "label": "Alle"
           }
         }
       },
