@@ -104,7 +104,7 @@
         "brand_TVWceP": {
           "type": "brand",
           "settings": {
-            "brand_name": "REVAGE",
+            "brand_name": "RAVAGE",
             "category": "The Form",
             "image": "shopify://shop_images/Ikke-navngivet-2_289b99bc-be2c-4ce0-81d9-8ae413bb78ce.png",
             "overlay_name": false,
@@ -290,20 +290,15 @@
       ],
       "name": "Forma Brand Discover",
       "settings": {
-        "heading": "Discover all our brands",
-        "intro": "Explore a curated selection of Scandinavian and European brands at Forma Copenhagen. Discover fashion, homeware, lifestyle, design, accessories and inspiring brands worth knowing. Find your next favourite brand through Forma.",
-        "search_placeholder": "Discover our brands",
-        "heading_size": 40,
-        "card_width": 25,
-        "card_width_tablet": 45,
-        "card_width_mobile": 80,
+        "heading": "Opdag alle vores brands",
+        "intro": "Udforsk et nøje udvalgt sortiment af skandinaviske og europæiske brands hos Forma Copenhagen. Find mode, boligindretning, livsstil, design og tilbehør fra brands, der er værd at kende. Find dit næste yndlingsbrand hos Forma.",
         "card_gap": 5,
         "image_ratio": "4/5",
-        "top_padding": 30,
+        "top_padding": 32,
         "bottom_padding": 40,
         "side_padding": 10,
         "mobile_top_padding": 20,
-        "mobile_bottom_padding": 30
+        "mobile_bottom_padding": 32
       }
     }
   },
