@@ -72,7 +72,7 @@
         "complementary_products": {
           "type": "complementary_products",
           "settings": {
-            "title": "Pairs well with",
+            "title": "Passer godt med",
             "products_count": 2,
             "show_below_gallery": true,
             "stack_products": false,
@@ -129,7 +129,7 @@
       "type": "forma-product-anatomy",
       "name": "Forma product anatomy",
       "settings": {
-        "heading": "The piece",
+        "heading": "Om produktet",
         "show_brand_credit": true
       }
     }
