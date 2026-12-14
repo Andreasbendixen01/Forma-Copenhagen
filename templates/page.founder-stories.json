@@ -62,8 +62,100 @@
         "film_button": "Se filmen",
         "space_top": 64,
         "space_bottom": 64
+      }
+    },
+    "brand_stories": {
+      "type": "forma-people-stories",
+      "blocks": {
+        "story_0": {
+          "type": "story",
+          "settings": {
+            "brand": "Les Deux",
+            "category": "Herretøj",
+            "year": "2011",
+            "place": "København",
+            "founder": "Andreas Von Der Heide",
+            "role": "Stifter",
+            "quote": "",
+            "text": "",
+            "image": "shopify://shop_images/Skaermbillede_2026-12-14_kl._23.12.01.png",
+            "video": "shopify://files/videos/74b01ababa7446afb7f043d80f4419b9.mp4",
+            "video_url": "",
+            "duration": "03.39",
+            "shop_link": "",
+            "story_link": "",
+            "products": [],
+            "collection": "les-deux"
+          }
+        },
+        "story_1": {
+          "type": "story",
+          "disabled": true,
+          "settings": {
+            "brand": "",
+            "category": "",
+            "year": "",
+            "place": "",
+            "founder": "",
+            "role": "",
+            "quote": "",
+            "text": "",
+            "video_url": "",
+            "duration": "",
+            "shop_link": "",
+            "story_link": "",
+            "products": [],
+            "collection": ""
+          }
+        },
+        "story_2": {
+          "type": "story",
+          "disabled": true,
+          "settings": {
+            "brand": "",
+            "category": "",
+            "year": "",
+            "place": "",
+            "founder": "",
+            "role": "",
+            "quote": "",
+            "text": "",
+            "video_url": "",
+            "duration": "",
+            "shop_link": "",
+            "story_link": "",
+            "products": [],
+            "collection": ""
+          }
+        }
       },
-      "disabled": true
+      "block_order": [
+        "story_0",
+        "story_1",
+        "story_2"
+      ],
+      "settings": {
+        "show_index": true,
+        "index_label": "I dette nummer",
+        "index_unit": "brands",
+        "excerpt_chip": "Uddrag · afspilles uden lyd",
+        "full_label": "Se hele interviewet",
+        "close_label": "Luk",
+        "since_label": "Siden",
+        "founded_label": "Grundlagt",
+        "based_label": "Baseret i",
+        "makes_label": "Laver",
+        "shop_label": "Shop",
+        "story_label": "Læs historien",
+        "products_label": "Fra [brand] på Forma",
+        "see_all": "Se alle",
+        "show_first": 3,
+        "more_label": "Vis flere historier",
+        "empty_title": "De første historier er ved at blive filmet.",
+        "empty_text": "Grundlæggerne bag brands på Forma, med deres egne ord. Følg et brand, så får du besked, når historien udkommer.",
+        "space_top": 32,
+        "space_bottom": 64
+      }
     },
     "questions": {
       "type": "forma-people-questions",
@@ -163,86 +255,6 @@
         "style": "text",
         "columns": 3,
         "space_top": 0,
-        "space_bottom": 64
-      }
-    },
-    "brand_stories": {
-      "type": "forma-people-stories",
-      "blocks": {
-        "story_0": {
-          "type": "story",
-          "settings": {
-            "brand": "",
-            "category": "",
-            "year": "",
-            "place": "",
-            "founder": "",
-            "role": "",
-            "quote": "",
-            "text": "",
-            "duration": "",
-            "shop_link": "",
-            "story_link": ""
-          }
-        },
-        "story_1": {
-          "type": "story",
-          "settings": {
-            "brand": "",
-            "category": "",
-            "year": "",
-            "place": "",
-            "founder": "",
-            "role": "",
-            "quote": "",
-            "text": "",
-            "duration": "",
-            "shop_link": "",
-            "story_link": ""
-          }
-        },
-        "story_2": {
-          "type": "story",
-          "settings": {
-            "brand": "",
-            "category": "",
-            "year": "",
-            "place": "",
-            "founder": "",
-            "role": "",
-            "quote": "",
-            "text": "",
-            "duration": "",
-            "shop_link": "",
-            "story_link": ""
-          }
-        }
-      },
-      "block_order": [
-        "story_0",
-        "story_1",
-        "story_2"
-      ],
-      "settings": {
-        "show_index": true,
-        "index_label": "I dette nummer",
-        "index_unit": "brands",
-        "excerpt_chip": "Uddrag · afspilles uden lyd",
-        "full_label": "Se hele interviewet",
-        "close_label": "Luk",
-        "since_label": "Siden",
-        "founded_label": "Grundlagt",
-        "based_label": "Baseret i",
-        "makes_label": "Laver",
-        "shop_label": "Shop",
-        "story_label": "Læs historien",
-        "products_label": "Fra [brand] på Forma",
-        "see_all": "Se alle",
-        "show_first": 3,
-        "more_label": "Vis flere historier",
-        "empty_title": "De første historier er ved at blive filmet.",
-        "empty_text": "Grundlæggerne bag brands på Forma, med deres egne ord. Følg et brand, så får du besked, når historien udkommer.",
-        "space_top": 32,
         "space_bottom": 64
       }
     }
