@@ -50,10 +50,11 @@ Supported variables
           <li class="mega-menu__column fm-mm-panels">
             {%- for sub_link in link.links offset: 1 -%}
               <ul class="mega-menu__sublist unstyled-list fm-mm-panel{% if forloop.first %} is-active{% endif %}" data-fm-panel="{{ forloop.index }}">
-                {%- comment -%} "Shop all ..." always first, then the rest alphabetically {%- endcomment -%}
+                {%- comment -%} "Shop all ..." / "Se alt ..." / "Se alle ..." always first, then the rest alphabetically {%- endcomment -%}
                 {%- for sub_sub_link in sub_link.links -%}
                   {%- assign fm_title = sub_sub_link.title | downcase -%}
-                  {%- if fm_title contains 'shop all' -%}
+                  {%- assign fm_prefix = fm_title | slice: 0, 5 -%}
+                  {%- if fm_title contains 'shop all' or fm_prefix == 'se al' -%}
                     <li>
                       <a href="{{ sub_sub_link.url }}" class="mega-menu__link">{{ sub_sub_link.title }}</a>
                     </li>
@@ -62,7 +63,8 @@ Supported variables
                 {%- assign fm_sorted_links = sub_link.links | sort_natural: 'title' -%}
                 {%- for sub_sub_link in fm_sorted_links -%}
                   {%- assign fm_title = sub_sub_link.title | downcase -%}
-                  {%- unless fm_title contains 'shop all' -%}
+                  {%- assign fm_prefix = fm_title | slice: 0, 5 -%}
+                  {%- unless fm_title contains 'shop all' or fm_prefix == 'se al' -%}
                     <li>
                       <a href="{{ sub_sub_link.url }}" class="mega-menu__link">{{ sub_sub_link.title }}</a>
                     </li>
