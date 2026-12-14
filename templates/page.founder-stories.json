@@ -53,11 +53,13 @@
       "settings": {
         "image": "shopify://shop_images/Skaermbillede_2026-12-14_kl._18.51.28.png",
         "label": "The story behind the creatives",
-        "title": "Founder Story",
+        "title": "Founder Stories",
         "is_page_title": false,
         "text": "",
         "link": "",
         "button": "Read the story",
+        "video_url": "",
+        "film_button": "Watch the film",
         "space_top": 64,
         "space_bottom": 64
       }
