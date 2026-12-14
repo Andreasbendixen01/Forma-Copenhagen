@@ -103,16 +103,15 @@
         "fact_2"
       ],
       "settings": {
-        "image": "",
-        "image_mobile": "",
+        "image": "shopify://shop_images/ed8d1fdd94b55aa4c7c8e126b5ac76d9f698b788-1920x1080_jpg_7b803b62-8d37-426e-8864-6b708996fbc9.avif",
         "side": "right",
         "badge": "",
         "label": "Flagship · Also on Forma",
-        "name": "",
-        "text": "",
+        "name": "Les Deux",
+        "text": "<p>The perfect menswear store in Copenhagen.</p>",
         "link": "",
         "button_1": "Shop the brand on Forma",
-        "link_1": "",
+        "link_1": "shopify://collections/les-deux",
         "new_tab_1": false,
         "button_2": "Directions",
         "link_2": "",
@@ -123,14 +122,42 @@
     },
     "shops": {
       "type": "forma-places-grid",
-      "blocks": {},
-      "block_order": [],
+      "blocks": {
+        "place_FPAcPi": {
+          "type": "place",
+          "settings": {
+            "image": "shopify://shop_images/86754123c1425a082157d0dea1b2a5ba32922375-1200x1544_jpg.avif",
+            "name": "Les Deux",
+            "kind": "Concept store",
+            "area": "Copenhagen C",
+            "meta": "",
+            "text": "The perfect menswear store in Copenhagen.",
+            "geo": "55.68083821148175, 12.579776955290331",
+            "tags": "Menswear, Shop",
+            "action": "",
+            "link": "",
+            "new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "place_FPAcPi"
+      ],
       "settings": {
         "style": "place",
         "heading": "Places to visit",
         "note": "[count] in Copenhagen",
         "columns": 3,
         "ratio": "4-5",
+        "show_first": 0,
+        "more_label": "Show all [count] places",
+        "show_map": false,
+        "map_heading": "On the map",
+        "map_note": "[count] places in Copenhagen",
+        "map_place_label": "See the place",
+        "map_style": "light",
+        "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "tiles_credit": "© OpenStreetMap contributors",
         "show_kind_filter": true,
         "kind_label": "",
         "all_label": "All",
@@ -151,8 +178,6 @@
     },
     "brands": {
       "type": "forma-places-brands",
-      "blocks": {},
-      "block_order": [],
       "settings": {
         "heading": "Brands on Forma, in person",
         "note": "Their own shops in Copenhagen",
