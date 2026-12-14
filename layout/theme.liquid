@@ -11,6 +11,8 @@
       {%- else -%}
         {{- page_title -}}
         {%- if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif -%}
+        {%- comment -%} Butikkens navn efter alle titler, fx "Skjorter | Forma Copenhagen" (ikke hvis navnet allerede står der). {%- endcomment -%}
+        {%- unless page_title contains shop.name %} | {{ shop.name }}{% endunless -%}
       {%- endif %}
     </title>
 
