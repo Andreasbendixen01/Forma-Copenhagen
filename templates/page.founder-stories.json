@@ -22,15 +22,6 @@
     },
     "lead": {
       "type": "forma-places-cover",
-      "settings": {
-        "label": "Founder story",
-        "title": "",
-        "is_page_title": false,
-        "text": "",
-        "button": "Read the story",
-        "space_top": 64,
-        "space_bottom": 64
-      },
       "blocks": {
         "stat_0": {
           "type": "stat",
@@ -58,19 +49,21 @@
         "stat_0",
         "stat_1",
         "stat_2"
-      ]
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Skaermbillede_2026-12-14_kl._18.51.28.png",
+        "label": "The story behind the creatives",
+        "title": "Founder Story",
+        "is_page_title": false,
+        "text": "",
+        "link": "",
+        "button": "Read the story",
+        "space_top": 64,
+        "space_bottom": 64
+      }
     },
     "questions": {
       "type": "forma-people-questions",
-      "settings": {
-        "heading": "The same five questions",
-        "note": "Asked in every story",
-        "intro": "Every founder answers the same five questions. Read one story, or read the answers side by side and see how differently a brand can begin.",
-        "show_answers": false,
-        "toned": true,
-        "space_top": 0,
-        "space_bottom": 64
-      },
       "blocks": {
         "q_0": {
           "type": "question",
@@ -114,39 +107,74 @@
         "q_2",
         "q_3",
         "q_4"
-      ]
+      ],
+      "settings": {
+        "heading": "The same five questions",
+        "note": "Asked in every story",
+        "intro": "Every founder answers the same five questions. Read one story, or read the answers side by side and see how differently a brand can begin.",
+        "show_answers": false,
+        "toned": true,
+        "space_top": 0,
+        "space_bottom": 64
+      }
     },
     "stories": {
       "type": "forma-places-grid",
+      "blocks": {
+        "place_reeMYr": {
+          "type": "place",
+          "settings": {
+            "name": "",
+            "kind": "",
+            "area": "",
+            "meta": "",
+            "text": "",
+            "geo": "",
+            "tags": "",
+            "action": "",
+            "link": "",
+            "new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "place_reeMYr"
+      ],
       "settings": {
         "style": "guide",
+        "heading": "All stories",
+        "note": "[count] founders",
         "columns": 3,
         "ratio": "3-2",
         "show_first": 0,
+        "more_label": "Show all [count] places",
         "show_map": false,
+        "map_heading": "On the map",
+        "map_note": "[count] places in Copenhagen",
+        "map_place_label": "See the place",
+        "map_style": "light",
+        "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "tiles_credit": "© OpenStreetMap contributors",
         "show_kind_filter": true,
-        "show_tag_filter": false,
-        "show_areas": false,
-        "space_top": 0,
-        "space_bottom": 64,
-        "heading": "All stories",
-        "note": "[count] founders",
         "kind_label": "Category",
+        "all_label": "All",
+        "show_tag_filter": false,
+        "tag_label": "Good for",
+        "any_label": "Any time",
+        "none_text": "No story in this category yet.",
+        "show_areas": false,
+        "areas_heading": "By neighbourhood",
+        "areas_note": "Copenhagen",
         "empty_title": "The first stories are being written.",
         "empty_text": "Founders of brands on Forma, in their own words. Follow a brand to hear when its story is out.",
-        "none_text": "No story in this category yet."
+        "empty_button": "",
+        "empty_link": "",
+        "space_top": 0,
+        "space_bottom": 64
       }
     },
     "links": {
       "type": "forma-link-cards",
-      "settings": {
-        "heading": "More from People",
-        "note": "",
-        "style": "text",
-        "columns": 3,
-        "space_top": 0,
-        "space_bottom": 64
-      },
       "blocks": {
         "card_0": {
           "type": "card",
@@ -180,7 +208,15 @@
         "card_0",
         "card_1",
         "card_2"
-      ]
+      ],
+      "settings": {
+        "heading": "More from People",
+        "note": "",
+        "style": "text",
+        "columns": 3,
+        "space_top": 0,
+        "space_bottom": 64
+      }
     }
   },
   "order": [
