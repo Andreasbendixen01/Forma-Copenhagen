@@ -1,22 +1,33 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "forma-places-landing-v2",
       "settings": {
         "hero_kicker": "FORMA PLACES",
-        "hero_heading": "Places worth discovering.",
-        "hero_text": "<p>Discover the restaurants, cafés, hotels and destinations that shape the way we experience a city.</p>",
-        "hero_button_label": "Explore places",
-        "categories_heading": "Explore by category",
-        "cities_heading": "Explore the cities",
+        "hero_heading": "Steder, der er værd at opdage.",
+        "hero_text": "<p>Restauranter, caféer, hoteller og steder, der gør en by værd at besøge.</p>",
+        "hero_button_label": "Udforsk steder",
+        "categories_heading": "Udforsk efter kategori",
+        "cities_heading": "Udforsk byerne",
         "editorial_heading": "The Forma Edit",
-        "editorial_intro": "Curated guides and stories from our world of places.",
-        "map_heading": "Explore the city, our way.",
-        "map_text": "A curated map of our favorite places in Copenhagen.",
-        "map_button_label": "Open the map",
-        "places_heading": "Discover more places"
+        "editorial_intro": "Guides og historier om de steder, vi holder af.",
+        "map_heading": "Oplev byen på vores måde.",
+        "map_text": "Et kort over vores yndlingssteder i København.",
+        "map_button_label": "Åbn kortet",
+        "places_heading": "Opdag flere steder"
       }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }
