@@ -1,0 +1,128 @@
+{%- comment -%}
+  CITIES & PLACES — FOR THE MOMENT
+  Small groups of places with an angle: a long lunch, date night,
+  late after nine. Each card: picture, title, one line and up to four
+  places. A card shows on the live page once it has a place.
+{%- endcomment -%}
+{%- render 'forma-places-assets', section: section -%}
+{%- liquid
+  assign s = section.settings
+  assign shown = 0
+  for block in section.blocks
+    if block.settings.place_1 != blank or block.settings.place_2 != blank or block.settings.place_3 != blank or block.settings.place_4 != blank
+      assign shown = shown | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if shown > 0 or request.design_mode -%}
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <div class="fcp-group">
+      {%- assign note = s.note | escape -%}
+      {%- render 'forma-places-head', title: s.heading, note: note -%}
+      <ul class="fcp-moments" role="list">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          {%- liquid
+            assign count = 0
+            for i in (1..4)
+              assign key = 'place_' | append: i
+              if b[key] != blank
+                assign count = count | plus: 1
+              endif
+            endfor
+          -%}
+          {%- if count == 0 and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+          <li class="fcp-moment" {{ block.shopify_attributes }}>
+            <span class="fcp-moment__media">
+              <span class="fdx-media">
+                {%- if b.image != blank -%}
+                  {{- b.image | image_url: width: 1000 | image_tag: widths: '500,750,1000', sizes: '(max-width: 699px) 85vw, 33vw', loading: 'lazy', alt: '' -}}
+                {%- else -%}
+                  <span class="fdx-placeholder">{{ 'lifestyle-1' | placeholder_svg_tag }}</span>
+                {%- endif -%}
+              </span>
+            </span>
+            <div class="fcp-moment__body">
+              {%- if count > 0 and s.count_label != blank -%}<span class="fdx-label">{{ s.count_label | replace: '[count]', count | escape }}</span>{%- endif -%}
+              <h3 class="fdx-serif fcp-moment__title">{{ b.title | escape }}</h3>
+              {%- if b.text != blank -%}<p class="fcp-moment__text">{{ b.text | escape }}</p>{%- endif -%}
+              {%- if count > 0 -%}
+                <ol class="fcp-moment__list">
+                  {%- assign n = 0 -%}
+                  {%- for i in (1..4) -%}
+                    {%- assign key = 'place_' | append: i -%}
+                    {%- assign akey = 'area_' | append: i -%}
+                    {%- assign lkey = 'link_' | append: i -%}
+                    {%- if b[key] == blank -%}{%- continue -%}{%- endif -%}
+                    {%- assign n = n | plus: 1 -%}
+                    <li>
+                      {%- if b[lkey] != blank -%}<a class="fcp-moment__row" href="{{ b[lkey] }}">{%- else -%}<span class="fcp-moment__row">{%- endif -%}
+                        <span class="fcp-moment__num">{{ n | prepend: '0' | slice: -2, 2 }}</span>
+                        <span class="fcp-moment__name">{{ b[key] | escape }}</span>
+                        {%- if b[akey] != blank -%}<span class="fcp-moment__area">{{ b[akey] | escape }}</span>{%- endif -%}
+                        {%- if b[lkey] != blank -%}<span aria-hidden="true">→</span>{%- endif -%}
+                      {%- if b[lkey] != blank -%}</a>{%- else -%}</span>{%- endif -%}
+                    </li>
+                  {%- endfor -%}
+                </ol>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Places: for the moment",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "For the moment" },
+    { "type": "text", "id": "note", "label": "Note", "default": "Picked by the editors" },
+    { "type": "text", "id": "count_label", "label": "Small label on each card", "default": "[count] places", "info": "[count] becomes the number of places on the card." },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "moment",
+      "name": "Moment",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "A long lunch" },
+        { "type": "text", "id": "text", "label": "One line" },
+        { "type": "paragraph", "content": "The card shows on the live page once it has at least one place." },
+        { "type": "header", "content": "Place 1" },
+        { "type": "text", "id": "place_1", "label": "Name" },
+        { "type": "text", "id": "area_1", "label": "Area" },
+        { "type": "url", "id": "link_1", "label": "Link" },
+        { "type": "header", "content": "Place 2" },
+        { "type": "text", "id": "place_2", "label": "Name" },
+        { "type": "text", "id": "area_2", "label": "Area" },
+        { "type": "url", "id": "link_2", "label": "Link" },
+        { "type": "header", "content": "Place 3" },
+        { "type": "text", "id": "place_3", "label": "Name" },
+        { "type": "text", "id": "area_3", "label": "Area" },
+        { "type": "url", "id": "link_3", "label": "Link" },
+        { "type": "header", "content": "Place 4" },
+        { "type": "text", "id": "place_4", "label": "Name" },
+        { "type": "text", "id": "area_4", "label": "Area" },
+        { "type": "url", "id": "link_4", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{
+    "name": "Places: for the moment",
+    "blocks": [
+      { "type": "moment", "settings": { "title": "A long lunch" } },
+      { "type": "moment", "settings": { "title": "Date night" } },
+      { "type": "moment", "settings": { "title": "Late, after nine" } }
+    ]
+  }]
+}
+{% endschema %}

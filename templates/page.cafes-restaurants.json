@@ -459,7 +459,8 @@
             "tags": "",
             "action": "",
             "link": "",
-            "new_tab": false
+            "new_tab": false,
+            "geo": ""
           }
         },
         "place_1": {
@@ -474,7 +475,8 @@
             "tags": "",
             "action": "",
             "link": "",
-            "new_tab": false
+            "new_tab": false,
+            "geo": ""
           }
         },
         "place_2": {
@@ -489,7 +491,8 @@
             "tags": "",
             "action": "",
             "link": "",
-            "new_tab": false
+            "new_tab": false,
+            "geo": ""
           }
         },
         "place_3": {
@@ -504,7 +507,8 @@
             "tags": "",
             "action": "",
             "link": "",
-            "new_tab": false
+            "new_tab": false,
+            "geo": ""
           }
         },
         "place_4": {
@@ -519,7 +523,8 @@
             "tags": "",
             "action": "",
             "link": "",
-            "new_tab": false
+            "new_tab": false,
+            "geo": ""
           }
         },
         "place_5": {
@@ -534,7 +539,8 @@
             "tags": "",
             "action": "",
             "link": "",
-            "new_tab": false
+            "new_tab": false,
+            "geo": ""
           }
         },
         "place_6": {
@@ -549,7 +555,8 @@
             "tags": "",
             "action": "",
             "link": "",
-            "new_tab": false
+            "new_tab": false,
+            "geo": ""
           }
         },
         "place_7": {
@@ -564,7 +571,8 @@
             "tags": "",
             "action": "",
             "link": "",
-            "new_tab": false
+            "new_tab": false,
+            "geo": ""
           }
         },
         "place_8": {
@@ -579,7 +587,8 @@
             "tags": "",
             "action": "",
             "link": "",
-            "new_tab": false
+            "new_tab": false,
+            "geo": ""
           }
         },
         "place_9": {
@@ -594,7 +603,8 @@
             "tags": "",
             "action": "",
             "link": "",
-            "new_tab": false
+            "new_tab": false,
+            "geo": ""
           }
         },
         "place_10": {
@@ -609,7 +619,8 @@
             "tags": "",
             "action": "",
             "link": "",
-            "new_tab": false
+            "new_tab": false,
+            "geo": ""
           }
         },
         "place_11": {
@@ -624,7 +635,8 @@
             "tags": "",
             "action": "",
             "link": "",
-            "new_tab": false
+            "new_tab": false,
+            "geo": ""
           }
         },
         "place_12": {
@@ -639,7 +651,8 @@
             "tags": "",
             "action": "",
             "link": "",
-            "new_tab": false
+            "new_tab": false,
+            "geo": ""
           }
         },
         "place_13": {
@@ -654,7 +667,8 @@
             "tags": "",
             "action": "",
             "link": "",
-            "new_tab": false
+            "new_tab": false,
+            "geo": ""
           }
         },
         "place_14": {
@@ -669,7 +683,8 @@
             "tags": "",
             "action": "",
             "link": "",
-            "new_tab": false
+            "new_tab": false,
+            "geo": ""
           }
         },
         "place_15": {
@@ -684,7 +699,8 @@
             "tags": "",
             "action": "",
             "link": "",
-            "new_tab": false
+            "new_tab": false,
+            "geo": ""
           }
         },
         "place_16": {
@@ -699,7 +715,8 @@
             "tags": "",
             "action": "",
             "link": "",
-            "new_tab": false
+            "new_tab": false,
+            "geo": ""
           }
         },
         "place_17": {
@@ -714,7 +731,8 @@
             "tags": "",
             "action": "",
             "link": "",
-            "new_tab": false
+            "new_tab": false,
+            "geo": ""
           }
         }
       },
@@ -759,7 +777,15 @@
         "empty_button": "",
         "empty_link": "",
         "space_top": 0,
-        "space_bottom": 64
+        "space_bottom": 64,
+        "show_map": true,
+        "map_heading": "On the map",
+        "map_note": "[count] places in Copenhagen",
+        "map_place_label": "See the place",
+        "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "tiles_credit": "© OpenStreetMap contributors",
+        "show_first": 6,
+        "more_label": "Show all [count] places"
       }
     },
     "links": {
@@ -806,12 +832,104 @@
         "space_top": 0,
         "space_bottom": 64
       }
+    },
+    "dressed": {
+      "type": "forma-places-products",
+      "settings": {
+        "heading": "Dressed for dinner",
+        "note": "For an evening at Esmée",
+        "products": [],
+        "collection": "",
+        "count": 4,
+        "columns": 4,
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    },
+    "moments": {
+      "type": "forma-places-moments",
+      "blocks": {
+        "moment_lunch": {
+          "type": "moment",
+          "settings": {
+            "image": "",
+            "title": "A long lunch",
+            "text": "Simple plates, a glass of something cold, nowhere to be.",
+            "place_1": "",
+            "area_1": "",
+            "link_1": "",
+            "place_2": "",
+            "area_2": "",
+            "link_2": "",
+            "place_3": "",
+            "area_3": "",
+            "link_3": "",
+            "place_4": "",
+            "area_4": "",
+            "link_4": ""
+          }
+        },
+        "moment_date": {
+          "type": "moment",
+          "settings": {
+            "image": "",
+            "title": "Date night",
+            "text": "Low light, a good table, a room that does the talking.",
+            "place_1": "",
+            "area_1": "",
+            "link_1": "",
+            "place_2": "",
+            "area_2": "",
+            "link_2": "",
+            "place_3": "",
+            "area_3": "",
+            "link_3": "",
+            "place_4": "",
+            "area_4": "",
+            "link_4": ""
+          }
+        },
+        "moment_late": {
+          "type": "moment",
+          "settings": {
+            "image": "",
+            "title": "Late, after nine",
+            "text": "Rooms that get better as the evening goes on.",
+            "place_1": "",
+            "area_1": "",
+            "link_1": "",
+            "place_2": "",
+            "area_2": "",
+            "link_2": "",
+            "place_3": "",
+            "area_3": "",
+            "link_3": "",
+            "place_4": "",
+            "area_4": "",
+            "link_4": ""
+          }
+        }
+      },
+      "block_order": [
+        "moment_lunch",
+        "moment_date",
+        "moment_late"
+      ],
+      "settings": {
+        "heading": "For the moment",
+        "note": "Picked by the editors",
+        "count_label": "[count] places",
+        "space_top": 0,
+        "space_bottom": 64
+      }
     }
   },
   "order": [
     "intro",
     "cities",
     "feature",
+    "dressed",
+    "moments",
     "places",
     "links",
     "main",

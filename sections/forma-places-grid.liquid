@@ -12,11 +12,15 @@
   assign tags = ''
   assign areas = ''
   assign total = 0
+  assign pinned = 0
   for block in section.blocks
     if block.settings.name == blank
       continue
     endif
     assign total = total | plus: 1
+    if block.settings.geo contains ','
+      assign pinned = pinned | plus: 1
+    endif
     if block.settings.kind != blank
       assign kinds = kinds | append: block.settings.kind | append: '|'
     endif
@@ -52,8 +56,52 @@
 
 <div class="fdx fdx-section">
   <div class="fdx-wrap">
+    {%- liquid
+      assign map_on = false
+      if s.show_map
+        if pinned > 0 or request.design_mode
+          assign map_on = true
+        endif
+      endif
+    -%}
+    {%- if map_on -%}
+      {{- 'forma-leaflet.css' | asset_url | stylesheet_tag -}}
+      <script src="{{ 'forma-leaflet.js' | asset_url }}" defer></script>
+      {%- capture map_note -%}{{ s.map_note | escape | replace: '[count]', pinned }}{%- endcapture -%}
+      <div class="fcp-group fcp-mapgroup" data-fcp-map data-tiles="{{ s.tiles | escape }}" data-attribution="{{ s.tiles_credit | escape }}" data-place-label="{{ s.map_place_label | escape }}">
+        {%- render 'forma-places-head', title: s.map_heading, note: map_note -%}
+        <div class="fcp-map2">
+          <div class="fcp-map2__canvas" data-fcp-map-canvas role="region" aria-label="{{ s.map_heading | escape }}">
+            {%- if pinned == 0 -%}<p class="fcp-map2__empty">Add coordinates to the cards to put them on the map.</p>{%- endif -%}
+          </div>
+          {%- if pinned > 0 -%}
+            <ol class="fcp-map2__list" data-fcp-map-list>
+              {%- assign pn = 0 -%}
+              {%- for block in section.blocks -%}
+                {%- assign b = block.settings -%}
+                {%- if b.name == blank -%}{%- continue -%}{%- endif -%}
+                {%- unless b.geo contains ',' -%}{%- continue -%}{%- endunless -%}
+                {%- assign ll = b.geo | split: ',' -%}
+                {%- assign lat = ll[0] | strip -%}
+                {%- assign lng = ll[1] | strip -%}
+                {%- assign pn = pn | plus: 1 -%}
+                {%- capture meta -%}{{ b.area }}{% if b.area != blank and b.kind != blank %} · {% endif %}{{ b.kind }}{%- endcapture -%}
+                <li>
+                  <button type="button" class="fcp-map2__item" data-fcp-pin="{{ pn }}" data-lat="{{ lat | escape }}" data-lng="{{ lng | escape }}" data-name="{{ b.name | escape }}" data-meta="{{ meta | escape }}" data-link="{{ b.link | escape }}"{% if b.new_tab %} data-new-tab{% endif %}{% if b.image != blank %} data-img="{{ b.image | image_url: width: 200 }}"{% endif %}>
+                    <span class="fcp-map2__num">{{ pn | prepend: '0' | slice: -2, 2 }}</span>
+                    <span class="fcp-map2__name">{{ b.name | escape }}{%- if meta != blank -%}<span class="fcp-map2__meta">{{ meta | escape }}</span>{%- endif -%}</span>
+                    <span class="fcp-map2__go" aria-hidden="true">→</span>
+                  </button>
+                </li>
+              {%- endfor -%}
+            </ol>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
     {%- if total > 0 -%}
-      <div class="fcp-group" data-fcp-grid>
+      <div class="fcp-group" data-fcp-grid{% if s.show_map and pinned > 0 %} style="margin-top: 64px"{% endif %}>
         {%- render 'forma-places-head', title: s.heading, note: note -%}
 
         {%- if show_k or show_t -%}
@@ -83,9 +131,11 @@
         {%- endif -%}
 
         <ul class="fcp-grid{% if s.style == 'guide' %} fcp-grid--guide{% endif %}" role="list" style="--fcp-cols: {{ s.columns }}; --fcp-ratio: {{ s.ratio | replace: '-', ' / ' }}">
+          {%- assign idx = 0 -%}
           {%- for block in section.blocks -%}
             {%- assign b = block.settings -%}
             {%- if b.name == blank -%}{%- continue -%}{%- endif -%}
+            {%- assign idx = idx | plus: 1 -%}
             {%- liquid
               assign tag_keys = ''
               if b.tags != blank
@@ -96,7 +146,7 @@
                 endfor
               endif
             -%}
-            <li data-fcp-item data-kind="{{ b.kind | strip | handleize }}" data-tags="{{ tag_keys | remove_first: '|' }}" {{ block.shopify_attributes }}>
+            <li data-fcp-item data-kind="{{ b.kind | strip | handleize }}" data-tags="{{ tag_keys | remove_first: '|' }}"{% if s.show_first > 0 and idx > s.show_first %} data-fcp-more hidden{% endif %} {{ block.shopify_attributes }}>
               {%- if b.link != blank -%}
                 <a class="fcp-card{% if s.style == 'guide' %} fcp-card--guide{% endif %}" href="{{ b.link }}"{% if b.new_tab %} target="_blank" rel="noopener"{% endif %}>
               {%- else -%}
@@ -129,6 +179,9 @@
           {%- endfor -%}
         </ul>
         <p class="fcp-none" data-fcp-none hidden>{{ s.none_text | escape }}</p>
+        {%- if s.show_first > 0 and total > s.show_first -%}
+          <div class="fcp-more"><button type="button" class="fcp-btn" data-fcp-more-btn>{{ s.more_label | replace: '[count]', total | escape }}</button></div>
+        {%- endif -%}
       </div>
 
       {%- if s.show_areas and areas.size > 0 -%}
@@ -190,6 +243,15 @@
       { "value": "1-1", "label": "Square" },
       { "value": "3-2", "label": "Wide (3:2)" }
     ] },
+    { "type": "range", "id": "show_first", "label": "Cards shown before \"Show all\"", "min": 0, "max": 24, "step": 3, "default": 0, "info": "0 shows every card." },
+    { "type": "text", "id": "more_label", "label": "\"Show all\" button", "default": "Show all [count] places" },
+    { "type": "header", "content": "Map" },
+    { "type": "checkbox", "id": "show_map", "label": "Show the places on a map", "default": false, "info": "Only cards with coordinates are put on the map." },
+    { "type": "text", "id": "map_heading", "label": "Map heading", "default": "On the map" },
+    { "type": "text", "id": "map_note", "label": "Map note", "default": "[count] places in Copenhagen" },
+    { "type": "text", "id": "map_place_label", "label": "Link in the map card", "default": "See the place" },
+    { "type": "text", "id": "tiles", "label": "Map style (tile address)", "default": "https://tile.openstreetmap.org/{z}/{x}/{y}.png", "info": "Advanced. OpenStreetMap by default, shown in grey. For a lot of traffic, use a map service with its own key (for example MapTiler or Stadia Maps) and paste its tile address here." },
+    { "type": "text", "id": "tiles_credit", "label": "Map credit", "default": "© OpenStreetMap contributors" },
     { "type": "header", "content": "Filters" },
     { "type": "paragraph", "content": "Chips are made from the cards. A row only shows when there are two or more choices." },
     { "type": "checkbox", "id": "show_kind_filter", "label": "Filter by kind", "default": true },
@@ -222,6 +284,7 @@
         { "type": "text", "id": "area", "label": "Area", "info": "Places: for example Vesterbro. Used for the neighbourhood index." },
         { "type": "text", "id": "meta", "label": "Guides: small line", "info": "For example \"7 stops · Half a day\"." },
         { "type": "text", "id": "text", "label": "One line on why" },
+        { "type": "text", "id": "geo", "label": "On the map: coordinates", "placeholder": "55.6795, 12.5781", "info": "In Google Maps, right-click the place and click the numbers at the top to copy them." },
         { "type": "text", "id": "tags", "label": "Good for", "info": "Comma separated, for example: Lunch, Dinner, Date night. Guides: for example Half a day." },
         { "type": "text", "id": "action", "label": "Small note next to the name", "info": "For example \"Book ↗\" or \"Open today\"." },
         { "type": "url", "id": "link", "label": "Link" },

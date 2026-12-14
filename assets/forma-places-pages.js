@@ -1,20 +1,32 @@
-/* FORMA — Cities & Places pages: filter chips on the place grid.
-   Each card carries data-kind and data-tags (lower case, "|" separated).
-   One choice per row; rows combine. */
+/* FORMA — Cities & Places pages
+   1. Filter chips on the place grid. Each card carries data-kind and
+      data-tags (lower case, "|" separated). One choice per row; rows combine.
+   2. "Show all": cards past the first few wait behind a button.
+   3. The map: Leaflet (assets/forma-leaflet.js) with a numbered pin per
+      place, tied to the list beside it. */
 (function () {
   if (window.FormaPlaces) return;
   window.FormaPlaces = true;
 
-  function init(root) {
+  /* ---------- Grid: filters + show all ---------- */
+  function initGrid(root) {
     if (root.dataset.fcpReady) return;
     root.dataset.fcpReady = '1';
     var items = root.querySelectorAll('[data-fcp-item]');
     var none = root.querySelector('[data-fcp-none]');
     var count = root.querySelector('[data-fcp-count]');
+    var moreBtn = root.querySelector('[data-fcp-more-btn]');
+    var more = moreBtn ? moreBtn.parentNode : null;
     var state = {};
+    var expanded = !moreBtn;
+
+    function filtering() {
+      return Object.keys(state).some(function (k) { return !!state[k]; });
+    }
 
     function apply() {
       var shown = 0;
+      var all = expanded || filtering();
       items.forEach(function (li) {
         var ok = Object.keys(state).every(function (row) {
           var v = state[row];
@@ -22,11 +34,12 @@
           var have = (li.getAttribute('data-' + row) || '').split('|');
           return have.indexOf(v) !== -1;
         });
-        li.hidden = !ok;
         if (ok) shown++;
+        li.hidden = !ok || (!all && li.hasAttribute('data-fcp-more'));
       });
       if (none) none.hidden = shown > 0;
       if (count) count.textContent = shown;
+      if (more) more.hidden = all;
     }
 
     root.querySelectorAll('[data-fcp-row]').forEach(function (row) {
@@ -41,15 +54,112 @@
         apply();
       });
     });
+    if (moreBtn) {
+      moreBtn.addEventListener('click', function () {
+        expanded = true;
+        apply();
+      });
+    }
   }
 
-  function run() {
-    document.querySelectorAll('[data-fcp-grid]').forEach(init);
+  /* ---------- Map ---------- */
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+
+  function whenLeaflet(cb, tries) {
+    if (window.L && window.L.map) return cb();
+    if ((tries || 0) > 100) return;
+    setTimeout(function () { whenLeaflet(cb, (tries || 0) + 1); }, 100);
+  }
+
+  function initMap(root) {
+    if (root.dataset.fcpReady) return;
+    var canvas = root.querySelector('[data-fcp-map-canvas]');
+    var list = root.querySelector('[data-fcp-map-list]');
+    if (!canvas || !list) return;
+    root.dataset.fcpReady = '1';
+
+    whenLeaflet(function () {
+      var L = window.L;
+      var touch = window.matchMedia('(hover: none)').matches;
+      var map = L.map(canvas, {
+        scrollWheelZoom: false,
+        dragging: !touch,
+        tap: false,
+        zoomControl: true,
+        attributionControl: true
+      });
+      map.zoomControl.setPosition('topright');
+      L.tileLayer(root.getAttribute('data-tiles') || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: esc(root.getAttribute('data-attribution') || '')
+      }).addTo(map);
+
+      var label = root.getAttribute('data-place-label') || 'See the place';
+      var pins = [];
+      var items = list.querySelectorAll('[data-fcp-pin]');
+      var bounds = [];
+
+      function select(i, fromList) {
+        pins.forEach(function (p, j) {
+          var el = p.marker.getElement();
+          if (el) el.firstChild.classList.toggle('is-active', j === i);
+          p.item.classList.toggle('is-active', j === i);
+        });
+        var p = pins[i];
+        if (!p) return;
+        p.marker.openPopup();
+        if (fromList) {
+          map.panTo(p.marker.getLatLng(), { animate: true });
+        } else {
+          // keep the page still: scroll only the list
+          var top = p.item.offsetTop - list.offsetTop;
+          var left = p.item.parentNode.offsetLeft - list.offsetLeft;
+          if (list.scrollHeight > list.clientHeight) list.scrollTo({ top: top - 8, behavior: 'smooth' });
+          if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: left, behavior: 'smooth' });
+        }
+      }
+
+      items.forEach(function (item, i) {
+        var lat = parseFloat(item.getAttribute('data-lat'));
+        var lng = parseFloat(item.getAttribute('data-lng'));
+        if (isNaN(lat) || isNaN(lng)) { item.parentNode.hidden = true; return; }
+        var num = item.querySelector('.fcp-map2__num').textContent;
+        var icon = L.divIcon({ className: 'fcp-mpin-wrap', html: '<span class="fcp-mpin">' + esc(num) + '</span>', iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -14] });
+        var link = item.getAttribute('data-link');
+        var img = item.getAttribute('data-img');
+        var meta = item.getAttribute('data-meta');
+        var html = '<div class="fcp-pop">' +
+          (img ? '<img class="fcp-pop__img" src="' + esc(img) + '" alt="">' : '') +
+          '<span class="fcp-pop__txt">' +
+          (meta ? '<span class="fcp-pop__meta">' + esc(meta) + '</span>' : '') +
+          '<span class="fcp-pop__name">' + esc(item.getAttribute('data-name')) + '</span>' +
+          (link ? '<a href="' + esc(link) + '"' + (item.hasAttribute('data-new-tab') ? ' target="_blank" rel="noopener"' : '') + '>' + esc(label) + '</a>' : '') +
+          '</span></div>';
+        var marker = L.marker([lat, lng], { icon: icon, keyboard: false, title: item.getAttribute('data-name') })
+          .addTo(map)
+          .bindPopup(html, { closeButton: false, autoPanPadding: [24, 24] });
+        var idx = pins.length;
+        marker.on('click', function () { select(idx, false); });
+        item.addEventListener('click', function () { select(idx, true); });
+        pins.push({ marker: marker, item: item });
+        bounds.push([lat, lng]);
+      });
+
+      if (bounds.length === 1) map.setView(bounds[0], 15);
+      else if (bounds.length) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
+      else map.setView([55.6761, 12.5683], 13);
+    });
+  }
+
+  function run(scope) {
+    (scope || document).querySelectorAll('[data-fcp-grid]').forEach(initGrid);
+    (scope || document).querySelectorAll('[data-fcp-map]').forEach(initMap);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { run(); });
   else run();
-  document.addEventListener('shopify:section:load', function (e) {
-    var g = e.target.querySelector('[data-fcp-grid]');
-    if (g) init(g);
-  });
+  document.addEventListener('shopify:section:load', function (e) { run(e.target); });
 })();
