@@ -1,0 +1,149 @@
+{%- comment -%}
+  LANDING — HERO
+  A silent film loop, or images that slowly change, with a headline whose
+  last word changes with each image ("Curated for the way you dress.").
+  Each slide block is one image and one word.
+{%- endcomment -%}
+{%- render 'forma-landing-assets', section: section -%}
+
+{%- liquid
+  assign s = section.settings
+  assign slides = section.blocks | where: 'type', 'slide'
+  assign has_video = false
+  if s.video != blank
+    assign has_video = true
+  endif
+-%}
+
+<div class="fdx flp fdx-section">
+  <div class="fdx-wrap">
+    <section class="flp-hero{% if has_video %} flp-hero--video{% endif %}" data-flp-hero data-interval="{{ s.interval | times: 1000 }}" style="--flp-hero-h: {{ s.height }}svh; --flp-hero-h-m: {{ s.height_mobile }}svh; --flp-hero-shade: {{ s.overlay | divided_by: 100.0 }}">
+      <div class="flp-hero__media" aria-hidden="true">
+        {%- if has_video -%}
+          {%- if s.video_mobile != blank -%}
+            {{- s.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', class: 'flp-hero__video flp-hero__video--desktop' -}}
+            {{- s.video_mobile | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', class: 'flp-hero__video flp-hero__video--mobile' -}}
+          {%- else -%}
+            {{- s.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', class: 'flp-hero__video' -}}
+          {%- endif -%}
+        {%- else -%}
+          {%- for block in slides -%}
+            {%- assign b = block.settings -%}
+            <div class="flp-hero__slide{% if forloop.first %} is-active{% endif %}" data-flp-slide {{ block.shopify_attributes }}>
+              {%- if b.image != blank -%}
+                {%- assign loading = 'lazy' -%}
+                {%- if forloop.first -%}{%- assign loading = 'eager' -%}{%- endif -%}
+                {%- if b.image_mobile != blank -%}
+                  {{- b.image | image_url: width: 2600 | image_tag: widths: '1000,1400,1800,2200,2600', sizes: '100vw', loading: loading, alt: '', class: 'flp-hero__img flp-hero__img--desktop', style: b.position -}}
+                  {{- b.image_mobile | image_url: width: 1400 | image_tag: widths: '600,900,1200,1400', sizes: '100vw', loading: loading, alt: '', class: 'flp-hero__img flp-hero__img--mobile' -}}
+                {%- else -%}
+                  {{- b.image | image_url: width: 2600 | image_tag: widths: '600,1000,1400,1800,2200,2600', sizes: '100vw', loading: loading, alt: '', class: 'flp-hero__img', style: b.position -}}
+                {%- endif -%}
+              {%- elsif request.design_mode -%}
+                <span class="fdx-placeholder">{{ 'lifestyle-1' | placeholder_svg_tag }}</span>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+      <span class="flp-hero__shade" aria-hidden="true"></span>
+
+      <div class="flp-hero__body">
+        <div class="flp-hero__copy">
+          {%- if s.label != blank -%}<p class="flp-hero__label">{{ s.label | escape }}</p>{%- endif -%}
+          <h1 class="flp-hero__title">
+            {{- s.title | escape -}}
+            {%- if slides.size > 0 %}
+              <span class="flp-hero__words">
+                {%- for block in slides -%}
+                  {%- if block.settings.word != blank -%}
+                    <span class="flp-hero__word{% if forloop.first %} is-active{% endif %}" data-flp-word{% unless forloop.first %} aria-hidden="true"{% endunless %}>{{ block.settings.word | escape }}</span>
+                  {%- endif -%}
+                {%- endfor -%}
+              </span>
+            {%- endif -%}
+          </h1>
+          {%- if s.text != blank -%}<p class="flp-hero__text">{{ s.text | escape }}</p>{%- endif -%}
+        </div>
+        {%- liquid
+          assign link_2 = s.link_2
+          if s.link_2 == blank
+            capture link_2
+              render 'forma-auth-url', mode: 'join'
+            endcapture
+          endif
+          assign show_2 = true
+          if s.button_2 == blank or customer and s.hide_2_for_members
+            assign show_2 = false
+          endif
+        -%}
+        {%- if s.button_1 != blank or show_2 -%}
+          <div class="flp-hero__actions">
+            {%- if s.button_1 != blank -%}<a class="fdx-pill fdx-pill--paper flp-pill-lg" href="{{ s.link_1 | default: '/collections/all' }}">{{ s.button_1 | escape }}</a>{%- endif -%}
+            {%- if show_2 -%}<a class="fdx-pill flp-pill-lg flp-pill--line" href="{{ link_2 | strip }}">{{ s.button_2 | escape }}</a>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </section>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Landing: hero",
+  "class": "flp-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Small label", "default": "Issue 01 · Winter 2026 · Copenhagen" },
+    { "type": "text", "id": "title", "label": "Headline", "default": "Curated for the way you", "info": "The word from each slide is added at the end." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Wardrobe, lifestyle, home and the places in between. Chosen by hand, from brands worth knowing." },
+    { "type": "text", "id": "button_1", "label": "First button", "default": "Explore Issue 01" },
+    { "type": "url", "id": "link_1", "label": "First button link" },
+    { "type": "text", "id": "button_2", "label": "Second button", "default": "Create your Forma" },
+    { "type": "url", "id": "link_2", "label": "Second button link", "info": "Empty: goes to sign up." },
+    { "type": "checkbox", "id": "hide_2_for_members", "label": "Hide second button for members", "default": true },
+    { "type": "header", "content": "Film" },
+    { "type": "video", "id": "video", "label": "Silent film loop", "info": "Optional. Plays muted on repeat instead of the slide images. The words still change." },
+    { "type": "video", "id": "video_mobile", "label": "Film for phones", "info": "Optional, portrait." },
+    { "type": "header", "content": "Look" },
+    { "type": "range", "id": "interval", "label": "Seconds per slide", "min": 3, "max": 10, "step": 1, "default": 4 },
+    { "type": "range", "id": "height", "label": "Height on desktop (% of screen)", "min": 50, "max": 100, "step": 5, "default": 85 },
+    { "type": "range", "id": "height_mobile", "label": "Height on phones (% of screen)", "min": 50, "max": 100, "step": 5, "default": 70 },
+    { "type": "range", "id": "overlay", "label": "Shade over the image", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 45 },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 4 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "text", "id": "word", "label": "Word", "default": "dress.", "info": "Ends the headline while this image shows." },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Image for phones", "info": "Optional, portrait." },
+        {
+          "type": "select", "id": "position", "label": "Focus of the image", "default": "object-position: 50% 50%",
+          "options": [
+            { "value": "object-position: 50% 50%", "label": "Centre" },
+            { "value": "object-position: 50% 20%", "label": "Top" },
+            { "value": "object-position: 50% 80%", "label": "Bottom" },
+            { "value": "object-position: 25% 50%", "label": "Left" },
+            { "value": "object-position: 75% 50%", "label": "Right" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Landing: hero",
+      "blocks": [
+        { "type": "slide", "settings": { "word": "dress." } },
+        { "type": "slide", "settings": { "word": "live." } },
+        { "type": "slide", "settings": { "word": "dine." } },
+        { "type": "slide", "settings": { "word": "rest." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

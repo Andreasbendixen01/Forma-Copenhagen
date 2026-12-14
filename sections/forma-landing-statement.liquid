@@ -1,0 +1,35 @@
+{%- comment -%}
+  LANDING — STATEMENT
+  Two short lines, the second one quieter, and a small line beside them.
+{%- endcomment -%}
+{%- render 'forma-landing-assets', section: section -%}
+{%- assign s = section.settings -%}
+
+{%- if s.line_1 != blank or s.line_2 != blank -%}
+<div class="fdx flp fdx-section">
+  <div class="fdx-wrap">
+    <section class="flp-statement">
+      <p class="flp-statement__lines">
+        {%- if s.line_1 != blank -%}<span>{{ s.line_1 | escape }}</span>{%- endif -%}
+        {%- if s.line_2 != blank -%}<span class="flp-statement__quiet">{{ s.line_2 | escape }}</span>{%- endif -%}
+      </p>
+      {%- if s.aside != blank -%}<p class="fdx-serif flp-statement__aside">{{ s.aside | escape }}</p>{%- endif -%}
+    </section>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Landing: statement",
+  "class": "flp-section",
+  "settings": [
+    { "type": "text", "id": "line_1", "label": "First line", "default": "Fewer things." },
+    { "type": "text", "id": "line_2", "label": "Second line (quieter)", "default": "Better chosen." },
+    { "type": "text", "id": "aside", "label": "Small line", "default": "From houses worth knowing." },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Landing: statement" } ]
+}
+{% endschema %}

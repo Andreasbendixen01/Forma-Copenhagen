@@ -1,0 +1,79 @@
+{%- comment -%}
+  LANDING — YOUR FORMA (guests)
+  The invitation to create a Forma, with what members get.
+  Hidden for signed-in members: they get their welcome and For You instead.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+
+{%- unless customer -%}
+{%- render 'forma-landing-assets', section: section -%}
+{%- liquid
+  capture join_url
+    render 'forma-auth-url', mode: 'join'
+  endcapture
+  capture signin_url
+    render 'forma-auth-url', mode: 'signin'
+  endcapture
+-%}
+<div class="fdx flp fdx-section">
+  <div class="fdx-wrap">
+    <section class="flp-join">
+      <div class="flp-join__intro">
+        {%- if s.label != blank -%}<p class="flp-join__label">{{ s.label | escape }}</p>{%- endif -%}
+        {%- if s.title != blank -%}<h2 class="fdx-serif flp-join__title">{{ s.title | escape }}</h2>{%- endif -%}
+        <div class="flp-join__actions">
+          {%- if s.button != blank -%}<a class="fdx-pill fdx-pill--paper flp-pill-lg" href="{{ join_url | strip }}">{{ s.button | escape }}</a>{%- endif -%}
+          {%- if s.signin != blank -%}<a class="fdx-link flp-join__signin" href="{{ signin_url | strip }}"><span>{{ s.signin | escape }}</span><span aria-hidden="true">→</span></a>{%- endif -%}
+        </div>
+      </div>
+      {%- if section.blocks.size > 0 -%}
+        <ul class="flp-join__points" role="list">
+          {%- for block in section.blocks -%}
+            <li class="flp-join__point" {{ block.shopify_attributes }}>
+              <span class="flp-join__point-title">{{ block.settings.title | escape }}</span>
+              {%- if block.settings.text != blank -%}<span class="flp-join__point-text">{{ block.settings.text | escape }}</span>{%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </section>
+  </div>
+</div>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Landing: Your Forma",
+  "class": "flp-section",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "paragraph", "content": "Shown to guests only. Members see their welcome and For You instead." },
+    { "type": "text", "id": "label", "label": "Small label", "default": "Your Forma" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Everything you love, in one place." },
+    { "type": "text", "id": "button", "label": "Button", "default": "Create your Forma" },
+    { "type": "text", "id": "signin", "label": "Sign-in link", "default": "Sign in" },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "For You" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Picks that learn from what you love." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Landing: Your Forma",
+      "blocks": [
+        { "type": "point", "settings": { "title": "For You", "text": "Picks that learn from what you love." } },
+        { "type": "point", "settings": { "title": "My Desires", "text": "Save the pieces you want, and see when one is reduced." } },
+        { "type": "point", "settings": { "title": "Passport", "text": "Levels and benefits that grow with you." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

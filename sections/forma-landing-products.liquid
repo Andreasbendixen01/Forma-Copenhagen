@@ -1,0 +1,117 @@
+{%- comment -%}
+  LANDING — PRODUCTS
+  Used for The Forma Edit and for New arrivals. Each "Tab" block is one
+  collection; with more than one tab, pills switch between them.
+  "Your brands" (members only) is filled on the device with the newest
+  pieces from the brands the member follows, and stays hidden when there
+  are none.
+{%- endcomment -%}
+{%- render 'forma-landing-assets', section: section -%}
+
+{%- liquid
+  assign s = section.settings
+  assign tabs = section.blocks | where: 'type', 'tab'
+  assign show_followed = false
+  if customer and s.show_followed
+    assign show_followed = true
+  endif
+  assign tab_count = tabs.size
+  if show_followed
+    assign tab_count = tab_count | plus: 1
+  endif
+  assign link = s.link
+  if link == blank and tabs.size > 0
+    assign link = tabs.first.settings.collection.url | default: collections.all.url
+  endif
+-%}
+
+{%- if tabs.size > 0 or request.design_mode -%}
+<div class="fdx flp fdx-section">
+  <div class="fdx-wrap">
+    <section class="flp-block" data-flp-tabs>
+      {%- render 'forma-landing-head', title: s.title, link_label: s.link_label, link: link, note: '', text: s.text -%}
+
+      {%- if tab_count > 1 -%}
+        <div class="flp-tabs" role="group" aria-label="{{ s.title | escape }}">
+          {%- if show_followed -%}
+            <button type="button" class="fdx-pill fdx-pill--sm fdx-pill--quiet" data-flp-tab="followed" aria-pressed="false" hidden>{{ s.followed_label | escape }}<span class="flp-tabs__count" data-flp-followed-count></span></button>
+          {%- endif -%}
+          {%- for block in tabs -%}
+            <button type="button" class="fdx-pill fdx-pill--sm fdx-pill--quiet" data-flp-tab="{{ block.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}>
+              {{- block.settings.label | default: block.settings.collection.title | default: 'All' | escape -}}
+              {%- if s.show_counts and block.settings.collection != blank and block.settings.products == blank -%}<span class="flp-tabs__count">{{ block.settings.collection.products_count }}</span>{%- endif -%}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if show_followed -%}
+        <div class="flp-panel" data-flp-panel="followed" data-flp-followed data-limit="{{ s.product_count }}" hidden>
+          <div class="flp-cards" style="--fdx-cols: {{ s.columns }}" data-flp-followed-grid></div>
+        </div>
+      {%- endif -%}
+
+      {%- for block in tabs -%}
+        <div class="flp-panel" data-flp-panel="{{ block.id }}"{% unless forloop.first %} hidden{% endunless %}>
+          {%- liquid
+            assign tab_products = block.settings.products
+            assign tab_collection = block.settings.collection
+            if tab_collection == blank and tab_products == blank
+              assign tab_collection = collections.all
+            endif
+            if s.newest_first and tab_products == blank
+              assign tab_products = tab_collection.products | sort: 'published_at' | reverse
+            endif
+          -%}
+          {%- render 'forma-discover-products', products: tab_products, collection: tab_collection, limit: s.product_count, cols: s.columns -%}
+        </div>
+      {%- endfor -%}
+
+      {%- if tabs.size == 0 and request.design_mode -%}
+        {%- render 'forma-discover-products', limit: s.product_count, cols: s.columns -%}
+      {%- endif -%}
+    </section>
+  </div>
+</div>
+{%- endif -%}
+
+{%- if show_followed -%}
+  <script src="{{ 'forma-for-you-engine.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Landing: products",
+  "class": "flp-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "The Forma Edit" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "link_label", "label": "Link text", "default": "View all" },
+    { "type": "url", "id": "link", "label": "Link", "info": "Empty: the first tab's collection." },
+    { "type": "range", "id": "product_count", "label": "Products", "min": 2, "max": 12, "step": 1, "default": 8 },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 6, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "newest_first", "label": "Newest first", "default": false, "info": "Sorts each tab by publish date, for New arrivals." },
+    { "type": "checkbox", "id": "show_counts", "label": "Show the number of products on tabs", "default": true },
+    { "type": "header", "content": "Members" },
+    { "type": "checkbox", "id": "show_followed", "label": "Show \"Your brands\" tab for members", "default": false, "info": "The newest pieces from the brands a member follows. Opens first, and is hidden when there are none." },
+    { "type": "text", "id": "followed_label", "label": "Tab name", "default": "Your brands" },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Name", "info": "Empty: the collection's name." },
+        { "type": "collection", "id": "collection", "label": "Collection", "info": "Empty: all products." },
+        { "type": "product_list", "id": "products", "label": "Or pick products", "limit": 12 }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Landing: products", "blocks": [ { "type": "tab" } ] }
+  ]
+}
+{% endschema %}

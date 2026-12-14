@@ -1,0 +1,8 @@
+{%- comment -%}
+  Shared files for the landing page sections (Landing: …).
+  Builds on the Discover look (forma-discover.css) and spacing settings.
+  The scripts guard themselves, so linking them from every section is safe.
+{%- endcomment -%}
+{%- render 'forma-discover-assets', section: section -%}
+{{- 'forma-landing.css' | asset_url | stylesheet_tag -}}
+<script src="{{ 'forma-landing.js' | asset_url }}" defer></script>

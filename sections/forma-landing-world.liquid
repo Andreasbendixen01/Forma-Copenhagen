@@ -1,0 +1,102 @@
+{%- comment -%}
+  LANDING — THE WORLD OF FORMA
+  Six ways into Forma. On desktop two rows of three; the tile under the
+  mouse grows and shows its line. On phones a row you swipe.
+{%- endcomment -%}
+{%- render 'forma-landing-assets', section: section -%}
+{%- assign s = section.settings -%}
+
+<div class="fdx flp fdx-section">
+  <div class="fdx-wrap">
+    <section class="flp-block">
+      {%- render 'forma-landing-head', title: s.title, note: s.note, link_label: '', link: '' -%}
+      <div class="flp-world">
+        <div class="flp-world__row">
+          {%- for block in section.blocks limit: 3 -%}
+              {%- assign b = block.settings -%}
+              <a class="flp-world__tile fdx-media"{% if b.link != blank %} href="{{ b.link }}"{% endif %} {{ block.shopify_attributes }}>
+                {%- if b.image != blank -%}
+                  {{- b.image | image_url: width: 1800 | image_tag: widths: '500,800,1100,1400,1800', sizes: '(max-width: 749px) 45vw, 50vw', loading: 'lazy', alt: '', style: b.position -}}
+                {%- elsif request.design_mode -%}
+                  <span class="fdx-placeholder">{{ 'lifestyle-2' | placeholder_svg_tag }}</span>
+                {%- endif -%}
+                <span class="flp-world__shade" aria-hidden="true"></span>
+                <span class="flp-world__copy">
+                  <span class="flp-world__title">{{ b.title | escape }}</span>
+                  {%- if b.text != blank -%}<span class="flp-world__text">{{ b.text | escape }} <span aria-hidden="true">→</span></span>{%- endif -%}
+                </span>
+              </a>
+          {%- endfor -%}
+        </div>
+        {%- if section.blocks.size > 3 -%}
+          <div class="flp-world__row">
+            {%- for block in section.blocks offset: 3 -%}
+              {%- assign b = block.settings -%}
+              <a class="flp-world__tile fdx-media"{% if b.link != blank %} href="{{ b.link }}"{% endif %} {{ block.shopify_attributes }}>
+                {%- if b.image != blank -%}
+                  {{- b.image | image_url: width: 1800 | image_tag: widths: '500,800,1100,1400,1800', sizes: '(max-width: 749px) 45vw, 50vw', loading: 'lazy', alt: '', style: b.position -}}
+                {%- elsif request.design_mode -%}
+                  <span class="fdx-placeholder">{{ 'lifestyle-2' | placeholder_svg_tag }}</span>
+                {%- endif -%}
+                <span class="flp-world__shade" aria-hidden="true"></span>
+                <span class="flp-world__copy">
+                  <span class="flp-world__title">{{ b.title | escape }}</span>
+                  {%- if b.text != blank -%}<span class="flp-world__text">{{ b.text | escape }} <span aria-hidden="true">→</span></span>{%- endif -%}
+                </span>
+              </a>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </section>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Landing: the world",
+  "class": "flp-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "The world of Forma" },
+    { "type": "text", "id": "note", "label": "Note on the right", "default": "Six ways in" },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Wardrobe" },
+        { "type": "text", "id": "text", "label": "Line", "default": "Clothes to keep, from houses we trust" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        {
+          "type": "select", "id": "position", "label": "Focus of the image", "default": "object-position: 50% 50%",
+          "options": [
+            { "value": "object-position: 50% 50%", "label": "Centre" },
+            { "value": "object-position: 50% 20%", "label": "Top" },
+            { "value": "object-position: 50% 80%", "label": "Bottom" },
+            { "value": "object-position: 25% 50%", "label": "Left" },
+            { "value": "object-position: 75% 50%", "label": "Right" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Landing: the world",
+      "blocks": [
+        { "type": "tile", "settings": { "title": "Wardrobe", "text": "Clothes to keep, from houses we trust" } },
+        { "type": "tile", "settings": { "title": "The Lifestyle", "text": "Skin, body and scent" } },
+        { "type": "tile", "settings": { "title": "The Home", "text": "Objects for slower days" } },
+        { "type": "tile", "settings": { "title": "The Form", "text": "The brands and the people behind them" } },
+        { "type": "tile", "settings": { "title": "Places", "text": "Where we eat, drink and stay" } },
+        { "type": "tile", "settings": { "title": "Journal", "text": "Stories from the world of Forma" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

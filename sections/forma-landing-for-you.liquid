@@ -1,0 +1,38 @@
+{%- comment -%}
+  LANDING — FOR YOU (members)
+  A row of the member's own picks from the For You engine, each with the
+  reason it is here. Hidden for guests, and hidden if there are no picks.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+
+{%- if customer -%}
+{%- render 'forma-landing-assets', section: section -%}
+<div class="fdx flp fdx-section" data-flp-for-you data-limit="{{ s.product_count }}" hidden>
+  <div class="fdx-wrap">
+    <section class="flp-block">
+      {%- assign fy_link = s.link | default: '/pages/your-forma-for-you' -%}
+      {%- render 'forma-landing-head', title: s.title, link_label: s.link_label, link: fy_link, note: '', text: s.text -%}
+      <div class="flp-cards" style="--fdx-cols: {{ s.product_count }}" data-flp-for-you-grid></div>
+    </section>
+  </div>
+</div>
+<script src="{{ 'forma-for-you-engine.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Landing: For You",
+  "class": "flp-section",
+  "settings": [
+    { "type": "paragraph", "content": "Shown to signed-in members only, with picks from their own For You." },
+    { "type": "text", "id": "title", "label": "Heading", "default": "For You" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Picked for you, from what you save and the brands you follow.</p>" },
+    { "type": "text", "id": "link_label", "label": "Link text", "default": "Open For You" },
+    { "type": "url", "id": "link", "label": "Link", "info": "Empty: the For You page." },
+    { "type": "range", "id": "product_count", "label": "Products", "min": 3, "max": 5, "step": 1, "default": 4 },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Landing: For You" } ]
+}
+{% endschema %}

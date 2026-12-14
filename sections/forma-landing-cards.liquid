@@ -1,0 +1,79 @@
+{%- comment -%}
+  LANDING — NOW IN THE FORM
+  Two (or three) wide cards side by side: e.g. the newest brand on Forma
+  and the latest film from Behind the Brands. A card is light or dark,
+  and can show a play button.
+{%- endcomment -%}
+{%- render 'forma-landing-assets', section: section -%}
+{%- assign s = section.settings -%}
+
+{%- if section.blocks.size > 0 -%}
+<div class="fdx flp fdx-section">
+  <div class="fdx-wrap">
+    <section class="flp-block">
+      {%- render 'forma-landing-head', title: s.title, link_label: s.link_label, link: s.link, note: '', text: '' -%}
+      <div class="flp-cards-row{% if section.blocks.size == 1 %} flp-cards-row--single{% endif %}" style="--flp-n: {{ section.blocks.size }}">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          <a class="flp-card flp-card--{{ b.style }}"{% if b.link != blank %} href="{{ b.link }}"{% endif %} {{ block.shopify_attributes }}>
+            <span class="flp-card__media fdx-media">
+              {%- if b.image != blank -%}
+                {{- b.image | image_url: width: 1600 | image_tag: widths: '600,900,1200,1600', sizes: '(max-width: 749px) 85vw, 50vw', loading: 'lazy', alt: '' -}}
+              {%- elsif request.design_mode -%}
+                <span class="fdx-placeholder">{{ 'lifestyle-2' | placeholder_svg_tag }}</span>
+              {%- endif -%}
+              {%- if b.play -%}<span class="flp-card__play" aria-hidden="true">{%- render 'forma-play-icon' -%}</span>{%- endif -%}
+            </span>
+            <span class="flp-card__body">
+              {%- if b.label != blank -%}<span class="fdx-label flp-card__label">{{ b.label | escape }}</span>{%- endif -%}
+              {%- if b.title != blank -%}<span class="flp-card__title">{{ b.title | escape }}</span>{%- endif -%}
+              {%- if b.text != blank -%}<span class="flp-card__text">{{ b.text | escape }}</span>{%- endif -%}
+              {%- if b.link_label != blank -%}<span class="flp-card__more">{{ b.link_label | escape }} <span aria-hidden="true">→</span></span>{%- endif -%}
+            </span>
+          </a>
+        {%- endfor -%}
+      </div>
+    </section>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Landing: feature cards",
+  "class": "flp-section",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Now in The Form" },
+    { "type": "text", "id": "link_label", "label": "Link text", "default": "The Form" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "select", "id": "style", "label": "Colour", "default": "light", "options": [ { "value": "light", "label": "Light" }, { "value": "dark", "label": "Dark" } ] },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "checkbox", "id": "play", "label": "Show a play button", "default": false, "info": "For a film. Link the card to the film, e.g. /pages/behind-the-brands#film-name." },
+        { "type": "text", "id": "label", "label": "Small label", "default": "New on Forma" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Brand name" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "link_label", "label": "Link text", "default": "Meet the brand" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Landing: feature cards",
+      "blocks": [
+        { "type": "card", "settings": { "style": "light", "label": "New on Forma", "title": "Brand name", "link_label": "Meet the brand" } },
+        { "type": "card", "settings": { "style": "dark", "play": true, "label": "Behind the Brands · Latest film", "title": "Film title", "link_label": "Watch the film" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

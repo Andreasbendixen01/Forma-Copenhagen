@@ -1,0 +1,61 @@
+{%- comment -%}
+  LANDING — WELCOME (members)
+  "Welcome back, Mira." with two small live notes:
+  - My Desires: a saved piece that is reduced now (from the member's own
+    saved products), otherwise how many pieces are saved
+  - Passport: level and points from the customer account
+  Hidden for guests.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+
+{%- if customer -%}
+{%- render 'forma-landing-assets', section: section -%}
+<div class="fdx flp fdx-section">
+  <div class="fdx-wrap">
+    <section
+      class="flp-welcome"
+      data-flp-welcome
+      data-points="{{ customer.metafields.forma.points.value }}"
+      data-tier="{{ customer.metafields.forma.tier.value | default: 'member' }}"
+    >
+      {%- assign greeting = s.title | replace: '{name}', customer.first_name -%}
+      {%- if customer.first_name == blank -%}
+        {%- assign greeting = s.title | replace: ', {name}', '' | replace: ' {name}', '' | replace: '{name}', '' -%}
+      {%- endif -%}
+      <h2 class="fdx-serif flp-welcome__title">{{ greeting | escape }}</h2>
+      <div class="flp-welcome__notes">
+        <a class="flp-welcome__note" href="{{ s.desires_link | default: '/pages/your-forma-my-desires' }}" data-flp-desires>
+          <span class="flp-welcome__thumb" data-flp-desires-thumb hidden></span>
+          <span class="flp-welcome__lines">
+            <span class="fdx-label">My Desires</span>
+            <span class="flp-welcome__line" data-flp-desires-line>The pieces you save, in one place</span>
+          </span>
+        </a>
+        <a class="flp-welcome__note" href="{{ s.passport_link | default: '/pages/your-forma-passport' }}">
+          <span class="flp-welcome__lines">
+            <span class="fdx-label">Passport</span>
+            <span class="flp-welcome__line" data-flp-passport-line>Your level and benefits</span>
+          </span>
+        </a>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="{{ 'forma-for-you-engine.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Landing: member welcome",
+  "class": "flp-section",
+  "settings": [
+    { "type": "paragraph", "content": "Shown to signed-in members only." },
+    { "type": "text", "id": "title", "label": "Greeting", "default": "Welcome back, {name}.", "info": "{name} is the member's first name." },
+    { "type": "url", "id": "desires_link", "label": "My Desires page" },
+    { "type": "url", "id": "passport_link", "label": "Passport page" },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 4 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "Landing: member welcome" } ]
+}
+{% endschema %}

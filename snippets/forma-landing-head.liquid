@@ -1,0 +1,19 @@
+{%- comment -%}
+  Section heading for the landing page: serif title on a thin line,
+  a link or a short note on the right, and an optional line of text below.
+
+  title, link_label, link, note, text
+{%- endcomment -%}
+{%- if title != blank -%}
+  <div class="flp-head">
+    <h2 class="fdx-serif flp-head__title">{{ title | escape }}</h2>
+    {%- if link_label != blank and link != blank -%}
+      <a class="flp-head__link" href="{{ link }}">{{ link_label | escape }} <span aria-hidden="true">→</span></a>
+    {%- elsif note != blank -%}
+      <span class="flp-head__note">{{ note | escape }}</span>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+{%- if text != blank -%}
+  <div class="fdx-text flp-head__text">{{ text }}</div>
+{%- endif -%}
