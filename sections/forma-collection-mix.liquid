@@ -10,6 +10,7 @@
 
 {%- liquid
   assign max_products = section.settings.max_products
+  assign per_page = section.settings.products_per_page | default: 60
   assign seen = ','
   assign shown = 0
   assign vendor_json = ''
@@ -354,6 +355,23 @@
   }
   @keyframes fcm-show { to { opacity: 1; } }
 
+  /* Sider: kun én side produkter ad gangen. Før scriptet har kørt, vises kun de første. */
+  #shopify-section-{{ section.id }} .fcm__grid:not(.is-paged) > product-card:nth-child(n+{{ per_page | plus: 1 }}),
+  #shopify-section-{{ section.id }} .fcm__grid > product-card.fcm-off {
+    display: none !important;
+  }
+  #shopify-section-{{ section.id }} .collection-toolbar,
+  #shopify-section-{{ section.id }} .fcm__grid {
+    scroll-margin-top: calc(var(--sticky-area-height, 0px) + 16px);
+  }
+  #shopify-section-{{ section.id }} .fcm__pagination {
+    display: grid;
+    width: fit-content;
+    margin: clamp(36px, 5vw, 64px) auto 0;
+  }
+  #shopify-section-{{ section.id }} .fcm__pagination:empty { display: none; }
+  #shopify-section-{{ section.id }} .fcm__pagination .pagination__link { cursor: pointer; }
+
   #shopify-section-{{ section.id }} .fcm__empty {
     padding: 60px 0;
     text-align: center;
@@ -470,10 +488,13 @@
             collection-mobile-layout="{{ products_mobile_grid_mode }}"
             collection-desktop-layout="{{ products_desktop_grid_mode }}"
             data-fcm-sort="{% if mix_now %}mixed{% else %}collection{% endif %}"
+            data-fcm-per-page="{{ per_page }}"
+            data-fcm-seed="{{ collection.handle | default: section.id | escape }}"
           >
             {{ cards }}
           </product-list>
           <script type="application/json" data-fcm-vendors>[{{ vendor_json | remove_first: ',' }}]</script>
+          <nav class="pagination fcm__pagination" role="navigation" aria-label="{{ 'general.accessibility.pagination' | t | escape }}" data-fcm-pagination></nav>
         </div>
       </div>
     {%- else -%}
@@ -487,52 +508,165 @@
     var section = document.getElementById('shopify-section-{{ section.id }}');
     if (!section) return;
 
-    function mix() {
-    var grid = section.querySelector('.fcm__grid');
-    if (!grid || grid.getAttribute('data-fcm-sort') !== 'mixed' || grid.classList.contains('is-mixed')) return;
-
-    var vendors = [];
-    try { vendors = JSON.parse(section.querySelector('[data-fcm-vendors]').textContent); } catch (e) {}
-    var cards = Array.prototype.slice.call(grid.querySelectorAll(':scope > product-card'));
-
-    /* Tilfældig rækkefølge ved hver sidevisning. Det samme brand står aldrig to gange i træk,
-       og brands med mange produkter spredes ud over hele siden. Intet fast mønster. */
-    var items = cards.map(function (card, i) { return { card: card, vendor: vendors[i] || '' }; });
-    for (var i = items.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var tmp = items[i]; items[i] = items[j]; items[j] = tmp;
-    }
-    var left = {};
-    items.forEach(function (item) { left[item.vendor] = (left[item.vendor] || 0) + 1; });
-    var result = [];
-    while (items.length) {
-      var last = result.length ? result[result.length - 1].vendor : null;
-      var options = [];
-      var total = 0;
-      for (var k = 0; k < items.length; k++) {
-        if (items[k].vendor !== last) { options.push(k); total += left[items[k].vendor]; }
+    /* Dagens dato i dansk tid (fx "2026-12-14"). Rækkefølgen skifter kl. 00:00 og er den samme hele dagen, for alle. */
+    function today() {
+      try {
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Copenhagen', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      } catch (e) {
+        var d = new Date();
+        return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
       }
-      var pick = 0;
-      if (options.length) {
-        var r = Math.random() * total;
-        pick = options[options.length - 1];
-        for (var m = 0; m < options.length; m++) {
-          r -= left[items[options[m]].vendor];
-          if (r <= 0) { pick = options[m]; break; }
+    }
+
+    /* Tilfældighedsgenerator med fast startværdi: samme dato giver samme rækkefølge. */
+    function seededRandom(text) {
+      var h = 1779033703 ^ text.length;
+      for (var i = 0; i < text.length; i++) {
+        h = Math.imul(h ^ text.charCodeAt(i), 3432918353);
+        h = (h << 13) | (h >>> 19);
+      }
+      var a = h >>> 0;
+      return function () {
+        a = (a + 0x6D2B79F5) | 0;
+        var t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function mix(grid) {
+      if (grid.getAttribute('data-fcm-sort') !== 'mixed' || grid.classList.contains('is-mixed')) return;
+
+      var vendors = [];
+      try { vendors = JSON.parse(section.querySelector('[data-fcm-vendors]').textContent); } catch (e) {}
+      var cards = Array.prototype.slice.call(grid.querySelectorAll(':scope > product-card'));
+      var random = seededRandom(today() + '|' + (grid.getAttribute('data-fcm-seed') || ''));
+
+      /* Tilfældig rækkefølge pr. dag. Det samme brand står aldrig to gange i træk,
+         og brands med mange produkter spredes ud over hele siden. Intet fast mønster. */
+      var items = cards.map(function (card, i) { return { card: card, vendor: vendors[i] || '' }; });
+      for (var i = items.length - 1; i > 0; i--) {
+        var j = Math.floor(random() * (i + 1));
+        var tmp = items[i]; items[i] = items[j]; items[j] = tmp;
+      }
+      var left = {};
+      items.forEach(function (item) { left[item.vendor] = (left[item.vendor] || 0) + 1; });
+      var result = [];
+      while (items.length) {
+        var last = result.length ? result[result.length - 1].vendor : null;
+        var options = [];
+        var total = 0;
+        for (var k = 0; k < items.length; k++) {
+          if (items[k].vendor !== last) { options.push(k); total += left[items[k].vendor]; }
         }
+        var pick = 0;
+        if (options.length) {
+          var r = random() * total;
+          pick = options[options.length - 1];
+          for (var m = 0; m < options.length; m++) {
+            r -= left[items[options[m]].vendor];
+            if (r <= 0) { pick = options[m]; break; }
+          }
+        }
+        var chosen = items.splice(pick, 1)[0];
+        left[chosen.vendor] -= 1;
+        result.push(chosen);
       }
-      var chosen = items.splice(pick, 1)[0];
-      left[chosen.vendor] -= 1;
-      result.push(chosen);
-    }
-    result.forEach(function (item) { grid.appendChild(item.card); });
-    grid.classList.add('is-mixed');
+      result.forEach(function (item) { grid.appendChild(item.card); });
+      grid.classList.add('is-mixed');
     }
 
-    mix();
-    /* Når man vælger sortering i bjælken, henter temaet sektionen igen. Vælges "Anbefalet", blandes der igen. */
+    /* Sider (?p=2 osv.). Alle produkter er allerede hentet, så skift af side sker med det samme. */
+    function pageFromUrl() {
+      var n = parseInt(new URLSearchParams(window.location.search).get('p'), 10);
+      return n > 0 ? n : 1;
+    }
+
+    function setUrl(page) {
+      var url = new URL(window.location.href);
+      if (page > 1) { url.searchParams.set('p', page); } else { url.searchParams.delete('p'); }
+      history.pushState({ fcmPage: page }, '', url.toString());
+    }
+
+    function link(label, page, aria, current) {
+      if (current) {
+        return '<span class="pagination__link pagination__link--disabled h6" aria-current="page">' + label + '</span>';
+      }
+      return '<a class="pagination__link h6" href="?p=' + page + '" data-fcm-page="' + page + '" aria-label="' + aria + '">' + label + '</a>';
+    }
+
+    {%- capture fcm_prev -%}{%- render 'icon' with 'chevron-left', width: 11, direction_aware: true -%}{%- endcapture -%}
+    {%- capture fcm_next -%}{%- render 'icon' with 'chevron-right', width: 11, direction_aware: true -%}{%- endcapture -%}
+    var chevronLeft = {{ fcm_prev | strip | json }};
+    var chevronRight = {{ fcm_next | strip | json }};
+
+    function showPage(grid, page) {
+      var nav = section.querySelector('[data-fcm-pagination]');
+      var cards = Array.prototype.slice.call(grid.querySelectorAll(':scope > product-card'));
+      var per = parseInt(grid.getAttribute('data-fcm-per-page'), 10) || 60;
+      var pages = Math.max(1, Math.ceil(cards.length / per));
+      if (page > pages) page = pages;
+
+      cards.forEach(function (card, i) {
+        card.classList.toggle('fcm-off', i < (page - 1) * per || i >= page * per);
+      });
+      grid.classList.add('is-paged');
+
+      if (!nav) return page;
+      if (pages < 2) { nav.innerHTML = ''; return page; }
+      var html = '';
+      if (page > 1) html += link(chevronLeft, page - 1, 'Side ' + (page - 1), false);
+      for (var n = 1; n <= pages; n++) {
+        if (pages > 7 && n !== 1 && n !== pages && Math.abs(n - page) > 1) {
+          if (n === 2 || n === pages - 1) html += '<span class="pagination__link pagination__link--disabled h6">…</span>';
+          continue;
+        }
+        html += link(n, n, 'Side ' + n, n === page);
+      }
+      if (page < pages) html += link(chevronRight, page + 1, 'Side ' + (page + 1), false);
+      nav.innerHTML = html;
+      return page;
+    }
+
+    function init(page) {
+      var grid = section.querySelector('.fcm__grid');
+      if (!grid) return;
+      if (grid.__fcmReady) return;
+      grid.__fcmReady = true;
+      mix(grid);
+      showPage(grid, page);
+    }
+
+    init(pageFromUrl());
+
+    section.addEventListener('click', function (event) {
+      var a = event.target.closest('[data-fcm-page]');
+      if (!a || !section.contains(a)) return;
+      event.preventDefault();
+      var grid = section.querySelector('.fcm__grid');
+      if (!grid) return;
+      var page = showPage(grid, parseInt(a.getAttribute('data-fcm-page'), 10) || 1);
+      setUrl(page);
+      (section.querySelector('.collection-toolbar') || grid).scrollIntoView({ block: 'start' });
+    });
+
+    window.addEventListener('popstate', function () {
+      var grid = section.querySelector('.fcm__grid');
+      if (grid) showPage(grid, pageFromUrl());
+    });
+
+    /* Når man vælger sortering i bjælken, henter temaet sektionen igen. Så starter vi på side 1. */
     if (!section.__fcmObserver) {
-      section.__fcmObserver = new MutationObserver(function () { mix(); });
+      section.__fcmObserver = new MutationObserver(function () {
+        var grid = section.querySelector('.fcm__grid');
+        if (!grid || grid.__fcmReady) return;
+        if (pageFromUrl() > 1) {
+          var url = new URL(window.location.href);
+          url.searchParams.delete('p');
+          history.replaceState(history.state, '', url.toString());
+        }
+        init(1);
+      });
       section.__fcmObserver.observe(section, { childList: true });
     }
   })();
@@ -566,7 +700,7 @@
       "label": "Sortering",
       "options": [
         { "value": "collection", "label": "Som collection" },
-        { "value": "mixed", "label": "Blandede brands (tilfældig)" }
+        { "value": "mixed", "label": "Blandede brands (ny rækkefølge hver dag)" }
       ],
       "default": "mixed"
     },
@@ -591,11 +725,21 @@
     {
       "type": "range",
       "id": "max_products",
-      "label": "Maks. antal produkter",
+      "label": "Maks. antal produkter i alt",
+      "info": "Shopify kan højst hente 250 produkter til én side.",
       "min": 10,
       "max": 250,
       "step": 5,
       "default": 250
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Produkter pr. side",
+      "min": 12,
+      "max": 120,
+      "step": 4,
+      "default": 60
     },
     {
       "type": "header",
