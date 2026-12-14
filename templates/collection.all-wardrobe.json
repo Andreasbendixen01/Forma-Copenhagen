@@ -165,7 +165,7 @@
         "mixed_label": "Anbefalet",
         "show_sort_by": true,
         "show_grid_mode_selector": true,
-        "max_products": 40,
+        "max_products": 250,
         "show_breadcrumb": true,
         "show_intro": true,
         "show_description": true,
