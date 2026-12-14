@@ -62,7 +62,8 @@
         "film_button": "Se filmen",
         "space_top": 64,
         "space_bottom": 64
-      }
+      },
+      "disabled": true
     },
     "questions": {
       "type": "forma-people-questions",
@@ -120,61 +121,6 @@
         "space_bottom": 64
       }
     },
-    "stories": {
-      "type": "forma-places-grid",
-      "blocks": {
-        "place_reeMYr": {
-          "type": "place",
-          "settings": {
-            "name": "",
-            "kind": "",
-            "area": "",
-            "meta": "",
-            "text": "",
-            "geo": "",
-            "tags": "",
-            "action": "",
-            "link": "",
-            "new_tab": false
-          }
-        }
-      },
-      "block_order": [
-        "place_reeMYr"
-      ],
-      "settings": {
-        "style": "guide",
-        "heading": "Alle historier",
-        "note": "[count] founders",
-        "columns": 3,
-        "ratio": "3-2",
-        "show_first": 0,
-        "more_label": "Se alle [count] steder",
-        "show_map": false,
-        "map_heading": "På kortet",
-        "map_note": "[count] places in Copenhagen",
-        "map_place_label": "Se stedet",
-        "map_style": "light",
-        "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-        "tiles_credit": "© OpenStreetMap contributors",
-        "show_kind_filter": true,
-        "kind_label": "Kategori",
-        "all_label": "Alle",
-        "show_tag_filter": false,
-        "tag_label": "Godt til",
-        "any_label": "Når som helst",
-        "none_text": "Der er endnu ingen historier i denne kategori.",
-        "show_areas": false,
-        "areas_heading": "Efter bydel",
-        "areas_note": "København",
-        "empty_title": "De første historier er ved at blive skrevet.",
-        "empty_text": "Grundlæggerne bag brands på Forma, med deres egne ord. Følg et brand, så får du besked, når historien udkommer.",
-        "empty_button": "",
-        "empty_link": "",
-        "space_top": 0,
-        "space_bottom": 64
-      }
-    },
     "links": {
       "type": "forma-link-cards",
       "blocks": {
@@ -219,13 +165,93 @@
         "space_top": 0,
         "space_bottom": 64
       }
+    },
+    "brand_stories": {
+      "type": "forma-people-stories",
+      "blocks": {
+        "story_0": {
+          "type": "story",
+          "settings": {
+            "brand": "",
+            "category": "",
+            "year": "",
+            "place": "",
+            "founder": "",
+            "role": "",
+            "quote": "",
+            "text": "",
+            "duration": "",
+            "shop_link": "",
+            "story_link": ""
+          }
+        },
+        "story_1": {
+          "type": "story",
+          "settings": {
+            "brand": "",
+            "category": "",
+            "year": "",
+            "place": "",
+            "founder": "",
+            "role": "",
+            "quote": "",
+            "text": "",
+            "duration": "",
+            "shop_link": "",
+            "story_link": ""
+          }
+        },
+        "story_2": {
+          "type": "story",
+          "settings": {
+            "brand": "",
+            "category": "",
+            "year": "",
+            "place": "",
+            "founder": "",
+            "role": "",
+            "quote": "",
+            "text": "",
+            "duration": "",
+            "shop_link": "",
+            "story_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "story_0",
+        "story_1",
+        "story_2"
+      ],
+      "settings": {
+        "show_index": true,
+        "index_label": "I dette nummer",
+        "index_unit": "brands",
+        "excerpt_chip": "Uddrag · afspilles uden lyd",
+        "full_label": "Se hele interviewet",
+        "close_label": "Luk",
+        "since_label": "Siden",
+        "founded_label": "Grundlagt",
+        "based_label": "Baseret i",
+        "makes_label": "Laver",
+        "shop_label": "Shop",
+        "story_label": "Læs historien",
+        "products_label": "Fra [brand] på Forma",
+        "see_all": "Se alle",
+        "show_first": 3,
+        "more_label": "Vis flere historier",
+        "empty_title": "De første historier er ved at blive filmet.",
+        "empty_text": "Grundlæggerne bag brands på Forma, med deres egne ord. Følg et brand, så får du besked, når historien udkommer.",
+        "space_top": 32,
+        "space_bottom": 64
+      }
     }
   },
   "order": [
     "intro",
     "lead",
+    "brand_stories",
     "questions",
-    "stories",
     "links"
   ]
 }

@@ -302,11 +302,62 @@
     openDialog(dlg, b);
   });
 
+  /* ---------- People: brand stories (silent excerpts, show more) ---------- */
+  function initStories(root) {
+    if (root.__fppStories) return;
+    root.__fppStories = true;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var clips = root.querySelectorAll('video.fpp-story__clip');
+    clips.forEach(function (v) {
+      v.muted = true;
+      v.setAttribute('muted', '');
+      v.setAttribute('aria-hidden', 'true');
+      v.setAttribute('tabindex', '-1');
+      v.addEventListener('playing', function () { v.classList.add('is-on'); });
+    });
+    if (!calm && clips.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var v = en.target;
+          if (en.isIntersecting) {
+            var p = v.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            v.pause();
+          }
+        });
+      }, { threshold: 0.5 });
+      clips.forEach(function (v) { io.observe(v); });
+    }
+    function showAll() {
+      root.querySelectorAll('[data-fpp-more-item]').forEach(function (el) { el.hidden = false; });
+      var more = root.querySelector('[data-fpp-more]');
+      if (more) more.parentNode.hidden = true;
+    }
+    var more = root.querySelector('[data-fpp-more]');
+    if (more) more.addEventListener('click', function () {
+      var first = root.querySelector('[data-fpp-more-item][hidden]');
+      showAll();
+      if (first) {
+        var b = first.querySelector('h2');
+        if (b) { b.setAttribute('tabindex', '-1'); b.focus({ preventScroll: true }); }
+        first.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+    root.querySelectorAll('[data-fpp-jump]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var el = document.getElementById((a.getAttribute('href') || '').slice(1));
+        if (el && el.hidden) showAll();
+      });
+    });
+  }
+
   function run(scope) {
     (scope || document).querySelectorAll('[data-fcp-grid]').forEach(initGrid);
     (scope || document).querySelectorAll('[data-fcp-map]').forEach(initMap);
     (scope || document).querySelectorAll('[data-fpp-film]').forEach(initFilm);
     (scope || document).querySelectorAll('[data-fpp-dialog]').forEach(initDialog);
+    (scope || document).querySelectorAll('[data-fpp-stories]').forEach(initStories);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { run(); });
   else run();

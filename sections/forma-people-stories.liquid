@@ -1,0 +1,249 @@
+{%- comment -%}
+  PEOPLE — BRAND STORIES
+  One section per brand, stacked down the page: a short silent excerpt that
+  plays when it scrolls into view, the full interview in a pop-up, the founder's
+  quote, a few facts, links and the brand's products on Forma.
+  Add one "Brand story" block per brand. A story shows once it has a brand name.
+{%- endcomment -%}
+{%- render 'forma-places-assets', section: section -%}
+{%- liquid
+  assign s = section.settings
+  assign live = 0
+  for block in section.blocks
+    if block.settings.brand != blank
+      assign live = live | plus: 1
+    endif
+  endfor
+  assign shown = live
+  if request.design_mode
+    assign shown = section.blocks.size
+  endif
+-%}
+
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    {%- if shown > 0 -%}
+    <div class="fpp-stories" data-fpp-stories>
+      {%- if s.show_index and shown > 1 -%}
+        <nav class="fpp-index" aria-label="{{ s.index_label | escape }}">
+          <span class="fdx-label fpp-index__label">{{ s.index_label | escape }} · {{ shown }} {{ s.index_unit | escape }}</span>
+          <ol class="fpp-index__list">
+            {%- assign n = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- assign b = block.settings -%}
+              {%- if b.brand == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+              {%- assign n = n | plus: 1 -%}
+              {%- assign thumb = b.image -%}
+              {%- if thumb == blank and b.excerpt != blank -%}{%- assign thumb = b.excerpt.preview_image -%}{%- endif -%}
+              <li>
+                <a class="fpp-index__item" href="#story-{{ block.id }}" data-fpp-jump>
+                  <span class="fdx-media fpp-index__img">
+                    {%- if thumb != blank -%}{{- thumb | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' -}}{%- else -%}<span class="fdx-placeholder">{{ 'lifestyle-1' | placeholder_svg_tag }}</span>{%- endif -%}
+                  </span>
+                  <span class="fpp-index__txt">
+                    <span class="fdx-label">{% if n < 10 %}0{% endif %}{{ n }}{% if b.duration != blank %} · {{ b.duration | escape }}{% endif %}</span>
+                    <span class="fpp-index__name">{{ b.brand | default: 'Brand name' | escape }}</span>
+                  </span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ol>
+        </nav>
+      {%- endif -%}
+
+      {%- assign n = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- if b.brand == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+        {%- assign n = n | plus: 1 -%}
+        {%- liquid
+          assign brand = b.brand | default: 'Brand name'
+          assign num = n
+          if n < 10
+            assign num = '0' | append: n
+          endif
+          assign kind = ''
+          if b.video != blank
+            assign kind = 'shopify'
+          elsif b.video_url != blank
+            assign kind = b.video_url.type
+          endif
+          assign film_id = 'fpp-film-' | append: block.id
+          assign poster = b.image
+          if poster == blank and b.excerpt != blank
+            assign poster = b.excerpt.preview_image
+          endif
+          assign flip = false
+          assign half = n | modulo: 2
+          if half == 0
+            assign flip = true
+          endif
+          assign hidden = false
+          if n > s.show_first
+            assign hidden = true
+          endif
+          assign has_products = false
+          if b.products != blank and b.products.size > 0
+            assign has_products = true
+          endif
+          if b.collection != blank
+            assign has_products = true
+          endif
+        -%}
+        <section class="fpp-story{% if flip %} fpp-story--flip{% endif %}" id="story-{{ block.id }}" aria-labelledby="story-{{ block.id }}-name"{% if hidden %} hidden data-fpp-more-item{% endif %} {{ block.shopify_attributes }}>
+          <header class="fpp-story__head">
+            <span class="fpp-story__brand">
+              <span class="fdx-serif fpp-story__num">{{ num }}</span>
+              <h2 class="fpp-story__name" id="story-{{ block.id }}-name">{{ brand | escape }}</h2>
+            </span>
+            {%- capture meta -%}{{ b.category }}{% if b.category != blank and b.year != blank %} · {% endif %}{% if b.year != blank %}{{ s.since_label }} {{ b.year }}{% endif %}{%- endcapture -%}
+            {%- if meta != blank -%}<span class="fdx-label fpp-story__meta">{{ meta | escape }}</span>{%- endif -%}
+          </header>
+
+          <div class="fpp-story__top">
+            {%- capture media -%}
+              <span class="fdx-media fpp-story__img">
+                {%- if poster != blank -%}
+                  {{- poster | image_url: width: 1800 | image_tag: widths: '600,900,1200,1800', sizes: '(max-width: 699px) 100vw, 62vw', loading: 'lazy', alt: '' -}}
+                {%- else -%}
+                  <span class="fdx-placeholder">{{ 'lifestyle-2' | placeholder_svg_tag }}</span>
+                {%- endif -%}
+              </span>
+              {%- if b.excerpt != blank -%}
+                {{ b.excerpt | video_tag: muted: true, loop: true, playsinline: true, preload: 'none', class: 'fpp-story__clip' }}
+              {%- endif -%}
+              <span class="fpp-story__shade" aria-hidden="true"></span>
+              {%- if b.excerpt != blank and s.excerpt_chip != blank -%}
+                <span class="fpp-story__chip" aria-hidden="true">{{ s.excerpt_chip | escape }}</span>
+              {%- endif -%}
+              {%- if kind != '' or request.design_mode -%}
+                <span class="fpp-story__watch">
+                  <span class="fpp-story__playdot" aria-hidden="true">{%- render 'forma-play-icon' -%}</span>
+                  <span>{{ s.full_label | escape }}{% if b.duration != blank %} · {{ b.duration | escape }}{% endif %}</span>
+                </span>
+              {%- endif -%}
+            {%- endcapture -%}
+            {%- if kind != '' -%}
+              <button type="button" class="fpp-story__media" data-fpp-open="{{ film_id }}">{{ media }}</button>
+            {%- else -%}
+              <div class="fpp-story__media">{{ media }}</div>
+            {%- endif -%}
+
+            <div class="fpp-story__panel">
+              <div class="fpp-story__words">
+                {%- capture who -%}{{ b.founder }}{% if b.founder != blank and b.role != blank %} · {% endif %}{{ b.role }}{%- endcapture -%}
+                {%- if who != blank -%}<span class="fdx-label">{{ who | escape }}</span>{%- endif -%}
+                {%- if b.quote != blank -%}<p class="fdx-serif fpp-story__quote">{{ b.quote | escape }}</p>{%- endif -%}
+                {%- if b.text != blank -%}<p class="fpp-story__text">{{ b.text | escape }}</p>{%- endif -%}
+                {%- if request.design_mode and b.brand == blank -%}<p class="fpp-story__text">Add a brand name to show this story. Add a short silent clip as the excerpt and the full interview as the film.</p>{%- endif -%}
+              </div>
+              <div class="fpp-story__end">
+                {%- if b.year != blank or b.place != blank or b.category != blank -%}
+                  <dl class="fcp-facts">
+                    {%- if b.year != blank -%}<div class="fcp-fact"><dt>{{ s.founded_label | escape }}</dt><dd>{{ b.year | escape }}</dd></div>{%- endif -%}
+                    {%- if b.place != blank -%}<div class="fcp-fact"><dt>{{ s.based_label | escape }}</dt><dd>{{ b.place | escape }}</dd></div>{%- endif -%}
+                    {%- if b.category != blank -%}<div class="fcp-fact"><dt>{{ s.makes_label | escape }}</dt><dd>{{ b.category | escape }}</dd></div>{%- endif -%}
+                  </dl>
+                {%- endif -%}
+                {%- if b.shop_link != blank or b.story_link != blank -%}
+                  <div class="fcp-actions">
+                    {%- if b.shop_link != blank -%}<a class="fcp-btn fcp-btn--ink" href="{{ b.shop_link }}">{{ s.shop_label | escape }} {{ brand | escape }}</a>{%- endif -%}
+                    {%- if b.story_link != blank -%}<a class="fcp-btn" href="{{ b.story_link }}">{{ s.story_label | escape }}</a>{%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+
+          {%- if has_products or request.design_mode -%}
+            <div class="fpp-story__shop">
+              <div class="fpp-story__shophead">
+                <span class="fdx-label">{{ s.products_label | replace: '[brand]', brand | escape }}</span>
+                {%- if b.shop_link != blank and s.see_all != blank -%}<a class="fpp-story__all" href="{{ b.shop_link }}">{{ s.see_all | escape }}</a>{%- endif -%}
+              </div>
+              {%- render 'forma-discover-products', products: b.products, collection: b.collection, limit: 4, cols: 4, cols_mobile: 2 -%}
+            </div>
+          {%- endif -%}
+
+          {%- render 'forma-film-dialog', id: film_id, video: b.video, video_url: b.video_url, title: brand, close_label: s.close_label -%}
+        </section>
+      {%- endfor -%}
+
+      {%- if shown > s.show_first and s.more_label != blank -%}
+        <div class="fpp-stories__more">
+          <button type="button" class="fcp-btn fpp-stories__morebtn" data-fpp-more>{{ s.more_label | escape }}</button>
+        </div>
+      {%- endif -%}
+    </div>
+    {%- else -%}
+      {%- if s.empty_title != blank or s.empty_text != blank -%}
+        <div class="fpp-stories__empty">
+          {%- if s.empty_title != blank -%}<p class="fdx-serif fpp-stories__emptytitle">{{ s.empty_title | escape }}</p>{%- endif -%}
+          {%- if s.empty_text != blank -%}<p class="fpp-story__text">{{ s.empty_text | escape }}</p>{%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "People: brand stories",
+  "settings": [
+    { "type": "header", "content": "In this issue" },
+    { "type": "checkbox", "id": "show_index", "label": "Show the row of brands at the top", "default": true },
+    { "type": "text", "id": "index_label", "label": "Row label", "default": "In this issue" },
+    { "type": "text", "id": "index_unit", "label": "Word after the count", "default": "brands" },
+    { "type": "header", "content": "Film" },
+    { "type": "text", "id": "excerpt_chip", "label": "Label on the excerpt", "default": "Excerpt · plays without sound" },
+    { "type": "text", "id": "full_label", "label": "Full film button", "default": "Watch the full interview" },
+    { "type": "text", "id": "close_label", "label": "Close text for screen readers", "default": "Close" },
+    { "type": "header", "content": "Texts" },
+    { "type": "text", "id": "since_label", "label": "Word before the year", "default": "Since" },
+    { "type": "text", "id": "founded_label", "label": "Fact: founded", "default": "Founded" },
+    { "type": "text", "id": "based_label", "label": "Fact: based in", "default": "Based in" },
+    { "type": "text", "id": "makes_label", "label": "Fact: makes", "default": "Makes" },
+    { "type": "text", "id": "shop_label", "label": "Shop button (the brand name follows)", "default": "Shop" },
+    { "type": "text", "id": "story_label", "label": "Story button", "default": "Read the story" },
+    { "type": "text", "id": "products_label", "label": "Products label", "default": "From [brand] on Forma", "info": "[brand] becomes the brand name." },
+    { "type": "text", "id": "see_all", "label": "See all link", "default": "See all", "info": "Goes to the brand's shop link." },
+    { "type": "header", "content": "More stories" },
+    { "type": "range", "id": "show_first", "label": "Stories shown before the button", "min": 1, "max": 12, "step": 1, "default": 3 },
+    { "type": "text", "id": "more_label", "label": "Button", "default": "Show more stories" },
+    { "type": "header", "content": "Before the first story" },
+    { "type": "text", "id": "empty_title", "label": "Title", "default": "The first stories are being filmed." },
+    { "type": "textarea", "id": "empty_text", "label": "Text", "default": "The founders behind the brands on Forma, in their own words." },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Brand story",
+      "settings": [
+        { "type": "text", "id": "brand", "label": "Brand", "placeholder": "Les Deux" },
+        { "type": "text", "id": "category", "label": "What they make", "placeholder": "Menswear" },
+        { "type": "text", "id": "year", "label": "Founded", "placeholder": "2011" },
+        { "type": "text", "id": "place", "label": "Based in", "placeholder": "Copenhagen" },
+        { "type": "text", "id": "founder", "label": "Founder" },
+        { "type": "text", "id": "role", "label": "Role", "placeholder": "Founder" },
+        { "type": "textarea", "id": "quote", "label": "Quote" },
+        { "type": "textarea", "id": "text", "label": "Short text" },
+        { "type": "header", "content": "Excerpt" },
+        { "type": "video", "id": "excerpt", "label": "Short clip (20–30 sec.)", "info": "Plays without sound when it scrolls into view. Leave empty to show the image." },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Shown before the clip starts, or instead of it." },
+        { "type": "header", "content": "Full interview" },
+        { "type": "video", "id": "video", "label": "Film uploaded to Shopify" },
+        { "type": "video_url", "id": "video_url", "label": "Or a YouTube / Vimeo link", "accept": ["youtube", "vimeo"], "info": "Used when no film is uploaded. Opens in a pop-up." },
+        { "type": "text", "id": "duration", "label": "Length", "placeholder": "14 min" },
+        { "type": "header", "content": "Links and products" },
+        { "type": "url", "id": "shop_link", "label": "Shop the brand", "info": "For example the brand's collection." },
+        { "type": "url", "id": "story_link", "label": "Read the story", "info": "A page with the Founder Story template." },
+        { "type": "product_list", "id": "products", "label": "Products", "limit": 4 },
+        { "type": "collection", "id": "collection", "label": "Or a collection", "info": "Used when no products are picked." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "People: brand stories", "blocks": [{ "type": "story" }, { "type": "story" }] }]
+}
+{% endschema %}

@@ -573,3 +573,81 @@ html.fpp-locked { overflow: hidden; }
   .fpp-dialog { width: 100vw; }
   .fpp-dialog__close { right: 8px; }
 }
+
+/* ---------- People: brand stories ---------- */
+.fpp-stories { display: flex; flex-direction: column; gap: 72px; }
+.fpp-index { display: flex; flex-direction: column; gap: 10px; }
+.fpp-index__label { padding: 0 6px; }
+.fpp-index__list { display: flex; gap: 3px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.fpp-index__list::-webkit-scrollbar { display: none; }
+.fpp-index__list li { flex: 1 0 200px; min-width: 0; }
+.fpp-index__item { display: flex; align-items: center; gap: 10px; height: 100%; padding: 10px 12px 10px 10px; background: var(--fdx-tone); transition: background .2s; }
+.fdx a.fpp-index__item:hover { background: #e2e1db; }
+.fpp-index__img { flex: none; position: relative; width: 44px; height: 44px; }
+.fpp-index__txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fpp-index__name { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.fpp-story { display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 90px; }
+.fpp-story[hidden] { display: none; }
+.fpp-story__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 18px 6px 0; border-top: 1px solid var(--fdx-ink); }
+.fpp-story__brand { display: flex; align-items: baseline; gap: 20px; min-width: 0; }
+.fpp-story__num { font-size: 22px; color: var(--fdx-muted); }
+.fdx .fpp-story__name { margin: 0; font-size: 56px; font-weight: 400; letter-spacing: -.04em; line-height: 1; color: var(--fdx-ink); }
+.fpp-story__meta { text-align: right; }
+.fpp-story__top { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 3px; }
+.fpp-story--flip .fpp-story__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+.fpp-story--flip .fpp-story__media { order: 2; }
+.fpp-story__media { position: relative; display: block; width: 100%; min-height: 100%; aspect-ratio: 16 / 10; padding: 0; border: 0; background: #111; color: #fff; overflow: hidden; font: inherit; text-align: left; }
+button.fpp-story__media { cursor: pointer; }
+.fpp-story .fpp-story__img { position: absolute; inset: 0; display: block; }
+.fpp-story__img img { transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+button.fpp-story__media:hover .fpp-story__img img { transform: scale(1.03); }
+.fpp-story__clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; }
+.fpp-story__clip.is-on { opacity: 1; }
+.fpp-story__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .15), transparent 30%, transparent 55%, rgba(0, 0, 0, .55)); }
+.fpp-story__chip { position: absolute; left: 20px; top: 20px; padding: 5px 10px; border-radius: 12px; background: rgba(0, 0, 0, .35); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+.fpp-story__watch { position: absolute; left: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 12px; height: 48px; padding: 0 20px 0 6px; border-radius: 24px; background: #fff; color: var(--fdx-ink); font-size: 13px; transition: transform .3s; }
+button.fpp-story__media:hover .fpp-story__watch { transform: translateY(-2px); }
+.fpp-story__playdot { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--fdx-ink); color: #fff; }
+.fpp-story__playdot svg { width: 11px; height: 12px; }
+.fpp-story__panel { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 36px 36px 32px; background: var(--fdx-tone); min-width: 0; }
+.fpp-story__words { display: flex; flex-direction: column; gap: 14px; }
+.fpp-story__words .fdx-label { margin: 0; }
+.fpp-story__quote { margin: 0; font-size: 28px; line-height: 1.25; color: #1f1e1b; }
+.fpp-story__text { margin: 0; font-size: 14px; line-height: 1.6; color: var(--fdx-muted); }
+.fpp-story__end { display: flex; flex-direction: column; gap: 18px; }
+.fpp-story__shop { display: flex; flex-direction: column; gap: 12px; }
+.fpp-story__shophead { display: flex; justify-content: space-between; gap: 16px; padding: 0 6px; }
+.fdx a.fpp-story__all { font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.fpp-stories__more { display: flex; justify-content: center; }
+.fdx button.fpp-stories__morebtn { background: transparent; color: var(--fdx-ink); cursor: pointer; font: inherit; font-size: 13px; }
+.fdx button.fpp-stories__morebtn:hover { background: var(--fdx-ink); border-color: var(--fdx-ink); color: #fff; }
+.fpp-stories__empty { display: flex; flex-direction: column; gap: 10px; max-width: 520px; padding: 24px 6px; border-top: 1px solid var(--fdx-line); }
+.fpp-stories__emptytitle { margin: 0; font-size: 28px; line-height: 1.2; }
+
+@media screen and (max-width: 999px) {
+  .fpp-story__top, .fpp-story--flip .fpp-story__top { grid-template-columns: minmax(0, 1fr); }
+  .fpp-story--flip .fpp-story__media { order: 0; }
+  .fdx .fpp-story__name { font-size: 44px; }
+}
+@media screen and (max-width: 699px) {
+  .fpp-stories { gap: 48px; }
+  .fpp-index__list li { flex: 0 0 62%; }
+  .fpp-story { gap: 14px; }
+  .fpp-story__head { padding: 14px 6px 0; flex-direction: column; gap: 6px; }
+  .fpp-story__brand { gap: 12px; }
+  .fpp-story__num { font-size: 18px; }
+  .fdx .fpp-story__name { font-size: 34px; }
+  .fpp-story__meta { text-align: left; }
+  .fpp-story__media { aspect-ratio: 4 / 5; }
+  .fpp-story__chip { left: 14px; top: 14px; }
+  .fpp-story__watch { left: 14px; right: 14px; bottom: 14px; justify-content: flex-start; }
+  .fpp-story__panel { padding: 20px 18px 22px; }
+  .fpp-story__quote { font-size: 22px; }
+  .fpp-story__shop .fdx-products { display: flex; gap: 3px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
+  .fpp-story__shop .fdx-products::-webkit-scrollbar { display: none; }
+  .fpp-story__shop .fdx-products > * { flex: none; width: 44%; scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fpp-story__img img, .fpp-story__clip, .fpp-story__watch { transition: none; }
+}
