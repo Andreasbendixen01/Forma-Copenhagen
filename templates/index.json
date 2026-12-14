@@ -216,7 +216,7 @@
         "place_esmee": {
           "type": "place",
           "settings": {
-            "image": "shopify://shop_images/Ikke-navngivet-21.png",
+            "image": "shopify://shop_images/Selskaber-esmee_1cc019f3-d0c3-4bc7-803c-a5335facc867.jpg",
             "label": "Forma recommends · Copenhagen · Restaurant",
             "title": "Esmée",
             "text": "",
@@ -229,7 +229,7 @@
         "place_ambra": {
           "type": "place",
           "settings": {
-            "image": "shopify://shop_images/Ikke-navngivet-2_dcdb7e5a-b0f6-47dd-bf49-25811e8439b4.png",
+            "image": "shopify://shop_images/Ikke-navngivet-2_662c535f-b0fc-4c46-92b9-a16ba7e89037.png",
             "label": "Copenhagen · Restaurant",
             "title": "Ambra",
             "text": "",
@@ -242,9 +242,9 @@
         "place_ravage": {
           "type": "place",
           "settings": {
-            "image": "shopify://shop_images/Ikke-navngivet-2_289b99bc-be2c-4ce0-81d9-8ae413bb78ce.png",
+            "image": "shopify://shop_images/Ikke-navngivet-2_97c609de-1f07-4e87-b028-8eeb9abbbce7.png",
             "label": "Copenhagen · Restaurant",
-            "title": "Ravage",
+            "title": "The Market Italian",
             "text": "",
             "link": "",
             "button": "",
