@@ -9238,6 +9238,15 @@ section[id*="blog_posts"] .section-stack {
     color: rgb(255 255 255) !important;
   }
 
+  /* FORMA – sprogvælgerens valgmuligheder: mørk tekst i den hvide boks */
+  .shopify-section--header .header .popover__value-option {
+    color: rgb(var(--text-color) / 0.65) !important;
+  }
+  .shopify-section--header .header .popover__value-option[aria-selected="true"],
+  .shopify-section--header .header .popover__value-option:hover {
+    color: rgb(var(--text-color)) !important;
+  }
+
   .mega-menu {
     z-index: 999 !important;
 }
