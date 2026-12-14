@@ -95,10 +95,9 @@
         "stat_1"
       ],
       "settings": {
-        "image": "",
-        "image_mobile": "",
+        "image": "shopify://shop_images/Skaermbillede_2026-12-14_kl._17.54.13.png",
         "label": "The guide · Copenhagen",
-        "title": "",
+        "title": "City guide",
         "is_page_title": false,
         "text": "",
         "link": "",
@@ -109,14 +108,59 @@
     },
     "guides": {
       "type": "forma-places-grid",
-      "blocks": {},
-      "block_order": [],
+      "blocks": {
+        "place_mCncKr": {
+          "type": "place",
+          "settings": {
+            "image": "shopify://shop_images/Ikke-navngivet-2_662c535f-b0fc-4c46-92b9-a16ba7e89037.png",
+            "name": "Ambra",
+            "kind": "Restaurant",
+            "area": "Copenhagen",
+            "meta": "",
+            "text": "The perfect restaurant for every accommodation.",
+            "geo": "55.684333902361864, 12.587495626454448",
+            "tags": "Dinner, Date night",
+            "action": "",
+            "link": "",
+            "new_tab": false
+          }
+        },
+        "place_4wgbhT": {
+          "type": "place",
+          "settings": {
+            "image": "shopify://shop_images/ed8d1fdd94b55aa4c7c8e126b5ac76d9f698b788-1920x1080_jpg.avif",
+            "name": "Les Deux",
+            "kind": "Shop",
+            "area": "Copenhagen",
+            "meta": "One quick stop",
+            "text": "The perfect menswear store in copenhagen.",
+            "geo": "55.68082611359532, 12.579798412962546",
+            "tags": "Menswear, Shop",
+            "action": "",
+            "link": "",
+            "new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "place_mCncKr",
+        "place_4wgbhT"
+      ],
       "settings": {
-        "style": "guide",
+        "style": "place",
         "heading": "Guides to Copenhagen",
         "note": "[count] guides",
         "columns": 3,
         "ratio": "3-2",
+        "show_first": 0,
+        "more_label": "Show all [count] places",
+        "show_map": false,
+        "map_heading": "On the map",
+        "map_note": "[count] places in Copenhagen",
+        "map_place_label": "See the place",
+        "map_style": "light",
+        "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "tiles_credit": "© OpenStreetMap contributors",
         "show_kind_filter": false,
         "kind_label": "",
         "all_label": "All",
