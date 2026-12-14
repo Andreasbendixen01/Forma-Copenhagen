@@ -5,12 +5,23 @@
   Hidden on the live page until it has a title.
 {%- endcomment -%}
 {%- render 'forma-places-assets', section: section -%}
-{%- assign s = section.settings -%}
+{%- liquid
+  assign s = section.settings
+  assign has_film = false
+  if s.video != blank or s.video_url != blank
+    assign has_film = true
+  endif
+  assign whole_link = false
+  if s.link != blank and has_film == false
+    assign whole_link = true
+  endif
+  assign film_id = 'fpp-film-' | append: section.id
+-%}
 
 {%- if s.title != blank or s.is_page_title or request.design_mode -%}
 <div class="fdx fdx-section">
   <div class="fdx-wrap">
-    {%- if s.link != blank -%}<a class="fcp-cover" href="{{ s.link }}">{%- else -%}<div class="fcp-cover">{%- endif -%}
+    {%- if whole_link -%}<a class="fcp-cover" href="{{ s.link }}">{%- else -%}<div class="fcp-cover">{%- endif -%}
       <span class="fdx-media">
         {%- if s.image_mobile != blank -%}
           {{- s.image_mobile | image_url: width: 1000 | image_tag: widths: '500,750,1000', sizes: '100vw', alt: '', class: 'fcp-img--mobile' -}}
@@ -35,6 +46,7 @@
         {%- assign has_side = false -%}
         {%- for block in section.blocks -%}{%- if block.settings.value != blank -%}{%- assign has_side = true -%}{%- endif -%}{%- endfor -%}
         {%- if s.button != blank and s.link != blank -%}{%- assign has_side = true -%}{%- endif -%}
+        {%- if has_film -%}{%- assign has_side = true -%}{%- endif -%}
         {%- if has_side -%}
           <span class="fcp-cover__side">
             {%- for block in section.blocks -%}
@@ -42,11 +54,17 @@
                 <span class="fcp-stat" {{ block.shopify_attributes }}><span class="fcp-stat__k">{{ block.settings.label | escape }}</span>{{ block.settings.value | escape }}</span>
               {%- endif -%}
             {%- endfor -%}
-            {%- if s.button != blank and s.link != blank -%}<span class="fcp-btn fcp-btn--paper">{{ s.button | escape }}</span>{%- endif -%}
+            {%- if has_film -%}
+              <button type="button" class="fcp-btn fcp-btn--glass" data-fpp-open="{{ film_id }}"><span class="fcp-btn__play" aria-hidden="true">{%- render 'forma-play-icon' -%}</span>{{ s.film_button | default: 'Watch the film' | escape }}</button>
+            {%- endif -%}
+            {%- if s.button != blank and s.link != blank -%}
+              {%- if whole_link -%}<span class="fcp-btn fcp-btn--paper">{{ s.button | escape }}</span>{%- else -%}<a class="fcp-btn fcp-btn--paper" href="{{ s.link }}">{{ s.button | escape }}</a>{%- endif -%}
+            {%- endif -%}
           </span>
         {%- endif -%}
       </span>
-    {%- if s.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+    {%- if whole_link -%}</a>{%- else -%}</div>{%- endif -%}
+    {%- if has_film -%}{%- render 'forma-film-dialog', id: film_id, video: s.video, video_url: s.video_url, title: s.title -%}{%- endif -%}
   </div>
 </div>
 {%- endif -%}
@@ -61,8 +79,13 @@
     { "type": "text", "id": "title", "label": "Title", "info": "The section is hidden on the live page until it has a title, unless it is the page title (then the page title is used)." },
     { "type": "checkbox", "id": "is_page_title", "label": "This is the page's main title", "default": false, "info": "Turn on for a guide page." },
     { "type": "richtext", "id": "text", "label": "Text" },
-    { "type": "url", "id": "link", "label": "Link", "info": "Makes the whole picture a link, for example to the guide." },
+    { "type": "url", "id": "link", "label": "Link", "info": "Makes the whole picture a link, for example to the guide. With a film, only the button links." },
     { "type": "text", "id": "button", "label": "Button text", "default": "Open the guide →", "info": "Shown when there is a link." },
+    { "type": "header", "content": "Film" },
+    { "type": "paragraph", "content": "Optional. Adds a button that opens the film in a pop-up, e.g. a founder's film on Founder Stories." },
+    { "type": "video", "id": "video", "label": "Film uploaded to Shopify" },
+    { "type": "video_url", "id": "video_url", "label": "Or a YouTube / Vimeo link", "accept": ["youtube", "vimeo"], "info": "Used when no film is uploaded." },
+    { "type": "text", "id": "film_button", "label": "Film button", "default": "Watch the film" },
     { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
     { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
   ],

@@ -249,10 +249,64 @@
     });
   }
 
+  /* ---------- People: a film in a pop-up (button data-fpp-open="<dialog id>") ---------- */
+  function embedSrc(kind, id, t) {
+    return kind === 'youtube'
+      ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1&start=' + (t || 0)
+      : 'https://player.vimeo.com/video/' + encodeURIComponent(id) + '?autoplay=1#t=' + (t || 0) + 's';
+  }
+
+  function openDialog(dlg, opener) {
+    var stage = dlg.querySelector('[data-fpp-dstage]');
+    var kind = dlg.getAttribute('data-kind');
+    stage.innerHTML = '';
+    if (kind === 'shopify') {
+      var tpl = dlg.querySelector('template[data-fpp-video]');
+      if (tpl) stage.appendChild(tpl.content.cloneNode(true));
+      var v = stage.querySelector('video');
+      if (v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    } else {
+      var f = document.createElement('iframe');
+      f.className = 'fpp-film__video';
+      f.src = embedSrc(kind, dlg.getAttribute('data-id'), 0);
+      f.title = dlg.getAttribute('aria-label') || 'Film';
+      f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      f.allowFullscreen = true;
+      stage.appendChild(f);
+    }
+    dlg._opener = opener;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    document.documentElement.classList.add('fpp-locked');
+  }
+
+  function initDialog(dlg) {
+    if (dlg.dataset.fcpReady) return;
+    dlg.dataset.fcpReady = '1';
+    function stop() {
+      dlg.querySelector('[data-fpp-dstage]').innerHTML = '';
+      document.documentElement.classList.remove('fpp-locked');
+      if (dlg._opener) dlg._opener.focus();
+    }
+    dlg.addEventListener('close', stop);
+    dlg.querySelector('[data-fpp-close]').addEventListener('click', function () { dlg.close ? dlg.close() : (dlg.removeAttribute('open'), stop()); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg && dlg.close) dlg.close(); });
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-fpp-open]') : null;
+    if (!b) return;
+    var dlg = document.getElementById(b.getAttribute('data-fpp-open'));
+    if (!dlg) return;
+    e.preventDefault();
+    initDialog(dlg);
+    openDialog(dlg, b);
+  });
+
   function run(scope) {
     (scope || document).querySelectorAll('[data-fcp-grid]').forEach(initGrid);
     (scope || document).querySelectorAll('[data-fcp-map]').forEach(initMap);
     (scope || document).querySelectorAll('[data-fpp-film]').forEach(initFilm);
+    (scope || document).querySelectorAll('[data-fpp-dialog]').forEach(initDialog);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { run(); });
   else run();
