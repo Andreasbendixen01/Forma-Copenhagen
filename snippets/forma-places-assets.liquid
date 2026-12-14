@@ -1,0 +1,7 @@
+{%- comment -%}
+  Shared files for the Cities & Places pages: the Discover base
+  (look and spacing) plus forma-places-pages.css/js.
+{%- endcomment -%}
+{%- render 'forma-discover-assets', section: section -%}
+{{- 'forma-places-pages.css' | asset_url | stylesheet_tag -}}
+<script src="{{ 'forma-places-pages.js' | asset_url }}" defer></script>

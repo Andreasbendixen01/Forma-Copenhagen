@@ -1,0 +1,191 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "forma-discover-intro",
+      "settings": {
+        "label": "The Form · Cities & Places",
+        "title": "City Guides.",
+        "text": "<p>Routes through the cities we love, stop by stop. Places from Forma, put in the order we’d walk them.</p>",
+        "use_page_content": true,
+        "space_top": 32,
+        "space_bottom": 0
+      }
+    },
+    "cities": {
+      "type": "forma-places-cities",
+      "blocks": {
+        "city_copenhagen": {
+          "type": "city",
+          "settings": {
+            "name": "Copenhagen",
+            "active": true,
+            "link": "",
+            "soon": ""
+          }
+        },
+        "city_stockholm": {
+          "type": "city",
+          "settings": {
+            "name": "Stockholm",
+            "active": false,
+            "link": "",
+            "soon": "Soon"
+          }
+        },
+        "city_oslo": {
+          "type": "city",
+          "settings": {
+            "name": "Oslo",
+            "active": false,
+            "link": "",
+            "soon": "Soon"
+          }
+        },
+        "city_berlin": {
+          "type": "city",
+          "settings": {
+            "name": "Berlin",
+            "active": false,
+            "link": "",
+            "soon": "Soon"
+          }
+        }
+      },
+      "block_order": [
+        "city_copenhagen",
+        "city_stockholm",
+        "city_oslo",
+        "city_berlin"
+      ],
+      "settings": {
+        "label": "City",
+        "space_top": 20,
+        "space_bottom": 40
+      }
+    },
+    "lead": {
+      "type": "forma-places-cover",
+      "blocks": {
+        "stat_0": {
+          "type": "stat",
+          "settings": {
+            "label": "Stops",
+            "value": ""
+          }
+        },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "label": "Time",
+            "value": ""
+          }
+        }
+      },
+      "block_order": [
+        "stat_0",
+        "stat_1"
+      ],
+      "settings": {
+        "image": "",
+        "image_mobile": "",
+        "label": "The guide · Copenhagen",
+        "title": "",
+        "is_page_title": false,
+        "text": "",
+        "link": "",
+        "button": "Open the guide →",
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    },
+    "guides": {
+      "type": "forma-places-grid",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "style": "guide",
+        "heading": "Guides to Copenhagen",
+        "note": "[count] guides",
+        "columns": 3,
+        "ratio": "3-2",
+        "show_kind_filter": false,
+        "kind_label": "",
+        "all_label": "All",
+        "show_tag_filter": true,
+        "tag_label": "Time",
+        "any_label": "Any time",
+        "none_text": "Nothing here yet. Try another filter.",
+        "show_areas": false,
+        "areas_heading": "By neighbourhood",
+        "areas_note": "Copenhagen",
+        "empty_title": "The first guides are being written.",
+        "empty_text": "Routes through Copenhagen, stop by stop, from the places on Forma.",
+        "empty_button": "",
+        "empty_link": "",
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    },
+    "links": {
+      "type": "forma-link-cards",
+      "blocks": {
+        "card_cafes": {
+          "type": "card",
+          "settings": {
+            "label": "Cafés & Restaurants",
+            "title": "Where to eat and drink",
+            "text": "Open",
+            "link": "/pages/cafes-restaurants"
+          }
+        },
+        "card_hotels": {
+          "type": "card",
+          "settings": {
+            "label": "Hotels & Stays",
+            "title": "Where to stay",
+            "text": "Open",
+            "link": "/pages/hotels-stays"
+          }
+        },
+        "card_shops": {
+          "type": "card",
+          "settings": {
+            "label": "Shops & Studios",
+            "title": "Where to shop",
+            "text": "Open",
+            "link": "/pages/shops-studios"
+          }
+        }
+      },
+      "block_order": [
+        "card_cafes",
+        "card_hotels",
+        "card_shops"
+      ],
+      "settings": {
+        "heading": "Also in Cities & Places",
+        "note": "",
+        "style": "text",
+        "columns": 3,
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "cities",
+    "lead",
+    "guides",
+    "links"
+  ]
+}

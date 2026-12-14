@@ -1,0 +1,24 @@
+{%- comment -%}
+  One stop on a guide route (Places: guide route).
+  block – the stop block, n – its number, s – the section settings
+{%- endcomment -%}
+{%- assign b = block.settings -%}
+<article class="fcp-stop{% if b.image == blank %} fcp-stop--noimg{% endif %}" id="stop-{{ n }}" {{ block.shopify_attributes }}>
+  <span class="fcp-stop__num">{{ n | prepend: '0' | slice: -2, 2 }}</span>
+  {%- if b.image != blank -%}
+    <span class="fcp-stop__media"><span class="fdx-media">{{- b.image | image_url: width: 480 | image_tag: widths: '240,360,480', sizes: '160px', loading: 'lazy', alt: b.name -}}</span></span>
+  {%- endif -%}
+  <div class="fcp-stop__body">
+    {%- capture when -%}{{ b.time }}{% if b.time != blank and b.what != blank %} · {% endif %}{{ b.what }}{%- endcapture -%}
+    {%- if when != blank -%}<span class="fdx-label">{{ when | escape }}</span>{%- endif -%}
+    <h3 class="fcp-stop__name">{{ b.name | escape }}</h3>
+    {%- if b.kind != blank -%}<span class="fcp-stop__kind">{{ b.kind | escape }}</span>{%- endif -%}
+    {%- if b.text != blank -%}<div class="fcp-stop__text">{{ b.text }}</div>{%- endif -%}
+    {%- if b.link != blank or b.directions != blank -%}
+      <span class="fcp-stop__links">
+        {%- if b.link != blank -%}<a href="{{ b.link }}">{{ s.place_label | default: 'See the place' | escape }}</a>{%- endif -%}
+        {%- if b.directions != blank -%}<a href="{{ b.directions }}" target="_blank" rel="noopener">{{ s.directions_label | default: 'Directions ↗' | escape }}</a>{%- endif -%}
+      </span>
+    {%- endif -%}
+  </div>
+</article>

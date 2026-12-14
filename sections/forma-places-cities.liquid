@@ -1,0 +1,52 @@
+{%- comment -%}
+  CITIES & PLACES — CITY ROW
+  The cities Forma covers. One is marked as the city this page shows;
+  cities that are not ready yet carry a small "Soon" and no link.
+{%- endcomment -%}
+{%- render 'forma-places-assets', section: section -%}
+
+{%- if section.blocks.size > 0 -%}
+<div class="fdx fdx-section">
+  <nav class="fcp-cities" aria-label="{{ section.settings.label | default: 'City' | escape }}">
+    {%- if section.settings.label != blank -%}<span class="fdx-label">{{ section.settings.label | escape }}</span>{%- endif -%}
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      {%- if b.name == blank -%}{%- continue -%}{%- endif -%}
+      {%- if b.soon != blank -%}
+        <span class="fcp-city" {{ block.shopify_attributes }}>{{ b.name | escape }}<span class="fcp-city__soon">{{ b.soon | escape }}</span></span>
+      {%- elsif b.active -%}
+        <span class="fcp-city is-active" aria-current="page" {{ block.shopify_attributes }}>{{ b.name | escape }}</span>
+      {%- elsif b.link != blank -%}
+        <a class="fcp-city" href="{{ b.link }}" {{ block.shopify_attributes }}>{{ b.name | escape }}</a>
+      {%- else -%}
+        <span class="fcp-city" {{ block.shopify_attributes }}>{{ b.name | escape }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+  </nav>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Places: city row",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Small label", "default": "City" },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 4 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "blocks": [
+    {
+      "type": "city",
+      "name": "City",
+      "settings": [
+        { "type": "text", "id": "name", "label": "City", "default": "Copenhagen" },
+        { "type": "checkbox", "id": "active", "label": "This page shows this city", "default": false },
+        { "type": "url", "id": "link", "label": "Link", "info": "The same page for this city, when it exists." },
+        { "type": "text", "id": "soon", "label": "Not ready yet: small note", "info": "For example \"Soon\". The city is then shown without a link." }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [{ "name": "Places: city row", "blocks": [{ "type": "city", "settings": { "name": "Copenhagen", "active": true } }] }]
+}
+{% endschema %}

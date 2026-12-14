@@ -1,0 +1,88 @@
+{%- comment -%}
+  CITIES & PLACES — BIG COVER
+  A wide picture with the title on it. On City Guides it leads to the
+  guide of the month; on a guide page it is the guide's own cover.
+  Hidden on the live page until it has a title.
+{%- endcomment -%}
+{%- render 'forma-places-assets', section: section -%}
+{%- assign s = section.settings -%}
+
+{%- if s.title != blank or s.is_page_title or request.design_mode -%}
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    {%- if s.link != blank -%}<a class="fcp-cover" href="{{ s.link }}">{%- else -%}<div class="fcp-cover">{%- endif -%}
+      <span class="fdx-media">
+        {%- if s.image_mobile != blank -%}
+          {{- s.image_mobile | image_url: width: 1000 | image_tag: widths: '500,750,1000', sizes: '100vw', alt: '', class: 'fcp-img--mobile' -}}
+        {%- endif -%}
+        {%- if s.image != blank -%}
+          {{- s.image | image_url: width: 2400 | image_tag: widths: '800,1200,1800,2400', sizes: '100vw', alt: '', class: 'fcp-img--desktop' -}}
+        {%- elsif request.design_mode -%}
+          <span class="fdx-placeholder">{{ 'lifestyle-2' | placeholder_svg_tag }}</span>
+        {%- endif -%}
+      </span>
+      <span class="fcp-cover__shade"></span>
+      <span class="fcp-cover__body">
+        <span class="fcp-cover__text">
+          {%- if s.label != blank -%}<span class="fdx-label">{{ s.label | escape }}</span>{%- endif -%}
+          {%- if s.is_page_title -%}
+            <h1 class="fcp-cover__title">{{ s.title | default: page.title | escape }}</h1>
+          {%- else -%}
+            <h2 class="fcp-cover__title">{{ s.title | default: 'Guide title' | escape }}</h2>
+          {%- endif -%}
+          {%- if s.text != blank -%}<span class="fcp-cover__lead">{{ s.text | strip_html | escape }}</span>{%- endif -%}
+        </span>
+        {%- assign has_side = false -%}
+        {%- for block in section.blocks -%}{%- if block.settings.value != blank -%}{%- assign has_side = true -%}{%- endif -%}{%- endfor -%}
+        {%- if s.button != blank and s.link != blank -%}{%- assign has_side = true -%}{%- endif -%}
+        {%- if has_side -%}
+          <span class="fcp-cover__side">
+            {%- for block in section.blocks -%}
+              {%- if block.settings.value != blank -%}
+                <span class="fcp-stat" {{ block.shopify_attributes }}><span class="fcp-stat__k">{{ block.settings.label | escape }}</span>{{ block.settings.value | escape }}</span>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if s.button != blank and s.link != blank -%}<span class="fcp-btn fcp-btn--paper">{{ s.button | escape }}</span>{%- endif -%}
+          </span>
+        {%- endif -%}
+      </span>
+    {%- if s.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Places: big cover",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Image on phones", "info": "Optional. Upright (4:5) works best." },
+    { "type": "text", "id": "label", "label": "Small label", "default": "The guide · Copenhagen" },
+    { "type": "text", "id": "title", "label": "Title", "info": "The section is hidden on the live page until it has a title, unless it is the page title (then the page title is used)." },
+    { "type": "checkbox", "id": "is_page_title", "label": "This is the page's main title", "default": false, "info": "Turn on for a guide page." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "url", "id": "link", "label": "Link", "info": "Makes the whole picture a link, for example to the guide." },
+    { "type": "text", "id": "button", "label": "Button text", "default": "Open the guide →", "info": "Shown when there is a link." },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Fact",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Stops" },
+        { "type": "text", "id": "value", "label": "Value", "info": "Facts without a value are not shown." }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{
+    "name": "Places: big cover",
+    "blocks": [
+      { "type": "stat", "settings": { "label": "Stops" } },
+      { "type": "stat", "settings": { "label": "Time" } }
+    ]
+  }]
+}
+{% endschema %}

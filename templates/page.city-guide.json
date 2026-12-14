@@ -1,0 +1,199 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "cover": {
+      "type": "forma-places-cover",
+      "blocks": {
+        "stat_0": {
+          "type": "stat",
+          "settings": {
+            "label": "Stops",
+            "value": ""
+          }
+        },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "label": "Time",
+            "value": ""
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "label": "Getting around",
+            "value": ""
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "label": "By",
+            "value": ""
+          }
+        }
+      },
+      "block_order": [
+        "stat_0",
+        "stat_1",
+        "stat_2",
+        "stat_3"
+      ],
+      "settings": {
+        "image": "",
+        "image_mobile": "",
+        "label": "City Guides · Copenhagen",
+        "title": "",
+        "is_page_title": true,
+        "text": "",
+        "link": "",
+        "button": "",
+        "space_top": 5,
+        "space_bottom": 48
+      }
+    },
+    "route": {
+      "type": "forma-places-route",
+      "blocks": {
+        "part_morning": {
+          "type": "part",
+          "settings": {
+            "title": "Morning"
+          }
+        },
+        "part_afternoon": {
+          "type": "part",
+          "settings": {
+            "title": "Afternoon"
+          }
+        },
+        "part_evening": {
+          "type": "part",
+          "settings": {
+            "title": "Evening"
+          }
+        },
+        "know_0": {
+          "type": "fact",
+          "settings": {
+            "label": "Best time",
+            "value": ""
+          }
+        },
+        "know_1": {
+          "type": "fact",
+          "settings": {
+            "label": "Walking",
+            "value": ""
+          }
+        },
+        "know_2": {
+          "type": "fact",
+          "settings": {
+            "label": "Book ahead",
+            "value": ""
+          }
+        },
+        "know_3": {
+          "type": "fact",
+          "settings": {
+            "label": "Bring",
+            "value": ""
+          }
+        }
+      },
+      "block_order": [
+        "part_morning",
+        "part_afternoon",
+        "part_evening",
+        "know_0",
+        "know_1",
+        "know_2",
+        "know_3"
+      ],
+      "settings": {
+        "label": "The route",
+        "place_label": "See the place",
+        "directions_label": "Directions ↗",
+        "map": "",
+        "map_label": "Map of the route",
+        "maps_link": "",
+        "maps_label": "Open in Maps ↗",
+        "know_heading": "Good to know",
+        "wear_heading": "Wear it",
+        "wear_note": "",
+        "product_count": 4,
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    },
+    "links": {
+      "type": "forma-link-cards",
+      "blocks": {
+        "card_cafes": {
+          "type": "card",
+          "settings": {
+            "label": "Cafés & Restaurants",
+            "title": "Where to eat and drink",
+            "text": "Open",
+            "link": "/pages/cafes-restaurants"
+          }
+        },
+        "card_hotels": {
+          "type": "card",
+          "settings": {
+            "label": "Hotels & Stays",
+            "title": "Where to stay",
+            "text": "Open",
+            "link": "/pages/hotels-stays"
+          }
+        },
+        "card_shops": {
+          "type": "card",
+          "settings": {
+            "label": "Shops & Studios",
+            "title": "Where to shop",
+            "text": "Open",
+            "link": "/pages/shops-studios"
+          }
+        },
+        "card_guides": {
+          "type": "card",
+          "settings": {
+            "label": "City Guides",
+            "title": "All guides",
+            "text": "Open",
+            "link": "/pages/city-guides"
+          }
+        }
+      },
+      "block_order": [
+        "card_guides",
+        "card_cafes",
+        "card_hotels",
+        "card_shops"
+      ],
+      "settings": {
+        "heading": "Also in Cities & Places",
+        "note": "",
+        "style": "text",
+        "columns": 4,
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "cover",
+    "route",
+    "links"
+  ]
+}

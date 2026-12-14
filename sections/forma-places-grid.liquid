@@ -1,0 +1,234 @@
+{%- comment -%}
+  CITIES & PLACES — PLACE GRID
+  Cards for places (cafés, restaurants, hotels, shops) or for guides.
+  The filter chips are made from the cards themselves: one row from
+  "Kind", one from "Good for". The neighbourhood index is made from "Area".
+  With no cards, the live page shows a short "coming" note instead.
+{%- endcomment -%}
+{%- render 'forma-places-assets', section: section -%}
+{%- liquid
+  assign s = section.settings
+  assign kinds = ''
+  assign tags = ''
+  assign areas = ''
+  assign total = 0
+  for block in section.blocks
+    if block.settings.name == blank
+      continue
+    endif
+    assign total = total | plus: 1
+    if block.settings.kind != blank
+      assign kinds = kinds | append: block.settings.kind | append: '|'
+    endif
+    if block.settings.tags != blank
+      assign t = block.settings.tags | replace: ', ', ',' | replace: ',', '|'
+      assign tags = tags | append: t | append: '|'
+    endif
+    if block.settings.area != blank
+      assign areas = areas | append: block.settings.area | append: '|'
+    endif
+  endfor
+  assign kinds = kinds | split: '|' | uniq
+  assign tags = tags | split: '|' | uniq
+  assign areas = areas | split: '|' | uniq
+  capture count_html
+    echo '<span data-fcp-count>' | append: total | append: '</span>'
+  endcapture
+  assign note = s.note | escape | replace: '[count]', count_html
+  assign show_k = false
+  assign show_t = false
+  if s.show_kind_filter and kinds.size > 1
+    assign show_k = true
+  endif
+  if s.show_tag_filter and tags.size > 1
+    assign show_t = true
+  endif
+  if s.style == 'guide'
+    assign ph = 'lifestyle-2'
+  else
+    assign ph = 'lifestyle-1'
+  endif
+-%}
+
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    {%- if total > 0 -%}
+      <div class="fcp-group" data-fcp-grid>
+        {%- render 'forma-places-head', title: s.heading, note: note -%}
+
+        {%- if show_k or show_t -%}
+          <div class="fcp-filters">
+            {%- if show_k -%}
+              <div class="fcp-filter-row" data-fcp-row="kind" role="group" aria-label="{{ s.kind_label | default: 'Kind' | escape }}">
+                {%- if s.kind_label != blank -%}<span class="fdx-label">{{ s.kind_label | escape }}</span>{%- endif -%}
+                <button type="button" class="fdx-chip" data-fcp-value="" aria-pressed="true">{{ s.all_label | default: 'All' | escape }}<span class="fdx-chip__count">{{ total }}</span></button>
+                {%- for k in kinds -%}
+                  <button type="button" class="fdx-chip" data-fcp-value="{{ k | strip | handleize }}" aria-pressed="false">{{ k | strip | escape }}</button>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+            {%- if show_t -%}
+              <div class="fcp-filter-row" data-fcp-row="tags" role="group" aria-label="{{ s.tag_label | default: 'Good for' | escape }}">
+                {%- if s.tag_label != blank -%}<span class="fdx-label">{{ s.tag_label | escape }}</span>{%- endif -%}
+                <button type="button" class="fdx-chip" data-fcp-value="" aria-pressed="true">{{ s.any_label | default: 'Any' | escape }}</button>
+                {%- for t in tags -%}
+                  {%- assign tv = t | strip -%}
+                  {%- if tv != blank -%}
+                    <button type="button" class="fdx-chip" data-fcp-value="{{ tv | handleize }}" aria-pressed="false">{{ tv | escape }}</button>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <ul class="fcp-grid{% if s.style == 'guide' %} fcp-grid--guide{% endif %}" role="list" style="--fcp-cols: {{ s.columns }}; --fcp-ratio: {{ s.ratio | replace: '-', ' / ' }}">
+          {%- for block in section.blocks -%}
+            {%- assign b = block.settings -%}
+            {%- if b.name == blank -%}{%- continue -%}{%- endif -%}
+            {%- liquid
+              assign tag_keys = ''
+              if b.tags != blank
+                assign tlist = b.tags | split: ','
+                for t in tlist
+                  assign tk = t | strip | handleize
+                  assign tag_keys = tag_keys | append: '|' | append: tk
+                endfor
+              endif
+            -%}
+            <li data-fcp-item data-kind="{{ b.kind | strip | handleize }}" data-tags="{{ tag_keys | remove_first: '|' }}" {{ block.shopify_attributes }}>
+              {%- if b.link != blank -%}
+                <a class="fcp-card{% if s.style == 'guide' %} fcp-card--guide{% endif %}" href="{{ b.link }}"{% if b.new_tab %} target="_blank" rel="noopener"{% endif %}>
+              {%- else -%}
+                <div class="fcp-card{% if s.style == 'guide' %} fcp-card--guide{% endif %}">
+              {%- endif -%}
+                <span class="fcp-card__media">
+                  <span class="fdx-media">
+                    {%- if b.image != blank -%}
+                      {{- b.image | image_url: width: 1200 | image_tag: widths: '400,600,900,1200', sizes: '(max-width: 699px) 50vw, 33vw', loading: 'lazy', alt: b.name -}}
+                    {%- else -%}
+                      <span class="fdx-placeholder">{{ ph | placeholder_svg_tag }}</span>
+                    {%- endif -%}
+                  </span>
+                </span>
+                <span class="fcp-card__body">
+                  {%- capture meta -%}{{ b.area }}{% if b.area != blank and b.kind != blank %} · {% endif %}{{ b.kind }}{%- endcapture -%}
+                  {%- if s.style == 'guide' -%}
+                    {%- if b.meta != blank -%}<span class="fdx-label">{{ b.meta | escape }}</span>{%- endif -%}
+                  {%- elsif meta != blank -%}
+                    <span class="fdx-label">{{ meta | escape }}</span>
+                  {%- endif -%}
+                  <span class="fcp-card__row">
+                    <h3 class="fcp-card__name">{{ b.name | escape }}</h3>
+                    {%- if b.action != blank -%}<span class="fcp-card__act">{{ b.action | escape }}</span>{%- endif -%}
+                  </span>
+                  {%- if b.text != blank -%}<span class="fcp-card__text">{{ b.text | escape }}</span>{%- endif -%}
+                </span>
+              {%- if b.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        <p class="fcp-none" data-fcp-none hidden>{{ s.none_text | escape }}</p>
+      </div>
+
+      {%- if s.show_areas and areas.size > 0 -%}
+        <div class="fcp-group" style="margin-top: 64px">
+          {%- assign areas_note = s.areas_note | escape -%}
+          {%- render 'forma-places-head', title: s.areas_heading, note: areas_note -%}
+          <div class="fcp-areas">
+            {%- for area in areas -%}
+              {%- assign a = area | strip -%}
+              {%- if a == blank -%}{%- continue -%}{%- endif -%}
+              <div class="fcp-area">
+                <span class="fdx-label">{{ a | escape }}</span>
+                {%- for block in section.blocks -%}
+                  {%- assign ba = block.settings.area | strip -%}
+                  {%- if ba == a and block.settings.name != blank -%}
+                    {%- if block.settings.link != blank -%}
+                      <a href="{{ block.settings.link }}"{% if block.settings.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ block.settings.name | escape }}</a>
+                    {%- else -%}
+                      <span>{{ block.settings.name | escape }}</span>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+    {%- elsif s.empty_title != blank -%}
+      <div class="fcp-group">
+        {%- render 'forma-places-head', title: s.heading, note: '' -%}
+        <div class="fcp-empty">
+          <div>
+            <p class="fcp-empty__title">{{ s.empty_title | escape }}</p>
+            {%- if s.empty_text != blank -%}<p class="fdx-text">{{ s.empty_text | escape }}</p>{%- endif -%}
+          </div>
+          {%- if s.empty_button != blank and s.empty_link != blank -%}
+            <a class="fcp-btn" href="{{ s.empty_link }}">{{ s.empty_button | escape }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Places: place grid",
+  "settings": [
+    { "type": "select", "id": "style", "label": "Cards", "default": "place", "options": [
+      { "value": "place", "label": "Places" },
+      { "value": "guide", "label": "Guides" }
+    ] },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "All places" },
+    { "type": "text", "id": "note", "label": "Note", "default": "[count] in Copenhagen", "info": "[count] becomes the number of cards shown." },
+    { "type": "range", "id": "columns", "label": "Cards per row", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "select", "id": "ratio", "label": "Image shape", "default": "4-5", "options": [
+      { "value": "4-5", "label": "Upright (4:5)" },
+      { "value": "1-1", "label": "Square" },
+      { "value": "3-2", "label": "Wide (3:2)" }
+    ] },
+    { "type": "header", "content": "Filters" },
+    { "type": "paragraph", "content": "Chips are made from the cards. A row only shows when there are two or more choices." },
+    { "type": "checkbox", "id": "show_kind_filter", "label": "Filter by kind", "default": true },
+    { "type": "text", "id": "kind_label", "label": "Kind row label" },
+    { "type": "text", "id": "all_label", "label": "\"All\" chip", "default": "All" },
+    { "type": "checkbox", "id": "show_tag_filter", "label": "Filter by \"Good for\"", "default": true },
+    { "type": "text", "id": "tag_label", "label": "\"Good for\" row label", "default": "Good for" },
+    { "type": "text", "id": "any_label", "label": "\"Any\" chip", "default": "Any time" },
+    { "type": "text", "id": "none_text", "label": "Text when no card fits", "default": "Nothing here yet. Try another filter." },
+    { "type": "header", "content": "By neighbourhood" },
+    { "type": "checkbox", "id": "show_areas", "label": "Show the places by neighbourhood", "default": false, "info": "Made from each card's area." },
+    { "type": "text", "id": "areas_heading", "label": "Heading", "default": "By neighbourhood" },
+    { "type": "text", "id": "areas_note", "label": "Note", "default": "Copenhagen" },
+    { "type": "header", "content": "Before there are cards" },
+    { "type": "text", "id": "empty_title", "label": "Title", "default": "The first places are being picked.", "info": "Leave empty to hide the section until it has cards." },
+    { "type": "text", "id": "empty_text", "label": "Text", "default": "Every place on Forma is one the editors go to themselves. They are on their way." },
+    { "type": "text", "id": "empty_button", "label": "Button" },
+    { "type": "url", "id": "empty_link", "label": "Button link" },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "place",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "kind", "label": "Kind", "info": "Places: for example Restaurant, Café, Wine bar, Hotel, Concept store. Used for the filter." },
+        { "type": "text", "id": "area", "label": "Area", "info": "Places: for example Vesterbro. Used for the neighbourhood index." },
+        { "type": "text", "id": "meta", "label": "Guides: small line", "info": "For example \"7 stops · Half a day\"." },
+        { "type": "text", "id": "text", "label": "One line on why" },
+        { "type": "text", "id": "tags", "label": "Good for", "info": "Comma separated, for example: Lunch, Dinner, Date night. Guides: for example Half a day." },
+        { "type": "text", "id": "action", "label": "Small note next to the name", "info": "For example \"Book ↗\" or \"Open today\"." },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "checkbox", "id": "new_tab", "label": "Open the link in a new tab", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Places: place grid" }]
+}
+{% endschema %}

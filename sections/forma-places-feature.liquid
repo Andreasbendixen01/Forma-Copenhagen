@@ -1,0 +1,128 @@
+{%- comment -%}
+  CITIES & PLACES — FEATURED PLACE
+  One big picture with a toned panel: label, name, the editors' reason,
+  a short list of facts and up to two buttons. Hidden on the live page
+  until it has a name.
+{%- endcomment -%}
+{%- render 'forma-places-assets', section: section -%}
+{%- assign s = section.settings -%}
+
+{%- if s.name != blank or request.design_mode -%}
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <article class="fcp-feature{% if s.side == 'left' %} fcp-feature--left{% endif %}">
+      {%- capture media -%}
+        {%- if s.image_mobile != blank -%}
+          {{- s.image_mobile | image_url: width: 1000 | image_tag: widths: '500,750,1000', sizes: '100vw', loading: 'lazy', alt: s.name, class: 'fcp-img--mobile' -}}
+        {%- endif -%}
+        {%- if s.image != blank -%}
+          {{- s.image | image_url: width: 1800 | image_tag: widths: '600,900,1200,1800', sizes: '(max-width: 699px) 100vw, 60vw', loading: 'lazy', alt: s.name, class: 'fcp-img--desktop' -}}
+        {%- elsif request.design_mode -%}
+          <span class="fdx-placeholder">{{ 'lifestyle-1' | placeholder_svg_tag }}</span>
+        {%- endif -%}
+      {%- endcapture -%}
+      {%- if s.link != blank -%}
+        <a class="fcp-feature__media" href="{{ s.link }}">
+          {%- if s.badge != blank -%}<span class="fcp-badge">{{ s.badge | escape }}</span>{%- endif -%}
+          <span class="fdx-media">{{ media }}</span>
+        </a>
+      {%- else -%}
+        <div class="fcp-feature__media">
+          {%- if s.badge != blank -%}<span class="fcp-badge">{{ s.badge | escape }}</span>{%- endif -%}
+          <span class="fdx-media">{{ media }}</span>
+        </div>
+      {%- endif -%}
+
+      <div class="fcp-feature__body">
+        <div class="fcp-feature__top">
+          {%- if s.label != blank -%}<p class="fdx-label">{{ s.label | escape }}</p>{%- endif -%}
+          <h2 class="fcp-feature__name">{{ s.name | default: 'Place name' | escape }}</h2>
+          {%- if s.text != blank -%}<div class="fcp-feature__text">{{ s.text }}</div>{%- endif -%}
+        </div>
+        <div class="fcp-feature__bottom">
+          {%- assign has_facts = false -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.value != blank -%}{%- assign has_facts = true -%}{%- endif -%}
+          {%- endfor -%}
+          {%- if has_facts -%}
+            <dl class="fcp-facts">
+              {%- for block in section.blocks -%}
+                {%- if block.settings.value != blank -%}
+                  <div class="fcp-fact" {{ block.shopify_attributes }}><dt>{{ block.settings.label | escape }}</dt><dd>{{ block.settings.value | escape }}</dd></div>
+                {%- endif -%}
+              {%- endfor -%}
+            </dl>
+          {%- endif -%}
+          {%- liquid
+            assign show_1 = false
+            assign show_2 = false
+            if s.button_1 != blank and s.link_1 != blank
+              assign show_1 = true
+            endif
+            if s.button_2 != blank and s.link_2 != blank
+              assign show_2 = true
+            endif
+          -%}
+          {%- if show_1 or show_2 -%}
+            <div class="fcp-actions">
+              {%- if show_1 -%}
+                <a class="fcp-btn fcp-btn--ink" href="{{ s.link_1 }}"{% if s.new_tab_1 %} target="_blank" rel="noopener"{% endif %}>{{ s.button_1 | escape }}</a>
+              {%- endif -%}
+              {%- if show_2 -%}
+                <a class="fcp-btn" href="{{ s.link_2 }}"{% if s.new_tab_2 %} target="_blank" rel="noopener"{% endif %}>{{ s.button_2 | escape }}</a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </article>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Places: featured place",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Image on phones", "info": "Optional. Upright (4:5) works best." },
+    { "type": "select", "id": "side", "label": "Image side", "default": "right", "options": [
+      { "value": "right", "label": "Image left, text right" },
+      { "value": "left", "label": "Text left, image right" }
+    ] },
+    { "type": "text", "id": "badge", "label": "Small tag on the image", "info": "Optional, for example \"New\"." },
+    { "type": "text", "id": "label", "label": "Small label", "default": "Forma's pick this month" },
+    { "type": "text", "id": "name", "label": "Name", "info": "The section is hidden on the live page until it has a name." },
+    { "type": "richtext", "id": "text", "label": "Why we go" },
+    { "type": "url", "id": "link", "label": "Image link", "info": "Optional, for example the place's own website." },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "button_1", "label": "Button 1", "default": "Book a table" },
+    { "type": "url", "id": "link_1", "label": "Button 1 link" },
+    { "type": "checkbox", "id": "new_tab_1", "label": "Open button 1 in a new tab", "default": true },
+    { "type": "text", "id": "button_2", "label": "Button 2", "default": "Directions" },
+    { "type": "url", "id": "link_2", "label": "Button 2 link", "info": "For example a Google Maps link." },
+    { "type": "checkbox", "id": "new_tab_2", "label": "Open button 2 in a new tab", "default": true },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Area" },
+        { "type": "text", "id": "value", "label": "Value", "info": "Facts without a value are not shown." }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{
+    "name": "Places: featured place",
+    "blocks": [
+      { "type": "fact", "settings": { "label": "Area" } },
+      { "type": "fact", "settings": { "label": "Kitchen" } },
+      { "type": "fact", "settings": { "label": "Good for" } }
+    ]
+  }]
+}
+{% endschema %}

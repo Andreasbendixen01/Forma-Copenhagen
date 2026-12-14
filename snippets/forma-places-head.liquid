@@ -1,0 +1,10 @@
+{%- comment -%}
+  Section head for the Cities & Places pages: serif title left, small note right.
+  title, note
+{%- endcomment -%}
+{%- if title != blank or note != blank -%}
+  <div class="fcp-head">
+    <h2 class="fdx-serif fcp-head__title">{{ title | escape }}</h2>
+    {%- if note != blank -%}<p class="fcp-head__note">{{ note }}</p>{%- endif -%}
+  </div>
+{%- endif -%}

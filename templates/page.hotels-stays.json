@@ -1,0 +1,242 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "forma-discover-intro",
+      "settings": {
+        "label": "The Form · Cities & Places",
+        "title": "Hotels & Stays.",
+        "text": "<p>Rooms we’d stay in ourselves, in the city and a short drive out. Chosen for the feeling, not the stars.</p>",
+        "use_page_content": true,
+        "space_top": 32,
+        "space_bottom": 0
+      }
+    },
+    "cities": {
+      "type": "forma-places-cities",
+      "blocks": {
+        "city_copenhagen": {
+          "type": "city",
+          "settings": {
+            "name": "Copenhagen",
+            "active": true,
+            "link": "",
+            "soon": ""
+          }
+        },
+        "city_stockholm": {
+          "type": "city",
+          "settings": {
+            "name": "Stockholm",
+            "active": false,
+            "link": "",
+            "soon": "Soon"
+          }
+        },
+        "city_oslo": {
+          "type": "city",
+          "settings": {
+            "name": "Oslo",
+            "active": false,
+            "link": "",
+            "soon": "Soon"
+          }
+        },
+        "city_berlin": {
+          "type": "city",
+          "settings": {
+            "name": "Berlin",
+            "active": false,
+            "link": "",
+            "soon": "Soon"
+          }
+        }
+      },
+      "block_order": [
+        "city_copenhagen",
+        "city_stockholm",
+        "city_oslo",
+        "city_berlin"
+      ],
+      "settings": {
+        "label": "City",
+        "space_top": 20,
+        "space_bottom": 40
+      }
+    },
+    "feature": {
+      "type": "forma-places-feature",
+      "blocks": {
+        "fact_0": {
+          "type": "fact",
+          "settings": {
+            "label": "Area",
+            "value": ""
+          }
+        },
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "label": "Rooms",
+            "value": ""
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "label": "Good for",
+            "value": ""
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "label": "Walk to",
+            "value": ""
+          }
+        }
+      },
+      "block_order": [
+        "fact_0",
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ],
+      "settings": {
+        "image": "",
+        "image_mobile": "",
+        "side": "left",
+        "badge": "",
+        "label": "Our stay this season",
+        "name": "",
+        "text": "",
+        "link": "",
+        "button_1": "Book a room",
+        "link_1": "",
+        "new_tab_1": true,
+        "button_2": "Directions",
+        "link_2": "",
+        "new_tab_2": true,
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    },
+    "city": {
+      "type": "forma-places-grid",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "style": "place",
+        "heading": "In the city",
+        "note": "[count] in Copenhagen",
+        "columns": 2,
+        "ratio": "3-2",
+        "show_kind_filter": true,
+        "kind_label": "",
+        "all_label": "All",
+        "show_tag_filter": true,
+        "tag_label": "Good for",
+        "any_label": "Any",
+        "none_text": "Nothing here yet. Try another filter.",
+        "show_areas": false,
+        "areas_heading": "By neighbourhood",
+        "areas_note": "Copenhagen",
+        "empty_title": "The first stays are being picked.",
+        "empty_text": "Hotels and apartments the editors would send a friend to.",
+        "empty_button": "",
+        "empty_link": "",
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    },
+    "away": {
+      "type": "forma-places-grid",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "style": "place",
+        "heading": "Out of town",
+        "note": "Within a day’s drive",
+        "columns": 3,
+        "ratio": "4-5",
+        "show_kind_filter": true,
+        "kind_label": "",
+        "all_label": "All",
+        "show_tag_filter": true,
+        "tag_label": "Good for",
+        "any_label": "Any time",
+        "none_text": "Nothing here yet. Try another filter.",
+        "show_areas": false,
+        "areas_heading": "By neighbourhood",
+        "areas_note": "Copenhagen",
+        "empty_title": "",
+        "empty_text": "",
+        "empty_button": "",
+        "empty_link": "",
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    },
+    "links": {
+      "type": "forma-link-cards",
+      "blocks": {
+        "card_cafes": {
+          "type": "card",
+          "settings": {
+            "label": "Cafés & Restaurants",
+            "title": "Where to eat and drink",
+            "text": "Open",
+            "link": "/pages/cafes-restaurants"
+          }
+        },
+        "card_guides": {
+          "type": "card",
+          "settings": {
+            "label": "City Guides",
+            "title": "Routes through the city",
+            "text": "Open",
+            "link": "/pages/city-guides"
+          }
+        },
+        "card_shops": {
+          "type": "card",
+          "settings": {
+            "label": "Shops & Studios",
+            "title": "Where to shop",
+            "text": "Open",
+            "link": "/pages/shops-studios"
+          }
+        }
+      },
+      "block_order": [
+        "card_cafes",
+        "card_guides",
+        "card_shops"
+      ],
+      "settings": {
+        "heading": "Also in Cities & Places",
+        "note": "",
+        "style": "text",
+        "columns": 3,
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "cities",
+    "feature",
+    "city",
+    "away",
+    "links"
+  ]
+}

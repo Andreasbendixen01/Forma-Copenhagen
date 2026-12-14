@@ -1,0 +1,187 @@
+{%- comment -%}
+  CITIES & PLACES — GUIDE ROUTE
+  The stops of one guide, in order, grouped under headings such as
+  Morning / Afternoon / Evening. Beside it: the map with numbered pins,
+  "Good to know" and "Wear it" (products from Forma).
+{%- endcomment -%}
+{%- render 'forma-places-assets', section: section -%}
+{%- liquid
+  assign s = section.settings
+  assign stops = 0
+  assign facts = 0
+  for block in section.blocks
+    if block.type == 'stop' and block.settings.name != blank
+      assign stops = stops | plus: 1
+    endif
+    if block.type == 'fact' and block.settings.value != blank
+      assign facts = facts | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if stops > 0 or request.design_mode -%}
+<div class="fdx fdx-section">
+  <div class="fcp-route">
+    <div class="fcp-route__day">
+      {%- if s.label != blank -%}<p class="fdx-label">{{ s.label | escape }}</p>{%- endif -%}
+      {%- assign n = 0 -%}
+      {%- assign first = section.blocks.first -%}
+      {%- if first.type != 'part' -%}
+        <div class="fcp-part">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'part' -%}{%- break -%}{%- endif -%}
+            {%- if block.type == 'stop' and block.settings.name != blank -%}
+              {%- assign n = n | plus: 1 -%}
+              {%- render 'forma-places-stop', block: block, n: n, s: s -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- for part in section.blocks -%}
+        {%- if part.type != 'part' -%}{%- continue -%}{%- endif -%}
+        <div class="fcp-part" {{ part.shopify_attributes }}>
+          <h2 class="fdx-serif fcp-part__title">{{ part.settings.title | escape }}</h2>
+          {%- assign after = forloop.index -%}
+          {%- for block in section.blocks offset: after -%}
+            {%- if block.type == 'part' -%}{%- break -%}{%- endif -%}
+            {%- if block.type == 'stop' and block.settings.name != blank -%}
+              {%- assign n = n | plus: 1 -%}
+              {%- render 'forma-places-stop', block: block, n: n, s: s -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <aside class="fcp-route__side">
+      {%- if s.map != blank or s.maps_link != blank or request.design_mode -%}
+        <div class="fcp-map">
+          <div class="fcp-map__box">
+            {%- if s.map != blank -%}
+              <span class="fdx-media">{{- s.map | image_url: width: 1200 | image_tag: widths: '600,900,1200', sizes: '(max-width: 999px) 100vw, 40vw', loading: 'lazy', alt: s.map_label -}}</span>
+            {%- endif -%}
+            {%- assign n = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'stop' and block.settings.name != blank -%}
+                {%- assign n = n | plus: 1 -%}
+                {%- if block.settings.pin_x > 0 or block.settings.pin_y > 0 -%}
+                  <a class="fcp-pin" href="#stop-{{ n }}" style="left: {{ block.settings.pin_x }}%; top: {{ block.settings.pin_y }}%" aria-label="{{ block.settings.name | escape }}">{{ n | prepend: '0' | slice: -2, 2 }}</a>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if s.map_label != blank -%}<span class="fdx-label fcp-map__note">{{ s.map_label | escape }}</span>{%- endif -%}
+          </div>
+          {%- if s.maps_link != blank -%}
+            <div class="fcp-actions">
+              <a class="fcp-btn fcp-btn--ink fcp-btn--sm" href="{{ s.maps_link }}" target="_blank" rel="noopener">{{ s.maps_label | default: 'Open in Maps ↗' | escape }}</a>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if facts > 0 -%}
+        <div class="fcp-know">
+          {%- if s.know_heading != blank -%}<p class="fdx-label">{{ s.know_heading | escape }}</p>{%- endif -%}
+          <dl class="fcp-facts">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'fact' and block.settings.value != blank -%}
+                <div class="fcp-fact" {{ block.shopify_attributes }}><dt>{{ block.settings.label | escape }}</dt><dd>{{ block.settings.value | escape }}</dd></div>
+              {%- endif -%}
+            {%- endfor -%}
+          </dl>
+        </div>
+      {%- endif -%}
+
+      {%- liquid
+        assign show_wear = false
+        if s.collection != blank
+          assign show_wear = true
+        endif
+        if s.products != blank and s.products.size > 0
+          assign show_wear = true
+        endif
+      -%}
+      {%- if show_wear -%}
+        <div class="fcp-wear">
+          <div class="fcp-wear__head">
+            <h2 class="fdx-serif fcp-wear__title">{{ s.wear_heading | escape }}</h2>
+            {%- if s.wear_note != blank -%}<span class="fcp-head__note">{{ s.wear_note | escape }}</span>{%- endif -%}
+          </div>
+          {%- render 'forma-discover-products', products: s.products, collection: s.collection, limit: s.product_count, cols: 2, cols_mobile: 2 -%}
+        </div>
+      {%- endif -%}
+    </aside>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Places: guide route",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Small label", "default": "The route" },
+    { "type": "text", "id": "place_label", "label": "Link to the place", "default": "See the place" },
+    { "type": "text", "id": "directions_label", "label": "Directions link", "default": "Directions ↗" },
+    { "type": "header", "content": "Map" },
+    { "type": "image_picker", "id": "map", "label": "Map image", "info": "A picture of the route. Place each stop's pin in the stop's settings." },
+    { "type": "text", "id": "map_label", "label": "Note on the map", "default": "Map of the route" },
+    { "type": "url", "id": "maps_link", "label": "Route in Google Maps or Apple Maps" },
+    { "type": "text", "id": "maps_label", "label": "Button text", "default": "Open in Maps ↗" },
+    { "type": "header", "content": "Good to know" },
+    { "type": "text", "id": "know_heading", "label": "Heading", "default": "Good to know" },
+    { "type": "paragraph", "content": "Add \"Good to know\" blocks for the lines." },
+    { "type": "header", "content": "Wear it" },
+    { "type": "text", "id": "wear_heading", "label": "Heading", "default": "Wear it" },
+    { "type": "text", "id": "wear_note", "label": "Note" },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 6 },
+    { "type": "collection", "id": "collection", "label": "Or a collection" },
+    { "type": "range", "id": "product_count", "label": "Products shown", "min": 2, "max": 6, "step": 2, "default": 4 },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "part",
+      "name": "Part of the day",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Morning" }
+      ]
+    },
+    {
+      "type": "stop",
+      "name": "Stop",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Place" },
+        { "type": "text", "id": "time", "label": "Time", "placeholder": "09:00" },
+        { "type": "text", "id": "what", "label": "What", "placeholder": "Coffee" },
+        { "type": "text", "id": "kind", "label": "Area · kind", "placeholder": "Vesterbro · Café" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "richtext", "id": "text", "label": "Why we stop here" },
+        { "type": "url", "id": "link", "label": "Link to the place", "info": "For example the place on Cafés & Restaurants, or its website." },
+        { "type": "url", "id": "directions", "label": "Directions link" },
+        { "type": "range", "id": "pin_x", "label": "Pin on the map: from the left", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 0, "info": "Leave both at 0 for no pin." },
+        { "type": "range", "id": "pin_y", "label": "Pin on the map: from the top", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 0 }
+      ]
+    },
+    {
+      "type": "fact",
+      "name": "Good to know",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Best time" },
+        { "type": "text", "id": "value", "label": "Value" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Places: guide route",
+    "blocks": [
+      { "type": "part", "settings": { "title": "Morning" } },
+      { "type": "stop" },
+      { "type": "part", "settings": { "title": "Afternoon" } },
+      { "type": "stop" },
+      { "type": "part", "settings": { "title": "Evening" } },
+      { "type": "stop" }
+    ]
+  }]
+}
+{% endschema %}

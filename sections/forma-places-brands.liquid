@@ -1,0 +1,69 @@
+{%- comment -%}
+  CITIES & PLACES — BRANDS IN PERSON
+  Brands on Forma that have their own shop or studio in the city:
+  visit them, or shop them on Forma. Hidden until it has a brand.
+{%- endcomment -%}
+{%- render 'forma-places-assets', section: section -%}
+{%- assign s = section.settings -%}
+{%- assign shown = 0 -%}
+{%- for block in section.blocks -%}{%- if block.settings.name != blank -%}{%- assign shown = shown | plus: 1 -%}{%- endif -%}{%- endfor -%}
+
+{%- if shown > 0 -%}
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <div class="fcp-group">
+      {%- assign note = s.note | escape -%}
+      {%- render 'forma-places-head', title: s.heading, note: note -%}
+      <ul class="fcp-list" role="list">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          {%- if b.name == blank -%}{%- continue -%}{%- endif -%}
+          <li class="fcp-row" {{ block.shopify_attributes }}>
+            <span class="fcp-row__who">
+              <span class="fcp-row__img"><span class="fdx-media">
+                {%- if b.image != blank -%}{{- b.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' -}}{%- endif -%}
+              </span></span>
+              <span class="fcp-row__name">
+                <span class="fcp-row__title">{{ b.name | escape }}</span>
+                {%- if b.kind != blank -%}<span class="fdx-label">{{ b.kind | escape }}</span>{%- endif -%}
+              </span>
+            </span>
+            <span class="fcp-row__links">
+              {%- if b.visit != blank -%}<a class="fcp-row__visit" href="{{ b.visit }}" target="_blank" rel="noopener">{{ s.visit_label | escape }}</a>{%- endif -%}
+              {%- if b.shop != blank -%}<a href="{{ b.shop }}">{{ s.shop_label | escape }}</a>{%- endif -%}
+            </span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Places: brands in person",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Brands on Forma, in person" },
+    { "type": "text", "id": "note", "label": "Note", "default": "Their own shops in Copenhagen" },
+    { "type": "text", "id": "visit_label", "label": "Visit link text", "default": "Visit ↗" },
+    { "type": "text", "id": "shop_label", "label": "Shop link text", "default": "Shop on Forma" },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "name", "label": "Brand" },
+        { "type": "text", "id": "kind", "label": "Small line", "placeholder": "Indre By · Flagship store" },
+        { "type": "url", "id": "visit", "label": "Directions or the shop's page" },
+        { "type": "url", "id": "shop", "label": "The brand on Forma", "info": "For example the brand's collection." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Places: brands in person" }]
+}
+{% endschema %}
