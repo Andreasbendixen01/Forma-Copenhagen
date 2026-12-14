@@ -414,8 +414,11 @@ a.fcp-cover:hover img { transform: scale(1.03); }
 .fcp-mpin.is-active { background: #fff; color: var(--fdx-ink); box-shadow: 0 0 0 2px var(--fdx-ink); transform: scale(1.15); }
 .fcp-map2 .leaflet-container { font-family: inherit; background: #ecebe6; }
 /* OpenStreetMap in Forma's calm greys */
-.fcp-map2 .leaflet-tile-pane { filter: grayscale(1) sepia(.12) contrast(.88) brightness(1.06); }
-.fcp-map2 .leaflet-bar { border: 0; border-radius: 0; box-shadow: none; }
+.fcp-map2--raster .leaflet-tile-pane { filter: grayscale(1) contrast(.85) brightness(1.08); }
+.fcp-map2 .leaflet-container { background: #f6f6f2; }
+.fcp-map2 .leaflet-control-attribution { background: rgba(246, 246, 242, .85); font-size: 10px; color: var(--fdx-muted); }
+.fcp-map2 .leaflet-control-attribution a { color: inherit; }
+.fcp-map2 .leaflet-control-zoom.leaflet-bar { border: 0; border-radius: 0; box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
 .fcp-map2 .leaflet-bar a { width: 36px; height: 36px; line-height: 36px; border-radius: 0 !important; color: var(--fdx-ink); }
 .fcp-map2 .leaflet-popup-content-wrapper { border-radius: 0; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); padding: 0; }
 .fcp-map2 .leaflet-popup-content { margin: 8px; width: 240px !important; }

@@ -69,10 +69,51 @@
     });
   }
 
-  function whenLeaflet(cb, tries) {
-    if (window.L && window.L.map) return cb();
+  function whenLeaflet(cb, vector, tries) {
+    var ready = window.L && window.L.map && (!vector || (window.maplibregl && window.L.maplibreGL));
+    if (ready) return cb();
     if ((tries || 0) > 100) return;
-    setTimeout(function () { whenLeaflet(cb, (tries || 0) + 1); }, 100);
+    setTimeout(function () { whenLeaflet(cb, vector, (tries || 0) + 1); }, 100);
+  }
+
+  // Forma's tones on top of the OpenFreeMap Positron style
+  var FORMA_PAINT = [
+    ['background', 'background-color', '#f6f6f2'],
+    ['water', 'fill-color', '#dcdcd5'],
+    ['waterway', 'line-color', '#dcdcd5'],
+    ['park', 'fill-color', '#ebebe4'],
+    ['landcover_wood', 'fill-color', '#e6e6de'],
+    ['landuse_residential', 'fill-color', '#f1f1ec'],
+    ['building', 'fill-color', '#ecebe5'],
+    ['building', 'fill-outline-color', '#e2e1da'],
+    ['road_area_pier', 'fill-color', '#f6f6f2'],
+    ['road_pier', 'line-color', '#f6f6f2'],
+    ['water_name_point_label', 'text-color', '#8b8a84'],
+    ['water_name_line_label', 'text-color', '#8b8a84']
+  ];
+  var FORMA_HIDE = ['highway-shield-non-us', 'highway-shield-us-interstate', 'road_shield_us', 'airport', 'boundary_3', 'boundary_2', 'boundary_disputed'];
+  var FORMA_CREDIT = '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+
+  function addBase(L, map, root) {
+    var style = root.getAttribute('data-style');
+    if (style) {
+      var gl = L.maplibreGL({ style: style, attribution: FORMA_CREDIT, interactive: false }).addTo(map);
+      var m = gl.getMaplibreMap();
+      m.on('style.load', function () {
+        FORMA_PAINT.forEach(function (p) {
+          if (m.getLayer(p[0])) { try { m.setPaintProperty(p[0], p[1], p[2]); } catch (e) {} }
+        });
+        FORMA_HIDE.forEach(function (id) {
+          if (m.getLayer(id)) { try { m.setLayoutProperty(id, 'visibility', 'none'); } catch (e) {} }
+        });
+      });
+      return;
+    }
+    root.querySelector('.fcp-map2').classList.add('fcp-map2--raster');
+    L.tileLayer(root.getAttribute('data-tiles') || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: esc(root.getAttribute('data-attribution') || '')
+    }).addTo(map);
   }
 
   function initMap(root) {
@@ -93,10 +134,7 @@
         attributionControl: true
       });
       map.zoomControl.setPosition('topright');
-      L.tileLayer(root.getAttribute('data-tiles') || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: esc(root.getAttribute('data-attribution') || '')
-      }).addTo(map);
+      map.attributionControl.setPrefix(false);
 
       var label = root.getAttribute('data-place-label') || 'See the place';
       var pins = [];
@@ -152,7 +190,9 @@
       if (bounds.length === 1) map.setView(bounds[0], 15);
       else if (bounds.length) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
       else map.setView([55.6761, 12.5683], 13);
-    });
+      // the base map is added once the map has a view, so the GL layer can start
+      addBase(L, map, root);
+    }, root.hasAttribute('data-style'));
   }
 
   function run(scope) {

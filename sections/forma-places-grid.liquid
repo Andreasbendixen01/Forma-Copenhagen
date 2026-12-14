@@ -65,10 +65,17 @@
       endif
     -%}
     {%- if map_on -%}
+      {%- assign map_custom = false -%}
+      {%- if s.map_style == 'custom' and s.tiles contains '{z}' -%}{%- assign map_custom = true -%}{%- endif -%}
       {{- 'forma-leaflet.css' | asset_url | stylesheet_tag -}}
       <script src="{{ 'forma-leaflet.js' | asset_url }}" defer></script>
+      {%- unless map_custom -%}
+        {{- 'forma-maplibre.css' | asset_url | stylesheet_tag -}}
+        <script src="{{ 'forma-maplibre.js' | asset_url }}" defer></script>
+        <script src="{{ 'forma-leaflet-maplibre.js' | asset_url }}" defer></script>
+      {%- endunless -%}
       {%- capture map_note -%}{{ s.map_note | escape | replace: '[count]', pinned }}{%- endcapture -%}
-      <div class="fcp-group fcp-mapgroup" data-fcp-map data-tiles="{{ s.tiles | escape }}" data-attribution="{{ s.tiles_credit | escape }}" data-place-label="{{ s.map_place_label | escape }}">
+      <div class="fcp-group fcp-mapgroup" data-fcp-map{% if map_custom %} data-tiles="{{ s.tiles | escape }}" data-attribution="{{ s.tiles_credit | escape }}"{% else %} data-style="https://tiles.openfreemap.org/styles/positron"{% endif %} data-place-label="{{ s.map_place_label | escape }}">
         {%- render 'forma-places-head', title: s.map_heading, note: map_note -%}
         <div class="fcp-map2">
           <div class="fcp-map2__canvas" data-fcp-map-canvas role="region" aria-label="{{ s.map_heading | escape }}">
@@ -250,8 +257,12 @@
     { "type": "text", "id": "map_heading", "label": "Map heading", "default": "On the map" },
     { "type": "text", "id": "map_note", "label": "Map note", "default": "[count] places in Copenhagen" },
     { "type": "text", "id": "map_place_label", "label": "Link in the map card", "default": "See the place" },
-    { "type": "text", "id": "tiles", "label": "Map style (tile address)", "default": "https://tile.openstreetmap.org/{z}/{x}/{y}.png", "info": "Advanced. OpenStreetMap by default, shown in grey. For a lot of traffic, use a map service with its own key (for example MapTiler or Stadia Maps) and paste its tile address here." },
-    { "type": "text", "id": "tiles_credit", "label": "Map credit", "default": "© OpenStreetMap contributors" },
+    { "type": "select", "id": "map_style", "label": "Map style", "default": "light", "options": [
+      { "value": "light", "label": "Forma light" },
+      { "value": "custom", "label": "Own tile address" }
+    ], "info": "Forma light is a clean, quiet map in Forma's tones (OpenFreeMap, free, no key)." },
+    { "type": "text", "id": "tiles", "label": "Own tile address", "default": "https://tile.openstreetmap.org/{z}/{x}/{y}.png", "info": "Only used with \"Own tile address\". Must contain {z}, {x} and {y}, for example from MapTiler or Stadia Maps." },
+    { "type": "text", "id": "tiles_credit", "label": "Own map credit", "default": "© OpenStreetMap contributors" },
     { "type": "header", "content": "Filters" },
     { "type": "paragraph", "content": "Chips are made from the cards. A row only shows when there are two or more choices." },
     { "type": "checkbox", "id": "show_kind_filter", "label": "Filter by kind", "default": true },
