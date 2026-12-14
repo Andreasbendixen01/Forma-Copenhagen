@@ -195,9 +195,64 @@
     }, root.hasAttribute('data-style'));
   }
 
+  /* ---------- People: a film that plays on the page ---------- */
+  function initFilm(root) {
+    if (root.dataset.fcpReady) return;
+    root.dataset.fcpReady = '1';
+    var stage = root.querySelector('[data-fpp-stage]');
+    var poster = root.querySelector('[data-fpp-play]');
+    var tpl = root.querySelector('template[data-fpp-video]');
+    var kind = root.getAttribute('data-kind');
+    var id = root.getAttribute('data-id');
+    var video = null;
+    if (!kind) return;
+
+    function embed(t) {
+      var src = kind === 'youtube'
+        ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1&start=' + (t || 0)
+        : 'https://player.vimeo.com/video/' + encodeURIComponent(id) + '?autoplay=1#t=' + (t || 0) + 's';
+      var old = stage.querySelector('iframe');
+      if (old) old.remove();
+      var f = document.createElement('iframe');
+      f.className = 'fpp-film__video';
+      f.src = src;
+      f.title = poster ? poster.getAttribute('aria-label') : 'Film';
+      f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      f.allowFullscreen = true;
+      stage.appendChild(f);
+    }
+
+    function play(t) {
+      if (poster) poster.hidden = true;
+      root.classList.add('is-playing');
+      if (kind === 'shopify') {
+        if (!video && tpl) {
+          stage.appendChild(tpl.content.cloneNode(true));
+          video = stage.querySelector('video');
+        }
+        if (!video) return;
+        if (typeof t === 'number') video.currentTime = t;
+        var pr = video.play();
+        if (pr && pr.catch) pr.catch(function () {});
+      } else {
+        embed(t);
+      }
+    }
+
+    if (poster) poster.addEventListener('click', function () { play(); });
+    root.querySelectorAll('[data-fpp-t]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        root.querySelectorAll('[data-fpp-t]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+        play(parseInt(b.getAttribute('data-fpp-t'), 10) || 0);
+        if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
   function run(scope) {
     (scope || document).querySelectorAll('[data-fcp-grid]').forEach(initGrid);
     (scope || document).querySelectorAll('[data-fcp-map]').forEach(initMap);
+    (scope || document).querySelectorAll('[data-fpp-film]').forEach(initFilm);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { run(); });
   else run();

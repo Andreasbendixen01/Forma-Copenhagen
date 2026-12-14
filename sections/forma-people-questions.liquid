@@ -1,0 +1,80 @@
+{%- comment -%}
+  PEOPLE — THE SAME FIVE QUESTIONS
+  The questions every founder answers.
+  - Overview page: questions only, with a short intro on a toned band.
+  - Story page: turn on "Show answers"; a question is only shown once it has an answer.
+{%- endcomment -%}
+{%- render 'forma-places-assets', section: section -%}
+{%- liquid
+  assign s = section.settings
+  assign filled = 0
+  for block in section.blocks
+    assign b = block.settings
+    if b.question != blank
+      if s.show_answers == false or b.answer != blank
+        assign filled = filled | plus: 1
+      endif
+    endif
+  endfor
+-%}
+
+{%- if filled > 0 or request.design_mode -%}
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <div class="fcp-group fpp-qs{% if s.toned %} fpp-qs--toned{% endif %}{% if s.show_answers %} fpp-qs--answers{% endif %}">
+      {%- assign note = s.note | escape -%}
+      {%- render 'forma-places-head', title: s.heading, note: note -%}
+      <div class="fpp-qs__grid">
+        {%- if s.intro != blank and s.show_answers == false -%}<p class="fpp-qs__intro">{{ s.intro | escape }}</p>{%- endif -%}
+        <ol class="fpp-qs__list">
+          {%- assign n = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- assign b = block.settings -%}
+            {%- assign show_q = true -%}
+            {%- if b.question == blank -%}{%- assign show_q = false -%}{%- endif -%}
+            {%- if s.show_answers and b.answer == blank -%}{%- assign show_q = false -%}{%- endif -%}
+            {%- if request.design_mode -%}{%- assign show_q = true -%}{%- endif -%}
+            {%- unless show_q -%}{%- continue -%}{%- endunless -%}
+            {%- assign n = n | plus: 1 -%}
+            <li class="fpp-q" {{ block.shopify_attributes }}>
+              <span class="fdx-serif fpp-q__num">{{ n | prepend: '0' | slice: -2, 2 }}</span>
+              <div class="fpp-q__body">
+                <h3 class="fdx-serif fpp-q__q">{{ b.question | default: 'Write the question' | escape }}</h3>
+                {%- if s.show_answers -%}
+                  {%- if b.answer != blank -%}<div class="fpp-q__a">{{ b.answer }}</div>{%- elsif request.design_mode -%}<p class="fpp-q__a">Write the answer to show this question.</p>{%- endif -%}
+                {%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "People: questions",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The same five questions" },
+    { "type": "text", "id": "note", "label": "Note", "default": "Asked in every story" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "info": "Only shown without answers, e.g. on the overview page." },
+    { "type": "checkbox", "id": "show_answers", "label": "Show answers", "default": false, "info": "Turn on for a story page. Questions without an answer are hidden." },
+    { "type": "checkbox", "id": "toned", "label": "Toned background", "default": true },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "info": "Used when \"Show answers\" is on." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "People: questions", "blocks": [{ "type": "question" }, { "type": "question" }, { "type": "question" }, { "type": "question" }, { "type": "question" }] }]
+}
+{% endschema %}

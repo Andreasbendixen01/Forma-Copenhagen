@@ -1,0 +1,302 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "cover": {
+      "type": "forma-places-cover",
+      "settings": {
+        "label": "Founder story",
+        "title": "",
+        "is_page_title": true,
+        "text": "",
+        "button": "",
+        "space_top": 5,
+        "space_bottom": 48
+      },
+      "blocks": {
+        "stat_0": {
+          "type": "stat",
+          "settings": {
+            "label": "Founder",
+            "value": ""
+          }
+        },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "label": "Brand",
+            "value": ""
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "label": "Founded",
+            "value": ""
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "label": "Read",
+            "value": ""
+          }
+        }
+      },
+      "block_order": [
+        "stat_0",
+        "stat_1",
+        "stat_2",
+        "stat_3"
+      ]
+    },
+    "opening": {
+      "type": "forma-people-lede",
+      "settings": {
+        "text": "",
+        "space_top": 16,
+        "space_bottom": 64
+      }
+    },
+    "film": {
+      "type": "forma-people-film",
+      "settings": {
+        "heading": "Watch the story",
+        "note": "",
+        "label": "Film",
+        "duration": "",
+        "title": "",
+        "text": "",
+        "chapters": "",
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    },
+    "timeline": {
+      "type": "forma-people-timeline",
+      "settings": {
+        "heading": "The story so far",
+        "note": "",
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "year_0": {
+          "type": "year",
+          "settings": {
+            "year": "",
+            "title": "",
+            "text": ""
+          }
+        },
+        "year_1": {
+          "type": "year",
+          "settings": {
+            "year": "",
+            "title": "",
+            "text": ""
+          }
+        },
+        "year_2": {
+          "type": "year",
+          "settings": {
+            "year": "",
+            "title": "",
+            "text": ""
+          }
+        },
+        "year_3": {
+          "type": "year",
+          "settings": {
+            "year": "",
+            "title": "",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "year_0",
+        "year_1",
+        "year_2",
+        "year_3"
+      ]
+    },
+    "chapter_1": {
+      "type": "forma-people-chapter",
+      "settings": {
+        "label": "Chapter 1",
+        "title": "",
+        "text": "",
+        "side": "left",
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    },
+    "quote": {
+      "type": "forma-pull-quote",
+      "settings": {
+        "label": "",
+        "quote": "",
+        "person": "",
+        "link_label": "",
+        "show_play": false,
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    },
+    "chapter_2": {
+      "type": "forma-people-chapter",
+      "settings": {
+        "label": "Chapter 2",
+        "title": "",
+        "text": "",
+        "side": "right",
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    },
+    "chapter_3": {
+      "type": "forma-people-chapter",
+      "settings": {
+        "label": "Chapter 3",
+        "title": "",
+        "text": "",
+        "side": "left",
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    },
+    "questions": {
+      "type": "forma-people-questions",
+      "settings": {
+        "heading": "The same five questions",
+        "note": "Asked in every story",
+        "intro": "",
+        "show_answers": true,
+        "toned": false,
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "q_0": {
+          "type": "question",
+          "settings": {
+            "question": "What did you almost not do?",
+            "answer": ""
+          }
+        },
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "The first thing you made, and where is it now?",
+            "answer": ""
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "The hardest year, and what got you through it?",
+            "answer": ""
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "What would you tell yourself on day one?",
+            "answer": ""
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "What are you building next?",
+            "answer": ""
+          }
+        }
+      },
+      "block_order": [
+        "q_0",
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4"
+      ]
+    },
+    "shop": {
+      "type": "forma-places-products",
+      "settings": {
+        "heading": "Shop the brand",
+        "note": "On Forma",
+        "count": 4,
+        "columns": 4,
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    },
+    "links": {
+      "type": "forma-link-cards",
+      "settings": {
+        "heading": "More from People",
+        "note": "",
+        "style": "text",
+        "columns": 3,
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "card_0": {
+          "type": "card",
+          "settings": {
+            "label": "People",
+            "title": "All founder stories",
+            "text": "Open",
+            "link": "/pages/founder-stories"
+          }
+        },
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "label": "People",
+            "title": "Designers & Makers",
+            "text": "Open",
+            "link": "/pages/designers-makers"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "label": "The Form",
+            "title": "Behind the Brands · on film",
+            "text": "Open",
+            "link": "/pages/behind-the-brands"
+          }
+        }
+      },
+      "block_order": [
+        "card_0",
+        "card_1",
+        "card_2"
+      ]
+    }
+  },
+  "order": [
+    "cover",
+    "opening",
+    "film",
+    "timeline",
+    "chapter_1",
+    "quote",
+    "chapter_2",
+    "chapter_3",
+    "questions",
+    "shop",
+    "links"
+  ]
+}

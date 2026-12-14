@@ -1,0 +1,193 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "forma-discover-intro",
+      "settings": {
+        "label": "The Form · People",
+        "title": "Founder Stories.",
+        "text": "<p>How a brand begins, told by the person who started it. Long reads about the choices, the hard years and the first things they made.</p>",
+        "use_page_content": true,
+        "space_top": 32,
+        "space_bottom": 0
+      }
+    },
+    "lead": {
+      "type": "forma-places-cover",
+      "settings": {
+        "label": "Founder story",
+        "title": "",
+        "is_page_title": false,
+        "text": "",
+        "button": "Read the story",
+        "space_top": 64,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "stat_0": {
+          "type": "stat",
+          "settings": {
+            "label": "Founded",
+            "value": ""
+          }
+        },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "label": "Read",
+            "value": ""
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "label": "Film",
+            "value": ""
+          }
+        }
+      },
+      "block_order": [
+        "stat_0",
+        "stat_1",
+        "stat_2"
+      ]
+    },
+    "questions": {
+      "type": "forma-people-questions",
+      "settings": {
+        "heading": "The same five questions",
+        "note": "Asked in every story",
+        "intro": "Every founder answers the same five questions. Read one story, or read the answers side by side and see how differently a brand can begin.",
+        "show_answers": false,
+        "toned": true,
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "q_0": {
+          "type": "question",
+          "settings": {
+            "question": "What did you almost not do?",
+            "answer": ""
+          }
+        },
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "The first thing you made, and where is it now?",
+            "answer": ""
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "The hardest year, and what got you through it?",
+            "answer": ""
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "What would you tell yourself on day one?",
+            "answer": ""
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "What are you building next?",
+            "answer": ""
+          }
+        }
+      },
+      "block_order": [
+        "q_0",
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4"
+      ]
+    },
+    "stories": {
+      "type": "forma-places-grid",
+      "settings": {
+        "style": "guide",
+        "columns": 3,
+        "ratio": "3-2",
+        "show_first": 0,
+        "show_map": false,
+        "show_kind_filter": true,
+        "show_tag_filter": false,
+        "show_areas": false,
+        "space_top": 0,
+        "space_bottom": 64,
+        "heading": "All stories",
+        "note": "[count] founders",
+        "kind_label": "Category",
+        "empty_title": "The first stories are being written.",
+        "empty_text": "Founders of brands on Forma, in their own words. Follow a brand to hear when its story is out.",
+        "none_text": "No story in this category yet."
+      }
+    },
+    "links": {
+      "type": "forma-link-cards",
+      "settings": {
+        "heading": "More from People",
+        "note": "",
+        "style": "text",
+        "columns": 3,
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "card_0": {
+          "type": "card",
+          "settings": {
+            "label": "People",
+            "title": "Designers & Makers",
+            "text": "Open",
+            "link": "/pages/designers-makers"
+          }
+        },
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "label": "People",
+            "title": "Meet the Creatives",
+            "text": "Open",
+            "link": "/pages/meet-the-creatives"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "label": "The Form",
+            "title": "Behind the Brands · on film",
+            "text": "Open",
+            "link": "/pages/behind-the-brands"
+          }
+        }
+      },
+      "block_order": [
+        "card_0",
+        "card_1",
+        "card_2"
+      ]
+    }
+  },
+  "order": [
+    "intro",
+    "lead",
+    "questions",
+    "stories",
+    "links"
+  ]
+}

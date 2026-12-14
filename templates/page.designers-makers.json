@@ -1,0 +1,198 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "forma-discover-intro",
+      "settings": {
+        "label": "The Form · People",
+        "title": "Designers & Makers.",
+        "text": "<p>The hands behind the things. Tailors, ceramicists, weavers and furniture makers: how they work, and where to find what they make.</p>",
+        "use_page_content": true,
+        "space_top": 32,
+        "space_bottom": 0
+      }
+    },
+    "studio": {
+      "type": "forma-places-feature",
+      "settings": {
+        "side": "right",
+        "label": "In the studio · This season",
+        "name": "",
+        "text": "",
+        "button_1": "Shop the work",
+        "new_tab_1": false,
+        "button_2": "Visit the studio",
+        "new_tab_2": true,
+        "space_top": 64,
+        "space_bottom": 3
+      },
+      "blocks": {
+        "fact_0": {
+          "type": "fact",
+          "settings": {
+            "label": "Craft",
+            "value": ""
+          }
+        },
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "label": "Works in",
+            "value": ""
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "label": "Made in",
+            "value": ""
+          }
+        }
+      },
+      "block_order": [
+        "fact_0",
+        "fact_1",
+        "fact_2"
+      ]
+    },
+    "steps": {
+      "type": "forma-people-steps",
+      "settings": {
+        "heading": "",
+        "note": "",
+        "columns": 4,
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "step_0": {
+          "type": "step",
+          "settings": {
+            "title": "",
+            "text": ""
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "",
+            "text": ""
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "",
+            "text": ""
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "step_0",
+        "step_1",
+        "step_2",
+        "step_3"
+      ]
+    },
+    "made_by": {
+      "type": "forma-places-products",
+      "settings": {
+        "heading": "Made in the studio",
+        "note": "On Forma",
+        "count": 4,
+        "columns": 4,
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    },
+    "studios": {
+      "type": "forma-places-grid",
+      "settings": {
+        "style": "place",
+        "columns": 4,
+        "ratio": "4-5",
+        "show_first": 0,
+        "show_map": false,
+        "show_kind_filter": true,
+        "show_tag_filter": false,
+        "show_areas": false,
+        "space_top": 0,
+        "space_bottom": 64,
+        "heading": "The studios",
+        "note": "[count] makers",
+        "kind_label": "Craft",
+        "empty_title": "The first makers are being picked.",
+        "empty_text": "Designers and makers whose work is on Forma, visited in their own studios. They are on their way.",
+        "none_text": "No maker in this craft yet."
+      }
+    },
+    "links": {
+      "type": "forma-link-cards",
+      "settings": {
+        "heading": "More from People",
+        "note": "",
+        "style": "text",
+        "columns": 3,
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "card_0": {
+          "type": "card",
+          "settings": {
+            "label": "People",
+            "title": "Founder Stories",
+            "text": "Open",
+            "link": "/pages/founder-stories"
+          }
+        },
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "label": "People",
+            "title": "Meet the Creatives",
+            "text": "Open",
+            "link": "/pages/meet-the-creatives"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "label": "The Form",
+            "title": "Behind the Brands",
+            "text": "Open",
+            "link": "/pages/behind-the-brands"
+          }
+        }
+      },
+      "block_order": [
+        "card_0",
+        "card_1",
+        "card_2"
+      ]
+    }
+  },
+  "order": [
+    "intro",
+    "studio",
+    "steps",
+    "made_by",
+    "studios",
+    "links"
+  ]
+}

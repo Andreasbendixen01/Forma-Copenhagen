@@ -1,0 +1,28 @@
+{%- comment -%}
+  PEOPLE — OPENING
+  The first lines of a story in large serif type. Hidden when empty.
+{%- endcomment -%}
+{%- render 'forma-places-assets', section: section -%}
+{%- assign s = section.settings -%}
+
+{%- if s.text != blank -%}
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <div class="fdx-serif fpp-lede">{{ s.text }}</div>
+  </div>
+</div>
+{%- elsif request.design_mode -%}
+<div class="fdx fdx-section"><div class="fdx-wrap">{%- render 'forma-discover-empty', label: 'Opening', title: 'Write the opening lines to show this section.', text: 'Nothing is shown to visitors while it is empty.' -%}</div></div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "People: opening",
+  "settings": [
+    { "type": "richtext", "id": "text", "label": "Opening lines", "info": "Two or three sentences that make you stay." },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 16 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "presets": [{ "name": "People: opening" }]
+}
+{% endschema %}

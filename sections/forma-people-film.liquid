@@ -1,0 +1,98 @@
+{%- comment -%}
+  PEOPLE — FILM
+  One film that plays right on the page: a Shopify video, or a YouTube / Vimeo link.
+  Chapters ("00:00 Title", one per line) jump to a time.
+  Hidden on the live page until a film is added.
+{%- endcomment -%}
+{%- render 'forma-places-assets', section: section -%}
+{%- liquid
+  assign s = section.settings
+  assign kind = ''
+  if s.video != blank
+    assign kind = 'shopify'
+  elsif s.video_url != blank
+    assign kind = s.video_url.type
+  endif
+  assign poster = s.image
+  if poster == blank and s.video != blank
+    assign poster = s.video.preview_image
+  endif
+-%}
+
+{%- if kind != '' or request.design_mode -%}
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <div class="fcp-group">
+      {%- assign note = s.note | escape -%}
+      {%- render 'forma-places-head', title: s.heading, note: note -%}
+      <div class="fpp-film" data-fpp-film data-kind="{{ kind }}"{% if kind == 'youtube' or kind == 'vimeo' %} data-id="{{ s.video_url.id | escape }}"{% endif %}>
+        <div class="fpp-film__stage" data-fpp-stage>
+          <button type="button" class="fpp-film__poster" data-fpp-play aria-label="{{ s.play_label | escape }}{% if s.title != blank %}: {{ s.title | escape }}{% endif %}">
+            <span class="fdx-media fpp-film__img">
+              {%- if poster != blank -%}
+                {{- poster | image_url: width: 1800 | image_tag: widths: '600,900,1200,1800', sizes: '(max-width: 699px) 100vw, 68vw', loading: 'lazy', alt: '' -}}
+              {%- else -%}
+                <span class="fdx-placeholder">{{ 'lifestyle-2' | placeholder_svg_tag }}</span>
+              {%- endif -%}
+            </span>
+            <span class="fpp-film__shade" aria-hidden="true"></span>
+            <span class="fpp-film__play" aria-hidden="true">{%- render 'forma-play-icon' -%}</span>
+            <span class="fpp-film__cap">
+              {%- capture lab -%}{{ s.label }}{% if s.label != blank and s.duration != blank %} · {% endif %}{{ s.duration }}{%- endcapture -%}
+              {%- if lab != blank -%}<span class="fpp-film__label">{{ lab | escape }}</span>{%- endif -%}
+              {%- if s.title != blank -%}<span class="fdx-serif fpp-film__title">{{ s.title | escape }}</span>{%- endif -%}
+            </span>
+          </button>
+          {%- if kind == 'shopify' -%}
+            <template data-fpp-video>{{ s.video | video_tag: controls: true, playsinline: true, preload: 'metadata', class: 'fpp-film__video' }}</template>
+          {%- endif -%}
+        </div>
+        <div class="fpp-film__side">
+          {%- if s.text != blank -%}<p class="fpp-film__text">{{ s.text | escape }}</p>{%- endif -%}
+          {%- if s.chapters != blank -%}
+            <ol class="fpp-film__chapters" aria-label="{{ s.chapters_label | escape }}">
+              {%- assign lines = s.chapters | newline_to_br | split: '<br />' -%}
+              {%- for line in lines -%}
+                {%- assign l = line | strip -%}
+                {%- if l == blank -%}{%- continue -%}{%- endif -%}
+                {%- assign t = l | split: ' ' | first -%}
+                {%- assign name = l | remove_first: t | strip -%}
+                {%- assign parts = t | split: ':' -%}
+                {%- assign secs = 0 -%}
+                {%- for p in parts -%}
+                  {%- assign secs = secs | times: 60 | plus: p -%}
+                {%- endfor -%}
+                <li><button type="button" class="fpp-film__ch" data-fpp-t="{{ secs }}"><span class="fpp-film__time">{{ t | escape }}</span><span>{{ name | escape }}</span></button></li>
+              {%- endfor -%}
+            </ol>
+          {%- endif -%}
+          {%- if request.design_mode and kind == '' -%}<p class="fpp-film__text">Add a film uploaded to Shopify, or a YouTube / Vimeo link, to show this section.</p>{%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "People: film",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Watch the story" },
+    { "type": "text", "id": "note", "label": "Note" },
+    { "type": "video", "id": "video", "label": "Film uploaded to Shopify" },
+    { "type": "video_url", "id": "video_url", "label": "Or a YouTube / Vimeo link", "accept": ["youtube", "vimeo"], "info": "Used when no film is uploaded." },
+    { "type": "image_picker", "id": "image", "label": "Cover image", "info": "Shown before the film plays. A Shopify film uses its own still if empty." },
+    { "type": "text", "id": "label", "label": "Small label", "default": "Film" },
+    { "type": "text", "id": "duration", "label": "Length", "placeholder": "9 min" },
+    { "type": "text", "id": "title", "label": "Title", "placeholder": "Mira on building the brand" },
+    { "type": "textarea", "id": "text", "label": "Text next to the film" },
+    { "type": "textarea", "id": "chapters", "label": "Chapters", "placeholder": "00:00 The first flat\n02:10 The first collection", "info": "One per line: time, then the title." },
+    { "type": "text", "id": "chapters_label", "label": "Chapters name for screen readers", "default": "Chapters" },
+    { "type": "text", "id": "play_label", "label": "Play text for screen readers", "default": "Play the film" },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "presets": [{ "name": "People: film" }]
+}
+{% endschema %}
