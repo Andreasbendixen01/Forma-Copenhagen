@@ -240,7 +240,28 @@
             {%- endif -%}
 
             {%- if show_locale_selector -%}
-              {%- render 'localization-selector', type: 'locale', placement: 'bottom-end', id_prefix: 'header-nav' -%}
+              {%- comment -%}FORMA: DA | EN i stedet for dropdown{%- endcomment -%}
+              {%- form 'localization', id: 'header-nav-locale-switch', class: 'forma-lang-switch' -%}
+                {%- for language in localization.available_languages -%}
+                  {%- unless forloop.first -%}<span class="forma-lang-switch__sep" aria-hidden="true"></span>{%- endunless -%}
+                  <button
+                    type="submit"
+                    name="locale_code"
+                    value="{{ language.iso_code }}"
+                    lang="{{ language.iso_code }}"
+                    class="forma-lang-switch__option heading text-xxs"
+                    aria-label="{{ language.endonym_name | escape }}"
+                    {% if language.iso_code == localization.language.iso_code %}aria-current="true"{% endif %}
+                  >{{ language.iso_code | upcase }}</button>
+                {%- endfor -%}
+              {%- endform -%}
+              <style>
+                .forma-lang-switch { display: inline-flex; align-items: center; gap: .7rem; }
+                .forma-lang-switch__option { position: relative; background: none; border: 0; padding: .3rem 0; cursor: pointer; letter-spacing: .14em; opacity: .5; transition: opacity .2s ease; }
+                .forma-lang-switch__option:hover, .forma-lang-switch__option[aria-current="true"] { opacity: 1; }
+                .forma-lang-switch__option[aria-current="true"]::after { content: ""; position: absolute; left: 0; right: .14em; bottom: 0; height: 1px; background: currentColor; }
+                .forma-lang-switch__sep { width: 1px; height: .7rem; background: currentColor; opacity: .35; }
+              </style>
             {%- endif -%}
           </li>
         {%- endif -%}
