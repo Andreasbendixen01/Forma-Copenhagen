@@ -1,46 +1,28 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "landing_hero": {
       "type": "forma-landing-hero",
       "blocks": {
-        "slide_dress": {
+        "slide_THj9rF": {
           "type": "slide",
           "settings": {
             "word": "dress.",
-            "image": "shopify://shop_images/Ikke-navngivet-1_90ffc77d-b7c1-4f53-8ce0-3a2be42e2b02.png",
-            "position": "object-position: 50% 20%"
-          }
-        },
-        "slide_live": {
-          "type": "slide",
-          "settings": {
-            "word": "live.",
-            "image": "shopify://shop_images/FRAMA_SCULPTURE_GARDEN_CONTEXT_ESCALIER_HAND_WASH_3_800x_37fd3d2f-7cc6-4e29-b320-232bd6c6d58a.webp",
+            "image": "shopify://shop_images/Skaermbillede_2026-12-12_kl._14.10.44.png",
             "position": "object-position: 50% 50%"
-          }
-        },
-        "slide_dine": {
-          "type": "slide",
-          "settings": {
-            "word": "dine.",
-            "image": "shopify://shop_images/Ikke-navngivet-21.png",
-            "position": "object-position: 50% 50%"
-          }
-        },
-        "slide_rest": {
-          "type": "slide",
-          "settings": {
-            "word": "rest.",
-            "image": "shopify://shop_images/1123257_1104269015_10_jpg.webp",
-            "position": "object-position: 50% 80%"
           }
         }
       },
       "block_order": [
-        "slide_dress",
-        "slide_live",
-        "slide_dine",
-        "slide_rest"
+        "slide_THj9rF"
       ],
       "settings": {
         "label": "Issue 01 · Winter 2026 · Copenhagen",
@@ -292,6 +274,7 @@
           "type": "tab",
           "settings": {
             "label": "All",
+            "collection": "",
             "products": []
           }
         }
@@ -351,6 +334,80 @@
         "signin": "Sign in",
         "space_top": 72,
         "space_bottom": 0
+      }
+    },
+    "forma_brands_jUVW6W": {
+      "type": "forma-brands",
+      "blocks": {
+        "brand_C9gJph": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/Product_background_43871d62-6f9c-41e7-b8c2-1befd6fef155.png",
+            "recommend": "FORMA RECOMMENDS",
+            "location": "Copenhagen",
+            "title": "SOFIE SCHNOOR",
+            "description": "",
+            "link": "shopify://collections/sofie-schnoor"
+          }
+        },
+        "brand_BRMhAU": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/Les_Deux_2b53d354-4d52-4242-a537-bd5454768d99.png",
+            "recommend": "FORMA RECOMMENDS",
+            "location": "Copenhagen",
+            "title": "Les Deux",
+            "description": "",
+            "link": "shopify://collections/les-deux"
+          }
+        },
+        "brand_TT3zYV": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/Ikke-navngivet-2.png",
+            "recommend": "FORMA RECOMMENDS",
+            "location": "Copenhagen",
+            "title": "OPERA SPORT",
+            "description": "",
+            "link": "shopify://collections/opera-sport"
+          }
+        },
+        "brand_TRXGek": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/Ikke-navngivet-2_09fc0ab4-4d15-41dc-8af2-04f540e2d8e6.png",
+            "recommend": "FORMA RECOMMENDS",
+            "location": "Copenhagen",
+            "title": "DEYS",
+            "description": "",
+            "link": "shopify://collections/deys"
+          }
+        },
+        "brand_dDeGbP": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/Ikke-navngivet-1-Gendannet_fcd954c8-9e3c-433b-a2a0-b83056bdc3ec.png",
+            "recommend": "FORMA RECOMMENDS",
+            "location": "Copenhagen",
+            "title": "ERRANT",
+            "description": "",
+            "link": "shopify://collections/errant"
+          }
+        }
+      },
+      "block_order": [
+        "brand_C9gJph",
+        "brand_BRMhAU",
+        "brand_TT3zYV",
+        "brand_TRXGek",
+        "brand_dDeGbP"
+      ],
+      "name": "FORMA Brands",
+      "settings": {
+        "heading": "FORMA Brands",
+        "subheading": "",
+        "view_all_text": "View all →",
+        "view_all_link": "shopify://pages/brands"
       }
     },
     "forma_editorial_slider_fPrKVY": {
@@ -429,6 +486,7 @@
         "slide_aFwN9i",
         "slide_jLAnB4"
       ],
+      "disabled": true,
       "name": "FORMA Editorial Slider",
       "settings": {
         "slide_width": 48,
@@ -474,8 +532,7 @@
         "mobile_slide_width": 95,
         "mobile_height": 60,
         "background": "#ffffff"
-      },
-      "disabled": true
+      }
     },
     "featured_collections_KVhnaK": {
       "type": "featured-collections",
@@ -494,6 +551,7 @@
       "block_order": [
         "collection_hUTcgC"
       ],
+      "disabled": true,
       "name": "t:sections.featured_collections.presets.featured_collections.name",
       "settings": {
         "color_scheme": "",
@@ -504,8 +562,7 @@
         "horizontal_spacing_factor": 0.2,
         "vertical_spacing_factor": 0.2,
         "hide_collection_title": false
-      },
-      "disabled": true
+      }
     },
     "forma_brands_eq8jcp": {
       "type": "forma-brands",
@@ -561,14 +618,14 @@
         "brand_TqeLWh",
         "brand_34Dm8g"
       ],
+      "disabled": true,
       "name": "FORMA Brands",
       "settings": {
         "heading": "FORMA Places",
         "subheading": "",
         "view_all_text": "View all →",
         "view_all_link": ""
-      },
-      "disabled": true
+      }
     },
     "forma_the_form_thhiEV": {
       "type": "forma-the-form",
@@ -636,86 +693,12 @@
         "category_UqTHTw",
         "category_yM8tdN"
       ],
+      "disabled": true,
       "name": "FORMA — The Form",
       "settings": {
         "heading": "The Form",
         "intro": "The world of Forma, curated around the way we live.",
         "overlay": 10
-      },
-      "disabled": true
-    },
-    "forma_brands_jUVW6W": {
-      "type": "forma-brands",
-      "blocks": {
-        "brand_C9gJph": {
-          "type": "brand",
-          "settings": {
-            "image": "shopify://shop_images/Product_background_43871d62-6f9c-41e7-b8c2-1befd6fef155.png",
-            "recommend": "FORMA RECOMMENDS",
-            "location": "Copenhagen",
-            "title": "SOFIE SCHNOOR",
-            "description": "",
-            "link": "shopify://collections/sofie-schnoor"
-          }
-        },
-        "brand_BRMhAU": {
-          "type": "brand",
-          "settings": {
-            "image": "shopify://shop_images/Les_Deux_2b53d354-4d52-4242-a537-bd5454768d99.png",
-            "recommend": "FORMA RECOMMENDS",
-            "location": "Copenhagen",
-            "title": "Les Deux",
-            "description": "",
-            "link": "shopify://collections/les-deux"
-          }
-        },
-        "brand_TT3zYV": {
-          "type": "brand",
-          "settings": {
-            "image": "shopify://shop_images/Ikke-navngivet-2.png",
-            "recommend": "FORMA RECOMMENDS",
-            "location": "Copenhagen",
-            "title": "OPERA SPORT",
-            "description": "",
-            "link": "shopify://collections/opera-sport"
-          }
-        },
-        "brand_TRXGek": {
-          "type": "brand",
-          "settings": {
-            "image": "shopify://shop_images/Ikke-navngivet-2_09fc0ab4-4d15-41dc-8af2-04f540e2d8e6.png",
-            "recommend": "FORMA RECOMMENDS",
-            "location": "Copenhagen",
-            "title": "DEYS",
-            "description": "",
-            "link": "shopify://collections/deys"
-          }
-        },
-        "brand_dDeGbP": {
-          "type": "brand",
-          "settings": {
-            "image": "shopify://shop_images/Ikke-navngivet-1-Gendannet_fcd954c8-9e3c-433b-a2a0-b83056bdc3ec.png",
-            "recommend": "FORMA RECOMMENDS",
-            "location": "Copenhagen",
-            "title": "ERRANT",
-            "description": "",
-            "link": "shopify://collections/errant"
-          }
-        }
-      },
-      "block_order": [
-        "brand_C9gJph",
-        "brand_BRMhAU",
-        "brand_TT3zYV",
-        "brand_TRXGek",
-        "brand_dDeGbP"
-      ],
-      "name": "FORMA Brands",
-      "settings": {
-        "heading": "FORMA Brands",
-        "subheading": "",
-        "view_all_text": "View all →",
-        "view_all_link": "shopify://pages/brands"
       }
     }
   },
