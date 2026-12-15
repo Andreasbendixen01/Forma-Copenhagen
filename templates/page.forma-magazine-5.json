@@ -65,9 +65,9 @@
       ],
       "settings": {
         "heading": "Forma Magazine",
-        "title_font": "playfair_display_n4",
-        "tagline": "Fashion. Design. Lifestyle.",
-        "intro": "",
+        "title_font": "instrument_sans_n4",
+        "tagline": "",
+        "intro": "Fashion, design, lifestyle and the people, places and brands behind it. Discover stories and inspiration from the world of Forma.",
         "blog_1": "forma-journal",
         "blog_2": "",
         "blog_3": "",
@@ -95,11 +95,19 @@
         "gap_x": 6,
         "gap_y": 48,
         "max_width": 1600,
-        "background": "#f7f5f1",
+        "background": "#ffffff",
         "text": "#111111",
         "muted": "#5e5e5e",
         "line": "#e3e0db",
-        "card_background": "#efece6"
+        "card_background": "#efece6",
+        "header_layout": "split",
+        "show_breadcrumb": true,
+        "breadcrumb_home": "Home",
+        "breadcrumb_current": "Magazine",
+        "head_pad_side": 48,
+        "head_pad_side_mobile": 16,
+        "title_style": "landing",
+        "title_weight": 400
       }
     }
   },

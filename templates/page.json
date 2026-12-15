@@ -316,8 +316,8 @@
       "settings": {
         "heading": "Forma Brands",
         "title_font": "playfair_display_n4",
-        "tagline": "Discover our brands",
-        "intro": "",
+        "tagline": "",
+        "intro": "A curated selection of brands, each chosen for their quality, aesthetics and timeless appeal.",
         "discover_label": "All brands",
         "az_label": "A–Z",
         "index_label": "Index",
@@ -330,12 +330,19 @@
         "card_gap": 5,
         "row_gap": 24,
         "image_ratio": "4/5",
-        "background": "#f7f5f1",
+        "background": "#ffffff",
         "top_padding": 52,
         "bottom_padding": 64,
         "side_padding": 6,
         "mobile_top_padding": 24,
-        "mobile_bottom_padding": 64
+        "mobile_bottom_padding": 64,
+        "header_layout": "split",
+        "show_breadcrumb": true,
+        "breadcrumb_home": "Home",
+        "breadcrumb_current": "Brands",
+        "head_pad_side": 48,
+        "head_pad_side_mobile": 16,
+        "title_style": "landing"
       }
     }
   },
