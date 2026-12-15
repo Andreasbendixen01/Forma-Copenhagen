@@ -8,7 +8,17 @@
 {%- if s.text != blank -%}
 <div class="fdx fdx-section">
   <div class="fdx-wrap">
-    <div class="fdx-serif fpp-lede">{{ s.text }}</div>
+    {%- if s.label != blank -%}
+      <div class="fpp-letter">
+        <span class="fdx-label fpp-letter__label">{{ s.label | escape }}</span>
+        <div class="fpp-letter__body">
+          <div class="fdx-serif fpp-letter__text">{{ s.text }}</div>
+          {%- if s.small != blank -%}<p class="fpp-letter__small">{{ s.small | escape }}</p>{%- endif -%}
+        </div>
+      </div>
+    {%- else -%}
+      <div class="fdx-serif fpp-lede">{{ s.text }}</div>
+    {%- endif -%}
   </div>
 </div>
 {%- elsif request.design_mode -%}
@@ -20,6 +30,8 @@
   "name": "People: opening",
   "settings": [
     { "type": "richtext", "id": "text", "label": "Opening lines", "info": "Two or three sentences that make you stay." },
+    { "type": "text", "id": "label", "label": "Small label on the left", "info": "Optional, for example \"A letter from Forma\". Turns the section into a letter." },
+    { "type": "textarea", "id": "small", "label": "Smaller text under the lines", "info": "Only shown with a label." },
     { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 16 },
     { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
   ],

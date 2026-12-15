@@ -1,0 +1,411 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "nav": {
+      "type": "forma-culture-nav",
+      "settings": {
+        "style": "serif",
+        "label": "Sæsonen",
+        "space_top": 16,
+        "space_bottom": 32
+      },
+      "blocks": {
+        "link_0": {
+          "type": "link",
+          "settings": {
+            "label": "Efterår",
+            "link": "",
+            "current": false
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Vinter",
+            "link": "",
+            "current": false
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Forår",
+            "link": "",
+            "current": false
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Sommer",
+            "link": "",
+            "current": false
+          }
+        }
+      },
+      "block_order": [
+        "link_0",
+        "link_1",
+        "link_2",
+        "link_3"
+      ]
+    },
+    "cover": {
+      "type": "forma-places-cover",
+      "settings": {
+        "image": "",
+        "image_mobile": "",
+        "label": "Sæsonen",
+        "title": "",
+        "is_page_title": true,
+        "text": "",
+        "link": "",
+        "button": "",
+        "video_url": "",
+        "film_button": "Se filmen",
+        "space_top": 0,
+        "space_bottom": 48
+      }
+    },
+    "letter": {
+      "type": "forma-people-lede",
+      "settings": {
+        "text": "",
+        "label": "Et brev fra Forma",
+        "small": "",
+        "space_top": 16,
+        "space_bottom": 64
+      }
+    },
+    "wear": {
+      "type": "forma-places-products",
+      "settings": {
+        "heading": "Det har vi på",
+        "note": "Til sæsonen",
+        "products": [],
+        "collection": "",
+        "count": 4,
+        "columns": 4,
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    },
+    "go": {
+      "type": "forma-places-grid",
+      "settings": {
+        "style": "place",
+        "heading": "Gå hen",
+        "note": "Tre steder til sæsonen",
+        "columns": 3,
+        "ratio": "4-5",
+        "show_first": 0,
+        "more_label": "Se alle [count]",
+        "show_map": false,
+        "map_heading": "På kortet",
+        "map_note": "[count] places in Copenhagen",
+        "map_place_label": "Se stedet",
+        "map_style": "light",
+        "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "tiles_credit": "© OpenStreetMap contributors",
+        "show_kind_filter": false,
+        "kind_label": "Kategori",
+        "all_label": "Alle",
+        "show_tag_filter": false,
+        "tag_label": "Godt til",
+        "any_label": "Når som helst",
+        "none_text": "",
+        "show_areas": false,
+        "areas_heading": "Efter bydel",
+        "areas_note": "København",
+        "empty_title": "",
+        "empty_text": "",
+        "empty_button": "",
+        "empty_link": "",
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "place_0": {
+          "type": "place",
+          "settings": {
+            "name": "",
+            "kind": "",
+            "area": "",
+            "meta": "",
+            "text": "",
+            "geo": "",
+            "tags": "",
+            "action": "",
+            "link": "",
+            "new_tab": false
+          }
+        },
+        "place_1": {
+          "type": "place",
+          "settings": {
+            "name": "",
+            "kind": "",
+            "area": "",
+            "meta": "",
+            "text": "",
+            "geo": "",
+            "tags": "",
+            "action": "",
+            "link": "",
+            "new_tab": false
+          }
+        },
+        "place_2": {
+          "type": "place",
+          "settings": {
+            "name": "",
+            "kind": "",
+            "area": "",
+            "meta": "",
+            "text": "",
+            "geo": "",
+            "tags": "",
+            "action": "",
+            "link": "",
+            "new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "place_0",
+        "place_1",
+        "place_2"
+      ]
+    },
+    "listen": {
+      "type": "forma-culture-soundtrack",
+      "settings": {
+        "heading": "Lyt & læs",
+        "note": "Til aftenerne",
+        "spotify": "",
+        "label": "Soundtrack",
+        "title": "",
+        "by": "",
+        "length": "",
+        "tracks": "",
+        "tracks_label": "Et par numre fra listen",
+        "play_label": "Lyt her",
+        "open_label": "Åbn i Spotify",
+        "consent": "Afspilles via Spotify. Når du trykker, indlæses Spotifys afspiller, som sætter sine egne cookies.",
+        "height": "352",
+        "follow_link": "",
+        "follow_label": "Følg Forma på Spotify",
+        "side_heading": "På natbordet",
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "item_0": {
+          "type": "item",
+          "settings": {
+            "kind": "Læs",
+            "title": "",
+            "text": "",
+            "link": ""
+          }
+        },
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "kind": "Læs",
+            "title": "",
+            "text": "",
+            "link": ""
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "kind": "Se",
+            "title": "",
+            "text": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_0",
+        "item_1",
+        "item_2"
+      ]
+    },
+    "ritual": {
+      "type": "forma-places-feature",
+      "settings": {
+        "image": "",
+        "side": "right",
+        "badge": "",
+        "label": "Sæsonens ritual",
+        "name": "",
+        "text": "",
+        "link": "",
+        "button_1": "Læs ritualet",
+        "link_1": "",
+        "new_tab_1": false,
+        "button_2": "",
+        "link_2": "",
+        "new_tab_2": false,
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "earlier": {
+      "type": "forma-places-grid",
+      "settings": {
+        "style": "guide",
+        "heading": "Tidligere sæsoner",
+        "note": "Arkivet",
+        "columns": 3,
+        "ratio": "3-2",
+        "show_first": 0,
+        "more_label": "Se alle [count]",
+        "show_map": false,
+        "map_heading": "På kortet",
+        "map_note": "[count] places in Copenhagen",
+        "map_place_label": "Se stedet",
+        "map_style": "light",
+        "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "tiles_credit": "© OpenStreetMap contributors",
+        "show_kind_filter": false,
+        "kind_label": "Kategori",
+        "all_label": "Alle",
+        "show_tag_filter": false,
+        "tag_label": "Godt til",
+        "any_label": "Når som helst",
+        "none_text": "",
+        "show_areas": false,
+        "areas_heading": "Efter bydel",
+        "areas_note": "København",
+        "empty_title": "",
+        "empty_text": "",
+        "empty_button": "",
+        "empty_link": "",
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "place_0": {
+          "type": "place",
+          "settings": {
+            "name": "",
+            "kind": "",
+            "area": "",
+            "meta": "",
+            "text": "",
+            "geo": "",
+            "tags": "",
+            "action": "",
+            "link": "",
+            "new_tab": false
+          }
+        },
+        "place_1": {
+          "type": "place",
+          "settings": {
+            "name": "",
+            "kind": "",
+            "area": "",
+            "meta": "",
+            "text": "",
+            "geo": "",
+            "tags": "",
+            "action": "",
+            "link": "",
+            "new_tab": false
+          }
+        },
+        "place_2": {
+          "type": "place",
+          "settings": {
+            "name": "",
+            "kind": "",
+            "area": "",
+            "meta": "",
+            "text": "",
+            "geo": "",
+            "tags": "",
+            "action": "",
+            "link": "",
+            "new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "place_0",
+        "place_1",
+        "place_2"
+      ]
+    },
+    "links": {
+      "type": "forma-link-cards",
+      "settings": {
+        "heading": "Mere fra Culture & Edits",
+        "note": "",
+        "style": "text",
+        "columns": 3,
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "card_0": {
+          "type": "card",
+          "settings": {
+            "label": "Culture & Edits",
+            "title": "Ritualer",
+            "text": "Åbn",
+            "link": "/pages/rituals"
+          }
+        },
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "label": "Culture & Edits",
+            "title": "Moderne klassikere",
+            "text": "Åbn",
+            "link": "/pages/modern-classics"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "label": "Cities & Places",
+            "title": "Byguides",
+            "text": "Åbn",
+            "link": "/pages/city-guides"
+          }
+        }
+      },
+      "block_order": [
+        "card_0",
+        "card_1",
+        "card_2"
+      ]
+    }
+  },
+  "order": [
+    "nav",
+    "cover",
+    "letter",
+    "wear",
+    "go",
+    "listen",
+    "ritual",
+    "earlier",
+    "links"
+  ]
+}

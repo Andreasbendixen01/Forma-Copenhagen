@@ -1,0 +1,63 @@
+{%- comment -%}
+  CULTURE — NUMBERED POINTS
+  A toned band with a heading and three to six numbered points,
+  for example "How a piece becomes a classic". Hidden when it has no points.
+{%- endcomment -%}
+{%- render 'forma-places-assets', section: section -%}
+{%- liquid
+  assign s = section.settings
+  assign count = 0
+  for block in section.blocks
+    if block.settings.title != blank
+      assign count = count | plus: 1
+    endif
+  endfor
+-%}
+{%- if count > 0 or request.design_mode -%}
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <div class="fcu-points{% if s.toned %} fcu-points--toned{% endif %}">
+      {%- assign note = s.note | escape -%}
+      {%- render 'forma-places-head', title: s.heading, note: note -%}
+      <ol class="fcu-points__list" style="--fcu-cols: {{ s.columns }}">
+        {%- assign n = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.title == blank -%}{%- continue -%}{%- endif -%}
+          {%- assign n = n | plus: 1 -%}
+          <li class="fcu-point" {{ block.shopify_attributes }}>
+            <span class="fdx-serif fcu-point__num">{% if n < 10 %}0{% endif %}{{ n }}</span>
+            <span class="fcu-point__title">{{ block.settings.title | escape }}</span>
+            {%- if block.settings.text != blank -%}<span class="fcu-point__text">{{ block.settings.text | escape }}</span>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Culture: numbered points",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How a piece becomes a classic" },
+    { "type": "text", "id": "note", "label": "Note", "default": "The same four tests for everything" },
+    { "type": "range", "id": "columns", "label": "Points per row", "min": 2, "max": 6, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "toned", "label": "Toned background", "default": true },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Culture: numbered points", "blocks": [{ "type": "point" }, { "type": "point" }, { "type": "point" }, { "type": "point" }] }]
+}
+{% endschema %}

@@ -352,12 +352,70 @@
     });
   }
 
+  /* ---------- Culture: soundtrack (Spotify loads only on press) ---------- */
+  function initSound(root) {
+    if (root.__fcuSound) return;
+    root.__fcuSound = true;
+    var btn = root.querySelector('[data-fcu-play]');
+    var src = root.getAttribute('data-src');
+    if (!btn || !src) return;
+    btn.addEventListener('click', function () {
+      var box = root.querySelector('[data-fcu-player]');
+      var f = document.createElement('iframe');
+      f.src = src;
+      f.title = root.getAttribute('data-title') || 'Spotify';
+      f.height = root.getAttribute('data-height') || '352';
+      f.width = '100%';
+      f.setAttribute('frameborder', '0');
+      f.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
+      f.setAttribute('loading', 'lazy');
+      box.appendChild(f);
+      box.hidden = false;
+      root.classList.add('is-playing');
+      root.querySelector('[data-fcu-before]').hidden = true;
+      f.focus();
+    });
+  }
+
+  /* ---------- Culture: classics (category chips, show all) ---------- */
+  function initClassics(root) {
+    if (root.__fcuClassics) return;
+    root.__fcuClassics = true;
+    var first = parseInt(root.getAttribute('data-first'), 10) || 8;
+    var items = [].slice.call(root.querySelectorAll('[data-fcu-item]'));
+    var more = root.querySelector('[data-fcu-more]');
+    var all = false, cat = '';
+    function draw() {
+      var n = 0;
+      items.forEach(function (el) {
+        var fits = !cat || el.getAttribute('data-cat') === cat;
+        if (fits) n++;
+        el.hidden = !fits || (!all && !cat && n > first);
+      });
+      if (more) more.parentNode.hidden = all || !!cat || items.length <= first;
+    }
+    root.querySelectorAll('[data-fcu-cat]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        cat = b.getAttribute('data-fcu-cat');
+        root.querySelectorAll('[data-fcu-cat]').forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle('is-active', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        draw();
+      });
+    });
+    if (more) more.addEventListener('click', function () { all = true; draw(); });
+  }
+
   function run(scope) {
     (scope || document).querySelectorAll('[data-fcp-grid]').forEach(initGrid);
     (scope || document).querySelectorAll('[data-fcp-map]').forEach(initMap);
     (scope || document).querySelectorAll('[data-fpp-film]').forEach(initFilm);
     (scope || document).querySelectorAll('[data-fpp-dialog]').forEach(initDialog);
     (scope || document).querySelectorAll('[data-fpp-stories]').forEach(initStories);
+    (scope || document).querySelectorAll('[data-fcu-sound]').forEach(initSound);
+    (scope || document).querySelectorAll('[data-fcu-classics]').forEach(initClassics);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { run(); });
   else run();

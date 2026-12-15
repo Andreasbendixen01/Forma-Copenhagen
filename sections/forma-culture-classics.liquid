@@ -1,0 +1,125 @@
+{%- comment -%}
+  CULTURE — CLASSICS
+  A numbered, chosen list of products: each with one line on why it lasts.
+  Category chips filter the list; "Show all" opens the rest.
+  A classic shows once it has a product. Hidden when the list is empty.
+{%- endcomment -%}
+{%- render 'forma-places-assets', section: section -%}
+{%- liquid
+  assign s = section.settings
+  assign count = 0
+  assign cats = ''
+  for block in section.blocks
+    if block.settings.product != blank
+      assign count = count | plus: 1
+      assign c = block.settings.category | strip
+      if c != blank
+        assign key = '|' | append: c | append: '|'
+        unless cats contains key
+          assign cats = cats | append: key
+        endunless
+      endif
+    endif
+  endfor
+  assign shown = count
+  if request.design_mode and count == 0
+    assign shown = section.blocks.size
+  endif
+  assign cat_list = cats | split: '|'
+-%}
+
+{%- if shown > 0 -%}
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <div class="fcp-group fcu-classics" data-fcu-classics data-first="{{ s.show_first }}">
+      {%- assign note = s.note | replace: '[count]', count | escape -%}
+      {%- render 'forma-places-head', title: s.heading, note: note -%}
+
+      {%- if s.show_filter and cat_list.size > 1 -%}
+        <div class="fcu-filter" role="group" aria-label="{{ s.filter_label | escape }}">
+          <button type="button" class="fcu-chip is-active" data-fcu-cat="" aria-pressed="true">{{ s.all_label | escape }}</button>
+          {%- for c in cat_list -%}
+            {%- if c == blank -%}{%- continue -%}{%- endif -%}
+            <button type="button" class="fcu-chip" data-fcu-cat="{{ c | handleize }}" aria-pressed="false">{{ c | escape }}</button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <ol class="fcu-classics__list" style="--fcu-cols: {{ s.columns }}">
+        {%- assign n = s.start | minus: 1 -%}
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          {%- assign p = b.product -%}
+          {%- if p == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+          {%- if p == blank and count > 0 -%}{%- continue -%}{%- endif -%}
+          {%- assign n = n | plus: 1 -%}
+          {%- liquid
+            assign pic = b.image
+            if pic == blank and p != blank
+              assign pic = p.featured_media
+            endif
+            assign name = b.title
+            if name == blank and p != blank
+              assign name = p.title
+            endif
+            assign shown_n = n | minus: s.start | plus: 1
+          -%}
+          <li class="fcu-classic" data-fcu-item data-cat="{{ b.category | strip | handleize }}"{% if shown_n > s.show_first %} hidden{% endif %} {{ block.shopify_attributes }}>
+            <a class="fcu-classic__link" href="{{ p.url | default: '#' }}">
+              <span class="fdx-media fcu-classic__media">
+                {%- if pic != blank -%}
+                  {{- pic | image_url: width: 900 | image_tag: widths: '400,600,900', sizes: '(max-width: 699px) 50vw, 25vw', loading: 'lazy', alt: name -}}
+                {%- else -%}
+                  <span class="fdx-placeholder">{{ 'product-2' | placeholder_svg_tag }}</span>
+                {%- endif -%}
+                <span class="fdx-serif fcu-classic__num">{% if n < 10 %}0{% endif %}{{ n }}</span>
+              </span>
+              <span class="fcu-classic__txt">
+                <span class="fcu-classic__name">{{ name | default: 'The wool rollneck' | escape }}</span>
+                {%- if b.why != blank -%}<span class="fcu-classic__why">{{ b.why | escape }}</span>{%- endif -%}
+                {%- if p != blank -%}<span class="fdx-label fcu-classic__meta">{{ p.vendor | escape }} · {{ p.price | money }}</span>{%- endif -%}
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ol>
+      {%- if shown > s.show_first and s.more_label != blank -%}
+        <div class="fpp-stories__more"><button type="button" class="fcp-btn fpp-stories__morebtn" data-fcu-more>{{ s.more_label | replace: '[count]', count | escape }}</button></div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Culture: classics",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The classics" },
+    { "type": "text", "id": "note", "label": "Note", "default": "[count] pieces · updated each season", "info": "[count] becomes the number of classics." },
+    { "type": "range", "id": "start", "label": "First number", "min": 1, "max": 10, "step": 1, "default": 2, "info": "2 when No. 01 is shown big above." },
+    { "type": "range", "id": "columns", "label": "Per row", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "range", "id": "show_first", "label": "Shown before the button", "min": 4, "max": 48, "step": 4, "default": 8 },
+    { "type": "text", "id": "more_label", "label": "Button", "default": "Show all [count]" },
+    { "type": "checkbox", "id": "show_filter", "label": "Show category chips", "default": true, "info": "Made from each classic's category." },
+    { "type": "text", "id": "filter_label", "label": "Chips name for screen readers", "default": "Category" },
+    { "type": "text", "id": "all_label", "label": "First chip", "default": "All" },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "classic",
+      "name": "Classic",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "title", "label": "Name", "info": "Optional, for example \"The wool rollneck\". The product name is used if empty." },
+        { "type": "textarea", "id": "why", "label": "Why it lasts", "info": "One line." },
+        { "type": "text", "id": "category", "label": "Category", "placeholder": "Knitwear" },
+        { "type": "image_picker", "id": "image", "label": "Own image", "info": "Optional. The product image is used if empty." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Culture: classics", "blocks": [{ "type": "classic" }, { "type": "classic" }, { "type": "classic" }, { "type": "classic" }] }]
+}
+{% endschema %}

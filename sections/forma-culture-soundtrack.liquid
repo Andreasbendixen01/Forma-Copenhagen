@@ -1,0 +1,179 @@
+{%- comment -%}
+  CULTURE — SOUNDTRACK
+  A Forma playlist on Spotify. Forma's own card is shown first; Spotify's
+  player (dark theme) only loads when the visitor presses the button, so no
+  Spotify cookies are set before that and the page stays fast.
+  Optional blocks add a short list next to it ("On the nightstand").
+  Hidden on the live page until it has a Spotify link.
+{%- endcomment -%}
+{%- render 'forma-places-assets', section: section -%}
+{%- liquid
+  assign s = section.settings
+  assign embed = ''
+  if s.spotify contains 'open.spotify.com/'
+    assign path = s.spotify | split: 'open.spotify.com/' | last | split: '?' | first | split: '#' | first
+    assign parts = path | split: '/'
+    assign kind = parts[0]
+    assign sid = parts[1]
+    if kind contains 'intl-'
+      assign kind = parts[1]
+      assign sid = parts[2]
+    endif
+    if sid != blank
+      assign embed = 'https://open.spotify.com/embed/' | append: kind | append: '/' | append: sid | append: '?utm_source=generator&theme=0'
+    endif
+  endif
+  assign items = 0
+  for block in section.blocks
+    if block.settings.title != blank
+      assign items = items | plus: 1
+    endif
+  endfor
+  if request.design_mode
+    assign items = section.blocks.size
+  endif
+-%}
+
+{%- if embed != '' or request.design_mode -%}
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <div class="fcp-group">
+      {%- assign note = s.note | escape -%}
+      {%- render 'forma-places-head', title: s.heading, note: note -%}
+      <div class="fcu-listen{% if items > 0 %} fcu-listen--side{% endif %}">
+        <div class="fcu-sound" data-fcu-sound data-src="{{ embed | escape }}" data-height="{{ s.height }}" data-title="{{ s.title | escape }}">
+          <div class="fcu-sound__head">
+            <span class="fdx-media fcu-sound__cover">
+              {%- if s.image != blank -%}
+                {{- s.image | image_url: width: 400 | image_tag: widths: '200,300,400', sizes: '168px', loading: 'lazy', alt: '' -}}
+              {%- else -%}
+                <span class="fdx-placeholder">{{ 'lifestyle-1' | placeholder_svg_tag }}</span>
+              {%- endif -%}
+            </span>
+            <span class="fcu-sound__meta">
+              {%- if s.label != blank -%}<span class="fcu-sound__label">{{ s.label | escape }}</span>{%- endif -%}
+              <span class="fcu-sound__title">{{ s.title | default: 'Soundtrack' | escape }}</span>
+              {%- if s.by != blank -%}<span class="fcu-sound__by">{{ s.by | escape }}</span>{%- endif -%}
+              {%- if s.length != blank -%}<span class="fcu-sound__len">{{ s.length | escape }}</span>{%- endif -%}
+            </span>
+          </div>
+
+          <div class="fcu-sound__before" data-fcu-before>
+            {%- if s.tracks != blank -%}
+              <div class="fcu-sound__tracks">
+                {%- if s.tracks_label != blank -%}<span class="fcu-sound__small">{{ s.tracks_label | escape }}</span>{%- endif -%}
+                <ol>
+                  {%- assign lines = s.tracks | newline_to_br | split: '<br />' -%}
+                  {%- assign n = 0 -%}
+                  {%- for line in lines -%}
+                    {%- assign l = line | strip -%}
+                    {%- if l == blank -%}{%- continue -%}{%- endif -%}
+                    {%- assign n = n | plus: 1 -%}
+                    <li><span class="fcu-sound__n">{% if n < 10 %}0{% endif %}{{ n }}</span><span>{{ l | escape }}</span></li>
+                  {%- endfor -%}
+                </ol>
+              </div>
+            {%- endif -%}
+            <div class="fcu-sound__actions">
+              <div class="fcu-sound__buttons">
+                {%- if embed != '' -%}
+                  <button type="button" class="fcu-sound__play" data-fcu-play>
+                    <span class="fcu-sound__dot" aria-hidden="true">{%- render 'forma-play-icon' -%}</span>
+                    <span>{{ s.play_label | escape }}</span>
+                  </button>
+                {%- endif -%}
+                {%- if s.spotify != blank and s.open_label != blank -%}
+                  <a class="fcu-sound__open" href="{{ s.spotify }}" target="_blank" rel="noopener">{{ s.open_label | escape }} <span aria-hidden="true">↗</span></a>
+                {%- endif -%}
+              </div>
+              {%- if s.consent != blank -%}<span class="fcu-sound__consent">{{ s.consent | escape }}</span>{%- endif -%}
+              {%- if request.design_mode and embed == '' -%}<span class="fcu-sound__consent">Paste a Spotify playlist link to show this section. Copy it in Spotify under Share → Copy link.</span>{%- endif -%}
+            </div>
+          </div>
+
+          <div class="fcu-sound__player" data-fcu-player hidden></div>
+
+          {%- if s.follow_link != blank and s.follow_label != blank -%}
+            <a class="fcu-sound__follow" href="{{ s.follow_link }}" target="_blank" rel="noopener">{{ s.follow_label | escape }} <span aria-hidden="true">↗</span></a>
+          {%- endif -%}
+        </div>
+
+        {%- if items > 0 -%}
+          <div class="fcu-side">
+            {%- if s.side_heading != blank -%}<span class="fdx-label fcu-side__label">{{ s.side_heading | escape }}</span>{%- endif -%}
+            <ul class="fcu-side__list">
+              {%- for block in section.blocks -%}
+                {%- assign b = block.settings -%}
+                {%- if b.title == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+                <li {{ block.shopify_attributes }}>
+                  {%- if b.link != blank -%}<a class="fcu-side__item" href="{{ b.link }}">{%- else -%}<div class="fcu-side__item">{%- endif -%}
+                    <span class="fdx-media fcu-side__img">
+                      {%- if b.image != blank -%}
+                        {{- b.image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' -}}
+                      {%- else -%}
+                        <span class="fdx-placeholder">{{ 'lifestyle-2' | placeholder_svg_tag }}</span>
+                      {%- endif -%}
+                    </span>
+                    <span class="fcu-side__txt">
+                      {%- if b.kind != blank -%}<span class="fdx-label">{{ b.kind | escape }}</span>{%- endif -%}
+                      <span class="fcu-side__title">{{ b.title | default: 'Book title' | escape }}</span>
+                      {%- if b.text != blank -%}<span class="fcu-side__text">{{ b.text | escape }}</span>{%- endif -%}
+                    </span>
+                  {%- if b.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Culture: soundtrack",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The soundtrack" },
+    { "type": "text", "id": "note", "label": "Note" },
+    { "type": "url", "id": "spotify", "label": "Spotify link", "info": "A playlist, album or track. In Spotify: Share → Copy link." },
+    { "type": "image_picker", "id": "image", "label": "Cover", "info": "Square works best." },
+    { "type": "text", "id": "label", "label": "Small label", "default": "Soundtrack" },
+    { "type": "text", "id": "title", "label": "Title", "placeholder": "Music for the table" },
+    { "type": "text", "id": "by", "label": "Chosen by", "placeholder": "Made by Forma" },
+    { "type": "text", "id": "length", "label": "Length", "placeholder": "18 tracks · 1 h 12 min" },
+    { "type": "textarea", "id": "tracks", "label": "A few tracks", "info": "Optional. One per line, shown before the player loads.", "placeholder": "Track — Artist" },
+    { "type": "text", "id": "tracks_label", "label": "Tracks label", "default": "A few from the list" },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "play_label", "label": "Play button", "default": "Listen here" },
+    { "type": "text", "id": "open_label", "label": "Open link", "default": "Open in Spotify" },
+    { "type": "textarea", "id": "consent", "label": "Small print", "default": "Plays through Spotify. Pressing the button loads Spotify's player, which sets its own cookies." },
+    { "type": "select", "id": "height", "label": "Player size", "default": "352", "options": [
+      { "value": "352", "label": "Full, with the track list" },
+      { "value": "152", "label": "Compact" }
+    ] },
+    { "type": "url", "id": "follow_link", "label": "Forma's Spotify profile" },
+    { "type": "text", "id": "follow_label", "label": "Follow link", "default": "Follow Forma on Spotify" },
+    { "type": "header", "content": "List next to it" },
+    { "type": "text", "id": "side_heading", "label": "List label", "default": "On the nightstand", "info": "Add items as blocks: books, films, exhibitions." },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "List item",
+      "settings": [
+        { "type": "text", "id": "kind", "label": "Kind", "placeholder": "Read" },
+        { "type": "text", "id": "title", "label": "Title", "placeholder": "Book title" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Culture: soundtrack" }]
+}
+{% endschema %}

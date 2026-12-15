@@ -1,0 +1,351 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "forma-discover-intro",
+      "settings": {
+        "label": "The Form · Culture & Edits",
+        "title": "Ritualer.",
+        "text": "<p>De små øjeblikke, der gør en dag god, og de ting, der hører til dem. En søndag morgen, en middag derhjemme, den første kolde dag: hvordan man lever dem, hvad man har på, og hvor man går hen.</p>",
+        "use_page_content": true,
+        "space_top": 32,
+        "space_bottom": 0
+      }
+    },
+    "nav": {
+      "type": "forma-culture-nav",
+      "settings": {
+        "style": "chips",
+        "label": "",
+        "space_top": 24,
+        "space_bottom": 32
+      },
+      "blocks": {
+        "link_0": {
+          "type": "link",
+          "settings": {
+            "label": "Middag derhjemme",
+            "link": "",
+            "current": false
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Søndag morgen",
+            "link": "",
+            "current": false
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Den første kolde dag",
+            "link": "",
+            "current": false
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "På cyklen",
+            "link": "",
+            "current": false
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Den langsomme aften",
+            "link": "",
+            "current": false
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "label": "Weekendtasken",
+            "link": "",
+            "current": false
+          }
+        }
+      },
+      "block_order": [
+        "link_0",
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5"
+      ]
+    },
+    "cover": {
+      "type": "forma-places-cover",
+      "settings": {
+        "image": "",
+        "image_mobile": "",
+        "label": "Månedens ritual",
+        "title": "",
+        "is_page_title": false,
+        "text": "",
+        "link": "",
+        "button": "",
+        "video_url": "",
+        "film_button": "Se filmen",
+        "space_top": 0,
+        "space_bottom": 48
+      }
+    },
+    "moments": {
+      "type": "forma-culture-moments",
+      "settings": {
+        "heading": "Ritualet, time for time",
+        "note": "Fra det første lys til vejen hjem",
+        "columns": 4,
+        "shop_label": "Shop",
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "moment_0": {
+          "type": "moment",
+          "settings": {
+            "time": "",
+            "title": "",
+            "text": "",
+            "caption": "",
+            "link": "",
+            "link_label": ""
+          }
+        },
+        "moment_1": {
+          "type": "moment",
+          "settings": {
+            "time": "",
+            "title": "",
+            "text": "",
+            "caption": "",
+            "link": "",
+            "link_label": ""
+          }
+        },
+        "moment_2": {
+          "type": "moment",
+          "settings": {
+            "time": "",
+            "title": "",
+            "text": "",
+            "caption": "",
+            "link": "",
+            "link_label": ""
+          }
+        },
+        "moment_3": {
+          "type": "moment",
+          "settings": {
+            "time": "",
+            "title": "",
+            "text": "",
+            "caption": "",
+            "link": "",
+            "link_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "moment_0",
+        "moment_1",
+        "moment_2",
+        "moment_3"
+      ]
+    },
+    "soundtrack": {
+      "type": "forma-culture-soundtrack",
+      "settings": {
+        "heading": "Soundtracket",
+        "note": "Musik til ritualet",
+        "spotify": "",
+        "label": "Soundtrack",
+        "title": "",
+        "by": "",
+        "length": "",
+        "tracks": "",
+        "tracks_label": "Et par numre fra listen",
+        "play_label": "Lyt her",
+        "open_label": "Åbn i Spotify",
+        "consent": "Afspilles via Spotify. Når du trykker, indlæses Spotifys afspiller, som sætter sine egne cookies.",
+        "height": "352",
+        "follow_link": "",
+        "follow_label": "Følg Forma på Spotify",
+        "side_heading": "",
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "shop": {
+      "type": "forma-places-products",
+      "settings": {
+        "heading": "Shop ritualet",
+        "note": "",
+        "products": [],
+        "collection": "",
+        "count": 4,
+        "columns": 4,
+        "space_top": 0,
+        "space_bottom": 64
+      }
+    },
+    "more": {
+      "type": "forma-places-grid",
+      "settings": {
+        "style": "guide",
+        "heading": "Flere ritualer",
+        "note": "Et nyt hver måned",
+        "columns": 3,
+        "ratio": "3-2",
+        "show_first": 0,
+        "more_label": "Se alle [count]",
+        "show_map": false,
+        "map_heading": "På kortet",
+        "map_note": "[count] places in Copenhagen",
+        "map_place_label": "Se stedet",
+        "map_style": "light",
+        "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "tiles_credit": "© OpenStreetMap contributors",
+        "show_kind_filter": false,
+        "kind_label": "Kategori",
+        "all_label": "Alle",
+        "show_tag_filter": false,
+        "tag_label": "Godt til",
+        "any_label": "Når som helst",
+        "none_text": "",
+        "show_areas": false,
+        "areas_heading": "Efter bydel",
+        "areas_note": "København",
+        "empty_title": "Det næste ritual er på vej.",
+        "empty_text": "Et nyt ritual hver måned: et øjeblik, de ting der hører til, og musikken til det.",
+        "empty_button": "",
+        "empty_link": "",
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "place_0": {
+          "type": "place",
+          "settings": {
+            "name": "",
+            "kind": "",
+            "area": "",
+            "meta": "",
+            "text": "",
+            "geo": "",
+            "tags": "",
+            "action": "",
+            "link": "",
+            "new_tab": false
+          }
+        },
+        "place_1": {
+          "type": "place",
+          "settings": {
+            "name": "",
+            "kind": "",
+            "area": "",
+            "meta": "",
+            "text": "",
+            "geo": "",
+            "tags": "",
+            "action": "",
+            "link": "",
+            "new_tab": false
+          }
+        },
+        "place_2": {
+          "type": "place",
+          "settings": {
+            "name": "",
+            "kind": "",
+            "area": "",
+            "meta": "",
+            "text": "",
+            "geo": "",
+            "tags": "",
+            "action": "",
+            "link": "",
+            "new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "place_0",
+        "place_1",
+        "place_2"
+      ]
+    },
+    "links": {
+      "type": "forma-link-cards",
+      "settings": {
+        "heading": "Mere fra Culture & Edits",
+        "note": "",
+        "style": "text",
+        "columns": 3,
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "card_0": {
+          "type": "card",
+          "settings": {
+            "label": "Culture & Edits",
+            "title": "Moderne klassikere",
+            "text": "Åbn",
+            "link": "/pages/modern-classics"
+          }
+        },
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "label": "Culture & Edits",
+            "title": "Sæsonen",
+            "text": "Åbn",
+            "link": "/pages/the-season"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "label": "Cities & Places",
+            "title": "Byguides",
+            "text": "Åbn",
+            "link": "/pages/city-guides"
+          }
+        }
+      },
+      "block_order": [
+        "card_0",
+        "card_1",
+        "card_2"
+      ]
+    }
+  },
+  "order": [
+    "intro",
+    "nav",
+    "cover",
+    "moments",
+    "soundtrack",
+    "shop",
+    "more",
+    "links"
+  ]
+}

@@ -1,0 +1,70 @@
+{%- comment -%}
+  CULTURE — LINK ROW
+  A row of links between pages of the same kind: the rituals as chips,
+  or the seasons as serif names. The page you are on is marked.
+  Links without an address are hidden on the live page.
+{%- endcomment -%}
+{%- render 'forma-places-assets', section: section -%}
+{%- liquid
+  assign s = section.settings
+  assign count = 0
+  for block in section.blocks
+    if block.settings.label != blank and block.settings.link != blank
+      assign count = count | plus: 1
+    endif
+  endfor
+-%}
+{%- if count > 0 or request.design_mode -%}
+<div class="fdx fdx-section">
+  <div class="fdx-wrap">
+    <nav class="fcu-nav fcu-nav--{{ s.style }}" aria-label="{{ s.label | default: 'Pages' | escape }}">
+      {%- if s.label != blank -%}<span class="fdx-label fcu-nav__label">{{ s.label | escape }}</span>{%- endif -%}
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- if b.label == blank -%}{%- continue -%}{%- endif -%}
+        {%- if b.link == blank -%}
+          {%- if request.design_mode -%}<span class="fcu-nav__item" {{ block.shopify_attributes }}>{{ b.label | escape }}</span>{%- endif -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- liquid
+          assign here = false
+          if b.link == request.path
+            assign here = true
+          endif
+          if b.current
+            assign here = true
+          endif
+        -%}
+        <a class="fcu-nav__item{% if here %} is-active{% endif %}" href="{{ b.link }}"{% if here %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ b.label | escape }}</a>
+      {%- endfor -%}
+    </nav>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Culture: link row",
+  "settings": [
+    { "type": "select", "id": "style", "label": "Look", "default": "chips", "options": [
+      { "value": "chips", "label": "Round chips" },
+      { "value": "serif", "label": "Serif names" }
+    ] },
+    { "type": "text", "id": "label", "label": "Small label", "info": "Optional, shown before the links." },
+    { "type": "range", "id": "space_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 16 },
+    { "type": "range", "id": "space_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Name", "default": "Dinner at home" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Links without an address are hidden on the live page." },
+        { "type": "checkbox", "id": "current", "label": "Mark as the page you are on", "default": false, "info": "Done by itself when the link is this page." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Culture: link row", "blocks": [{ "type": "link" }, { "type": "link", "settings": { "label": "Sunday morning" } }] }]
+}
+{% endschema %}

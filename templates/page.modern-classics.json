@@ -1,0 +1,235 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "forma-discover-intro",
+      "settings": {
+        "label": "The Form · Culture & Edits",
+        "title": "Moderne klassikere.",
+        "text": "<p>Det, der er værd at eje i ti år. Udvalgt på tværs af brandsene på Forma, hver med grunden til, at det holder, og hvordan man passer på det.</p>",
+        "use_page_content": true,
+        "space_top": 32,
+        "space_bottom": 0
+      }
+    },
+    "points": {
+      "type": "forma-culture-points",
+      "settings": {
+        "heading": "Sådan bliver noget en klassiker",
+        "note": "De samme fire krav til alt",
+        "columns": 4,
+        "toned": true,
+        "space_top": 32,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "point_0": {
+          "type": "point",
+          "settings": {
+            "title": "Et materiale, der ældes smukt",
+            "text": "Uld, læder, eg, linned. Det skal se bedre ud efter fem år."
+          }
+        },
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Lavet af folk, vi kan nævne ved navn",
+            "text": "Vi kender brandet, den der har lavet det, og hvor det er lavet."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Det kan repareres",
+            "text": "Halvsålet, stoppet, syet igen. Ikke smidt ud."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Stadig rigtigt om ti år",
+            "text": "Ingen trend, vi skal forklare senere."
+          }
+        }
+      },
+      "block_order": [
+        "point_0",
+        "point_1",
+        "point_2",
+        "point_3"
+      ]
+    },
+    "classic_01": {
+      "type": "forma-places-feature",
+      "settings": {
+        "image": "",
+        "side": "right",
+        "badge": "",
+        "label": "Klassiker nr. 01",
+        "name": "",
+        "text": "",
+        "link": "",
+        "button_1": "Shop den",
+        "link_1": "",
+        "new_tab_1": false,
+        "button_2": "Læs plejeguiden",
+        "link_2": "",
+        "new_tab_2": false,
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "fact_0": {
+          "type": "fact",
+          "settings": {
+            "label": "Brand",
+            "value": ""
+          }
+        },
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "label": "Materiale",
+            "value": ""
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "label": "Lavet i",
+            "value": ""
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "label": "Pleje",
+            "value": ""
+          }
+        }
+      },
+      "block_order": [
+        "fact_0",
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ]
+    },
+    "classics": {
+      "type": "forma-culture-classics",
+      "settings": {
+        "heading": "Klassikerne",
+        "note": "[count] styk · opdateres hver sæson",
+        "start": 2,
+        "columns": 4,
+        "show_first": 8,
+        "more_label": "Vis alle [count]",
+        "show_filter": true,
+        "filter_label": "Kategori",
+        "all_label": "Alle",
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "classic_0": {
+          "type": "classic",
+          "settings": {
+            "title": "",
+            "why": "",
+            "category": ""
+          }
+        },
+        "classic_1": {
+          "type": "classic",
+          "settings": {
+            "title": "",
+            "why": "",
+            "category": ""
+          }
+        },
+        "classic_2": {
+          "type": "classic",
+          "settings": {
+            "title": "",
+            "why": "",
+            "category": ""
+          }
+        },
+        "classic_3": {
+          "type": "classic",
+          "settings": {
+            "title": "",
+            "why": "",
+            "category": ""
+          }
+        }
+      },
+      "block_order": [
+        "classic_0",
+        "classic_1",
+        "classic_2",
+        "classic_3"
+      ]
+    },
+    "links": {
+      "type": "forma-link-cards",
+      "settings": {
+        "heading": "Mere fra Culture & Edits",
+        "note": "",
+        "style": "text",
+        "columns": 3,
+        "space_top": 0,
+        "space_bottom": 64
+      },
+      "blocks": {
+        "card_0": {
+          "type": "card",
+          "settings": {
+            "label": "Culture & Edits",
+            "title": "Ritualer",
+            "text": "Åbn",
+            "link": "/pages/rituals"
+          }
+        },
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "label": "Culture & Edits",
+            "title": "Sæsonen",
+            "text": "Åbn",
+            "link": "/pages/the-season"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "label": "Mennesker",
+            "title": "Designere & skabere",
+            "text": "Åbn",
+            "link": "/pages/designers-makers"
+          }
+        }
+      },
+      "block_order": [
+        "card_0",
+        "card_1",
+        "card_2"
+      ]
+    }
+  },
+  "order": [
+    "intro",
+    "points",
+    "classic_01",
+    "classics",
+    "links"
+  ]
+}
