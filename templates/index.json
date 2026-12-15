@@ -15,7 +15,7 @@
         "slide_THj9rF": {
           "type": "slide",
           "settings": {
-            "word": "klæder dig på.",
+            "word": "dress.",
             "image": "shopify://shop_images/Skaermbillede_2026-12-12_kl._14.10.44.png",
             "position": "object-position: 50% 50%"
           }
@@ -25,12 +25,12 @@
         "slide_THj9rF"
       ],
       "settings": {
-        "label": "Issue 01 · Vinter 2026 · København",
-        "title": "Udvalgt til den måde, du",
-        "text": "Garderobe, livsstil, hjem og stederne derimellem. Håndplukket fra brands, der er værd at kende.",
-        "button_1": "Udforsk Issue 01",
+        "label": "Issue 01 · Winter 2026 · Copenhagen",
+        "title": "Curated for the way you",
+        "text": "Wardrobe, lifestyle, home and the places in between. Chosen by hand, from brands worth knowing.",
+        "button_1": "Explore Issue 01",
         "link_1": "shopify://collections/the-forma-edit",
-        "button_2": "Opret din Forma",
+        "button_2": "Create your Forma",
         "link_2": "",
         "hide_2_for_members": true,
         "interval": 4,
@@ -44,7 +44,7 @@
     "landing_welcome": {
       "type": "forma-landing-welcome",
       "settings": {
-        "title": "Velkommen tilbage, {name}.",
+        "title": "Welcome back, {name}.",
         "desires_link": "shopify://pages/your-forma-my-desires",
         "passport_link": "shopify://pages/your-forma-passport",
         "space_top": 4,
@@ -54,9 +54,9 @@
     "landing_for_you": {
       "type": "forma-landing-for-you",
       "settings": {
-        "title": "Til dig",
-        "text": "<p>Udvalgt til dig ud fra det, du gemmer, og de brands, du følger.</p>",
-        "link_label": "Åbn Til dig",
+        "title": "For You",
+        "text": "<p>Picked for you, from what you save and the brands you follow.</p>",
+        "link_label": "Open For You",
         "link": "shopify://pages/your-forma-for-you",
         "product_count": 4,
         "space_top": 72,
@@ -70,7 +70,7 @@
           "type": "tile",
           "settings": {
             "title": "Wardrobe",
-            "text": "Tøj, du beholder, fra brands, vi stoler på",
+            "text": "Clothes to keep, from houses we trust",
             "link": "",
             "image": "shopify://shop_images/Skaermbillede_2026-10-05_kl._14.36.21.png",
             "position": "object-position: 50% 50%"
@@ -80,7 +80,7 @@
           "type": "tile",
           "settings": {
             "title": "The Lifestyle",
-            "text": "Hudpleje, kropspleje og duft",
+            "text": "Skin, body and scent",
             "link": "",
             "image": "shopify://shop_images/FRAMA_SCULPTURE_GARDEN_CONTEXT_ESCALIER_HAND_WASH_3_800x_37fd3d2f-7cc6-4e29-b320-232bd6c6d58a.webp",
             "position": "object-position: 50% 50%"
@@ -90,7 +90,7 @@
           "type": "tile",
           "settings": {
             "title": "The Home",
-            "text": "Ting til stille dage",
+            "text": "Objects for slower days",
             "link": "",
             "image": "shopify://shop_images/1123257_1104269015_10_jpg.webp",
             "position": "object-position: 50% 50%"
@@ -100,7 +100,7 @@
           "type": "tile",
           "settings": {
             "title": "The Form",
-            "text": "Brands og menneskene bag.",
+            "text": "The brands and the people behind them",
             "link": "",
             "image": "shopify://shop_images/Skaermbillede_2026-10-07_kl._18.28.26.png",
             "position": "object-position: 50% 50%"
@@ -109,8 +109,8 @@
         "tile_UqTHTw": {
           "type": "tile",
           "settings": {
-            "title": "Steder",
-            "text": "Hvor vi spiser, drikker og overnatter",
+            "title": "Places",
+            "text": "Where we eat, drink and stay",
             "link": "",
             "image": "shopify://shop_images/Private_back.jpg",
             "position": "object-position: 50% 50%"
@@ -120,7 +120,7 @@
           "type": "tile",
           "settings": {
             "title": "Journal",
-            "text": "Historier fra Formas univers",
+            "text": "Stories from the world of Forma",
             "link": "shopify://blogs/forma-journal",
             "image": "shopify://shop_images/Skaermbillede_2026-12-05_kl._21.55.25.png",
             "position": "object-position: 50% 50%"
@@ -136,8 +136,8 @@
         "tile_yM8tdN"
       ],
       "settings": {
-        "title": "Formas univers",
-        "note": "Seks veje ind",
+        "title": "The world of Forma",
+        "note": "Six ways in",
         "space_top": 72,
         "space_bottom": 0
       }
@@ -159,15 +159,15 @@
       ],
       "settings": {
         "title": "The Forma Edit",
-        "text": "<p>Nr. 01: det, vi selv ville købe denne vinter. På tværs af alle brands og alle rum.</p>",
-        "link_label": "Se alle",
+        "text": "<p>Issue 01: the pieces we would buy ourselves this winter. Across every brand and every room.</p>",
+        "link_label": "View all",
         "link": "",
         "product_count": 8,
         "columns": 4,
         "newest_first": false,
         "show_counts": false,
         "show_followed": false,
-        "followed_label": "Dine brands",
+        "followed_label": "Your brands",
         "space_top": 72,
         "space_bottom": 0
       }
@@ -175,9 +175,9 @@
     "landing_statement": {
       "type": "forma-landing-statement",
       "settings": {
-        "line_1": "Færre ting.",
-        "line_2": "Bedre valgt.",
-        "aside": "Fra brands, der er værd at kende.",
+        "line_1": "Fewer things.",
+        "line_2": "Better chosen.",
+        "aside": "From houses worth knowing.",
         "space_top": 72,
         "space_bottom": 0
       }
@@ -191,10 +191,10 @@
             "style": "light",
             "image": "shopify://shop_images/Skaermbillede_2026-12-14_kl._17.54.13.png",
             "play": false,
-            "label": "Nyt på Forma · Med fra 1. dec.",
+            "label": "New on Forma · Joined 1 Dec",
             "title": "Les Deux",
-            "text": "København · Garderobe · Grundlagt i 2011 af Andreas Von Der Heide.",
-            "link_label": "Mød brandet",
+            "text": "Copenhagen · Wardrobe · Founded in 2011 by Andreas Von Der Heide.",
+            "link_label": "Meet the brand",
             "link": "shopify://pages/new-on-forma"
           }
         }
@@ -217,12 +217,12 @@
           "type": "place",
           "settings": {
             "image": "shopify://shop_images/Selskaber-esmee_1cc019f3-d0c3-4bc7-803c-a5335facc867.jpg",
-            "label": "Forma anbefaler · København · Restaurant",
+            "label": "Forma recommends · Copenhagen · Restaurant",
             "title": "Esmée",
             "text": "",
             "link": "",
-            "button": "Læs, hvorfor vi kommer der",
-            "button_2": "Book et bord",
+            "button": "Read why we go",
+            "button_2": "Book a table",
             "link_2": ""
           }
         },
@@ -230,7 +230,7 @@
           "type": "place",
           "settings": {
             "image": "shopify://shop_images/Ikke-navngivet-2_662c535f-b0fc-4c46-92b9-a16ba7e89037.png",
-            "label": "København · Restaurant",
+            "label": "Copenhagen · Restaurant",
             "title": "Ambra",
             "text": "",
             "link": "",
@@ -243,7 +243,7 @@
           "type": "place",
           "settings": {
             "image": "shopify://shop_images/Ikke-navngivet-2_97c609de-1f07-4e87-b028-8eeb9abbbce7.png",
-            "label": "København · Restaurant",
+            "label": "Copenhagen · Restaurant",
             "title": "The Market Italian",
             "text": "",
             "link": "",
@@ -259,9 +259,9 @@
         "place_ravage"
       ],
       "settings": {
-        "title": "Hvor du skal spise, drikke og overnatte",
-        "text": "<p>De restauranter, barer og hoteller, vi vender tilbage til. Udvalgt af Forma, ligesom alt andet.</p>",
-        "link_label": "Alle steder",
+        "title": "Where to eat, drink and stay",
+        "text": "<p>The restaurants, bars and hotels we go back to. Chosen by Forma, like everything else.</p>",
+        "link_label": "All places",
         "link": "",
         "space_top": 72,
         "space_bottom": 0
@@ -273,7 +273,7 @@
         "tab_all": {
           "type": "tab",
           "settings": {
-            "label": "Alle",
+            "label": "All",
             "collection": "",
             "products": []
           }
@@ -283,16 +283,16 @@
         "tab_all"
       ],
       "settings": {
-        "title": "Nyheder",
+        "title": "New arrivals",
         "text": "",
-        "link_label": "Se alt nyt",
+        "link_label": "See everything new",
         "link": "",
         "product_count": 4,
         "columns": 4,
         "newest_first": true,
         "show_counts": false,
         "show_followed": true,
-        "followed_label": "Dine brands",
+        "followed_label": "Your brands",
         "space_top": 72,
         "space_bottom": 0
       }
@@ -303,22 +303,22 @@
         "point_fy": {
           "type": "point",
           "settings": {
-            "title": "Til dig",
-            "text": "Anbefalinger, der passer til din smag."
+            "title": "For You",
+            "text": "Picks that learn from what you love."
           }
         },
         "point_desires": {
           "type": "point",
           "settings": {
-            "title": "Mine ønsker",
-            "text": "Gem det, du drømmer om, og se, når prisen bliver sat ned."
+            "title": "My Desires",
+            "text": "Save the pieces you want, and see when one is reduced."
           }
         },
         "point_passport": {
           "type": "point",
           "settings": {
             "title": "Passport",
-            "text": "Niveauer og fordele, der vokser med dig."
+            "text": "Levels and benefits that grow with you."
           }
         }
       },
@@ -328,10 +328,10 @@
         "point_passport"
       ],
       "settings": {
-        "label": "Din Forma",
-        "title": "Alt, du elsker, samlet ét sted.",
-        "button": "Opret din Forma",
-        "signin": "Log ind",
+        "label": "Your Forma",
+        "title": "Everything you love, in one place.",
+        "button": "Create your Forma",
+        "signin": "Sign in",
         "space_top": 72,
         "space_bottom": 0
       }
@@ -343,8 +343,8 @@
           "type": "brand",
           "settings": {
             "image": "shopify://shop_images/Product_background_43871d62-6f9c-41e7-b8c2-1befd6fef155.png",
-            "recommend": "FORMA ANBEFALER",
-            "location": "København",
+            "recommend": "FORMA RECOMMENDS",
+            "location": "Copenhagen",
             "title": "SOFIE SCHNOOR",
             "description": "",
             "link": "shopify://collections/sofie-schnoor"
@@ -354,8 +354,8 @@
           "type": "brand",
           "settings": {
             "image": "shopify://shop_images/Les_Deux_2b53d354-4d52-4242-a537-bd5454768d99.png",
-            "recommend": "FORMA ANBEFALER",
-            "location": "København",
+            "recommend": "FORMA RECOMMENDS",
+            "location": "Copenhagen",
             "title": "Les Deux",
             "description": "",
             "link": "shopify://collections/les-deux"
@@ -365,8 +365,8 @@
           "type": "brand",
           "settings": {
             "image": "shopify://shop_images/Ikke-navngivet-2.png",
-            "recommend": "FORMA ANBEFALER",
-            "location": "København",
+            "recommend": "FORMA RECOMMENDS",
+            "location": "Copenhagen",
             "title": "OPERA SPORT",
             "description": "",
             "link": "shopify://collections/opera-sport"
@@ -376,8 +376,8 @@
           "type": "brand",
           "settings": {
             "image": "shopify://shop_images/Ikke-navngivet-2_09fc0ab4-4d15-41dc-8af2-04f540e2d8e6.png",
-            "recommend": "FORMA ANBEFALER",
-            "location": "København",
+            "recommend": "FORMA RECOMMENDS",
+            "location": "Copenhagen",
             "title": "DEYS",
             "description": "",
             "link": "shopify://collections/deys"
@@ -387,8 +387,8 @@
           "type": "brand",
           "settings": {
             "image": "shopify://shop_images/Ikke-navngivet-1-Gendannet_fcd954c8-9e3c-433b-a2a0-b83056bdc3ec.png",
-            "recommend": "FORMA ANBEFALER",
-            "location": "København",
+            "recommend": "FORMA RECOMMENDS",
+            "location": "Copenhagen",
             "title": "ERRANT",
             "description": "",
             "link": "shopify://collections/errant"
@@ -406,7 +406,7 @@
       "settings": {
         "heading": "FORMA Brands",
         "subheading": "",
-        "view_all_text": "Se alle →",
+        "view_all_text": "View all →",
         "view_all_link": "shopify://pages/brands"
       }
     }

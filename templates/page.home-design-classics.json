@@ -12,9 +12,9 @@
     "hero": {
       "type": "forma-edit-hero",
       "settings": {
-        "label": "The Home · Designklassikere",
-        "title": "Design-\nklassikere.",
-        "text": "<p>Design, der var rigtigt fra dag ét og stadig er det. Klassikere, vi mener, alle hjem fortjener.</p>",
+        "label": "The Home · Design classics",
+        "title": "Design\nclassics.",
+        "text": "<p>Pieces that were right the day they were drawn and still are. The designs we think every home deserves.</p>",
         "text_color": "dark",
         "height": "small",
         "space_top": 5
@@ -27,9 +27,9 @@
     "chapter_chair": {
       "type": "forma-edit-chapter",
       "settings": {
-        "name": "Stolen",
-        "title": "Stole med historie.",
-        "text": "<p>Stole og sofaer, der har overlevet alle trends.</p>",
+        "name": "The chair",
+        "title": "Sit with history.",
+        "text": "<p>Chairs and sofas that have outlived every trend around them.</p>",
         "image_position": "left",
         "product_count": 4,
         "collection": "chairs-sofas"
@@ -38,9 +38,9 @@
     "chapter_lamp": {
       "type": "forma-edit-chapter",
       "settings": {
-        "name": "Lampen",
-        "title": "Ikoniske lamper.",
-        "text": "<p>Lamper, der er lige så meget skulptur som lys.</p>",
+        "name": "The lamp",
+        "title": "Icons of light.",
+        "text": "<p>Lamps that are as much sculpture as light.</p>",
         "image_position": "right",
         "product_count": 4,
         "collection": "pendant-lights"
@@ -49,9 +49,9 @@
     "chapter_object": {
       "type": "forma-edit-chapter",
       "settings": {
-        "name": "Brugskunst",
-        "title": "Lavet til at gå i arv.",
-        "text": "<p>Keramik og brugskunst, der bliver smukkere med årene.</p>",
+        "name": "The object",
+        "title": "Made to be handed down.",
+        "text": "<p>Ceramics and objects that get better with every year.</p>",
         "image_position": "left",
         "product_count": 4,
         "collection": "vases-ceramics"

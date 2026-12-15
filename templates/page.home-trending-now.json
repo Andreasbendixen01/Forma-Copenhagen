@@ -13,8 +13,8 @@
       "type": "forma-discover-intro",
       "settings": {
         "label": "The Home",
-        "title": "Populært lige nu.",
-        "text": "<p>De møbler, lamper og ting, folk køber mest på Forma lige nu. Intet er sponsoreret – det er bare det, folk selv har valgt.</p>",
+        "title": "Trending now.",
+        "text": "<p>The furniture, lighting and objects people are buying most on Forma right now. Nothing sponsored, just what people chose.</p>",
         "space_top": 32
       }
     },
@@ -24,14 +24,14 @@
         "tab_1": {
           "type": "tab",
           "settings": {
-            "label": "Møbler",
+            "label": "Furniture",
             "collection": "shop-all-furniture"
           }
         },
         "tab_2": {
           "type": "tab",
           "settings": {
-            "label": "Boligtilbehør",
+            "label": "Home Accessories",
             "collection": "shop-all-home-accessories"
           }
         }
@@ -41,8 +41,8 @@
         "tab_2"
       ],
       "settings": {
-        "empty_title": "De første bestsellere til hjemmet er på vej.",
-        "empty_button": "Se møbler",
+        "empty_title": "The first best sellers for the home are on their way.",
+        "empty_button": "Shop Furniture",
         "empty_link": "shopify://collections/shop-all-furniture"
       }
     },

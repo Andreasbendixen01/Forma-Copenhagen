@@ -14,7 +14,7 @@
       "settings": {
         "label": "The Form · Culture & Edits",
         "title": "Ritualer.",
-        "text": "<p>De små øjeblikke, der gør en dag god, og de ting, der hører til dem. En søndag morgen, en middag derhjemme, den første kolde dag: hvordan man lever dem, hvad man har på, og hvor man går hen.</p>",
+        "text": "<p>The small moments that make a good day, and the things that belong to them. A Sunday morning, dinner at home, the first cold day: how to live them, what to wear and where to go.</p>",
         "use_page_content": true,
         "space_top": 32,
         "space_bottom": 0
@@ -22,12 +22,6 @@
     },
     "nav": {
       "type": "forma-culture-nav",
-      "settings": {
-        "style": "chips",
-        "label": "",
-        "space_top": 24,
-        "space_bottom": 32
-      },
       "blocks": {
         "link_0": {
           "type": "link",
@@ -40,7 +34,7 @@
         "link_1": {
           "type": "link",
           "settings": {
-            "label": "Søndag morgen",
+            "label": "Sunday morning",
             "link": "",
             "current": false
           }
@@ -48,7 +42,7 @@
         "link_2": {
           "type": "link",
           "settings": {
-            "label": "Den første kolde dag",
+            "label": "The first cold day",
             "link": "",
             "current": false
           }
@@ -56,7 +50,7 @@
         "link_3": {
           "type": "link",
           "settings": {
-            "label": "På cyklen",
+            "label": "On the bike",
             "link": "",
             "current": false
           }
@@ -85,35 +79,33 @@
         "link_3",
         "link_4",
         "link_5"
-      ]
+      ],
+      "settings": {
+        "style": "chips",
+        "label": "",
+        "space_top": 24,
+        "space_bottom": 32
+      }
     },
     "cover": {
       "type": "forma-places-cover",
       "settings": {
         "image": "",
         "image_mobile": "",
-        "label": "Månedens ritual",
+        "label": "Ritual of the month",
         "title": "",
         "is_page_title": false,
         "text": "",
         "link": "",
         "button": "",
         "video_url": "",
-        "film_button": "Se filmen",
+        "film_button": "Watch the film",
         "space_top": 0,
         "space_bottom": 48
       }
     },
     "moments": {
       "type": "forma-culture-moments",
-      "settings": {
-        "heading": "Ritualet, time for time",
-        "note": "Fra det første lys til vejen hjem",
-        "columns": 4,
-        "shop_label": "Shop",
-        "space_top": 0,
-        "space_bottom": 64
-      },
       "blocks": {
         "moment_0": {
           "type": "moment",
@@ -165,13 +157,21 @@
         "moment_1",
         "moment_2",
         "moment_3"
-      ]
+      ],
+      "settings": {
+        "heading": "The ritual, hour by hour",
+        "note": "From first light to the way home",
+        "columns": 4,
+        "shop_label": "Shop",
+        "space_top": 0,
+        "space_bottom": 64
+      }
     },
     "soundtrack": {
       "type": "forma-culture-soundtrack",
       "settings": {
         "heading": "Soundtracket",
-        "note": "Musik til ritualet",
+        "note": "Music for the ritual",
         "spotify": "",
         "label": "Soundtrack",
         "title": "",
@@ -180,17 +180,15 @@
         "tracks": "",
         "tracks_label": "Et par numre fra listen",
         "play_label": "Lyt her",
-        "open_label": "Åbn i Spotify",
-        "consent": "Afspilles via Spotify. Når du trykker, indlæses Spotifys afspiller, som sætter sine egne cookies.",
+        "open_label": "Open in Spotify",
+        "consent": "Plays via Spotify. When you press play, Spotify's player loads and sets its own cookies.",
         "height": "352",
         "follow_link": "",
-        "follow_label": "Følg Forma på Spotify",
+        "follow_label": "Follow Forma on Spotify",
         "side_heading": "",
         "space_top": 0,
         "space_bottom": 64
-      },
-      "blocks": {},
-      "block_order": []
+      }
     },
     "shop": {
       "type": "forma-places-products",
@@ -207,38 +205,6 @@
     },
     "more": {
       "type": "forma-places-grid",
-      "settings": {
-        "style": "guide",
-        "heading": "Flere ritualer",
-        "note": "Et nyt hver måned",
-        "columns": 3,
-        "ratio": "3-2",
-        "show_first": 0,
-        "more_label": "Se alle [count]",
-        "show_map": false,
-        "map_heading": "På kortet",
-        "map_note": "[count] places in Copenhagen",
-        "map_place_label": "Se stedet",
-        "map_style": "light",
-        "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-        "tiles_credit": "© OpenStreetMap contributors",
-        "show_kind_filter": false,
-        "kind_label": "Kategori",
-        "all_label": "Alle",
-        "show_tag_filter": false,
-        "tag_label": "Godt til",
-        "any_label": "Når som helst",
-        "none_text": "",
-        "show_areas": false,
-        "areas_heading": "Efter bydel",
-        "areas_note": "København",
-        "empty_title": "Det næste ritual er på vej.",
-        "empty_text": "Et nyt ritual hver måned: et øjeblik, de ting der hører til, og musikken til det.",
-        "empty_button": "",
-        "empty_link": "",
-        "space_top": 0,
-        "space_bottom": 64
-      },
       "blocks": {
         "place_0": {
           "type": "place",
@@ -290,25 +256,49 @@
         "place_0",
         "place_1",
         "place_2"
-      ]
+      ],
+      "settings": {
+        "style": "guide",
+        "heading": "Flere ritualer",
+        "note": "A new one every month",
+        "columns": 3,
+        "ratio": "3-2",
+        "show_first": 0,
+        "more_label": "View all [count]",
+        "show_map": false,
+        "map_heading": "On the map",
+        "map_note": "[count] places in Copenhagen",
+        "map_place_label": "View the place",
+        "map_style": "light",
+        "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "tiles_credit": "© OpenStreetMap contributors",
+        "show_kind_filter": false,
+        "kind_label": "Kategori",
+        "all_label": "All",
+        "show_tag_filter": false,
+        "tag_label": "Good for",
+        "any_label": "Any time",
+        "none_text": "",
+        "show_areas": false,
+        "areas_heading": "Efter bydel",
+        "areas_note": "Copenhagen",
+        "empty_title": "The next ritual is on its way.",
+        "empty_text": "A new ritual every month: a moment, the things that belong to it and the music to go with it.",
+        "empty_button": "",
+        "empty_link": "",
+        "space_top": 0,
+        "space_bottom": 64
+      }
     },
     "links": {
       "type": "forma-link-cards",
-      "settings": {
-        "heading": "Mere fra Culture & Edits",
-        "note": "",
-        "style": "text",
-        "columns": 3,
-        "space_top": 0,
-        "space_bottom": 64
-      },
       "blocks": {
         "card_0": {
           "type": "card",
           "settings": {
             "label": "Culture & Edits",
             "title": "Moderne klassikere",
-            "text": "Åbn",
+            "text": "Open",
             "link": "/pages/modern-classics"
           }
         },
@@ -316,8 +306,8 @@
           "type": "card",
           "settings": {
             "label": "Culture & Edits",
-            "title": "Sæsonen",
-            "text": "Åbn",
+            "title": "The Season",
+            "text": "Open",
             "link": "/pages/the-season"
           }
         },
@@ -326,7 +316,7 @@
           "settings": {
             "label": "Cities & Places",
             "title": "Byguides",
-            "text": "Åbn",
+            "text": "Open",
             "link": "/pages/city-guides"
           }
         }
@@ -335,7 +325,15 @@
         "card_0",
         "card_1",
         "card_2"
-      ]
+      ],
+      "settings": {
+        "heading": "More from Culture & Edits",
+        "note": "",
+        "style": "text",
+        "columns": 3,
+        "space_top": 0,
+        "space_bottom": 64
+      }
     }
   },
   "order": [

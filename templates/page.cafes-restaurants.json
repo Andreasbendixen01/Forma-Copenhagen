@@ -12,9 +12,9 @@
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
-        "label": "The Form · Byer & steder",
-        "title": "Caféer & restauranter.",
-        "text": "<p>Stederne, vi bliver ved med at vende tilbage til. Alle udvalgt af Formas redaktion – med grunden til, at vi kommer der, og mulighed for at booke.</p>",
+        "label": "The Form · Cities & Places",
+        "title": "Cafés & Restaurants.",
+        "text": "<p>The tables we go back to. Every place chosen by the Forma editors, with the reason we go and a way to book.</p>",
         "use_page_content": true,
         "space_top": 32,
         "space_bottom": 0
@@ -26,7 +26,7 @@
         "city_copenhagen": {
           "type": "city",
           "settings": {
-            "name": "København",
+            "name": "Copenhagen",
             "active": true,
             "link": "",
             "soon": ""
@@ -38,7 +38,7 @@
             "name": "Stockholm",
             "active": false,
             "link": "",
-            "soon": "Snart"
+            "soon": "Soon"
           }
         },
         "city_oslo": {
@@ -47,7 +47,7 @@
             "name": "Oslo",
             "active": false,
             "link": "",
-            "soon": "Snart"
+            "soon": "Soon"
           }
         },
         "city_berlin": {
@@ -56,7 +56,7 @@
             "name": "Berlin",
             "active": false,
             "link": "",
-            "soon": "Snart"
+            "soon": "Soon"
           }
         }
       },
@@ -67,7 +67,7 @@
         "city_berlin"
       ],
       "settings": {
-        "label": "By",
+        "label": "City",
         "space_top": 20,
         "space_bottom": 40
       }
@@ -78,28 +78,28 @@
         "fact_0": {
           "type": "fact",
           "settings": {
-            "label": "Område",
+            "label": "Area",
             "value": ""
           }
         },
         "fact_1": {
           "type": "fact",
           "settings": {
-            "label": "Køkken",
+            "label": "Kitchen",
             "value": ""
           }
         },
         "fact_2": {
           "type": "fact",
           "settings": {
-            "label": "Godt til",
+            "label": "Good for",
             "value": ""
           }
         },
         "fact_3": {
           "type": "fact",
           "settings": {
-            "label": "Pris",
+            "label": "Price",
             "value": ""
           }
         }
@@ -114,14 +114,14 @@
         "image": "shopify://shop_images/Selskaber-esmee_1cc019f3-d0c3-4bc7-803c-a5335facc867.jpg",
         "side": "right",
         "badge": "",
-        "label": "Forma anbefaler · Restaurant",
+        "label": "Forma recommends · Restaurant",
         "name": "Esmée",
         "text": "",
         "link": "",
-        "button_1": "Book et bord",
+        "button_1": "Book a table",
         "link_1": "",
         "new_tab_1": true,
-        "button_2": "Rutevejledning",
+        "button_2": "Directions",
         "link_2": "",
         "new_tab_2": true,
         "space_top": 0,
@@ -131,8 +131,8 @@
     "dressed": {
       "type": "forma-places-products",
       "settings": {
-        "heading": "Klædt på til middag",
-        "note": "Til en aften på Esmée",
+        "heading": "Dressed for dinner",
+        "note": "For an evening at Esmée",
         "products": [],
         "collection": "dressed-for-dinner",
         "count": 4,
@@ -148,13 +148,13 @@
           "type": "moment",
           "settings": {
             "image": "shopify://shop_images/Ikke-navngivet-2_63fc731a-94a2-48ae-9b44-90695f95bce5.png",
-            "title": "En lang frokost",
-            "text": "Enkle retter, et koldt glas og ingen grund til at skynde sig.",
+            "title": "A long lunch",
+            "text": "Simple plates, a glass of something cold, nowhere to be.",
             "place_1": "Bistro Royal",
-            "area_1": "København",
+            "area_1": "Copenhagen",
             "link_1": "",
             "place_2": "Bistro Central",
-            "area_2": "København",
+            "area_2": "Copenhagen",
             "link_2": "",
             "place_3": "Café Sommersko",
             "area_3": "",
@@ -169,18 +169,18 @@
           "settings": {
             "image": "shopify://shop_images/Ikke-navngivet-2_662c535f-b0fc-4c46-92b9-a16ba7e89037.png",
             "title": "Date night",
-            "text": "Dæmpet lys, et godt bord og en stemning, der taler for sig selv.",
+            "text": "Low light, a good table, a room that does the talking.",
             "place_1": "Ambra",
-            "area_1": "København",
+            "area_1": "Copenhagen",
             "link_1": "",
             "place_2": "",
             "area_2": "",
             "link_2": "",
             "place_3": "Esmée",
-            "area_3": "København",
+            "area_3": "Copenhagen",
             "link_3": "",
             "place_4": "The Market Italian",
-            "area_4": "København",
+            "area_4": "Copenhagen",
             "link_4": ""
           }
         },
@@ -188,16 +188,16 @@
           "type": "moment",
           "settings": {
             "image": "shopify://shop_images/kinyobicopenhagen4_f7d1711d-3297-4001-8c5f-e4c9ba727c89.jpg",
-            "title": "Sent, efter kl. 21",
-            "text": "Steder, der først for alvor kommer i gang sent på aftenen.",
+            "title": "Late, after nine",
+            "text": "Rooms that get better as the evening goes on.",
             "place_1": "PS Bar",
-            "area_1": "København",
+            "area_1": "Copenhagen",
             "link_1": "",
             "place_2": "Café Victor",
-            "area_2": "København",
+            "area_2": "Copenhagen",
             "link_2": "",
             "place_3": "Ravage",
-            "area_3": "København",
+            "area_3": "Copenhagen",
             "link_3": "",
             "place_4": "",
             "area_4": "",
@@ -211,8 +211,8 @@
         "moment_late"
       ],
       "settings": {
-        "heading": "Til lejligheden",
-        "note": "Udvalgt af redaktionen",
+        "heading": "For the moment",
+        "note": "Picked by the editors",
         "count_label": "[count] places",
         "space_top": 0,
         "space_bottom": 64
@@ -532,30 +532,30 @@
       ],
       "settings": {
         "style": "place",
-        "heading": "Alle steder",
+        "heading": "All places",
         "note": "[count] in Copenhagen",
         "columns": 3,
         "ratio": "4-5",
         "show_first": 6,
-        "more_label": "Se alle [count] steder",
+        "more_label": "Show all [count] places",
         "show_map": true,
-        "map_heading": "På kortet",
+        "map_heading": "On the map",
         "map_note": "[count] places in Copenhagen",
-        "map_place_label": "Se stedet",
+        "map_place_label": "See the place",
         "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
         "tiles_credit": "© OpenStreetMap contributors",
         "show_kind_filter": true,
         "kind_label": "",
-        "all_label": "Alle",
+        "all_label": "All",
         "show_tag_filter": true,
-        "tag_label": "Godt til",
-        "any_label": "Når som helst",
-        "none_text": "Her er ikke noget endnu. Prøv et andet filter.",
+        "tag_label": "Good for",
+        "any_label": "Any time",
+        "none_text": "Nothing here yet. Try another filter.",
         "show_areas": true,
-        "areas_heading": "Efter bydel",
-        "areas_note": "København",
-        "empty_title": "Vi er ved at finde de første steder.",
-        "empty_text": "Vi har selv været på alle stederne.",
+        "areas_heading": "By neighbourhood",
+        "areas_note": "Copenhagen",
+        "empty_title": "The first places are being picked.",
+        "empty_text": "Every place on Forma is one the editors go to themselves.",
         "empty_button": "",
         "empty_link": "",
         "space_top": 0,
@@ -568,27 +568,27 @@
         "card_guides": {
           "type": "card",
           "settings": {
-            "label": "Byguides",
-            "title": "Ruter gennem byen",
-            "text": "Åbn",
+            "label": "City Guides",
+            "title": "Routes through the city",
+            "text": "Open",
             "link": "/pages/city-guides"
           }
         },
         "card_hotels": {
           "type": "card",
           "settings": {
-            "label": "Hoteller & ophold",
-            "title": "Hvor du kan overnatte",
-            "text": "Åbn",
+            "label": "Hotels & Stays",
+            "title": "Where to stay",
+            "text": "Open",
             "link": "/pages/hotels-stays"
           }
         },
         "card_shops": {
           "type": "card",
           "settings": {
-            "label": "Butikker & studioer",
-            "title": "Hvor du kan shoppe",
-            "text": "Åbn",
+            "label": "Shops & Studios",
+            "title": "Where to shop",
+            "text": "Open",
             "link": "/pages/shops-studios"
           }
         }
@@ -599,7 +599,7 @@
         "card_shops"
       ],
       "settings": {
-        "heading": "Mere fra Byer & steder",
+        "heading": "Also in Cities & Places",
         "note": "",
         "style": "text",
         "columns": 3,

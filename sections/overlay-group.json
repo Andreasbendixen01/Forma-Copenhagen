@@ -22,7 +22,7 @@
         "show_checkout_button": true,
         "show_price_in_checkout_button": true,
         "cross_sell_products": [],
-        "cross_sell_title": "Tilføj også",
+        "cross_sell_title": "Complete with",
         "cross_sell_stack_products": false
       }
     },
@@ -36,9 +36,9 @@
         "hide_for_account_holders": false,
         "show_only_once": false,
         "show_newsletter_form": false,
-        "title": "Tilmeld dig vores nyhedsbrev",
+        "title": "Signup for our newsletter",
         "content": "Describe what your customers will receive when subscribing to your newsletter.",
-        "button_text": "Tilmeld"
+        "button_text": "Subscribe"
       }
     },
     "privacy-banner": {
@@ -46,8 +46,8 @@
       "disabled": true,
       "settings": {
         "color_scheme": "",
-        "title": "Cookiepolitik",
-        "content": "<p>Vi bruger cookies og lignende teknologier for at give dig den bedste oplevelse på vores website. Læs vores privatlivspolitik for mere information.</p>"
+        "title": "🍪 Cookie policy",
+        "content": "<p>We use cookies and similar technologies to provide the best experience on our website. Refer to our Privacy Policy for more information.</p>"
       }
     }
   },

@@ -12,9 +12,9 @@
     "hero": {
       "type": "forma-edit-hero",
       "settings": {
-        "label": "The Home · Redaktionens favoritter",
-        "title": "Redaktionens\nfavoritter.",
-        "text": "<p>Møbler, lys og ting, vi selv ville have derhjemme. Udvalgt af folkene bag Forma.</p>",
+        "label": "The Home · Editor's picks",
+        "title": "Editor's\npicks.",
+        "text": "<p>The furniture, light and objects we would live with. Chosen by the people behind Forma.</p>",
         "text_color": "dark",
         "height": "small",
         "space_top": 5
@@ -27,9 +27,9 @@
     "chapter_furniture": {
       "type": "forma-edit-chapter",
       "settings": {
-        "name": "Møbler",
-        "title": "Møbler, du beholder.",
-        "text": "<p>Stole, borde og opbevaring, der holder længere end til næste flytning.</p>",
+        "name": "Furniture",
+        "title": "Pieces to keep.",
+        "text": "<p>Chairs, tables and storage made to last longer than the next move.</p>",
         "image_position": "left",
         "product_count": 4,
         "collection": "shop-all-furniture"
@@ -38,9 +38,9 @@
     "chapter_lighting": {
       "type": "forma-edit-chapter",
       "settings": {
-        "name": "Belysning",
-        "title": "Det handler om lyset.",
-        "text": "<p>Det lys, der forandrer et rum om aftenen.</p>",
+        "name": "Lighting",
+        "title": "Light, not lamps.",
+        "text": "<p>The light that changes a room in the evening.</p>",
         "image_position": "right",
         "product_count": 4
       }
@@ -48,9 +48,9 @@
     "chapter_objects": {
       "type": "forma-edit-chapter",
       "settings": {
-        "name": "Boligtilbehør",
-        "title": "De små ting.",
-        "text": "<p>Keramik, tekstiler og ting, der gør et rum til dit eget.</p>",
+        "name": "Home Accessories",
+        "title": "The small things.",
+        "text": "<p>Ceramics, textiles and objects that make a room yours.</p>",
         "image_position": "left",
         "product_count": 4,
         "collection": "shop-all-home-accessories"

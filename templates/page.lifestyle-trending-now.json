@@ -13,8 +13,8 @@
       "type": "forma-discover-intro",
       "settings": {
         "label": "The Lifestyle",
-        "title": "Populært lige nu.",
-        "text": "<p>Den hudpleje, kropspleje og duft, folk køber mest på Forma lige nu. Intet er sponsoreret – det er bare det, folk selv har valgt.</p>",
+        "title": "Trending now.",
+        "text": "<p>The skincare, body and scent people are buying most on Forma right now. Nothing sponsored, just what people chose.</p>",
         "space_top": 32
       }
     },
@@ -24,21 +24,21 @@
         "tab_1": {
           "type": "tab",
           "settings": {
-            "label": "Hudpleje",
+            "label": "Skincare",
             "collection": "shop-all-skincare"
           }
         },
         "tab_2": {
           "type": "tab",
           "settings": {
-            "label": "Krop & hår",
+            "label": "Body & Hair",
             "collection": "shop-all-body-hair"
           }
         },
         "tab_3": {
           "type": "tab",
           "settings": {
-            "label": "Grooming & duft",
+            "label": "Grooming & Fragrance",
             "collection": "shop-all-grooming-fragrance"
           }
         }
@@ -49,7 +49,7 @@
         "tab_3"
       ],
       "settings": {
-        "empty_button": "Se hudpleje",
+        "empty_button": "Shop Skincare",
         "empty_link": "shopify://collections/shop-all-skincare"
       }
     },

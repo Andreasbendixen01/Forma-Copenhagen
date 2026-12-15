@@ -13,8 +13,8 @@
       "type": "forma-discover-intro",
       "settings": {
         "label": "The Home",
-        "title": "Alle brands til hjemmet.",
-        "text": "<p>De brands, der står bag vores møbler, belysning og objekter. Hver især håndplukket, af en grund. Følg dem, du elsker, så bliver dine anbefalinger mere personlige.</p>",
+        "title": "All Home brands.",
+        "text": "<p>The houses behind our furniture, lighting and objects. Each one chosen by hand, for a reason. Follow the ones you love and For You learns from it.</p>",
         "space_top": 32
       }
     },
@@ -34,10 +34,10 @@
           "wall-lights",
           "shop-all-home-accessories"
         ],
-        "heading": "Alle brands til hjemmet, A–Å",
-        "empty_title": "De første brands til hjemmet er på vej.",
-        "empty_text": "Vi er ved at finde de første brands til møbler, belysning og objekter.",
-        "empty_button": "Se møbler",
+        "heading": "Every Home brand, A–Z",
+        "empty_title": "The first Home brands are on their way.",
+        "empty_text": "We are choosing the houses for furniture, lighting and objects right now.",
+        "empty_button": "Shop Furniture",
         "empty_link": "shopify://collections/shop-all-furniture"
       }
     },

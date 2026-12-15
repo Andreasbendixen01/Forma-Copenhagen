@@ -23,20 +23,20 @@
         "heading_Q6XR8F": {
           "type": "heading",
           "settings": {
-            "text": "Min Forma",
+            "text": "My Forma",
             "heading_tag": "h1"
           }
         },
         "richtext_f4VNXT": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Dine brands, produkter og oplevelser – samlet ét sted.<br/>Alt, du gemmer, følger og opdager, finder du her.</p>"
+            "content": "<p>Your curated universe of brands, products and experiences.<br/>Everything you save, follow and discover lives here.</p>"
           }
         },
         "subheading_qEYiiF": {
           "type": "subheading",
           "settings": {
-            "text": "Medlem siden 2026"
+            "text": "Member Since 2026"
           }
         }
       },
@@ -60,31 +60,31 @@
         "image_with_text_d3RdAd": {
           "type": "image_with_text",
           "settings": {
-            "title": "Din samling",
+            "title": "Your Collection",
             "heading_tag": "h3",
-            "content": "<p>Produkter, du gerne vil vende tilbage til.</p>",
+            "content": "<p>A personal archive of products worth returning to.</p>",
             "link_url": "shopify://pages/saved",
-            "link_text": "Se samlingen"
+            "link_text": "View Collection"
           }
         },
         "image_with_text_4ecHpz": {
           "type": "image_with_text",
           "settings": {
-            "title": "Dine brands",
+            "title": "Your Brands",
             "heading_tag": "h3",
-            "content": "<p>De brands og skabere, du holder af.</p>",
+            "content": "<p>The brands and creators that shape your world.</p>",
             "link_url": "",
-            "link_text": "Udforsk brands"
+            "link_text": "Explore Brands"
           }
         },
         "image_with_text_pzewce": {
           "type": "image_with_text",
           "settings": {
-            "title": "Dine invitationer",
+            "title": "Your Invitations",
             "heading_tag": "h3",
-            "content": "<p>Events, lanceringer og arrangementer, du er inviteret til.</p>",
+            "content": "<p>Events, launches and gatherings curated for the FORMA community.</p>",
             "link_url": "",
-            "link_text": "Se invitationer"
+            "link_text": "View Invitations"
           }
         }
       },
@@ -114,7 +114,7 @@
         "image_with_text_rRWMTq": {
           "type": "image_with_text",
           "settings": {
-            "title": "0 gemte produkter",
+            "title": "0 Product saved",
             "heading_tag": "h3",
             "content": "",
             "link_url": "",
@@ -124,7 +124,7 @@
         "image_with_text_NyL4Ch": {
           "type": "image_with_text",
           "settings": {
-            "title": "Følger 0 brands",
+            "title": "0 Brands followed",
             "heading_tag": "h3",
             "content": "",
             "link_url": "",
@@ -134,7 +134,7 @@
         "image_with_text_UgUmac": {
           "type": "image_with_text",
           "settings": {
-            "title": "Deltaget i 0 oplevelser",
+            "title": "0 Experiences Joined",
             "heading_tag": "h3",
             "content": "",
             "link_url": "",
@@ -158,8 +158,8 @@
         "text_alignment": "center",
         "spacing": "md",
         "subheading": "",
-        "title": "Din aktivitet",
-        "content": "<p>Det, du har gemt, fulgt og deltaget i på FORMA.</p>"
+        "title": "Your Journey",
+        "content": "<p>Your activity within the FORMA universe.</p>"
       }
     },
     "blog_posts_tqhWKJ": {
@@ -176,10 +176,10 @@
         "show_excerpt": true,
         "show_read_more": true,
         "subheading": "",
-        "title": "Seneste fra The Form",
-        "content": "<p>Historier og samtaler med de brands, der præger FORMA.</p>",
+        "title": "Latest From The Form",
+        "content": "<p>Stories, conversations and perspectives from the brands shaping the FORMA universe.</p>",
         "button_link": "",
-        "button_text": "Se alle"
+        "button_text": "View all"
       }
     },
     "featured_collections_AwheQW": {
@@ -217,14 +217,14 @@
         "heading_RehdDE": {
           "type": "heading",
           "settings": {
-            "text": "STIFTENDE MEDLEM",
+            "text": "FOUNDING MEMBER",
             "heading_tag": "h1"
           }
         },
         "richtext_HP8Qdh": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Du har været med fra starten.<br/><br/>Uanset hvor stort FORMA bliver, er du en del af fundamentet.</p>"
+            "content": "<p>You joined FORMA during its earliest chapter.<br/><br/>As the universe grows, your place within it remains part of its foundation.</p>"
           }
         }
       },

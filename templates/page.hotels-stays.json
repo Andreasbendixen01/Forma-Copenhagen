@@ -12,9 +12,9 @@
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
-        "label": "The Form · Byer & steder",
-        "title": "Hoteller & ophold.",
-        "text": "<p>Steder, vi selv ville overnatte på – i byen og en kort køretur væk. Valgt for stemningen, ikke stjernerne.</p>",
+        "label": "The Form · Cities & Places",
+        "title": "Hotels & Stays.",
+        "text": "<p>Rooms we’d stay in ourselves, in the city and a short drive out. Chosen for the feeling, not the stars.</p>",
         "use_page_content": true,
         "space_top": 32,
         "space_bottom": 0
@@ -26,7 +26,7 @@
         "city_copenhagen": {
           "type": "city",
           "settings": {
-            "name": "København",
+            "name": "Copenhagen",
             "active": true,
             "link": "",
             "soon": ""
@@ -38,7 +38,7 @@
             "name": "Stockholm",
             "active": false,
             "link": "",
-            "soon": "Snart"
+            "soon": "Soon"
           }
         },
         "city_oslo": {
@@ -47,7 +47,7 @@
             "name": "Oslo",
             "active": false,
             "link": "",
-            "soon": "Snart"
+            "soon": "Soon"
           }
         },
         "city_berlin": {
@@ -56,7 +56,7 @@
             "name": "Berlin",
             "active": false,
             "link": "",
-            "soon": "Snart"
+            "soon": "Soon"
           }
         }
       },
@@ -67,7 +67,7 @@
         "city_berlin"
       ],
       "settings": {
-        "label": "By",
+        "label": "City",
         "space_top": 20,
         "space_bottom": 40
       }
@@ -78,28 +78,28 @@
         "fact_0": {
           "type": "fact",
           "settings": {
-            "label": "Område",
+            "label": "Area",
             "value": ""
           }
         },
         "fact_1": {
           "type": "fact",
           "settings": {
-            "label": "Værelser",
+            "label": "Rooms",
             "value": ""
           }
         },
         "fact_2": {
           "type": "fact",
           "settings": {
-            "label": "Godt til",
+            "label": "Good for",
             "value": ""
           }
         },
         "fact_3": {
           "type": "fact",
           "settings": {
-            "label": "Gåafstand til",
+            "label": "Walk to",
             "value": ""
           }
         }
@@ -115,14 +115,14 @@
         "image_mobile": "",
         "side": "left",
         "badge": "",
-        "label": "Vores favorit denne sæson",
+        "label": "Our stay this season",
         "name": "",
         "text": "",
         "link": "",
-        "button_1": "Book et værelse",
+        "button_1": "Book a room",
         "link_1": "",
         "new_tab_1": true,
-        "button_2": "Rutevejledning",
+        "button_2": "Directions",
         "link_2": "",
         "new_tab_2": true,
         "space_top": 0,
@@ -133,22 +133,22 @@
       "type": "forma-places-grid",
       "settings": {
         "style": "place",
-        "heading": "I byen",
+        "heading": "In the city",
         "note": "[count] in Copenhagen",
         "columns": 2,
         "ratio": "3-2",
         "show_kind_filter": true,
         "kind_label": "",
-        "all_label": "Alle",
+        "all_label": "All",
         "show_tag_filter": true,
-        "tag_label": "Godt til",
-        "any_label": "Alle",
-        "none_text": "Her er ikke noget endnu. Prøv et andet filter.",
+        "tag_label": "Good for",
+        "any_label": "Any",
+        "none_text": "Nothing here yet. Try another filter.",
         "show_areas": false,
-        "areas_heading": "Efter bydel",
-        "areas_note": "København",
-        "empty_title": "Vi er ved at finde de første hoteller.",
-        "empty_text": "Hoteller og lejligheder, redaktionen ville anbefale en ven.",
+        "areas_heading": "By neighbourhood",
+        "areas_note": "Copenhagen",
+        "empty_title": "The first stays are being picked.",
+        "empty_text": "Hotels and apartments the editors would send a friend to.",
         "empty_button": "",
         "empty_link": "",
         "space_top": 0,
@@ -159,20 +159,20 @@
       "type": "forma-places-grid",
       "settings": {
         "style": "place",
-        "heading": "Uden for byen",
-        "note": "Inden for en dags kørsel",
+        "heading": "Out of town",
+        "note": "Within a day’s drive",
         "columns": 3,
         "ratio": "4-5",
         "show_kind_filter": true,
         "kind_label": "",
-        "all_label": "Alle",
+        "all_label": "All",
         "show_tag_filter": true,
-        "tag_label": "Godt til",
-        "any_label": "Når som helst",
-        "none_text": "Her er ikke noget endnu. Prøv et andet filter.",
+        "tag_label": "Good for",
+        "any_label": "Any time",
+        "none_text": "Nothing here yet. Try another filter.",
         "show_areas": false,
-        "areas_heading": "Efter bydel",
-        "areas_note": "København",
+        "areas_heading": "By neighbourhood",
+        "areas_note": "Copenhagen",
         "empty_title": "",
         "empty_text": "",
         "empty_button": "",
@@ -187,27 +187,27 @@
         "card_cafes": {
           "type": "card",
           "settings": {
-            "label": "Caféer & restauranter",
-            "title": "Hvor du kan spise og drikke",
-            "text": "Åbn",
+            "label": "Cafés & Restaurants",
+            "title": "Where to eat and drink",
+            "text": "Open",
             "link": "/pages/cafes-restaurants"
           }
         },
         "card_guides": {
           "type": "card",
           "settings": {
-            "label": "Byguides",
-            "title": "Ruter gennem byen",
-            "text": "Åbn",
+            "label": "City Guides",
+            "title": "Routes through the city",
+            "text": "Open",
             "link": "/pages/city-guides"
           }
         },
         "card_shops": {
           "type": "card",
           "settings": {
-            "label": "Butikker & studioer",
-            "title": "Hvor du kan shoppe",
-            "text": "Åbn",
+            "label": "Shops & Studios",
+            "title": "Where to shop",
+            "text": "Open",
             "link": "/pages/shops-studios"
           }
         }
@@ -218,7 +218,7 @@
         "card_shops"
       ],
       "settings": {
-        "heading": "Mere fra Byer & steder",
+        "heading": "Also in Cities & Places",
         "note": "",
         "style": "text",
         "columns": 3,

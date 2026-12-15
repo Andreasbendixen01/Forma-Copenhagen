@@ -290,8 +290,8 @@
       ],
       "name": "Forma Brand Discover",
       "settings": {
-        "heading": "Opdag alle vores brands",
-        "intro": "Udforsk et nøje udvalgt sortiment af skandinaviske og europæiske brands hos Forma Copenhagen. Find mode, boligindretning, livsstil, design og tilbehør fra brands, der er værd at kende. Find dit næste yndlingsbrand hos Forma.",
+        "heading": "Discover all our brands",
+        "intro": "Explore a curated selection of Scandinavian and European brands at Forma Copenhagen. Discover fashion, homeware, lifestyle, design, accessories and inspiring brands worth knowing. Find your next favourite brand through Forma.",
         "card_gap": 5,
         "image_ratio": "4/5",
         "top_padding": 32,

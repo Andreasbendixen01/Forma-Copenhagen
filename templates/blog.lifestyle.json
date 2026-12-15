@@ -17,7 +17,7 @@
           "settings": {
             "label": "Wardrobe",
             "tag": "Wardrobe",
-            "description": "Garderobens klassikere, nyheder og hvordan du styler dem.",
+            "description": "Wardrobe staples, new arrivals and how to wear them.",
             "blog": "wardrobe"
           }
         },
@@ -26,7 +26,7 @@
           "settings": {
             "label": "The Lifestyle",
             "tag": "The Lifestyle",
-            "description": "Hudpleje, grooming, duft og hverdagens små ritualer.",
+            "description": "Skincare, grooming, fragrance and the small rituals of everyday life.",
             "blog": "lifestyle"
           }
         },
@@ -35,7 +35,7 @@
           "settings": {
             "label": "The Home",
             "tag": "The Home",
-            "description": "Møbler, belysning og objekter til et hjem med form.",
+            "description": "Furniture, lighting and objects for a home with form.",
             "blog": "home"
           }
         },
@@ -43,7 +43,7 @@
           "type": "brands",
           "settings": {
             "label": "Brands",
-            "description": "Historier fra de brands, vi forhandler. Vælg et brand for at læse mere."
+            "description": "Stories from the brands we carry. Pick a brand to read more about it."
           }
         },
         "the_form": {
@@ -51,7 +51,7 @@
           "settings": {
             "label": "The Form",
             "tag": "The Form",
-            "description": "Restauranter, steder og menneskene bag dem.",
+            "description": "Restaurants, places and the people behind them.",
             "blog": "forma-places-1"
           }
         }
@@ -67,15 +67,15 @@
         "heading": "Forma Magazine",
         "intro": "",
         "blog_1": "forma-journal",
-        "sections_label": "Kategorier",
-        "all_label": "Alle artikler",
-        "all_description": "Alle artikler fra Forma samlet ét sted – om tøj, bolig, livsstil og de brands, der står bag.",
-        "more_heading": "Flere historier",
-        "read_label": "Læs artiklen",
+        "sections_label": "Sections",
+        "all_label": "All articles",
+        "all_description": "Everything from Forma, from wardrobe staples and the way we live to the homes and brands behind it, in one place.",
+        "more_heading": "More stories",
+        "read_label": "Read the article",
         "per_page": 15,
         "placeholder_count": 0,
-        "load_more_label": "Vis flere artikler",
-        "empty_text": "Der er ingen artikler her endnu. Kig forbi igen snart.",
+        "load_more_label": "Load more articles",
+        "empty_text": "No articles here yet. Check back soon.",
         "max_width": 1600,
         "background": "#f7f5f1",
         "text": "#111111",

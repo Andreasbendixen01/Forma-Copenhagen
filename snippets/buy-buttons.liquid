@@ -54,7 +54,14 @@
           if product.template_suffix contains 'pre-order'
             assign button_content = 'product.general.pre_order_button' | t
           else
-            assign button_content = 'product.general.add_to_cart_button' | t
+            comment
+              FORMA: "Shop at <brand>"
+            endcomment
+            if product.vendor != blank
+              assign button_content = 'Shop at ' | append: product.vendor
+            else
+              assign button_content = 'product.general.add_to_cart_button' | t
+            endif
           endif
         endif
       %}

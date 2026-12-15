@@ -12,9 +12,9 @@
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
-        "label": "Historier fra Forma",
-        "title": "Køb looket.",
-        "text": "<p>Looks sat sammen af de mennesker, vi arbejder med – fra gaden til studioet. Alt på billedet er kun ét klik væk.</p>",
+        "label": "Stories from Forma",
+        "title": "Shop the story.",
+        "text": "<p>Looks put together by the people we work with, from the street to the studio. Every piece in the picture, one tap away.</p>",
         "space_top": 32
       }
     },
@@ -53,8 +53,8 @@
       ],
       "settings": {
         "place": "Wardrobe",
-        "title": "Søndag på Nørrebro.",
-        "text": "<p>En frakke, der har været med i et par vintre, en strik, der altid hænger på stolen, og jeans, der er slidt bløde.</p>",
+        "title": "Sunday in Nørrebro.",
+        "text": "<p>A coat that has seen a few winters, a knit that never leaves the chair and jeans worn soft.</p>",
         "image_position": "left"
       }
     },
@@ -93,8 +93,8 @@
       ],
       "settings": {
         "place": "Wardrobe",
-        "title": "Studioskjorten.",
-        "text": "<p>Oversized, lys og afslappet. Sofie Schnoor, som designerne selv går med den.</p>",
+        "title": "The studio shirt.",
+        "text": "<p>Oversized, pale and easy. Sofie Schnoor, worn the way the designers wear it.</p>",
         "image_position": "right"
       }
     },
@@ -105,24 +105,24 @@
           "type": "story",
           "settings": {
             "label": "The Home",
-            "title": "Et bord til seks",
-            "caption": "5 produkter"
+            "title": "A table for six",
+            "caption": "5 pieces"
           }
         },
         "s2": {
           "type": "story",
           "settings": {
             "label": "The Lifestyle",
-            "title": "Weekend i Skagen",
-            "caption": "4 produkter"
+            "title": "Weekend in Skagen",
+            "caption": "4 pieces"
           }
         },
         "s3": {
           "type": "story",
           "settings": {
             "label": "The Form",
-            "title": "Før løbeturen",
-            "caption": "3 produkter"
+            "title": "Before the run",
+            "caption": "3 pieces"
           }
         }
       },

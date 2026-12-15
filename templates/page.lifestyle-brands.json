@@ -13,8 +13,8 @@
       "type": "forma-discover-intro",
       "settings": {
         "label": "The Lifestyle",
-        "title": "Alle lifestyle-brands.",
-        "text": "<p>De brands, der står bag vores hudpleje, kropspleje og duft. Hver især håndplukket, af en grund. Følg dem, du elsker, så bliver dine anbefalinger mere personlige.</p>",
+        "title": "All Lifestyle brands.",
+        "text": "<p>The houses behind our skincare, body care and scent. Each one chosen by hand, for a reason. Follow the ones you love and For You learns from it.</p>",
         "space_top": 32
       }
     },
@@ -31,10 +31,10 @@
           "shop-all-body-hair",
           "shop-all-grooming-fragrance"
         ],
-        "heading": "Alle lifestyle-brands, A–Å",
-        "empty_title": "De første lifestyle-brands er på vej.",
-        "empty_text": "Vi er ved at finde de første brands til hudpleje, kropspleje og duft.",
-        "empty_button": "Se hudpleje",
+        "heading": "Every Lifestyle brand, A–Z",
+        "empty_title": "The first Lifestyle brands are on their way.",
+        "empty_text": "We are choosing the houses for skincare, body and scent right now.",
+        "empty_button": "Shop Skincare",
         "empty_link": "shopify://collections/shop-all-skincare"
       }
     },

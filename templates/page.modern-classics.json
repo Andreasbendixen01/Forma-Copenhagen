@@ -14,7 +14,7 @@
       "settings": {
         "label": "The Form · Culture & Edits",
         "title": "Moderne klassikere.",
-        "text": "<p>Det, der er værd at eje i ti år. Udvalgt på tværs af brandsene på Forma, hver med grunden til, at det holder, og hvordan man passer på det.</p>",
+        "text": "<p>The things worth owning for ten years. Chosen across the brands on Forma, each with the reason it lasts and how to care for it.</p>",
         "use_page_content": true,
         "space_top": 32,
         "space_bottom": 0
@@ -23,8 +23,8 @@
     "points": {
       "type": "forma-culture-points",
       "settings": {
-        "heading": "Sådan bliver noget en klassiker",
-        "note": "De samme fire krav til alt",
+        "heading": "What makes a classic",
+        "note": "The same four rules for everything",
         "columns": 4,
         "toned": true,
         "space_top": 32,
@@ -34,28 +34,28 @@
         "point_0": {
           "type": "point",
           "settings": {
-            "title": "Et materiale, der ældes smukt",
-            "text": "Uld, læder, eg, linned. Det skal se bedre ud efter fem år."
+            "title": "A material that ages well",
+            "text": "Wool, leather, oak, linen. It should look better after five years."
           }
         },
         "point_1": {
           "type": "point",
           "settings": {
-            "title": "Lavet af folk, vi kan nævne ved navn",
-            "text": "Vi kender brandet, den der har lavet det, og hvor det er lavet."
+            "title": "Made by people we can name",
+            "text": "We know the brand, the maker and where it was made."
           }
         },
         "point_2": {
           "type": "point",
           "settings": {
             "title": "Det kan repareres",
-            "text": "Halvsålet, stoppet, syet igen. Ikke smidt ud."
+            "text": "Resoled, darned, stitched again. Never thrown away."
           }
         },
         "point_3": {
           "type": "point",
           "settings": {
-            "title": "Stadig rigtigt om ti år",
+            "title": "Still right in ten years",
             "text": "Ingen trend, vi skal forklare senere."
           }
         }
@@ -80,7 +80,7 @@
         "button_1": "Shop den",
         "link_1": "",
         "new_tab_1": false,
-        "button_2": "Læs plejeguiden",
+        "button_2": "Read the care guide",
         "link_2": "",
         "new_tab_2": false,
         "space_top": 0,
@@ -127,14 +127,14 @@
       "type": "forma-culture-classics",
       "settings": {
         "heading": "Klassikerne",
-        "note": "[count] styk · opdateres hver sæson",
+        "note": "[count] pieces · updated every season",
         "start": 2,
         "columns": 4,
         "show_first": 8,
-        "more_label": "Vis alle [count]",
+        "more_label": "View all [count]",
         "show_filter": true,
         "filter_label": "Kategori",
-        "all_label": "Alle",
+        "all_label": "All",
         "space_top": 0,
         "space_bottom": 64
       },
@@ -182,7 +182,7 @@
     "links": {
       "type": "forma-link-cards",
       "settings": {
-        "heading": "Mere fra Culture & Edits",
+        "heading": "More from Culture & Edits",
         "note": "",
         "style": "text",
         "columns": 3,
@@ -195,7 +195,7 @@
           "settings": {
             "label": "Culture & Edits",
             "title": "Ritualer",
-            "text": "Åbn",
+            "text": "Open",
             "link": "/pages/rituals"
           }
         },
@@ -203,8 +203,8 @@
           "type": "card",
           "settings": {
             "label": "Culture & Edits",
-            "title": "Sæsonen",
-            "text": "Åbn",
+            "title": "The Season",
+            "text": "Open",
             "link": "/pages/the-season"
           }
         },
@@ -213,7 +213,7 @@
           "settings": {
             "label": "Mennesker",
             "title": "Designere & skabere",
-            "text": "Åbn",
+            "text": "Open",
             "link": "/pages/designers-makers"
           }
         }

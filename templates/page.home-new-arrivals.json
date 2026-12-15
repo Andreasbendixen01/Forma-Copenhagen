@@ -13,8 +13,8 @@
       "type": "forma-discover-intro",
       "settings": {
         "label": "The Home",
-        "title": "Nyheder.",
-        "text": "<p>Det nyeste til hjemmet: møbler, belysning og objekter, der løbende kommer på Forma.</p>",
+        "title": "New arrivals.",
+        "text": "<p>Furniture, lighting and objects for the home, newest first. Everything here arrived on Forma in the last few weeks.</p>",
         "space_top": 32
       }
     },
@@ -24,14 +24,14 @@
         "tab_1": {
           "type": "tab",
           "settings": {
-            "label": "Møbler",
+            "label": "Furniture",
             "collection": "shop-all-furniture"
           }
         },
         "tab_2": {
           "type": "tab",
           "settings": {
-            "label": "Belysning",
+            "label": "Lighting",
             "collections": [
               "floor-lamps",
               "pendant-lights",
@@ -43,7 +43,7 @@
         "tab_3": {
           "type": "tab",
           "settings": {
-            "label": "Boligtilbehør",
+            "label": "Home Accessories",
             "collection": "shop-all-home-accessories"
           }
         }
@@ -54,7 +54,7 @@
         "tab_3"
       ],
       "settings": {
-        "empty_button": "Se møbler",
+        "empty_button": "Shop Furniture",
         "empty_link": "shopify://collections/shop-all-furniture"
       }
     },

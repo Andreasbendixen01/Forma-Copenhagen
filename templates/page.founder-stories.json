@@ -12,9 +12,9 @@
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
-        "label": "The Form · Mennesker",
-        "title": "Grundlæggerhistorier.",
-        "text": "<p>Sådan starter et brand, fortalt af den, der startede det. Lange historier om valgene, de svære år og de første ting, de lavede.</p>",
+        "label": "The Form · People",
+        "title": "Founder Stories.",
+        "text": "<p>How a brand begins, told by the person who started it. Long reads about the choices, the hard years and the first things they made.</p>",
         "use_page_content": true,
         "space_top": 32,
         "space_bottom": 0
@@ -26,14 +26,14 @@
         "stat_0": {
           "type": "stat",
           "settings": {
-            "label": "Grundlagt",
+            "label": "Founded",
             "value": ""
           }
         },
         "stat_1": {
           "type": "stat",
           "settings": {
-            "label": "Læs",
+            "label": "Read",
             "value": ""
           }
         },
@@ -52,14 +52,14 @@
       ],
       "settings": {
         "image": "shopify://shop_images/Skaermbillede_2026-12-14_kl._18.51.28.png",
-        "label": "Historien bag de kreative",
-        "title": "Grundlæggerhistorier",
+        "label": "The story behind the creatives",
+        "title": "Founder Stories",
         "is_page_title": false,
         "text": "",
         "link": "",
-        "button": "Læs historien",
+        "button": "Read the story",
         "video_url": "",
-        "film_button": "Se filmen",
+        "film_button": "Watch the film",
         "space_top": 64,
         "space_bottom": 64
       }
@@ -71,9 +71,9 @@
           "type": "story",
           "settings": {
             "brand": "Les Deux",
-            "category": "Herretøj",
+            "category": "Menswear",
             "year": "2011",
-            "place": "København",
+            "place": "Copenhagen",
             "founder": "Andreas Von Der Heide",
             "role": "Stifter",
             "quote": "",
@@ -139,20 +139,20 @@
         "index_label": "I dette nummer",
         "index_unit": "brands",
         "excerpt_chip": "Uddrag · afspilles uden lyd",
-        "full_label": "Se hele interviewet",
+        "full_label": "Watch the full interview",
         "close_label": "Luk",
         "since_label": "Siden",
-        "founded_label": "Grundlagt",
+        "founded_label": "Founded",
         "based_label": "Baseret i",
         "makes_label": "Laver",
         "shop_label": "Shop",
-        "story_label": "Læs historien",
-        "products_label": "Fra [brand] på Forma",
-        "see_all": "Se alle",
+        "story_label": "Read the story",
+        "products_label": "From [brand] on Forma",
+        "see_all": "View all",
         "show_first": 3,
         "more_label": "Vis flere historier",
-        "empty_title": "De første historier er ved at blive filmet.",
-        "empty_text": "Grundlæggerne bag brands på Forma, med deres egne ord. Følg et brand, så får du besked, når historien udkommer.",
+        "empty_title": "The first stories are being filmed.",
+        "empty_text": "The founders behind the brands on Forma, in their own words. Follow a brand to be notified when its story is out.",
         "space_top": 32,
         "space_bottom": 64
       }
@@ -163,35 +163,35 @@
         "q_0": {
           "type": "question",
           "settings": {
-            "question": "Hvad var du lige ved ikke at gøre?",
+            "question": "What did you almost not do?",
             "answer": ""
           }
         },
         "q_1": {
           "type": "question",
           "settings": {
-            "question": "Hvad var det første, du lavede, og hvor er det i dag?",
+            "question": "The first thing you made, and where is it now?",
             "answer": ""
           }
         },
         "q_2": {
           "type": "question",
           "settings": {
-            "question": "Hvad var det hårdeste år, og hvad fik dig igennem?",
+            "question": "The hardest year, and what got you through it?",
             "answer": ""
           }
         },
         "q_3": {
           "type": "question",
           "settings": {
-            "question": "Hvad ville du sige til dig selv på dag ét?",
+            "question": "What would you tell yourself on day one?",
             "answer": ""
           }
         },
         "q_4": {
           "type": "question",
           "settings": {
-            "question": "Hvad er det næste, du vil skabe?",
+            "question": "What are you building next?",
             "answer": ""
           }
         }
@@ -204,9 +204,9 @@
         "q_4"
       ],
       "settings": {
-        "heading": "De samme fem spørgsmål",
-        "note": "Stillet i hver historie",
-        "intro": "Alle grundlæggere svarer på de samme fem spørgsmål. Læs én historie, eller sammenlign svarene, og se, hvor forskelligt et brand kan begynde.",
+        "heading": "The same five questions",
+        "note": "Asked in every story",
+        "intro": "Every founder answers the same five questions. Read one story, or read the answers side by side and see how differently a brand can begin.",
         "show_answers": false,
         "toned": true,
         "space_top": 0,
@@ -219,18 +219,18 @@
         "card_0": {
           "type": "card",
           "settings": {
-            "label": "Mennesker",
-            "title": "Designere & skabere",
-            "text": "Åbn",
+            "label": "People",
+            "title": "Designers & Makers",
+            "text": "Open",
             "link": "/pages/designers-makers"
           }
         },
         "card_1": {
           "type": "card",
           "settings": {
-            "label": "Mennesker",
-            "title": "Mød de kreative",
-            "text": "Åbn",
+            "label": "People",
+            "title": "Meet the Creatives",
+            "text": "Open",
             "link": "/pages/meet-the-creatives"
           }
         },
@@ -238,8 +238,8 @@
           "type": "card",
           "settings": {
             "label": "The Form",
-            "title": "Bag om brands · på film",
-            "text": "Åbn",
+            "title": "Behind the Brands · on film",
+            "text": "Open",
             "link": "/pages/behind-the-brands"
           }
         }
@@ -250,7 +250,7 @@
         "card_2"
       ],
       "settings": {
-        "heading": "Mere fra Mennesker",
+        "heading": "More from People",
         "note": "",
         "style": "text",
         "columns": 3,

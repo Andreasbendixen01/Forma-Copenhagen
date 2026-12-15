@@ -12,7 +12,7 @@
     "main": {
       "type": "forma-list-collections",
       "settings": {
-        "title": "Kollektioner",
+        "title": "Collections",
         "side_padding": 10
       }
     }

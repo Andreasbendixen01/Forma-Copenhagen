@@ -15,28 +15,28 @@
         "stat_0": {
           "type": "stat",
           "settings": {
-            "label": "Stop",
+            "label": "Stops",
             "value": ""
           }
         },
         "stat_1": {
           "type": "stat",
           "settings": {
-            "label": "Tid",
+            "label": "Time",
             "value": ""
           }
         },
         "stat_2": {
           "type": "stat",
           "settings": {
-            "label": "Sådan kommer du rundt",
+            "label": "Getting around",
             "value": ""
           }
         },
         "stat_3": {
           "type": "stat",
           "settings": {
-            "label": "Transport",
+            "label": "By",
             "value": ""
           }
         }
@@ -50,7 +50,7 @@
       "settings": {
         "image": "",
         "image_mobile": "",
-        "label": "Byguides · København",
+        "label": "City Guides · Copenhagen",
         "title": "",
         "is_page_title": true,
         "text": "",
@@ -66,46 +66,46 @@
         "part_morning": {
           "type": "part",
           "settings": {
-            "title": "Morgen"
+            "title": "Morning"
           }
         },
         "part_afternoon": {
           "type": "part",
           "settings": {
-            "title": "Eftermiddag"
+            "title": "Afternoon"
           }
         },
         "part_evening": {
           "type": "part",
           "settings": {
-            "title": "Aften"
+            "title": "Evening"
           }
         },
         "know_0": {
           "type": "fact",
           "settings": {
-            "label": "Bedste tidspunkt",
+            "label": "Best time",
             "value": ""
           }
         },
         "know_1": {
           "type": "fact",
           "settings": {
-            "label": "Til fods",
+            "label": "Walking",
             "value": ""
           }
         },
         "know_2": {
           "type": "fact",
           "settings": {
-            "label": "Book i forvejen",
+            "label": "Book ahead",
             "value": ""
           }
         },
         "know_3": {
           "type": "fact",
           "settings": {
-            "label": "Tag med",
+            "label": "Bring",
             "value": ""
           }
         }
@@ -120,15 +120,15 @@
         "know_3"
       ],
       "settings": {
-        "label": "Ruten",
-        "place_label": "Se stedet",
-        "directions_label": "Rutevejledning ↗",
+        "label": "The route",
+        "place_label": "See the place",
+        "directions_label": "Directions ↗",
         "map": "",
-        "map_label": "Kort over ruten",
+        "map_label": "Map of the route",
         "maps_link": "",
-        "maps_label": "Åbn i Kort ↗",
-        "know_heading": "Godt at vide",
-        "wear_heading": "Hvad du skal have på",
+        "maps_label": "Open in Maps ↗",
+        "know_heading": "Good to know",
+        "wear_heading": "Wear it",
         "wear_note": "",
         "product_count": 4,
         "space_top": 0,
@@ -141,36 +141,36 @@
         "card_cafes": {
           "type": "card",
           "settings": {
-            "label": "Caféer & restauranter",
-            "title": "Hvor du kan spise og drikke",
-            "text": "Åbn",
+            "label": "Cafés & Restaurants",
+            "title": "Where to eat and drink",
+            "text": "Open",
             "link": "/pages/cafes-restaurants"
           }
         },
         "card_hotels": {
           "type": "card",
           "settings": {
-            "label": "Hoteller & ophold",
-            "title": "Hvor du kan overnatte",
-            "text": "Åbn",
+            "label": "Hotels & Stays",
+            "title": "Where to stay",
+            "text": "Open",
             "link": "/pages/hotels-stays"
           }
         },
         "card_shops": {
           "type": "card",
           "settings": {
-            "label": "Butikker & studioer",
-            "title": "Hvor du kan shoppe",
-            "text": "Åbn",
+            "label": "Shops & Studios",
+            "title": "Where to shop",
+            "text": "Open",
             "link": "/pages/shops-studios"
           }
         },
         "card_guides": {
           "type": "card",
           "settings": {
-            "label": "Byguides",
-            "title": "Alle guides",
-            "text": "Åbn",
+            "label": "City Guides",
+            "title": "All guides",
+            "text": "Open",
             "link": "/pages/city-guides"
           }
         }
@@ -182,7 +182,7 @@
         "card_shops"
       ],
       "settings": {
-        "heading": "Mere fra Byer & steder",
+        "heading": "Also in Cities & Places",
         "note": "",
         "style": "text",
         "columns": 4,

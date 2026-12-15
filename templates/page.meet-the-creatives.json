@@ -12,9 +12,9 @@
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
-        "label": "The Form · Mennesker",
-        "title": "Mød de kreative.",
-        "text": "<p>Dem, der sætter præg på byen. Fotografer, stylister, kokke og kunstnere – hvad de går i, hvad de vælger på Forma, og hvor de kommer.</p>",
+        "label": "The Form · People",
+        "title": "Meet the Creatives.",
+        "text": "<p>The people who shape how the city looks. Photographers, stylists, chefs and artists: what they wear, what they choose on Forma, and where they go.</p>",
         "use_page_content": true,
         "space_top": 32,
         "space_bottom": 0
@@ -24,7 +24,7 @@
       "type": "forma-places-feature",
       "settings": {
         "side": "right",
-        "label": "Månedens kreative",
+        "label": "This month’s creative",
         "name": "",
         "text": "",
         "button_1": "",
@@ -38,21 +38,21 @@
         "fact_0": {
           "type": "fact",
           "settings": {
-            "label": "Arbejder som",
+            "label": "Works as",
             "value": ""
           }
         },
         "fact_1": {
           "type": "fact",
           "settings": {
-            "label": "Bor i",
+            "label": "Lives in",
             "value": ""
           }
         },
         "fact_2": {
           "type": "fact",
           "settings": {
-            "label": "Fast uniform",
+            "label": "Uniform",
             "value": ""
           }
         }
@@ -66,8 +66,8 @@
     "picks": {
       "type": "forma-places-products",
       "settings": {
-        "heading": "Deres favoritter",
-        "note": "Valgt på Forma",
+        "heading": "Their picks",
+        "note": "Chosen on Forma",
         "count": 4,
         "columns": 4,
         "space_top": 0,
@@ -87,7 +87,7 @@
         "show_areas": false,
         "space_top": 0,
         "space_bottom": 64,
-        "heading": "Deres København",
+        "heading": "Their Copenhagen",
         "note": "[count] places",
         "empty_title": "",
         "none_text": ""
@@ -106,18 +106,18 @@
         "show_areas": false,
         "space_top": 0,
         "space_bottom": 64,
-        "heading": "Flere kreative",
+        "heading": "More creatives",
         "note": "[count] people",
-        "kind_label": "Arbejder som",
-        "empty_title": "Vi er ved at finde de første kreative.",
-        "empty_text": "Fotografer, stylister, kokke og kunstnere – og hvad de vælger på Forma. De er på vej.",
-        "none_text": "Der er endnu ingen inden for dette felt."
+        "kind_label": "Works as",
+        "empty_title": "The first creatives are being picked.",
+        "empty_text": "Photographers, stylists, chefs and artists, and what they choose on Forma. They are on their way.",
+        "none_text": "No one in this field yet."
       }
     },
     "links": {
       "type": "forma-link-cards",
       "settings": {
-        "heading": "Mere fra Mennesker",
+        "heading": "More from People",
         "note": "",
         "style": "text",
         "columns": 3,
@@ -128,27 +128,27 @@
         "card_0": {
           "type": "card",
           "settings": {
-            "label": "Mennesker",
-            "title": "Designere & skabere",
-            "text": "Åbn",
+            "label": "People",
+            "title": "Designers & Makers",
+            "text": "Open",
             "link": "/pages/designers-makers"
           }
         },
         "card_1": {
           "type": "card",
           "settings": {
-            "label": "Mennesker",
-            "title": "Grundlæggerhistorier",
-            "text": "Åbn",
+            "label": "People",
+            "title": "Founder Stories",
+            "text": "Open",
             "link": "/pages/founder-stories"
           }
         },
         "card_2": {
           "type": "card",
           "settings": {
-            "label": "Byer & steder",
-            "title": "Caféer & restauranter",
-            "text": "Åbn",
+            "label": "Cities & Places",
+            "title": "Cafés & Restaurants",
+            "text": "Open",
             "link": "/pages/cafes-restaurants"
           }
         }
