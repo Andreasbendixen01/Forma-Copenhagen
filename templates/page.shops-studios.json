@@ -12,9 +12,9 @@
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
-        "label": "The Form · Byer & steder",
-        "title": "Butikker & studioer.",
-        "text": "<p>Hvor de ting, vi holder af, bliver lavet og solgt: conceptstores, ateliers, gallerier og brands' egne butikker.</p>",
+        "label": "The Form · Cities & Places",
+        "title": "Shops & Studios.",
+        "text": "<p>Where the things we love are made and sold: concept stores, ateliers, galleries and the brands’ own shops.</p>",
         "use_page_content": true,
         "space_top": 32,
         "space_bottom": 0
@@ -26,7 +26,7 @@
         "city_copenhagen": {
           "type": "city",
           "settings": {
-            "name": "København",
+            "name": "Copenhagen",
             "active": true,
             "link": "",
             "soon": ""
@@ -38,7 +38,7 @@
             "name": "Stockholm",
             "active": false,
             "link": "",
-            "soon": "Snart"
+            "soon": "Soon"
           }
         },
         "city_oslo": {
@@ -47,7 +47,7 @@
             "name": "Oslo",
             "active": false,
             "link": "",
-            "soon": "Snart"
+            "soon": "Soon"
           }
         },
         "city_berlin": {
@@ -56,7 +56,7 @@
             "name": "Berlin",
             "active": false,
             "link": "",
-            "soon": "Snart"
+            "soon": "Soon"
           }
         }
       },
@@ -67,7 +67,7 @@
         "city_berlin"
       ],
       "settings": {
-        "label": "By",
+        "label": "City",
         "space_top": 20,
         "space_bottom": 40
       }
@@ -78,21 +78,21 @@
         "fact_0": {
           "type": "fact",
           "settings": {
-            "label": "Område",
+            "label": "Area",
             "value": ""
           }
         },
         "fact_1": {
           "type": "fact",
           "settings": {
-            "label": "Type",
+            "label": "Kind",
             "value": ""
           }
         },
         "fact_2": {
           "type": "fact",
           "settings": {
-            "label": "Åbn",
+            "label": "Open",
             "value": ""
           }
         }
@@ -106,14 +106,14 @@
         "image": "shopify://shop_images/ed8d1fdd94b55aa4c7c8e126b5ac76d9f698b788-1920x1080_jpg_7b803b62-8d37-426e-8864-6b708996fbc9.avif",
         "side": "right",
         "badge": "",
-        "label": "Flagskibsbutik · Også på Forma",
+        "label": "Flagship · Also on Forma",
         "name": "Les Deux",
-        "text": "<p>Den perfekte herrebutik i København.</p>",
+        "text": "<p>The perfect menswear store in Copenhagen.</p>",
         "link": "",
-        "button_1": "Shop brandet på Forma",
+        "button_1": "Shop the brand on Forma",
         "link_1": "shopify://collections/les-deux",
         "new_tab_1": false,
-        "button_2": "Rutevejledning",
+        "button_2": "Directions",
         "link_2": "",
         "new_tab_2": true,
         "space_top": 0,
@@ -128,12 +128,12 @@
           "settings": {
             "image": "shopify://shop_images/86754123c1425a082157d0dea1b2a5ba32922375-1200x1544_jpg.avif",
             "name": "Les Deux",
-            "kind": "Conceptstore",
-            "area": "København K",
+            "kind": "Concept store",
+            "area": "Copenhagen C",
             "meta": "",
-            "text": "Den perfekte herrebutik i København.",
+            "text": "The perfect menswear store in Copenhagen.",
             "geo": "55.68083821148175, 12.579776955290331",
-            "tags": "Herretøj, Butik",
+            "tags": "Menswear, Shop",
             "action": "",
             "link": "",
             "new_tab": false
@@ -145,31 +145,31 @@
       ],
       "settings": {
         "style": "place",
-        "heading": "Steder at besøge",
+        "heading": "Places to visit",
         "note": "[count] in Copenhagen",
         "columns": 3,
         "ratio": "4-5",
         "show_first": 0,
-        "more_label": "Se alle [count] steder",
+        "more_label": "Show all [count] places",
         "show_map": false,
-        "map_heading": "På kortet",
+        "map_heading": "On the map",
         "map_note": "[count] places in Copenhagen",
-        "map_place_label": "Se stedet",
+        "map_place_label": "See the place",
         "map_style": "light",
         "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
         "tiles_credit": "© OpenStreetMap contributors",
         "show_kind_filter": true,
         "kind_label": "",
-        "all_label": "Alle",
+        "all_label": "All",
         "show_tag_filter": true,
         "tag_label": "",
-        "any_label": "Alle",
-        "none_text": "Her er ikke noget endnu. Prøv et andet filter.",
+        "any_label": "All",
+        "none_text": "Nothing here yet. Try another filter.",
         "show_areas": false,
-        "areas_heading": "Efter bydel",
-        "areas_note": "København",
-        "empty_title": "Vi er ved at finde de første butikker og studioer.",
-        "empty_text": "Conceptstores, ateliers og gallerier, som redaktionen selv kommer i.",
+        "areas_heading": "By neighbourhood",
+        "areas_note": "Copenhagen",
+        "empty_title": "The first shops and studios are being picked.",
+        "empty_text": "Concept stores, ateliers and galleries the editors go to themselves.",
         "empty_button": "",
         "empty_link": "",
         "space_top": 0,
@@ -179,10 +179,10 @@
     "brands": {
       "type": "forma-places-brands",
       "settings": {
-        "heading": "Brands fra Forma, du kan besøge",
-        "note": "Deres egne butikker i København",
-        "visit_label": "Besøg ↗",
-        "shop_label": "Shop på Forma",
+        "heading": "Brands on Forma, in person",
+        "note": "Their own shops in Copenhagen",
+        "visit_label": "Visit ↗",
+        "shop_label": "Shop on Forma",
         "space_top": 0,
         "space_bottom": 64
       }
@@ -193,27 +193,27 @@
         "card_cafes": {
           "type": "card",
           "settings": {
-            "label": "Caféer & restauranter",
-            "title": "Hvor du kan spise og drikke",
-            "text": "Åbn",
+            "label": "Cafés & Restaurants",
+            "title": "Where to eat and drink",
+            "text": "Open",
             "link": "/pages/cafes-restaurants"
           }
         },
         "card_guides": {
           "type": "card",
           "settings": {
-            "label": "Byguides",
-            "title": "Ruter gennem byen",
-            "text": "Åbn",
+            "label": "City Guides",
+            "title": "Routes through the city",
+            "text": "Open",
             "link": "/pages/city-guides"
           }
         },
         "card_hotels": {
           "type": "card",
           "settings": {
-            "label": "Hoteller & ophold",
-            "title": "Hvor du kan overnatte",
-            "text": "Åbn",
+            "label": "Hotels & Stays",
+            "title": "Where to stay",
+            "text": "Open",
             "link": "/pages/hotels-stays"
           }
         }
@@ -224,7 +224,7 @@
         "card_hotels"
       ],
       "settings": {
-        "heading": "Mere fra Byer & steder",
+        "heading": "Also in Cities & Places",
         "note": "",
         "style": "text",
         "columns": 3,

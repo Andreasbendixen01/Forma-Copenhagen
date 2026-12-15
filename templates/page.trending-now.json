@@ -12,9 +12,9 @@
     "intro": {
       "type": "forma-discover-intro",
       "settings": {
-        "label": "Mest solgte lige nu",
-        "title": "Populært lige nu.",
-        "text": "<p>Det, folk køber mest på Forma lige nu. Intet er sponsoreret eller betalt for – det er bare det, folk selv har valgt.</p>",
+        "label": "Best sellers right now",
+        "title": "Trending now.",
+        "text": "<p>The pieces people are buying most on Forma right now. Nothing sponsored, nothing paid for: just what people chose.</p>",
         "space_top": 32
       }
     },
@@ -24,7 +24,7 @@
         "tab_all": {
           "type": "tab",
           "settings": {
-            "label": "Alle"
+            "label": "All"
           }
         }
       },

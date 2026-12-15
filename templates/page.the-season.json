@@ -11,17 +11,11 @@
   "sections": {
     "nav": {
       "type": "forma-culture-nav",
-      "settings": {
-        "style": "serif",
-        "label": "Sæsonen",
-        "space_top": 16,
-        "space_bottom": 32
-      },
       "blocks": {
         "link_0": {
           "type": "link",
           "settings": {
-            "label": "Efterår",
+            "label": "Autumn",
             "link": "",
             "current": false
           }
@@ -37,7 +31,7 @@
         "link_2": {
           "type": "link",
           "settings": {
-            "label": "Forår",
+            "label": "Spring",
             "link": "",
             "current": false
           }
@@ -56,21 +50,27 @@
         "link_1",
         "link_2",
         "link_3"
-      ]
+      ],
+      "settings": {
+        "style": "serif",
+        "label": "The Season",
+        "space_top": 16,
+        "space_bottom": 32
+      }
     },
     "cover": {
       "type": "forma-places-cover",
       "settings": {
         "image": "",
         "image_mobile": "",
-        "label": "Sæsonen",
+        "label": "The Season",
         "title": "",
         "is_page_title": true,
         "text": "",
         "link": "",
         "button": "",
         "video_url": "",
-        "film_button": "Se filmen",
+        "film_button": "Watch the film",
         "space_top": 0,
         "space_bottom": 48
       }
@@ -88,8 +88,8 @@
     "wear": {
       "type": "forma-places-products",
       "settings": {
-        "heading": "Det har vi på",
-        "note": "Til sæsonen",
+        "heading": "What we're wearing",
+        "note": "For the season",
         "products": [],
         "collection": "",
         "count": 4,
@@ -100,38 +100,6 @@
     },
     "go": {
       "type": "forma-places-grid",
-      "settings": {
-        "style": "place",
-        "heading": "Gå hen",
-        "note": "Tre steder til sæsonen",
-        "columns": 3,
-        "ratio": "4-5",
-        "show_first": 0,
-        "more_label": "Se alle [count]",
-        "show_map": false,
-        "map_heading": "På kortet",
-        "map_note": "[count] places in Copenhagen",
-        "map_place_label": "Se stedet",
-        "map_style": "light",
-        "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-        "tiles_credit": "© OpenStreetMap contributors",
-        "show_kind_filter": false,
-        "kind_label": "Kategori",
-        "all_label": "Alle",
-        "show_tag_filter": false,
-        "tag_label": "Godt til",
-        "any_label": "Når som helst",
-        "none_text": "",
-        "show_areas": false,
-        "areas_heading": "Efter bydel",
-        "areas_note": "København",
-        "empty_title": "",
-        "empty_text": "",
-        "empty_button": "",
-        "empty_link": "",
-        "space_top": 0,
-        "space_bottom": 64
-      },
       "blocks": {
         "place_0": {
           "type": "place",
@@ -183,35 +151,47 @@
         "place_0",
         "place_1",
         "place_2"
-      ]
+      ],
+      "settings": {
+        "style": "place",
+        "heading": "Where to go",
+        "note": "Three places for the season",
+        "columns": 3,
+        "ratio": "4-5",
+        "show_first": 0,
+        "more_label": "View all [count]",
+        "show_map": false,
+        "map_heading": "On the map",
+        "map_note": "[count] places in Copenhagen",
+        "map_place_label": "View the place",
+        "map_style": "light",
+        "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "tiles_credit": "© OpenStreetMap contributors",
+        "show_kind_filter": false,
+        "kind_label": "Kategori",
+        "all_label": "All",
+        "show_tag_filter": false,
+        "tag_label": "Good for",
+        "any_label": "Any time",
+        "none_text": "",
+        "show_areas": false,
+        "areas_heading": "Efter bydel",
+        "areas_note": "Copenhagen",
+        "empty_title": "",
+        "empty_text": "",
+        "empty_button": "",
+        "empty_link": "",
+        "space_top": 0,
+        "space_bottom": 64
+      }
     },
     "listen": {
       "type": "forma-culture-soundtrack",
-      "settings": {
-        "heading": "Lyt & læs",
-        "note": "Til aftenerne",
-        "spotify": "",
-        "label": "Soundtrack",
-        "title": "",
-        "by": "",
-        "length": "",
-        "tracks": "",
-        "tracks_label": "Et par numre fra listen",
-        "play_label": "Lyt her",
-        "open_label": "Åbn i Spotify",
-        "consent": "Afspilles via Spotify. Når du trykker, indlæses Spotifys afspiller, som sætter sine egne cookies.",
-        "height": "352",
-        "follow_link": "",
-        "follow_label": "Følg Forma på Spotify",
-        "side_heading": "På natbordet",
-        "space_top": 0,
-        "space_bottom": 64
-      },
       "blocks": {
         "item_0": {
           "type": "item",
           "settings": {
-            "kind": "Læs",
+            "kind": "Read",
             "title": "",
             "text": "",
             "link": ""
@@ -220,7 +200,7 @@
         "item_1": {
           "type": "item",
           "settings": {
-            "kind": "Læs",
+            "kind": "Read",
             "title": "",
             "text": "",
             "link": ""
@@ -229,7 +209,7 @@
         "item_2": {
           "type": "item",
           "settings": {
-            "kind": "Se",
+            "kind": "Watch",
             "title": "",
             "text": "",
             "link": ""
@@ -240,7 +220,27 @@
         "item_0",
         "item_1",
         "item_2"
-      ]
+      ],
+      "settings": {
+        "heading": "Listen & read",
+        "note": "For the evenings",
+        "spotify": "",
+        "label": "Soundtrack",
+        "title": "",
+        "by": "",
+        "length": "",
+        "tracks": "",
+        "tracks_label": "Et par numre fra listen",
+        "play_label": "Lyt her",
+        "open_label": "Open in Spotify",
+        "consent": "Plays via Spotify. When you press play, Spotify's player loads and sets its own cookies.",
+        "height": "352",
+        "follow_link": "",
+        "follow_label": "Follow Forma on Spotify",
+        "side_heading": "On the nightstand",
+        "space_top": 0,
+        "space_bottom": 64
+      }
     },
     "ritual": {
       "type": "forma-places-feature",
@@ -248,11 +248,11 @@
         "image": "",
         "side": "right",
         "badge": "",
-        "label": "Sæsonens ritual",
+        "label": "Ritual of the season",
         "name": "",
         "text": "",
         "link": "",
-        "button_1": "Læs ritualet",
+        "button_1": "Read the ritual",
         "link_1": "",
         "new_tab_1": false,
         "button_2": "",
@@ -260,44 +260,10 @@
         "new_tab_2": false,
         "space_top": 0,
         "space_bottom": 64
-      },
-      "blocks": {},
-      "block_order": []
+      }
     },
     "earlier": {
       "type": "forma-places-grid",
-      "settings": {
-        "style": "guide",
-        "heading": "Tidligere sæsoner",
-        "note": "Arkivet",
-        "columns": 3,
-        "ratio": "3-2",
-        "show_first": 0,
-        "more_label": "Se alle [count]",
-        "show_map": false,
-        "map_heading": "På kortet",
-        "map_note": "[count] places in Copenhagen",
-        "map_place_label": "Se stedet",
-        "map_style": "light",
-        "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-        "tiles_credit": "© OpenStreetMap contributors",
-        "show_kind_filter": false,
-        "kind_label": "Kategori",
-        "all_label": "Alle",
-        "show_tag_filter": false,
-        "tag_label": "Godt til",
-        "any_label": "Når som helst",
-        "none_text": "",
-        "show_areas": false,
-        "areas_heading": "Efter bydel",
-        "areas_note": "København",
-        "empty_title": "",
-        "empty_text": "",
-        "empty_button": "",
-        "empty_link": "",
-        "space_top": 0,
-        "space_bottom": 64
-      },
       "blocks": {
         "place_0": {
           "type": "place",
@@ -349,25 +315,49 @@
         "place_0",
         "place_1",
         "place_2"
-      ]
+      ],
+      "settings": {
+        "style": "guide",
+        "heading": "Past seasons",
+        "note": "Arkivet",
+        "columns": 3,
+        "ratio": "3-2",
+        "show_first": 0,
+        "more_label": "View all [count]",
+        "show_map": false,
+        "map_heading": "On the map",
+        "map_note": "[count] places in Copenhagen",
+        "map_place_label": "View the place",
+        "map_style": "light",
+        "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "tiles_credit": "© OpenStreetMap contributors",
+        "show_kind_filter": false,
+        "kind_label": "Kategori",
+        "all_label": "All",
+        "show_tag_filter": false,
+        "tag_label": "Good for",
+        "any_label": "Any time",
+        "none_text": "",
+        "show_areas": false,
+        "areas_heading": "Efter bydel",
+        "areas_note": "Copenhagen",
+        "empty_title": "",
+        "empty_text": "",
+        "empty_button": "",
+        "empty_link": "",
+        "space_top": 0,
+        "space_bottom": 64
+      }
     },
     "links": {
       "type": "forma-link-cards",
-      "settings": {
-        "heading": "Mere fra Culture & Edits",
-        "note": "",
-        "style": "text",
-        "columns": 3,
-        "space_top": 0,
-        "space_bottom": 64
-      },
       "blocks": {
         "card_0": {
           "type": "card",
           "settings": {
             "label": "Culture & Edits",
             "title": "Ritualer",
-            "text": "Åbn",
+            "text": "Open",
             "link": "/pages/rituals"
           }
         },
@@ -376,7 +366,7 @@
           "settings": {
             "label": "Culture & Edits",
             "title": "Moderne klassikere",
-            "text": "Åbn",
+            "text": "Open",
             "link": "/pages/modern-classics"
           }
         },
@@ -385,7 +375,7 @@
           "settings": {
             "label": "Cities & Places",
             "title": "Byguides",
-            "text": "Åbn",
+            "text": "Open",
             "link": "/pages/city-guides"
           }
         }
@@ -394,7 +384,15 @@
         "card_0",
         "card_1",
         "card_2"
-      ]
+      ],
+      "settings": {
+        "heading": "More from Culture & Edits",
+        "note": "",
+        "style": "text",
+        "columns": 3,
+        "space_top": 0,
+        "space_bottom": 64
+      }
     }
   },
   "order": [
