@@ -340,8 +340,6 @@
         "show_breadcrumb": true,
         "breadcrumb_home": "Home",
         "breadcrumb_current": "Brands",
-        "head_pad_side": 48,
-        "head_pad_side_mobile": 16,
         "title_style": "landing"
       }
     }
