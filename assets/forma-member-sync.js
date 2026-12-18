@@ -42,7 +42,8 @@
     "forma_style_edition_intro_v1",
     "forma_notification_preferences",
     "forma_privacy_preferences",
-    "forma_for_you_feedback_v1"
+    "forma_for_you_feedback_v1",
+    "forma_saved_places"
   ];
 
   /* How each list item is recognised across devices */
@@ -51,7 +52,8 @@
     forma_followed_brands: (item) => item?.handle || item?.name,
     forma_wish_collections: (item) => item?.id,
     forma_activity: (item) => item?.id,
-    forma_recently_viewed_products: (item) => item?.handle || item?.id
+    forma_recently_viewed_products: (item) => item?.handle || item?.id,
+    forma_saved_places: (item) => item?.handle
   };
 
   /* The events the rest of Forma listens to, per key */

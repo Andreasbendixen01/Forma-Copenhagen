@@ -4,34 +4,102 @@
   The filter chips are made from the cards themselves: one row from
   "Kind", one from "Good for". The neighbourhood index is made from "Area".
   With no cards, the live page shows a short "coming" note instead.
+
+  "Places from" can switch the cards to the shared place data: the
+  metaobject Forma place (Content → Metaobjects), which the app reads
+  too. Then the places of one category and city are shown, and the
+  cards in this section are only used while there are no such places.
 {%- endcomment -%}
 {%- render 'forma-places-assets', section: section -%}
 {%- liquid
   assign s = section.settings
+  assign want_cat = s.place_category | strip | downcase
+  assign want_city = s.place_city | strip | downcase
+  assign use_places = false
+  if s.source == 'places' and s.style != 'guide'
+    for p in shop.metaobjects.forma_place.values
+      assign pc = p.category.value | strip | downcase
+      assign pcity = p.city.value | strip | downcase
+      if want_cat != 'all' and pc != want_cat
+        continue
+      endif
+      if want_city != blank and pcity != want_city
+        continue
+      endif
+      assign use_places = true
+      break
+    endfor
+  endif
+  if use_places
+    assign items = shop.metaobjects.forma_place.values
+  else
+    assign items = section.blocks
+  endif
   assign kinds = ''
   assign tags = ''
   assign areas = ''
   assign total = 0
   assign pinned = 0
-  for block in section.blocks
-    if block.settings.name == blank
+-%}
+{%- for item in items -%}
+  {%- liquid
+    if use_places
+      assign f_cat = item.category.value | strip | downcase
+      assign f_city = item.city.value | strip | downcase
+      if want_cat != 'all' and f_cat != want_cat
+        continue
+      endif
+      if want_city != blank and f_city != want_city
+        continue
+      endif
+      assign f_name = item.name.value
+      assign f_kind = item.kind.value
+      assign f_area = item.area.value
+      assign f_meta = ''
+      assign f_text = item.text.value
+      assign f_geo = item.coordinates.value
+      assign f_tags = item.good_for.value | join: ', '
+      assign f_action = item.link_label.value
+      assign f_link = item.link.value
+      assign f_new_tab = true
+      assign f_image = item.image.value
+      assign f_attr = ''
+    else
+      assign f_name = item.settings.name
+      assign f_kind = item.settings.kind
+      assign f_area = item.settings.area
+      assign f_meta = item.settings.meta
+      assign f_text = item.settings.text
+      assign f_geo = item.settings.geo
+      assign f_tags = item.settings.tags
+      assign f_action = item.settings.action
+      assign f_link = item.settings.link
+      assign f_new_tab = item.settings.new_tab
+      assign f_image = item.settings.image
+      assign f_attr = item.shopify_attributes
+    endif
+  -%}
+  {%- liquid
+    if f_name == blank
       continue
     endif
     assign total = total | plus: 1
-    if block.settings.geo contains ','
+    if f_geo contains ','
       assign pinned = pinned | plus: 1
     endif
-    if block.settings.kind != blank
-      assign kinds = kinds | append: block.settings.kind | append: '|'
+    if f_kind != blank
+      assign kinds = kinds | append: f_kind | append: '|'
     endif
-    if block.settings.tags != blank
-      assign t = block.settings.tags | replace: ', ', ',' | replace: ',', '|'
+    if f_tags != blank
+      assign t = f_tags | replace: ', ', ',' | replace: ',', '|'
       assign tags = tags | append: t | append: '|'
     endif
-    if block.settings.area != blank
-      assign areas = areas | append: block.settings.area | append: '|'
+    if f_area != blank
+      assign areas = areas | append: f_area | append: '|'
     endif
-  endfor
+  -%}
+{%- endfor -%}
+{%- liquid
   assign kinds = kinds | split: '|' | uniq
   assign tags = tags | split: '|' | uniq
   assign areas = areas | split: '|' | uniq
@@ -84,19 +152,55 @@
           {%- if pinned > 0 -%}
             <ol class="fcp-map2__list" data-fcp-map-list>
               {%- assign pn = 0 -%}
-              {%- for block in section.blocks -%}
-                {%- assign b = block.settings -%}
-                {%- if b.name == blank -%}{%- continue -%}{%- endif -%}
-                {%- unless b.geo contains ',' -%}{%- continue -%}{%- endunless -%}
-                {%- assign ll = b.geo | split: ',' -%}
+              {%- for item in items -%}
+                {%- liquid
+                  if use_places
+                    assign f_cat = item.category.value | strip | downcase
+                    assign f_city = item.city.value | strip | downcase
+                    if want_cat != 'all' and f_cat != want_cat
+                      continue
+                    endif
+                    if want_city != blank and f_city != want_city
+                      continue
+                    endif
+                    assign f_name = item.name.value
+                    assign f_kind = item.kind.value
+                    assign f_area = item.area.value
+                    assign f_meta = ''
+                    assign f_text = item.text.value
+                    assign f_geo = item.coordinates.value
+                    assign f_tags = item.good_for.value | join: ', '
+                    assign f_action = item.link_label.value
+                    assign f_link = item.link.value
+                    assign f_new_tab = true
+                    assign f_image = item.image.value
+                    assign f_attr = ''
+                  else
+                    assign f_name = item.settings.name
+                    assign f_kind = item.settings.kind
+                    assign f_area = item.settings.area
+                    assign f_meta = item.settings.meta
+                    assign f_text = item.settings.text
+                    assign f_geo = item.settings.geo
+                    assign f_tags = item.settings.tags
+                    assign f_action = item.settings.action
+                    assign f_link = item.settings.link
+                    assign f_new_tab = item.settings.new_tab
+                    assign f_image = item.settings.image
+                    assign f_attr = item.shopify_attributes
+                  endif
+                -%}
+                {%- if f_name == blank -%}{%- continue -%}{%- endif -%}
+                {%- unless f_geo contains ',' -%}{%- continue -%}{%- endunless -%}
+                {%- assign ll = f_geo | split: ',' -%}
                 {%- assign lat = ll[0] | strip -%}
                 {%- assign lng = ll[1] | strip -%}
                 {%- assign pn = pn | plus: 1 -%}
-                {%- capture meta -%}{{ b.area }}{% if b.area != blank and b.kind != blank %} · {% endif %}{{ b.kind }}{%- endcapture -%}
+                {%- capture meta -%}{{ f_area }}{% if f_area != blank and f_kind != blank %} · {% endif %}{{ f_kind }}{%- endcapture -%}
                 <li>
-                  <button type="button" class="fcp-map2__item" data-fcp-pin="{{ pn }}" data-lat="{{ lat | escape }}" data-lng="{{ lng | escape }}" data-name="{{ b.name | escape }}" data-meta="{{ meta | escape }}" data-link="{{ b.link | escape }}"{% if b.new_tab %} data-new-tab{% endif %}{% if b.image != blank %} data-img="{{ b.image | image_url: width: 200 }}"{% endif %}>
+                  <button type="button" class="fcp-map2__item" data-fcp-pin="{{ pn }}" data-lat="{{ lat | escape }}" data-lng="{{ lng | escape }}" data-name="{{ f_name | escape }}" data-meta="{{ meta | escape }}" data-link="{{ f_link | escape }}"{% if f_new_tab %} data-new-tab{% endif %}{% if f_image != blank %} data-img="{{ f_image | image_url: width: 200 }}"{% endif %}>
                     <span class="fcp-map2__num">{{ pn | prepend: '0' | slice: -2, 2 }}</span>
-                    <span class="fcp-map2__name">{{ b.name | escape }}{%- if meta != blank -%}<span class="fcp-map2__meta">{{ meta | escape }}</span>{%- endif -%}</span>
+                    <span class="fcp-map2__name">{{ f_name | escape }}{%- if meta != blank -%}<span class="fcp-map2__meta">{{ meta | escape }}</span>{%- endif -%}</span>
                     <span class="fcp-map2__go" aria-hidden="true">→</span>
                   </button>
                 </li>
@@ -139,49 +243,85 @@
 
         <ul class="fcp-grid{% if s.style == 'guide' %} fcp-grid--guide{% endif %}" role="list" style="--fcp-cols: {{ s.columns }}; --fcp-ratio: {{ s.ratio | replace: '-', ' / ' }}">
           {%- assign idx = 0 -%}
-          {%- for block in section.blocks -%}
-            {%- assign b = block.settings -%}
-            {%- if b.name == blank -%}{%- continue -%}{%- endif -%}
+          {%- for item in items -%}
+            {%- liquid
+              if use_places
+                assign f_cat = item.category.value | strip | downcase
+                assign f_city = item.city.value | strip | downcase
+                if want_cat != 'all' and f_cat != want_cat
+                  continue
+                endif
+                if want_city != blank and f_city != want_city
+                  continue
+                endif
+                assign f_name = item.name.value
+                assign f_kind = item.kind.value
+                assign f_area = item.area.value
+                assign f_meta = ''
+                assign f_text = item.text.value
+                assign f_geo = item.coordinates.value
+                assign f_tags = item.good_for.value | join: ', '
+                assign f_action = item.link_label.value
+                assign f_link = item.link.value
+                assign f_new_tab = true
+                assign f_image = item.image.value
+                assign f_attr = ''
+              else
+                assign f_name = item.settings.name
+                assign f_kind = item.settings.kind
+                assign f_area = item.settings.area
+                assign f_meta = item.settings.meta
+                assign f_text = item.settings.text
+                assign f_geo = item.settings.geo
+                assign f_tags = item.settings.tags
+                assign f_action = item.settings.action
+                assign f_link = item.settings.link
+                assign f_new_tab = item.settings.new_tab
+                assign f_image = item.settings.image
+                assign f_attr = item.shopify_attributes
+              endif
+            -%}
+            {%- if f_name == blank -%}{%- continue -%}{%- endif -%}
             {%- assign idx = idx | plus: 1 -%}
             {%- liquid
               assign tag_keys = ''
-              if b.tags != blank
-                assign tlist = b.tags | split: ','
+              if f_tags != blank
+                assign tlist = f_tags | split: ','
                 for t in tlist
                   assign tk = t | strip | handleize
                   assign tag_keys = tag_keys | append: '|' | append: tk
                 endfor
               endif
             -%}
-            <li data-fcp-item data-kind="{{ b.kind | strip | handleize }}" data-tags="{{ tag_keys | remove_first: '|' }}"{% if s.show_first > 0 and idx > s.show_first %} data-fcp-more hidden{% endif %} {{ block.shopify_attributes }}>
-              {%- if b.link != blank -%}
-                <a class="fcp-card{% if s.style == 'guide' %} fcp-card--guide{% endif %}" href="{{ b.link }}"{% if b.new_tab %} target="_blank" rel="noopener"{% endif %}>
+            <li data-fcp-item data-kind="{{ f_kind | strip | handleize }}" data-tags="{{ tag_keys | remove_first: '|' }}"{% if s.show_first > 0 and idx > s.show_first %} data-fcp-more hidden{% endif %} {{ f_attr }}>
+              {%- if f_link != blank -%}
+                <a class="fcp-card{% if s.style == 'guide' %} fcp-card--guide{% endif %}" href="{{ f_link }}"{% if f_new_tab %} target="_blank" rel="noopener"{% endif %}>
               {%- else -%}
                 <div class="fcp-card{% if s.style == 'guide' %} fcp-card--guide{% endif %}">
               {%- endif -%}
                 <span class="fcp-card__media">
                   <span class="fdx-media">
-                    {%- if b.image != blank -%}
-                      {{- b.image | image_url: width: 1200 | image_tag: widths: '400,600,900,1200', sizes: '(max-width: 699px) 50vw, 33vw', loading: 'lazy', alt: b.name -}}
+                    {%- if f_image != blank -%}
+                      {{- f_image | image_url: width: 1200 | image_tag: widths: '400,600,900,1200', sizes: '(max-width: 699px) 50vw, 33vw', loading: 'lazy', alt: f_name -}}
                     {%- else -%}
                       <span class="fdx-placeholder">{{ ph | placeholder_svg_tag }}</span>
                     {%- endif -%}
                   </span>
                 </span>
                 <span class="fcp-card__body">
-                  {%- capture meta -%}{{ b.area }}{% if b.area != blank and b.kind != blank %} · {% endif %}{{ b.kind }}{%- endcapture -%}
+                  {%- capture meta -%}{{ f_area }}{% if f_area != blank and f_kind != blank %} · {% endif %}{{ f_kind }}{%- endcapture -%}
                   {%- if s.style == 'guide' -%}
-                    {%- if b.meta != blank -%}<span class="fdx-label">{{ b.meta | escape }}</span>{%- endif -%}
+                    {%- if f_meta != blank -%}<span class="fdx-label">{{ f_meta | escape }}</span>{%- endif -%}
                   {%- elsif meta != blank -%}
                     <span class="fdx-label">{{ meta | escape }}</span>
                   {%- endif -%}
                   <span class="fcp-card__row">
-                    <h3 class="fcp-card__name">{{ b.name | escape }}</h3>
-                    {%- if b.action != blank -%}<span class="fcp-card__act">{{ b.action | escape }}</span>{%- endif -%}
+                    <h3 class="fcp-card__name">{{ f_name | escape }}</h3>
+                    {%- if f_action != blank -%}<span class="fcp-card__act">{{ f_action | escape }}</span>{%- endif -%}
                   </span>
-                  {%- if b.text != blank -%}<span class="fcp-card__text">{{ b.text | escape }}</span>{%- endif -%}
+                  {%- if f_text != blank -%}<span class="fcp-card__text">{{ f_text | escape }}</span>{%- endif -%}
                 </span>
-              {%- if b.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+              {%- if f_link != blank -%}</a>{%- else -%}</div>{%- endif -%}
             </li>
           {%- endfor -%}
         </ul>
@@ -201,13 +341,50 @@
               {%- if a == blank -%}{%- continue -%}{%- endif -%}
               <div class="fcp-area">
                 <span class="fdx-label">{{ a | escape }}</span>
-                {%- for block in section.blocks -%}
-                  {%- assign ba = block.settings.area | strip -%}
-                  {%- if ba == a and block.settings.name != blank -%}
-                    {%- if block.settings.link != blank -%}
-                      <a href="{{ block.settings.link }}"{% if block.settings.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ block.settings.name | escape }}</a>
+                {%- for item in items -%}
+                  {%- liquid
+                    if use_places
+                      assign f_cat = item.category.value | strip | downcase
+                      assign f_city = item.city.value | strip | downcase
+                      if want_cat != 'all' and f_cat != want_cat
+                        continue
+                      endif
+                      if want_city != blank and f_city != want_city
+                        continue
+                      endif
+                      assign f_name = item.name.value
+                      assign f_kind = item.kind.value
+                      assign f_area = item.area.value
+                      assign f_meta = ''
+                      assign f_text = item.text.value
+                      assign f_geo = item.coordinates.value
+                      assign f_tags = item.good_for.value | join: ', '
+                      assign f_action = item.link_label.value
+                      assign f_link = item.link.value
+                      assign f_new_tab = true
+                      assign f_image = item.image.value
+                      assign f_attr = ''
+                    else
+                      assign f_name = item.settings.name
+                      assign f_kind = item.settings.kind
+                      assign f_area = item.settings.area
+                      assign f_meta = item.settings.meta
+                      assign f_text = item.settings.text
+                      assign f_geo = item.settings.geo
+                      assign f_tags = item.settings.tags
+                      assign f_action = item.settings.action
+                      assign f_link = item.settings.link
+                      assign f_new_tab = item.settings.new_tab
+                      assign f_image = item.settings.image
+                      assign f_attr = item.shopify_attributes
+                    endif
+                  -%}
+                  {%- assign ba = f_area | strip -%}
+                  {%- if ba == a and f_name != blank -%}
+                    {%- if f_link != blank -%}
+                      <a href="{{ f_link }}"{% if f_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ f_name | escape }}</a>
                     {%- else -%}
-                      <span>{{ block.settings.name | escape }}</span>
+                      <span>{{ f_name | escape }}</span>
                     {%- endif -%}
                   {%- endif -%}
                 {%- endfor -%}
@@ -250,6 +427,18 @@
       { "value": "1-1", "label": "Square" },
       { "value": "3-2", "label": "Wide (3:2)" }
     ] },
+    { "type": "header", "content": "Places from" },
+    { "type": "select", "id": "source", "label": "Places from", "default": "cards", "options": [
+      { "value": "cards", "label": "Cards in this section" },
+      { "value": "places", "label": "Forma place (shared with the app)" }
+    ], "info": "Forma place: the places in Content → Metaobjects → Forma place, the same the app shows. The cards are used until there are places of the chosen category and city." },
+    { "type": "select", "id": "place_category", "label": "Category", "default": "all", "options": [
+      { "value": "eat & drink", "label": "Eat & drink" },
+      { "value": "stay", "label": "Stay" },
+      { "value": "shops & studios", "label": "Shops & studios" },
+      { "value": "all", "label": "All" }
+    ] },
+    { "type": "text", "id": "place_city", "label": "City", "default": "Copenhagen", "info": "Empty shows every city." },
     { "type": "range", "id": "show_first", "label": "Cards shown before \"Show all\"", "min": 0, "max": 24, "step": 3, "default": 0, "info": "0 shows every card." },
     { "type": "text", "id": "more_label", "label": "\"Show all\" button", "default": "Show all [count] places" },
     { "type": "header", "content": "Map" },

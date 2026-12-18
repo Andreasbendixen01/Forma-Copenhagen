@@ -531,6 +531,9 @@
         "place_17"
       ],
       "settings": {
+        "source": "places",
+        "place_category": "eat & drink",
+        "place_city": "Copenhagen",
         "style": "place",
         "heading": "All places",
         "note": "[count] in Copenhagen",
