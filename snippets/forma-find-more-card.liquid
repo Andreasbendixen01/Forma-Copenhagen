@@ -1,0 +1,125 @@
+{%- doc -%}
+  FORMA – "Find mere"-kort. Ligger som sidste felt i produktgriddet (kun på sidste side og kun fra 750px).
+  Linkene kommer fra kollektionens metafelt custom.related_collections (højst 5).
+  Vises ikke, når metafeltet er tomt.
+
+  @param {string} [label] - overskrift på kortet (standard "Find mere")
+{%- enddoc -%}
+
+{%- assign forma_related = collection.metafields.custom.related_collections.value -%}
+
+{%- if forma_related != blank and forma_related.size > 0 -%}
+  <div class="forma-find-more" data-forma-find-more>
+    <style>
+      .forma-find-more {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 2;
+        align-self: stretch;
+        min-width: 0;
+      }
+      .product-list[collection-desktop-layout="compact"] > .forma-find-more { grid-row: span 1; grid-template-rows: auto; }
+      .forma-find-more__box {
+        grid-row: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 16px;
+        height: 100%;
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+        box-sizing: border-box;
+        padding: 40px;
+        background: #f5f4f1;
+      }
+      .forma-find-more__label {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.4;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: #6b6b6b;
+      }
+      .forma-find-more__list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .forma-find-more__list > li { margin: 0; padding: 0; }
+      .forma-find-more__link {
+        margin: 0;
+        padding-left: 0;
+        padding-right: 0;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #dcd9d2;
+        font-size: 16px;
+        line-height: 1.35;
+        color: #1a1a1a;
+        text-decoration: none;
+        background: none;
+      }
+      .forma-find-more__arrow { flex: none; }
+      .forma-find-more.is-alone { display: none !important; }
+      @media screen and (max-width: 749px) {
+        .forma-find-more { display: none !important; }
+      }
+    </style>
+    <div class="forma-find-more__box">
+      <p class="forma-find-more__label">{{ label | default: 'Find mere' }}</p>
+      <ul class="forma-find-more__list" role="list">
+        {%- for c in forma_related limit: 5 -%}
+          <li>
+            <a class="forma-find-more__link" href="{{ c.url }}">
+              <span>{{ c.title | escape }}</span>
+              <span class="forma-find-more__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+  <script>
+    /* Find mere-kortet må aldrig stå alene på en række. Gør det, skjules det, og linkene vises
+       i stedet som knapper under kollektionsteksten. Tjekkes igen ved skift af visning, side,
+       sortering, filtre og vinduesstørrelse. */
+    (() => {
+      if (window.__formaFindMore) { window.__formaFindMore.schedule(); return; }
+      let frame = 0;
+      const observers = [];
+      const visible = (el) => el && el.getClientRects().length > 0 && getComputedStyle(el).display !== 'none';
+      const check = () => {
+        frame = 0;
+        let fallback = false;
+        document.querySelectorAll('[data-forma-find-more]').forEach((card) => {
+          card.classList.remove('is-alone');
+          if (!visible(card)) return;
+          let prev = card.previousElementSibling;
+          while (prev && !visible(prev)) prev = prev.previousElementSibling;
+          const alone = !prev || Math.abs(prev.getBoundingClientRect().top - card.getBoundingClientRect().top) > 2;
+          if (alone) { card.classList.add('is-alone'); fallback = true; }
+        });
+        document.documentElement.classList.toggle('forma-find-more-fallback', fallback);
+        observers.forEach((o) => o.takeRecords());
+      };
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(check); };
+      window.__formaFindMore = { schedule };
+      const mo = new MutationObserver(schedule);
+      observers.push(mo);
+      document.querySelectorAll('.shopify-section--main-collection').forEach((el) => {
+        mo.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'collection-desktop-layout', 'collection-mobile-layout'] });
+      });
+      window.addEventListener('resize', schedule);
+      window.addEventListener('load', schedule);
+      document.addEventListener('DOMContentLoaded', schedule);
+      check();
+    })();
+  </script>
+  </div>
+{%- endif -%}

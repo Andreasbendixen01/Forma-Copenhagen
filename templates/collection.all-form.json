@@ -172,11 +172,20 @@
         "hide_product_information": false,
         "color_scheme": ""
       }
+    },
+    "collection_text": {
+      "type": "forma-collection-text",
+      "settings": {
+        "label_read_more": "Læs mere +",
+        "label_read_less": "Læs mindre –",
+        "label_find_more": "Find mere"
+      }
     }
   },
   "order": [
     "collection-banner",
     "categories",
-    "forma_collection_mix"
+    "forma_collection_mix",
+    "collection_text"
   ]
 }

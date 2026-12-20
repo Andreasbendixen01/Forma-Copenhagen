@@ -51,10 +51,19 @@
         "show_filter_values_count": false,
         "open_filters_by_default": false
       }
+    },
+    "collection_text": {
+      "type": "forma-collection-text",
+      "settings": {
+        "label_read_more": "Læs mere +",
+        "label_read_less": "Læs mindre –",
+        "label_find_more": "Find mere"
+      }
     }
   },
   "order": [
     "collection-banner",
-    "main"
+    "main",
+    "collection_text"
   ]
 }

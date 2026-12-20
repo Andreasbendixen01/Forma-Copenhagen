@@ -560,7 +560,17 @@
         {%- endif -%}
 
         <div class="collection">
-          {%- paginate collection.products by section.settings.products_per_page -%}
+          {%- liquid
+            comment
+              Find mere-kortet tæller som ét felt: med 60 pr. side vises 59 produkter + kortet.
+            endcomment
+            assign forma_per_page = section.settings.products_per_page
+            assign forma_related = collection.metafields.custom.related_collections.value
+            if forma_related != blank and forma_related.size > 0
+              assign forma_per_page = forma_per_page | minus: 1
+            endif
+          -%}
+          {%- paginate collection.products by forma_per_page -%}
             {%- if show_filters -%}
               <facets-drawer
                 id="facets-drawer"
@@ -632,6 +642,8 @@
 
                       render 'product-card', product: product, reveal: settings.stagger_products_apparition, position: forloop.index, hide_product_information: section.settings.hide_product_information
                     endfor
+
+                    render 'forma-find-more-card'
                   %}
                 </product-list>
 
@@ -642,10 +654,6 @@
         </div>
       {%- endif -%}
     </div>
-
-    {%- if section.settings.show_bottom_seo_text -%}
-      {%- render 'forma-collection-seo-text' -%}
-    {%- endif -%}
   </div>
 </div>
 
@@ -704,13 +712,6 @@
       "default": true
     },
     {
-      "type": "checkbox",
-      "id": "show_bottom_seo_text",
-      "label": "Show SEO text at the bottom",
-      "info": "Shows the collection metafield \"SEO text (bottom)\" below the products. Hidden when the metafield is empty.",
-      "default": true
-    },
-    {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:global.colors.scheme",
@@ -730,6 +731,7 @@
       "type": "range",
       "id": "products_per_page",
       "label": "t:global.faceting.products_per_page",
+      "info": "Find mere-kortet tæller som ét felt. Med 60 vises 59 produkter + kortet.",
       "min": 8,
       "max": 60,
       "step": 1,

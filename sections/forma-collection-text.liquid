@@ -1,0 +1,277 @@
+{%- comment -%}
+  FORMA – Kollektionstekst (fast skabelon til alle kollektioner)
+  Al tekst står i ét metafelt: custom.seo_text ("SEO text (bottom)", rich text). Sektionen deler den selv op:
+  - Starter teksten med en overskrift, bliver den H2'eren.
+  - Første afsnit derefter er introen (altid synlig). Er der ingen intro, vises sektionen slet ikke.
+  - Resten står bag "Læs mere". Den renderes i HTML'en og skjules kun visuelt.
+  "Find mere" kommer fra custom.related_collections. På desktop vises den som sidste kort i produktgriddet
+  (snippets/forma-find-more-card), på mobil som knapper her.
+{%- endcomment -%}
+
+{%- liquid
+  capture fct_html
+    echo collection.metafields.custom.seo_text | metafield_tag
+  endcapture
+  assign fct_html = fct_html | strip | remove_first: '<div class="metafield-rich_text_field">' | remove_last: '</div>' | strip
+
+  assign fct_heading = ''
+  for level in (1..6)
+    assign fct_open = '<h' | append: level
+    assign fct_check = fct_html | slice: 0, 3
+    if fct_check == fct_open
+      assign fct_close = '</h' | append: level | append: '>'
+      assign fct_heading_html = fct_html | split: fct_close | first
+      assign fct_heading = fct_heading_html | strip_html | strip
+      assign fct_html = fct_html | remove_first: fct_heading_html | remove_first: fct_close | strip
+      break
+    endif
+  endfor
+
+  assign fct_intro = ''
+  assign fct_more = ''
+  if fct_html contains '</p>'
+    assign fct_intro = fct_html | split: '</p>' | first | append: '</p>'
+    assign fct_more = fct_html | remove_first: fct_intro | strip
+  else
+    assign fct_intro = fct_html
+  endif
+
+  comment
+    Alle overskrifter i teksten vises som H2.
+  endcomment
+  for level in (1..6)
+    if level != 2
+      assign fct_from_open = '<h' | append: level
+      assign fct_from_close = '</h' | append: level | append: '>'
+      assign fct_more = fct_more | replace: fct_from_open, '<h2' | replace: fct_from_close, '</h2>'
+      assign fct_intro = fct_intro | replace: fct_from_open, '<h2' | replace: fct_from_close, '</h2>'
+    endif
+  endfor
+
+  assign fct_intro_plain = fct_intro | strip_html | strip
+  assign fct_more_plain = fct_more | strip_html | strip
+  assign fct_related = collection.metafields.custom.related_collections.value
+-%}
+
+{%- if fct_intro_plain != blank -%}
+  <style>
+    #shopify-section-{{ section.id }} .fct {
+      padding-top: 88px;
+      padding-bottom: 96px;
+    }
+    #shopify-section-{{ section.id }} .fct__inner {
+      border-top: 1px solid #1a1a1a;
+      padding-top: 40px;
+    }
+    #shopify-section-{{ section.id }} .fct__column {
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    #shopify-section-{{ section.id }} .fct__label {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.4;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #6b6b6b;
+    }
+    #shopify-section-{{ section.id }} .fct__heading {
+      margin: 0;
+      font-family: var(--heading-font-family);
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -.015em;
+      text-transform: none;
+      color: #1a1a1a;
+    }
+    #shopify-section-{{ section.id }} .fct__intro {
+      font-size: 17px;
+      line-height: 1.7;
+      color: #2b2b2b;
+    }
+    #shopify-section-{{ section.id }} .fct__intro p,
+    #shopify-section-{{ section.id }} .fct__more p { margin: 0 0 1em; }
+    #shopify-section-{{ section.id }} .fct__intro > :last-child,
+    #shopify-section-{{ section.id }} .fct__more > :last-child { margin-bottom: 0; }
+
+    #shopify-section-{{ section.id }} .fct__more:not(.is-open) { display: none; }
+    #shopify-section-{{ section.id }} .fct__more {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #4a4a4a;
+    }
+    #shopify-section-{{ section.id }} .fct__more :is(h2, h3, h4, h5, h6) {
+      margin: 1.75em 0 .6em;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #1a1a1a;
+    }
+    #shopify-section-{{ section.id }} .fct__more > :first-child { margin-top: 0; }
+    #shopify-section-{{ section.id }} :is(.fct__intro, .fct__more) a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      background: none;
+    }
+    #shopify-section-{{ section.id }} :is(.fct__intro, .fct__more) :is(ul, ol) { margin: 0 0 1em; padding-left: 1.2em; }
+
+    #shopify-section-{{ section.id }} .fct__toggle {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin: 0;
+      padding: 0;
+      background: none;
+      border: 0;
+      border-bottom: 1px solid #1a1a1a;
+      border-radius: 0;
+      font-family: inherit;
+      font-size: 13px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #1a1a1a;
+      cursor: pointer;
+    }
+
+    /* Find mere som knapper: altid på mobil, og på desktop når kortet ellers ville stå alene på en række. */
+    #shopify-section-{{ section.id }} .fct__find { display: none; margin-top: 12px; }
+    .forma-find-more-fallback #shopify-section-{{ section.id }} .fct__find { display: block; }
+    #shopify-section-{{ section.id }} .fct__find .fct__label { font-size: 11px; margin-bottom: 12px; }
+    #shopify-section-{{ section.id }} .fct__find-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    #shopify-section-{{ section.id }} .fct__find-list > li { margin: 0; padding: 0; }
+    #shopify-section-{{ section.id }} .fct__find-link {
+      display: inline-block;
+      margin: 0;
+      padding: 12px 14px;
+      border: 1px solid #1a1a1a;
+      font-size: 13px;
+      line-height: 1.3;
+      color: #1a1a1a;
+      text-decoration: none;
+      background: none;
+    }
+
+    @media screen and (max-width: 749px) {
+      #shopify-section-{{ section.id }} .fct { padding-top: 48px; padding-bottom: 40px; }
+      #shopify-section-{{ section.id }} .fct__heading { font-size: 26px; }
+      #shopify-section-{{ section.id }} .fct__intro,
+      #shopify-section-{{ section.id }} .fct__more { font-size: 15px; line-height: 1.65; }
+      #shopify-section-{{ section.id }} .fct__find { display: block; }
+    }
+  </style>
+
+  <div class="color-scheme color-scheme--{{ section.settings.color_scheme.id }}">
+    <div class="container fct">
+      <div class="fct__inner">
+        <div class="fct__column">
+          {%- if fct_heading != blank -%}
+            <h2 class="fct__heading">{{ fct_heading }}</h2>
+          {%- endif -%}
+
+          <div class="fct__intro">{{ fct_intro }}</div>
+
+          {%- if fct_more_plain != blank -%}
+            <div class="fct__more" id="fct-more-{{ section.id }}">{{ fct_more }}</div>
+            <button
+              type="button"
+              class="fct__toggle"
+              aria-expanded="false"
+              aria-controls="fct-more-{{ section.id }}"
+              data-label-open="{{ section.settings.label_read_more | escape }}"
+              data-label-close="{{ section.settings.label_read_less | escape }}"
+            >
+              {{- section.settings.label_read_more | escape -}}
+            </button>
+          {%- endif -%}
+
+          {%- if fct_related != blank and fct_related.size > 0 -%}
+            <nav class="fct__find" aria-label="{{ section.settings.label_find_more | escape }}">
+              <p class="fct__label">{{ section.settings.label_find_more | escape }}</p>
+              <ul class="fct__find-list" role="list">
+                {%- for c in fct_related limit: 5 -%}
+                  <li><a class="fct__find-link" href="{{ c.url }}">{{ c.title | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </nav>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- if fct_more_plain != blank -%}
+    <script>
+      (() => {
+        const section = document.getElementById('shopify-section-{{ section.id }}');
+        const button = section && section.querySelector('.fct__toggle');
+        const more = section && section.querySelector('.fct__more');
+        if (!button || !more) return;
+        button.addEventListener('click', () => {
+          const open = button.getAttribute('aria-expanded') !== 'true';
+          button.setAttribute('aria-expanded', String(open));
+          more.classList.toggle('is-open', open);
+          button.textContent = open ? button.dataset.labelClose : button.dataset.labelOpen;
+        });
+      })();
+    </script>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Forma collection text",
+  "tag": "section",
+  "class": "shopify-section--forma-collection-text",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Teksten kommer fra kollektionens metafelt SEO text (bottom): en overskrift øverst bliver den store H2, første afsnit er introen, og resten står bag Læs mere. Alle overskrifter vises som H2. Find mere kommer fra metafeltet Related collections."
+    },
+    {
+      "type": "text",
+      "id": "label_read_more",
+      "label": "Knap: læs mere",
+      "default": "Læs mere +"
+    },
+    {
+      "type": "text",
+      "id": "label_read_less",
+      "label": "Knap: læs mindre",
+      "default": "Læs mindre –"
+    },
+    {
+      "type": "text",
+      "id": "label_find_more",
+      "label": "Label: find mere (mobil)",
+      "default": "Find mere"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:global.colors.scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    { "name": "Forma collection text" }
+  ],
+  "enabled_on": {
+    "templates": ["collection"]
+  }
+}
+{% endschema %}
