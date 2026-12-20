@@ -500,6 +500,10 @@
     {%- else -%}
       <p class="fcm__empty">{{ 'collection.general.empty_collection' | t }}</p>
     {%- endif -%}
+
+    {%- if section.settings.show_bottom_seo_text -%}
+      {%- render 'forma-collection-seo-text' -%}
+    {%- endif -%}
   </div>
 </div>
 
@@ -761,6 +765,13 @@
       "type": "checkbox",
       "id": "show_description",
       "label": "Vis collectionens beskrivelse",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bottom_seo_text",
+      "label": "Vis SEO-tekst i bunden",
+      "info": "Viser metafeltet \"SEO text (bottom)\" under produkterne. Skjules, når metafeltet er tomt.",
       "default": true
     },
     {

@@ -1,0 +1,51 @@
+{%- comment -%}
+  FORMA – SEO-tekst i bunden af kollektioner
+  Viser kollektionens metafelt custom.seo_text ("SEO text (bottom)", rich text) under produkterne.
+  Vises kun, når metafeltet indeholder tekst. Beskrivelsen (content) bliver stående i toppen.
+{%- endcomment -%}
+
+{%- capture forma_seo_html -%}{{ collection.metafields.custom.seo_text | metafield_tag }}{%- endcapture -%}
+{%- assign forma_seo_plain = forma_seo_html | strip_html | strip -%}
+
+{%- if forma_seo_plain != blank -%}
+  <style>
+    .forma-seo-text {
+      margin-top: clamp(48px, 6vw, 96px);
+      padding-top: clamp(36px, 4.5vw, 64px);
+      padding-bottom: clamp(48px, 6vw, 96px);
+      border-top: 1px solid rgba(0, 0, 0, .1);
+    }
+    .forma-seo-text__inner {
+      max-width: 760px;
+      font-size: 14px;
+      line-height: 1.75;
+      opacity: .78;
+    }
+    .forma-seo-text__inner > :first-child { margin-top: 0; }
+    .forma-seo-text__inner > :last-child { margin-bottom: 0; }
+    .forma-seo-text__inner p { margin: 0 0 1em; }
+    .forma-seo-text__inner h1,
+    .forma-seo-text__inner h2,
+    .forma-seo-text__inner h3,
+    .forma-seo-text__inner h4,
+    .forma-seo-text__inner h5,
+    .forma-seo-text__inner h6 {
+      margin: 2em 0 .6em;
+      font-size: 12px;
+      line-height: 1.5;
+      font-weight: 400;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .forma-seo-text__inner a { text-decoration: underline; text-underline-offset: 3px; }
+    .forma-seo-text__inner ul,
+    .forma-seo-text__inner ol { margin: 0 0 1em; padding-left: 1.2em; }
+    @media screen and (max-width: 699px) {
+      .forma-seo-text__inner { font-size: 13px; line-height: 1.65; }
+    }
+  </style>
+
+  <div class="forma-seo-text">
+    <div class="forma-seo-text__inner rte">{{ forma_seo_html }}</div>
+  </div>
+{%- endif -%}

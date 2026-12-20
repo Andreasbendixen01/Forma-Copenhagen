@@ -642,6 +642,10 @@
         </div>
       {%- endif -%}
     </div>
+
+    {%- if section.settings.show_bottom_seo_text -%}
+      {%- render 'forma-collection-seo-text' -%}
+    {%- endif -%}
   </div>
 </div>
 
@@ -700,6 +704,13 @@
       "default": true
     },
     {
+      "type": "checkbox",
+      "id": "show_bottom_seo_text",
+      "label": "Show SEO text at the bottom",
+      "info": "Shows the collection metafield \"SEO text (bottom)\" below the products. Hidden when the metafield is empty.",
+      "default": true
+    },
+    {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:global.colors.scheme",
@@ -720,9 +731,9 @@
       "id": "products_per_page",
       "label": "t:global.faceting.products_per_page",
       "min": 8,
-      "max": 50,
+      "max": 60,
       "step": 1,
-      "default": 48
+      "default": 60
     },
     {
       "type": "select",
