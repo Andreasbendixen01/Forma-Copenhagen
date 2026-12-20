@@ -4,18 +4,30 @@
   plays when it scrolls into view, the full interview in a pop-up, the founder's
   quote, a few facts, links and the brand's products on Forma.
   Add one "Brand story" block per brand. A story shows once it has a brand name.
+  Or set "Stories from" to Forma story: every "Founder story" entry in Shopify
+  admin → Content → Metaobjects → Forma story is shown, the same as in the app.
 {%- endcomment -%}
 {%- render 'forma-places-assets', section: section -%}
 {%- liquid
   assign s = section.settings
+  assign use_forma = false
+  assign items = section.blocks
+  if s.source == 'forma'
+    assign use_forma = true
+    assign items = shop.metaobjects.forma_story.values
+  endif
   assign live = 0
-  for block in section.blocks
-    if block.settings.brand != blank
+  for item in items
+    if use_forma
+      if item.kind.value == 'Founder story'
+        assign live = live | plus: 1
+      endif
+    elsif item.settings.brand != blank
       assign live = live | plus: 1
     endif
   endfor
   assign shown = live
-  if request.design_mode
+  if request.design_mode and use_forma == false
     assign shown = section.blocks.size
   endif
 -%}
@@ -29,20 +41,80 @@
           <span class="fdx-label fpp-index__label">{{ s.index_label | escape }} · {{ shown }} {{ s.index_unit | escape }}</span>
           <ol class="fpp-index__list">
             {%- assign n = 0 -%}
-            {%- for block in section.blocks -%}
-              {%- assign b = block.settings -%}
-              {%- if b.brand == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+            {%- for item in items -%}
+              {%- liquid
+                if use_forma
+                  if item.kind.value != 'Founder story'
+                    continue
+                  endif
+                  assign mo = item
+                  assign item_id = mo.system.handle
+                  assign mb = mo.brand.value
+                  assign v_brand = mb.brand_name.value | default: mo.title.value
+                  assign v_category = mb.category.value
+                  assign v_year = mb.founded.value
+                  assign v_place = mo.city.value | default: mb.city.value
+                  assign v_founder = mo.person.value
+                  assign v_role = mo.role.value
+                  assign v_quote = mo.quote.value
+                  assign v_text = mo.excerpt.value
+                  assign v_excerpt = ''
+                  assign v_image = mo.image.value
+                  assign v_video = mo.video.value
+                  assign v_video_url = ''
+                  assign v_duration = mo.duration.value
+                  assign v_products = mo.products.value
+                  assign v_collection = mo.collection.value
+                  if v_collection == blank and mb != blank
+                    assign v_collection = collections[mb.system.handle]
+                  endif
+                  assign v_shop_link = v_collection.url
+                  assign v_story_link = ''
+                  assign link_parts = ''
+                  if mo.video_url.value != blank
+                    capture link_parts
+                      render 'forma-video-link', url: mo.video_url.value
+                    endcapture
+                  endif
+                  assign link_parts = link_parts | strip | split: '|'
+                  assign v_vkind = link_parts[0]
+                  assign v_vid = link_parts[1]
+                else
+                  assign b = item.settings
+                  assign item_id = item.id
+                  assign v_brand = b.brand
+                  assign v_category = b.category
+                  assign v_year = b.year
+                  assign v_place = b.place
+                  assign v_founder = b.founder
+                  assign v_role = b.role
+                  assign v_quote = b.quote
+                  assign v_text = b.text
+                  assign v_excerpt = b.excerpt
+                  assign v_image = b.image
+                  assign v_video = b.video
+                  assign v_video_url = b.video_url
+                  assign v_duration = b.duration
+                  assign v_products = b.products
+                  assign v_collection = b.collection
+                  assign v_shop_link = b.shop_link
+                  assign v_story_link = b.story_link
+                  assign v_vkind = ''
+                  assign v_vid = ''
+                endif
+              -%}
+              {%- if v_brand == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
               {%- assign n = n | plus: 1 -%}
-              {%- assign thumb = b.image -%}
-              {%- if thumb == blank and b.excerpt != blank -%}{%- assign thumb = b.excerpt.preview_image -%}{%- endif -%}
+              {%- assign thumb = v_image -%}
+              {%- if thumb == blank and v_excerpt != blank -%}{%- assign thumb = v_excerpt.preview_image -%}{%- endif -%}
               <li>
-                <a class="fpp-index__item" href="#story-{{ block.id }}" data-fpp-jump>
+                <a class="fpp-index__item" href="#story-{{ item_id }}" data-fpp-jump>
                   <span class="fdx-media fpp-index__img">
                     {%- if thumb != blank -%}{{- thumb | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' -}}{%- else -%}<span class="fdx-placeholder">{{ 'lifestyle-1' | placeholder_svg_tag }}</span>{%- endif -%}
                   </span>
                   <span class="fpp-index__txt">
-                    <span class="fdx-label">{% if n < 10 %}0{% endif %}{{ n }}{% if b.duration != blank %} · {{ b.duration | escape }}{% endif %}</span>
-                    <span class="fpp-index__name">{{ b.brand | default: 'Brand name' | escape }}</span>
+                    <span class="fdx-label">{% if n < 10 %}0{% endif %}{{ n }}{% if v_duration != blank %} · {{ v_duration | escape }}{% endif %}</span>
+                    <span class="fpp-index__name">{{ v_brand | default: 'Brand name' | escape }}</span>
                   </span>
                 </a>
               </li>
@@ -52,26 +124,88 @@
       {%- endif -%}
 
       {%- assign n = 0 -%}
-      {%- for block in section.blocks -%}
-        {%- assign b = block.settings -%}
-        {%- if b.brand == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+      {%- for item in items -%}
+        {%- liquid
+                if use_forma
+                  if item.kind.value != 'Founder story'
+                    continue
+                  endif
+                  assign mo = item
+                  assign item_id = mo.system.handle
+                  assign mb = mo.brand.value
+                  assign v_brand = mb.brand_name.value | default: mo.title.value
+                  assign v_category = mb.category.value
+                  assign v_year = mb.founded.value
+                  assign v_place = mo.city.value | default: mb.city.value
+                  assign v_founder = mo.person.value
+                  assign v_role = mo.role.value
+                  assign v_quote = mo.quote.value
+                  assign v_text = mo.excerpt.value
+                  assign v_excerpt = ''
+                  assign v_image = mo.image.value
+                  assign v_video = mo.video.value
+                  assign v_video_url = ''
+                  assign v_duration = mo.duration.value
+                  assign v_products = mo.products.value
+                  assign v_collection = mo.collection.value
+                  if v_collection == blank and mb != blank
+                    assign v_collection = collections[mb.system.handle]
+                  endif
+                  assign v_shop_link = v_collection.url
+                  assign v_story_link = ''
+                  assign link_parts = ''
+                  if mo.video_url.value != blank
+                    capture link_parts
+                      render 'forma-video-link', url: mo.video_url.value
+                    endcapture
+                  endif
+                  assign link_parts = link_parts | strip | split: '|'
+                  assign v_vkind = link_parts[0]
+                  assign v_vid = link_parts[1]
+                else
+                  assign b = item.settings
+                  assign item_id = item.id
+                  assign v_brand = b.brand
+                  assign v_category = b.category
+                  assign v_year = b.year
+                  assign v_place = b.place
+                  assign v_founder = b.founder
+                  assign v_role = b.role
+                  assign v_quote = b.quote
+                  assign v_text = b.text
+                  assign v_excerpt = b.excerpt
+                  assign v_image = b.image
+                  assign v_video = b.video
+                  assign v_video_url = b.video_url
+                  assign v_duration = b.duration
+                  assign v_products = b.products
+                  assign v_collection = b.collection
+                  assign v_shop_link = b.shop_link
+                  assign v_story_link = b.story_link
+                  assign v_vkind = ''
+                  assign v_vid = ''
+                endif
+              -%}
+              {%- if v_brand == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
         {%- assign n = n | plus: 1 -%}
         {%- liquid
-          assign brand = b.brand | default: 'Brand name'
+          assign brand = v_brand | default: 'Brand name'
           assign num = n
           if n < 10
             assign num = '0' | append: n
           endif
           assign kind = ''
-          if b.video != blank
+          if v_video != blank
             assign kind = 'shopify'
-          elsif b.video_url != blank
-            assign kind = b.video_url.type
+          elsif v_video_url != blank
+            assign kind = v_video_url.type
+          elsif v_vkind != blank
+            assign kind = v_vkind
           endif
-          assign film_id = 'fpp-film-' | append: block.id
-          assign poster = b.image
-          if poster == blank and b.excerpt != blank
-            assign poster = b.excerpt.preview_image
+          assign film_id = 'fpp-film-' | append: item_id
+          assign poster = v_image
+          if poster == blank and v_excerpt != blank
+            assign poster = v_excerpt.preview_image
           endif
           assign flip = false
           assign half = n | modulo: 2
@@ -83,20 +217,20 @@
             assign hidden = true
           endif
           assign has_products = false
-          if b.products != blank and b.products.size > 0
+          if v_products != blank and v_products.size > 0
             assign has_products = true
           endif
-          if b.collection != blank
+          if v_collection != blank
             assign has_products = true
           endif
         -%}
-        <section class="fpp-story{% if flip %} fpp-story--flip{% endif %}" id="story-{{ block.id }}" aria-labelledby="story-{{ block.id }}-name"{% if hidden %} hidden data-fpp-more-item{% endif %} {{ block.shopify_attributes }}>
+        <section class="fpp-story{% if flip %} fpp-story--flip{% endif %}" id="story-{{ item_id }}" aria-labelledby="story-{{ item_id }}-name"{% if hidden %} hidden data-fpp-more-item{% endif %} {% unless use_forma %}{{ item.shopify_attributes }}{% endunless %}>
           <header class="fpp-story__head">
             <span class="fpp-story__brand">
               <span class="fdx-serif fpp-story__num">{{ num }}</span>
-              <h2 class="fpp-story__name" id="story-{{ block.id }}-name">{{ brand | escape }}</h2>
+              <h2 class="fpp-story__name" id="story-{{ item_id }}-name">{{ brand | escape }}</h2>
             </span>
-            {%- capture meta -%}{{ b.category }}{% if b.category != blank and b.year != blank %} · {% endif %}{% if b.year != blank %}{{ s.since_label }} {{ b.year }}{% endif %}{%- endcapture -%}
+            {%- capture meta -%}{{ v_category }}{% if v_category != blank and v_year != blank %} · {% endif %}{% if v_year != blank %}{{ s.since_label }} {{ v_year }}{% endif %}{%- endcapture -%}
             {%- if meta != blank -%}<span class="fdx-label fpp-story__meta">{{ meta | escape }}</span>{%- endif -%}
           </header>
 
@@ -109,17 +243,17 @@
                   <span class="fdx-placeholder">{{ 'lifestyle-2' | placeholder_svg_tag }}</span>
                 {%- endif -%}
               </span>
-              {%- if b.excerpt != blank -%}
-                {{ b.excerpt | video_tag: muted: true, loop: true, playsinline: true, preload: 'none', class: 'fpp-story__clip' }}
+              {%- if v_excerpt != blank -%}
+                {{ v_excerpt | video_tag: muted: true, loop: true, playsinline: true, preload: 'none', class: 'fpp-story__clip' }}
               {%- endif -%}
               <span class="fpp-story__shade" aria-hidden="true"></span>
-              {%- if b.excerpt != blank and s.excerpt_chip != blank -%}
+              {%- if v_excerpt != blank and s.excerpt_chip != blank -%}
                 <span class="fpp-story__chip" aria-hidden="true">{{ s.excerpt_chip | escape }}</span>
               {%- endif -%}
               {%- if kind != '' or request.design_mode -%}
                 <span class="fpp-story__watch">
                   <span class="fpp-story__playdot" aria-hidden="true">{%- render 'forma-play-icon' -%}</span>
-                  <span>{{ s.full_label | escape }}{% if b.duration != blank %} · {{ b.duration | escape }}{% endif %}</span>
+                  <span>{{ s.full_label | escape }}{% if v_duration != blank %} · {{ v_duration | escape }}{% endif %}</span>
                 </span>
               {%- endif -%}
             {%- endcapture -%}
@@ -131,24 +265,24 @@
 
             <div class="fpp-story__panel">
               <div class="fpp-story__words">
-                {%- capture who -%}{{ b.founder }}{% if b.founder != blank and b.role != blank %} · {% endif %}{{ b.role }}{%- endcapture -%}
+                {%- capture who -%}{{ v_founder }}{% if v_founder != blank and v_role != blank %} · {% endif %}{{ v_role }}{%- endcapture -%}
                 {%- if who != blank -%}<span class="fdx-label">{{ who | escape }}</span>{%- endif -%}
-                {%- if b.quote != blank -%}<p class="fdx-serif fpp-story__quote">{{ b.quote | escape }}</p>{%- endif -%}
-                {%- if b.text != blank -%}<p class="fpp-story__text">{{ b.text | escape }}</p>{%- endif -%}
-                {%- if request.design_mode and b.brand == blank -%}<p class="fpp-story__text">Add a brand name to show this story. Add a short silent clip as the excerpt and the full interview as the film.</p>{%- endif -%}
+                {%- if v_quote != blank -%}<p class="fdx-serif fpp-story__quote">{{ v_quote | escape }}</p>{%- endif -%}
+                {%- if v_text != blank -%}<p class="fpp-story__text">{{ v_text | escape }}</p>{%- endif -%}
+                {%- if request.design_mode and v_brand == blank -%}<p class="fpp-story__text">Add a brand name to show this story. Add a short silent clip as the excerpt and the full interview as the film.</p>{%- endif -%}
               </div>
               <div class="fpp-story__end">
-                {%- if b.year != blank or b.place != blank or b.category != blank -%}
+                {%- if v_year != blank or v_place != blank or v_category != blank -%}
                   <dl class="fcp-facts">
-                    {%- if b.year != blank -%}<div class="fcp-fact"><dt>{{ s.founded_label | escape }}</dt><dd>{{ b.year | escape }}</dd></div>{%- endif -%}
-                    {%- if b.place != blank -%}<div class="fcp-fact"><dt>{{ s.based_label | escape }}</dt><dd>{{ b.place | escape }}</dd></div>{%- endif -%}
-                    {%- if b.category != blank -%}<div class="fcp-fact"><dt>{{ s.makes_label | escape }}</dt><dd>{{ b.category | escape }}</dd></div>{%- endif -%}
+                    {%- if v_year != blank -%}<div class="fcp-fact"><dt>{{ s.founded_label | escape }}</dt><dd>{{ v_year | escape }}</dd></div>{%- endif -%}
+                    {%- if v_place != blank -%}<div class="fcp-fact"><dt>{{ s.based_label | escape }}</dt><dd>{{ v_place | escape }}</dd></div>{%- endif -%}
+                    {%- if v_category != blank -%}<div class="fcp-fact"><dt>{{ s.makes_label | escape }}</dt><dd>{{ v_category | escape }}</dd></div>{%- endif -%}
                   </dl>
                 {%- endif -%}
-                {%- if b.shop_link != blank or b.story_link != blank -%}
+                {%- if v_shop_link != blank or v_story_link != blank -%}
                   <div class="fcp-actions">
-                    {%- if b.shop_link != blank -%}<a class="fcp-btn fcp-btn--ink" href="{{ b.shop_link }}">{{ s.shop_label | escape }} {{ brand | escape }}</a>{%- endif -%}
-                    {%- if b.story_link != blank -%}<a class="fcp-btn" href="{{ b.story_link }}">{{ s.story_label | escape }}</a>{%- endif -%}
+                    {%- if v_shop_link != blank -%}<a class="fcp-btn fcp-btn--ink" href="{{ v_shop_link }}">{{ s.shop_label | escape }} {{ brand | escape }}</a>{%- endif -%}
+                    {%- if v_story_link != blank -%}<a class="fcp-btn" href="{{ v_story_link }}">{{ s.story_label | escape }}</a>{%- endif -%}
                   </div>
                 {%- endif -%}
               </div>
@@ -159,13 +293,13 @@
             <div class="fpp-story__shop">
               <div class="fpp-story__shophead">
                 <span class="fdx-label">{{ s.products_label | replace: '[brand]', brand | escape }}</span>
-                {%- if b.shop_link != blank and s.see_all != blank -%}<a class="fpp-story__all" href="{{ b.shop_link }}">{{ s.see_all | escape }}</a>{%- endif -%}
+                {%- if v_shop_link != blank and s.see_all != blank -%}<a class="fpp-story__all" href="{{ v_shop_link }}">{{ s.see_all | escape }}</a>{%- endif -%}
               </div>
-              {%- render 'forma-discover-products', products: b.products, collection: b.collection, limit: 4, cols: 4, cols_mobile: 2 -%}
+              {%- render 'forma-discover-products', products: v_products, collection: v_collection, limit: 4, cols: 4, cols_mobile: 2 -%}
             </div>
           {%- endif -%}
 
-          {%- render 'forma-film-dialog', id: film_id, video: b.video, video_url: b.video_url, title: brand, close_label: s.close_label -%}
+          {%- render 'forma-film-dialog', id: film_id, video: v_video, video_url: v_video_url, video_kind: v_vkind, video_id: v_vid, title: brand, close_label: s.close_label -%}
         </section>
       {%- endfor -%}
 
@@ -191,6 +325,7 @@
   "name": "People: brand stories",
   "settings": [
     { "type": "header", "content": "In this issue" },
+    { "type": "select", "id": "source", "label": "Stories from", "options": [ { "value": "blocks", "label": "The blocks below" }, { "value": "forma", "label": "Forma story (shared with the app)" } ], "default": "blocks", "info": "Forma story: every entry of the kind Founder story in Content → Metaobjects → Forma story." },
     { "type": "checkbox", "id": "show_index", "label": "Show the row of brands at the top", "default": true },
     { "type": "text", "id": "index_label", "label": "Row label", "default": "In this issue" },
     { "type": "text", "id": "index_unit", "label": "Word after the count", "default": "brands" },

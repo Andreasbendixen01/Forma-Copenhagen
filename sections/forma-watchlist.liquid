@@ -4,59 +4,103 @@
   why Forma is watching it. Brands not sold on Forma yet are welcome:
   they get a "Not yet on Forma" tag and a link to their own webshop.
   Change the heading each season, e.g. "The Watchlist · Summer 2027".
+  Or set "Brands from" to Forma brand: every brand with the stage Emerging in
+  Shopify admin → Content → Metaobjects → Forma brand, the same as the app.
 {%- endcomment -%}
 {%- render 'forma-discover-assets', section: section -%}
-{%- assign s = section.settings -%}
+{%- liquid
+  assign s = section.settings
+  assign use_forma = false
+  assign items = section.blocks
+  assign count = section.blocks.size
+  if s.source == 'forma'
+    assign use_forma = true
+    assign items = shop.metaobjects.forma_brand.values
+    assign count = 0
+    for item in items
+      if item.stage.value == 'Emerging'
+        assign count = count | plus: 1
+      endif
+    endfor
+  endif
+  assign n = 0
+-%}
 
 <div class="fdx fdx-section">
   <div class="fdx-wrap">
-    {%- if section.blocks.size > 0 -%}
+    {%- if count > 0 -%}
       <section class="fdx-na__group" style="gap:20px" aria-label="{{ s.heading | escape }}">
         <div class="fdx-na__head">
           <h2 class="fdx-serif fdx-na__title">{{ s.heading | escape }}</h2>
-          {%- if s.note != blank -%}<p class="fdx-na__note">{{ s.note | replace: '[count]', section.blocks.size | escape }}</p>{%- endif -%}
+          {%- if s.note != blank -%}<p class="fdx-na__note">{{ s.note | replace: '[count]', count | escape }}</p>{%- endif -%}
         </div>
         <ol class="fdx-watch" role="list" style="--fdx-watch-cols: {{ s.columns }}">
-          {%- for block in section.blocks -%}
+          {%- for item in items -%}
             {%- liquid
-              assign b = block.settings
-              assign name = b.brand | strip
-              assign link = b.link
-              if b.on_forma and link == blank
-                if b.collection != blank
-                  assign link = b.collection.url
-                elsif name != blank
+              if use_forma
+                if item.stage.value != 'Emerging'
+                  continue
+                endif
+                assign name = item.brand_name.value | strip
+                assign v_on_forma = true
+                assign v_place = item.city.value
+                assign v_debut = item.founded.value
+                assign v_category = item.category.value
+                assign v_image = item.image.value
+                assign v_note = item.watching.value
+                assign v_webshop = item.website.value.url
+                assign link = collections[item.system.handle].url
+                if link == blank and name != blank
                   assign link = name | url_for_vendor
                 endif
+              else
+                assign b = item.settings
+                assign name = b.brand | strip
+                assign v_on_forma = b.on_forma
+                assign v_place = b.place
+                assign v_debut = b.debut
+                assign v_category = b.category
+                assign v_image = b.image
+                assign v_note = b.note
+                assign v_webshop = b.webshop
+                assign link = b.link
+                if b.on_forma and link == blank
+                  if b.collection != blank
+                    assign link = b.collection.url
+                  elsif name != blank
+                    assign link = name | url_for_vendor
+                  endif
+                endif
               endif
+              assign n = n | plus: 1
               assign href = link
               if href == blank
-                assign href = b.webshop
+                assign href = v_webshop
               endif
-              assign meta = b.place
-              if b.debut != blank
+              assign meta = v_place
+              if v_debut != blank
                 if meta != blank
                   assign meta = meta | append: ' · '
                 endif
-                assign meta = meta | append: b.debut
+                assign meta = meta | append: v_debut
               endif
-              if b.category != blank
+              if v_category != blank
                 if meta != blank
                   assign meta = meta | append: ' · '
                 endif
-                assign meta = meta | append: b.category
+                assign meta = meta | append: v_category
               endif
-              assign img_alt = b.image.alt | default: name
+              assign img_alt = v_image.alt | default: name
             -%}
-            <li class="fdx-watch__item" {{ block.shopify_attributes }}>
+            <li class="fdx-watch__item" {% unless use_forma %}{{ item.shopify_attributes }}{% endunless %}>
               {%- if href != blank -%}<a class="fdx-watch__media fdx-media" href="{{ href }}"{% if link == blank %} target="_blank" rel="noopener"{% endif %}>{%- else -%}<span class="fdx-watch__media fdx-media">{%- endif -%}
-                {%- if b.image != blank -%}
-                  {{- b.image | image_url: width: 1000 | image_tag: widths: '400,600,800,1000', sizes: '(max-width: 699px) 100vw, 33vw', loading: 'lazy', alt: img_alt -}}
+                {%- if v_image != blank -%}
+                  {{- v_image | image_url: width: 1000 | image_tag: widths: '400,600,800,1000', sizes: '(max-width: 699px) 100vw, 33vw', loading: 'lazy', alt: img_alt -}}
                 {%- elsif request.design_mode -%}
                   <span class="fdx-placeholder">{{ 'lifestyle-2' | placeholder_svg_tag }}</span>
                 {%- endif -%}
-                <span class="fdx-watch__n" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
-                {%- if b.on_forma -%}
+                <span class="fdx-watch__n" aria-hidden="true">{{ n | prepend: '0' | slice: -2, 2 }}</span>
+                {%- if v_on_forma -%}
                   {%- if s.on_label != blank -%}<span class="fdx-watch__tag">{{ s.on_label | escape }}</span>{%- endif -%}
                 {%- elsif s.off_label != blank -%}
                   <span class="fdx-watch__tag fdx-watch__tag--off">{{ s.off_label | escape }}</span>
@@ -65,13 +109,13 @@
               <div class="fdx-watch__body">
                 <h3 class="fdx-watch__name">{{ name | escape }}</h3>
                 {%- if meta != blank -%}<p class="fdx-meta" style="font-size:12px">{{ meta | escape }}</p>{%- endif -%}
-                {%- if b.note != blank -%}
+                {%- if v_note != blank -%}
                   <p class="fdx-label">{{ s.why_label | escape }}</p>
-                  <p class="fdx-watch__note">{{ b.note | escape }}</p>
+                  <p class="fdx-watch__note">{{ v_note | escape }}</p>
                 {%- endif -%}
                 <div class="fdx-actions" style="margin-top:4px">
                   {%- if link != blank -%}<a class="fdx-pill fdx-pill--ink fdx-pill--sm" href="{{ link }}">{{ s.discover_label | escape }} <span aria-hidden="true">→</span></a>{%- endif -%}
-                  {%- if b.webshop != blank and link == blank -%}<a class="fdx-pill fdx-pill--sm" href="{{ b.webshop }}" target="_blank" rel="noopener">{{ s.webshop_label | escape }} <span aria-hidden="true">↗</span></a>{%- endif -%}
+                  {%- if v_webshop != blank and link == blank -%}<a class="fdx-pill fdx-pill--sm" href="{{ v_webshop }}" target="_blank" rel="noopener">{{ s.webshop_label | escape }} <span aria-hidden="true">↗</span></a>{%- endif -%}
                   {%- if name != blank -%}
                     <button type="button" class="fdx-pill fdx-pill--sm fdx-pill--quiet" data-forma-follow-brand data-brand-name="{{ name | escape }}" data-brand-handle="{{ name | handleize }}" aria-pressed="false"><span data-forma-follow-label>+ Follow brand</span></button>
                   {%- endif -%}
@@ -91,6 +135,7 @@
 {
   "name": "The Form: watchlist",
   "settings": [
+    { "type": "select", "id": "source", "label": "Brands from", "options": [ { "value": "blocks", "label": "The blocks below" }, { "value": "forma", "label": "Forma brand (shared with the app)" } ], "default": "blocks", "info": "Forma brand: every brand with the stage Emerging. \"Why we're watching\" is the note." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "The Watchlist · Winter 2026", "info": "Change it each season." },
     { "type": "text", "id": "note", "label": "Note", "default": "[count] brands · chosen by the editors", "info": "[count] is filled in." },
     { "type": "range", "id": "columns", "label": "Brands per row", "min": 2, "max": 4, "step": 1, "default": 3 },

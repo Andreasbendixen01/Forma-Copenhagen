@@ -1,58 +1,99 @@
 {%- comment -%}
   One brand on New on Forma (used by sections/forma-new-brands.liquid).
-  block – the brand block
+  block – the brand block, or
+  mo    – a Forma brand metaobject entry
   s     – the section settings
   style – 'hero' or 'module'
   pos   – number shown on a module
   side  – 'left' or 'right' for a module
 {%- endcomment -%}
 {%- liquid
-        assign b = block.settings
-        assign name = b.brand | strip
-        assign link = b.link
-        if link == blank
-          if b.collection != blank
-            assign link = b.collection.url
-          elsif name != blank
+        comment
+          The brand comes from a block, or from a Forma brand entry (mo) when the
+          section reads from Shopify admin → Content → Metaobjects → Forma brand.
+        endcomment
+        if mo != blank
+          assign name = mo.brand_name.value | strip
+          assign v_place = mo.city.value
+          assign v_founded = mo.founded.value
+          assign v_category = mo.category.value
+          assign v_founder = mo.founder.value
+          assign v_joined = mo.joined_on.value
+          assign v_image = mo.image.value
+          assign v_line = ''
+          assign v_aesthetic = ''
+          assign v_story = mo.intro.value | default: mo.description.value | escape | newline_to_br
+          assign v_webshop = mo.website.value.url
+          assign v_film_link = ''
+          assign v_film_length = ''
+          assign v_products = ''
+          assign v_collection = collections[mo.system.handle]
+          assign link = v_collection.url
+          if v_collection == blank and name != blank
             assign link = name | url_for_vendor
+          endif
+        else
+          assign b = block.settings
+          assign name = b.brand | strip
+          assign v_place = b.place
+          assign v_founded = b.founded
+          assign v_category = b.category
+          assign v_founder = b.founder
+          assign v_joined = b.joined
+          assign v_image = b.image
+          assign v_line = b.line
+          assign v_aesthetic = b.aesthetic
+          assign v_story = b.story
+          assign v_webshop = b.webshop
+          assign v_film_link = b.film_link
+          assign v_film_length = b.film_length
+          assign v_products = b.products
+          assign v_collection = b.collection
+          assign link = b.link
+          if link == blank
+            if b.collection != blank
+              assign link = b.collection.url
+            elsif name != blank
+              assign link = name | url_for_vendor
+            endif
           endif
         endif
         assign meta = ''
-        if b.place != blank
-          assign meta = b.place
+        if v_place != blank
+          assign meta = v_place
         endif
-        if b.founded != blank
-          assign f = s.founded_label | replace: '[year]', b.founded
+        if v_founded != blank
+          assign f = s.founded_label | replace: '[year]', v_founded
           if meta != blank
             assign meta = meta | append: ' · '
           endif
           assign meta = meta | append: f
         endif
-        if b.category != blank
+        if v_category != blank
           if meta != blank
             assign meta = meta | append: ' · '
           endif
-          assign meta = meta | append: b.category
+          assign meta = meta | append: v_category
         endif
         assign joined = ''
-        if b.joined != blank
-          assign joined = b.joined | strip | date: '%-d %b'
+        if v_joined != blank
+          assign joined = v_joined | strip | date: '%-d %b'
         endif
-        assign words = b.aesthetic | split: ','
-        assign img_alt = b.image.alt | default: name
+        assign words = v_aesthetic | split: ','
+        assign img_alt = v_image.alt | default: name
         assign has_products = false
-        if b.products != blank and b.products.size > 0
+        if v_products != blank and v_products.size > 0
           assign has_products = true
-        elsif b.collection != blank and b.collection.products_count > 0
+        elsif v_collection != blank and v_collection.products_count > 0
           assign has_products = true
         endif
       -%}
 
 {%- if style == 'hero' -%}
-<article class="fdx-nb-hero" {{ block.shopify_attributes }}>
+<article class="fdx-nb-hero" {%- if block != blank %} {{ block.shopify_attributes }}{% endif -%}>
           <div class="fdx-nb-hero__media fdx-media">
-            {%- if b.image != blank -%}
-              {{- b.image | image_url: width: 2000 | image_tag: widths: '600,900,1200,1600,2000', sizes: '(max-width: 999px) 100vw, 54vw', alt: img_alt, fetchpriority: 'high' -}}
+            {%- if v_image != blank -%}
+              {{- v_image | image_url: width: 2000 | image_tag: widths: '600,900,1200,1600,2000', sizes: '(max-width: 999px) 100vw, 54vw', alt: img_alt, fetchpriority: 'high' -}}
             {%- else -%}
               <span class="fdx-placeholder">{%- if request.design_mode -%}{{ 'lifestyle-1' | placeholder_svg_tag }}{%- endif -%}</span>
             {%- endif -%}
@@ -64,33 +105,33 @@
             </p>
             <h2 class="fdx-name"><a href="{{ link }}">{{ name | escape }}</a></h2>
             {%- if meta != blank -%}<p class="fdx-meta">{{ meta | escape }}</p>{%- endif -%}
-            {%- if b.line != blank -%}<p class="fdx-quote">“{{ b.line | escape }}”</p>{%- endif -%}
-            {%- if b.founder != blank -%}<p class="fdx-meta">{{ s.founder_label | replace: '[founder]', b.founder | escape }}</p>{%- endif -%}
-            {%- if b.aesthetic != blank -%}
+            {%- if v_line != blank -%}<p class="fdx-quote">“{{ v_line | escape }}”</p>{%- endif -%}
+            {%- if v_founder != blank -%}<p class="fdx-meta">{{ s.founder_label | replace: '[founder]', v_founder | escape }}</p>{%- endif -%}
+            {%- if v_aesthetic != blank -%}
               <ul class="fdx-words" role="list">
                 {%- for w in words -%}{%- assign w = w | strip -%}{%- if w != blank -%}<li>{{ w | escape }}</li>{%- endif -%}{%- endfor -%}
               </ul>
             {%- endif -%}
             <div class="fdx-actions">
               {%- if link != blank -%}<a class="fdx-pill fdx-pill--ink" href="{{ link }}">{{ s.discover_label | escape }} <span aria-hidden="true">→</span></a>{%- endif -%}
-              {%- if b.webshop != blank -%}<a class="fdx-pill" href="{{ b.webshop }}" target="_blank" rel="noopener">{{ s.webshop_label | escape }} <span aria-hidden="true">↗</span></a>{%- endif -%}
+              {%- if v_webshop != blank -%}<a class="fdx-pill" href="{{ v_webshop }}" target="_blank" rel="noopener">{{ s.webshop_label | escape }} <span aria-hidden="true">↗</span></a>{%- endif -%}
               {%- if name != blank -%}
                 <button type="button" class="fdx-pill fdx-pill--quiet" data-forma-follow-brand data-brand-name="{{ name | escape }}" data-brand-handle="{{ name | handleize }}" aria-pressed="false"><span data-forma-follow-label>+ Follow brand</span></button>
               {%- endif -%}
             </div>
-            {%- if b.film_link != blank -%}
-              <a class="fdx-play" href="{{ b.film_link }}">
+            {%- if v_film_link != blank -%}
+              <a class="fdx-play" href="{{ v_film_link }}">
                 <span class="fdx-play__icon">{%- render 'forma-play-icon' -%}</span>
-                <span>{{ s.film_label | escape }}{% if b.film_length != blank %} · {{ b.film_length | escape }}{% endif %}</span>
+                <span>{{ s.film_label | escape }}{% if v_film_length != blank %} · {{ v_film_length | escape }}{% endif %}</span>
               </a>
             {%- endif -%}
           </div>
         </article>
 {%- else -%}
-<article class="fdx-nb fdx-nb--{{ side }}" {{ block.shopify_attributes }}>
+<article class="fdx-nb fdx-nb--{{ side }}" {%- if block != blank %} {{ block.shopify_attributes }}{% endif -%}>
         <div class="fdx-nb__media fdx-media">
-          {%- if b.image != blank -%}
-            {{- b.image | image_url: width: 1800 | image_tag: widths: '600,900,1200,1500,1800', sizes: '(max-width: 999px) 100vw, 48vw', loading: 'lazy', alt: img_alt -}}
+          {%- if v_image != blank -%}
+            {{- v_image | image_url: width: 1800 | image_tag: widths: '600,900,1200,1500,1800', sizes: '(max-width: 999px) 100vw, 48vw', loading: 'lazy', alt: img_alt -}}
           {%- else -%}
             <span class="fdx-placeholder">{%- if request.design_mode -%}{{ 'lifestyle-2' | placeholder_svg_tag }}{%- endif -%}</span>
           {%- endif -%}
@@ -103,28 +144,28 @@
             {%- if joined != blank and s.joined_label != blank -%}{% if meta != blank %} · {% endif %}{{ s.joined_label | replace: '[date]', joined | escape }}{%- endif -%}
           </p>
           <dl class="fdx-facts">
-            {%- if b.founder != blank -%}<dt>{{ s.behind_label | escape }}</dt><dd>{{ b.founder | escape }}</dd>{%- endif -%}
-            {%- if b.aesthetic != blank -%}
+            {%- if v_founder != blank -%}<dt>{{ s.behind_label | escape }}</dt><dd>{{ v_founder | escape }}</dd>{%- endif -%}
+            {%- if v_aesthetic != blank -%}
               <dt>{{ s.aesthetic_label | escape }}</dt>
               <dd>{%- for w in words -%}{{ w | strip | escape }}{%- unless forloop.last %} · {% endunless -%}{%- endfor -%}</dd>
             {%- endif -%}
-            {%- if b.story != blank -%}<dt>{{ s.story_label | escape }}</dt><dd class="fdx-text">{{ b.story }}</dd>{%- elsif b.line != blank -%}<dt>{{ s.story_label | escape }}</dt><dd class="fdx-text">{{ b.line | escape }}</dd>{%- endif -%}
+            {%- if v_story != blank -%}<dt>{{ s.story_label | escape }}</dt><dd class="fdx-text">{{ v_story }}</dd>{%- elsif v_line != blank -%}<dt>{{ s.story_label | escape }}</dt><dd class="fdx-text">{{ v_line | escape }}</dd>{%- endif -%}
           </dl>
-          {%- if b.film_link != blank -%}
-            <a class="fdx-play" href="{{ b.film_link }}">
+          {%- if v_film_link != blank -%}
+            <a class="fdx-play" href="{{ v_film_link }}">
               <span class="fdx-play__icon">{%- render 'forma-play-icon' -%}</span>
-              <span>{{ s.film_label | escape }}{% if b.film_length != blank %} · {{ b.film_length | escape }}{% endif %}</span>
+              <span>{{ s.film_label | escape }}{% if v_film_length != blank %} · {{ v_film_length | escape }}{% endif %}</span>
             </a>
           {%- endif -%}
           <div class="fdx-actions">
             {%- if link != blank -%}<a class="fdx-pill fdx-pill--ink fdx-pill--sm" href="{{ link }}">{{ s.discover_label | escape }} <span aria-hidden="true">→</span></a>{%- endif -%}
-            {%- if b.webshop != blank -%}<a class="fdx-pill fdx-pill--sm" href="{{ b.webshop }}" target="_blank" rel="noopener">{{ s.webshop_label | escape }} <span aria-hidden="true">↗</span></a>{%- endif -%}
+            {%- if v_webshop != blank -%}<a class="fdx-pill fdx-pill--sm" href="{{ v_webshop }}" target="_blank" rel="noopener">{{ s.webshop_label | escape }} <span aria-hidden="true">↗</span></a>{%- endif -%}
             {%- if name != blank -%}
               <button type="button" class="fdx-pill fdx-pill--sm fdx-pill--quiet" data-forma-follow-brand data-brand-name="{{ name | escape }}" data-brand-handle="{{ name | handleize }}" aria-pressed="false"><span data-forma-follow-label>+ Follow brand</span></button>
             {%- endif -%}
           </div>
           {%- if has_products or request.design_mode -%}
-            {%- render 'forma-discover-products', products: b.products, collection: b.collection, limit: s.product_count, cols: s.product_count, cols_mobile: 2 -%}
+            {%- render 'forma-discover-products', products: v_products, collection: v_collection, limit: s.product_count, cols: s.product_count, cols_mobile: 2 -%}
           {%- elsif s.soon_title != blank -%}
             <div class="fdx-nb__soon">
               <p class="fdx-label">{{ s.soon_title | escape }}</p>

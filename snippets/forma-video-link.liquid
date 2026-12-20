@@ -1,0 +1,23 @@
+{%- comment -%}
+  Turns a YouTube or Vimeo link (a plain URL from a metaobject) into
+  "youtube|ID" or "vimeo|ID", the way the film dialog wants it.
+  Renders nothing for any other link.
+  url – the link
+{%- endcomment -%}
+{%- liquid
+  assign u = url | strip
+  if u contains 'youtu.be/'
+    assign id = u | split: 'youtu.be/' | last | split: '?' | first | split: '&' | first
+    echo 'youtube|' | append: id
+  elsif u contains 'youtube.com'
+    if u contains 'v='
+      assign id = u | split: 'v=' | last | split: '&' | first
+    else
+      assign id = u | split: '?' | first | split: '/' | last
+    endif
+    echo 'youtube|' | append: id
+  elsif u contains 'vimeo.com'
+    assign id = u | split: '?' | first | split: '/' | last
+    echo 'vimeo|' | append: id
+  endif
+-%}

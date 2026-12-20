@@ -1,6 +1,8 @@
 {%- comment -%}
   A pop-up film player. Open it with a button carrying data-fpp-open="<id>".
-  id, video (Shopify video), video_url (YouTube / Vimeo), title, close_label
+  id, video (Shopify video), video_url (YouTube / Vimeo setting), title, close_label
+  video_kind + video_id – instead of video_url, for a plain link from a metaobject
+  (see snippets/forma-video-link.liquid)
   Renders nothing without a film. Played and stopped by forma-places-pages.js.
 {%- endcomment -%}
 {%- liquid
@@ -9,10 +11,14 @@
     assign kind = 'shopify'
   elsif video_url != blank
     assign kind = video_url.type
+    assign vid = video_url.id
+  elsif video_kind != blank and video_id != blank
+    assign kind = video_kind
+    assign vid = video_id
   endif
 -%}
 {%- if kind != '' -%}
-  <dialog class="fpp-dialog" id="{{ id }}" data-fpp-dialog data-kind="{{ kind }}"{% if kind != 'shopify' %} data-id="{{ video_url.id | escape }}"{% endif %} aria-label="{{ title | default: 'Film' | escape }}">
+  <dialog class="fpp-dialog" id="{{ id }}" data-fpp-dialog data-kind="{{ kind }}"{% if kind != 'shopify' %} data-id="{{ vid | escape }}"{% endif %} aria-label="{{ title | default: 'Film' | escape }}">
     <button type="button" class="fpp-dialog__close" data-fpp-close aria-label="{{ close_label | default: 'Close' | escape }}"><span aria-hidden="true">×</span></button>
     <div class="fpp-dialog__stage" data-fpp-dstage></div>
     {%- if kind == 'shopify' -%}

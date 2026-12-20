@@ -15,14 +15,29 @@
   assign cutoff = now | minus: window
 
   comment
+    Brands come from the blocks below, or from Shopify admin → Content →
+    Metaobjects → Forma brand ("On Forma since"), shared with the app.
+  endcomment
+  assign use_forma = false
+  assign items = section.blocks
+  if s.source == 'forma'
+    assign use_forma = true
+    assign items = shop.metaobjects.forma_brand.values
+  endif
+
+  comment
     Sort the blocks newest first. Dates are written as 2026-12-09,
     so the timestamp sorts correctly as text.
   endcomment
   assign keys = ''
-  for block in section.blocks
+  for item in items
     assign ts = 0
-    if block.settings.joined != blank
-      assign ts = block.settings.joined | strip | date: '%s' | plus: 0
+    assign joined = item.settings.joined
+    if use_forma
+      assign joined = item.joined_on.value
+    endif
+    if joined != blank
+      assign ts = joined | strip | date: '%s' | plus: 0
     endif
     assign key = ts | prepend: '0000000000' | slice: -10, 10
     assign keys = keys | append: key | append: '|' | append: forloop.index0 | append: ','
@@ -60,7 +75,11 @@
       if s.show_hero and new_list.size > 0
         assign first = 1
         assign hero_idx = new_list[0] | plus: 0
-        render 'forma-new-brand', block: section.blocks[hero_idx], s: s, style: 'hero'
+        if use_forma
+          render 'forma-new-brand', mo: items[hero_idx], s: s, style: 'hero'
+        else
+          render 'forma-new-brand', block: section.blocks[hero_idx], s: s, style: 'hero'
+        endif
       endif
       assign rest = new_list.size | minus: first
     -%}
@@ -80,7 +99,11 @@
               if odd == 0
                 assign side = 'right'
               endif
-              render 'forma-new-brand', block: section.blocks[idx], s: s, style: 'module', pos: forloop.index, side: side
+              if use_forma
+                render 'forma-new-brand', mo: items[idx], s: s, style: 'module', pos: forloop.index, side: side
+              else
+                render 'forma-new-brand', block: section.blocks[idx], s: s, style: 'module', pos: forloop.index, side: side
+              endif
             -%}
           {%- endfor -%}
         </div>
@@ -92,7 +115,11 @@
         assign months = ''
         for i in log_list limit: s.log_limit
           assign idx = i | plus: 0
-          assign m = section.blocks[idx].settings.joined | strip | date: '%B %Y'
+          if use_forma
+            assign m = items[idx].joined_on.value | date: '%B %Y'
+          else
+            assign m = items[idx].settings.joined | strip | date: '%B %Y'
+          endif
           assign months = months | append: m | append: '¶'
         endfor
         assign months = months | split: '¶' | uniq
@@ -108,30 +135,44 @@
             {%- for i in log_list limit: s.log_limit -%}
               {%- liquid
                 assign idx = i | plus: 0
-                assign block = section.blocks[idx]
-                assign b = block.settings
-                assign this_month = b.joined | strip | date: '%B %Y'
-                if this_month != month
-                  continue
-                endif
-                assign name = b.brand | strip
-                assign link = b.link
-                if link == blank
-                  if b.collection != blank
-                    assign link = b.collection.url
-                  elsif name != blank
+                if use_forma
+                  assign mo = items[idx]
+                  assign name = mo.brand_name.value | strip
+                  assign l_place = mo.city.value
+                  assign l_category = mo.category.value
+                  assign l_joined = mo.joined_on.value
+                  assign link = collections[mo.system.handle].url
+                  if link == blank and name != blank
                     assign link = name | url_for_vendor
                   endif
+                else
+                  assign b = items[idx].settings
+                  assign name = b.brand | strip
+                  assign l_place = b.place
+                  assign l_category = b.category
+                  assign l_joined = b.joined
+                  assign link = b.link
+                  if link == blank
+                    if b.collection != blank
+                      assign link = b.collection.url
+                    elsif name != blank
+                      assign link = name | url_for_vendor
+                    endif
+                  endif
+                endif
+                assign this_month = l_joined | strip | date: '%B %Y'
+                if this_month != month
+                  continue
                 endif
               -%}
               <li class="fdx-log__row">
                 <span>
                   <a class="fdx-log__name" href="{{ link }}">{{ name | escape }}</a>
-                  <span class="fdx-log__sub">{{ b.place | escape }}{% if b.place != blank and b.category != blank %} · {% endif %}{{ b.category | escape }}</span>
+                  <span class="fdx-log__sub">{{ l_place | escape }}{% if l_place != blank and l_category != blank %} · {% endif %}{{ l_category | escape }}</span>
                 </span>
-                <span class="fdx-log__cell--place fdx-log__muted">{{ b.place | escape }}</span>
-                <span class="fdx-log__cell--cat fdx-log__muted">{{ b.category | escape }}</span>
-                <span class="fdx-log__cell--date fdx-log__muted">{{ b.joined | strip | date: '%-d %b' }}</span>
+                <span class="fdx-log__cell--place fdx-log__muted">{{ l_place | escape }}</span>
+                <span class="fdx-log__cell--cat fdx-log__muted">{{ l_category | escape }}</span>
+                <span class="fdx-log__cell--date fdx-log__muted">{{ l_joined | strip | date: '%-d %b' }}</span>
                 <span class="fdx-log__cell--follow">
                   {%- if name != blank -%}
                     <button type="button" class="fdx-pill fdx-pill--sm fdx-pill--quiet" data-forma-follow-brand data-brand-name="{{ name | escape }}" data-brand-handle="{{ name | handleize }}" aria-pressed="false"><span data-forma-follow-label>+ Follow brand</span></button>
@@ -155,6 +196,7 @@
   "name": "The Form: new brands",
   "settings": [
     { "type": "paragraph", "content": "Add one block per brand and write the date it joined Forma. The newest brand is shown at the top. Brands leave the top by themselves when they are no longer new, and stay in the arrival log." },
+    { "type": "select", "id": "source", "label": "Brands from", "options": [ { "value": "blocks", "label": "The blocks below" }, { "value": "forma", "label": "Forma brand (shared with the app)" } ], "default": "blocks", "info": "Forma brand: every brand with an \"On Forma since\" date in Content → Metaobjects → Forma brand. The app shows the same." },
     { "type": "range", "id": "new_days", "label": "Show a brand as new for", "min": 14, "max": 364, "step": 7, "unit": "d", "default": 91 },
     { "type": "checkbox", "id": "show_hero", "label": "Show the newest brand big at the top", "default": true },
     { "type": "text", "id": "hero_label", "label": "Label at the top", "default": "Latest arrival" },

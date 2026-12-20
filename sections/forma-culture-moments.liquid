@@ -3,13 +3,25 @@
   A ritual told hour by hour: each moment has a time, a short text and either
   a product (picture and link come from the product) or a place / any link.
   Hidden on the live page until a moment has a title.
+  Or pick a ritual from Forma story: its moments (Forma moment entries) are
+  shown instead of the blocks, the same as in the app.
 {%- endcomment -%}
 {%- render 'forma-places-assets', section: section -%}
 {%- liquid
   assign s = section.settings
+  assign use_forma = false
+  assign items = section.blocks
+  if s.story != blank
+    assign use_forma = true
+    assign items = s.story.moments.value
+  endif
   assign count = 0
-  for block in section.blocks
-    if block.settings.title != blank
+  for item in items
+    if use_forma
+      if item.title.value != blank
+        assign count = count | plus: 1
+      endif
+    elsif item.settings.title != blank
       assign count = count | plus: 1
     endif
   endfor
@@ -21,38 +33,58 @@
       {%- assign note = s.note | escape -%}
       {%- render 'forma-places-head', title: s.heading, note: note -%}
       <ol class="fcu-moments" style="--fcu-cols: {{ s.columns }}">
-        {%- for block in section.blocks -%}
-          {%- assign b = block.settings -%}
-          {%- if b.title == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+        {%- for item in items -%}
           {%- liquid
-            assign p = b.product
-            assign pic = b.image
+            if use_forma
+              assign v_time = item.time.value
+              assign v_title = item.title.value
+              assign v_text = item.text.value
+              assign v_image = item.image.value
+              assign p = item.product.value
+              assign v_link = ''
+              assign v_caption = ''
+              assign v_link_label = ''
+            else
+              assign b = item.settings
+              assign v_time = b.time
+              assign v_title = b.title
+              assign v_text = b.text
+              assign v_image = b.image
+              assign p = b.product
+              assign v_link = b.link
+              assign v_caption = b.caption
+              assign v_link_label = b.link_label
+            endif
+          -%}
+          {%- if v_title == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+          {%- liquid
+            assign pic = v_image
             if pic == blank and p != blank
               assign pic = p.featured_media
             endif
-            assign href = b.link
+            assign href = v_link
             if href == blank and p != blank
               assign href = p.url
             endif
-            assign cap = b.caption
+            assign cap = v_caption
             if cap == blank and p != blank
               assign cap = p.title
             endif
-            assign act = b.link_label
+            assign act = v_link_label
             if act == blank and p != blank
               assign act = s.shop_label
             endif
             assign is_product = false
-            if p != blank and b.image == blank
+            if p != blank and v_image == blank
               assign is_product = true
             endif
           -%}
-          <li class="fcu-moment" {{ block.shopify_attributes }}>
+          <li class="fcu-moment"{% unless use_forma %} {{ item.shopify_attributes }}{% endunless %}>
             <span class="fcu-moment__head">
-              {%- if b.time != blank -%}<span class="fdx-serif fcu-moment__time">{{ b.time | escape }}</span>{%- endif -%}
-              <span class="fcu-moment__title">{{ b.title | default: 'Lay the table' | escape }}</span>
+              {%- if v_time != blank -%}<span class="fdx-serif fcu-moment__time">{{ v_time | escape }}</span>{%- endif -%}
+              <span class="fcu-moment__title">{{ v_title | default: 'Lay the table' | escape }}</span>
             </span>
-            {%- if b.text != blank -%}<span class="fcu-moment__text">{{ b.text | escape }}</span>{%- endif -%}
+            {%- if v_text != blank -%}<span class="fcu-moment__text">{{ v_text | escape }}</span>{%- endif -%}
             {%- capture picture -%}
               <span class="fdx-media fcu-moment__media{% if is_product %} fcu-moment__media--product{% endif %}">
                 {%- if pic != blank -%}
@@ -81,6 +113,7 @@
 {
   "name": "Culture: moments",
   "settings": [
+    { "type": "metaobject", "id": "story", "label": "Ritual from Forma story", "metaobject_type": "forma_story", "info": "Optional. Pick a Ritual entry to show its moments instead of the blocks below, the same as in the app." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "The ritual, hour by hour" },
     { "type": "text", "id": "note", "label": "Note", "default": "From the first candle to the walk home" },
     { "type": "range", "id": "columns", "label": "Moments per row", "min": 2, "max": 6, "step": 1, "default": 4 },

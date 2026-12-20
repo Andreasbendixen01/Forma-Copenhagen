@@ -3,16 +3,52 @@
   A numbered, chosen list of products: each with one line on why it lasts.
   Category chips filter the list; "Show all" opens the rest.
   A classic shows once it has a product. Hidden when the list is empty.
+  Or set "Classics from" to Forma story: every entry of the kind Modern classic in
+  Shopify admin → Content → Metaobjects → Forma story, by its number, as in the app.
 {%- endcomment -%}
 {%- render 'forma-places-assets', section: section -%}
 {%- liquid
   assign s = section.settings
+  assign use_forma = false
+  assign items = section.blocks
+  assign idxs = ''
+  if s.source == 'forma'
+    assign use_forma = true
+    assign items = shop.metaobjects.forma_story.values
+    assign keys = ''
+    for item in items
+      if item.kind.value != 'Modern classic'
+        continue
+      endif
+      assign num = item.number.value | default: 999
+      assign key = num | prepend: '0000' | slice: -4, 4
+      assign keys = keys | append: key | append: '|' | append: forloop.index0 | append: ','
+    endfor
+    assign keys = keys | split: ',' | sort
+    for key in keys
+      assign i = key | split: '|' | last
+      assign idxs = idxs | append: i | append: ','
+    endfor
+  else
+    for item in items
+      assign idxs = idxs | append: forloop.index0 | append: ','
+    endfor
+  endif
+  assign idxs = idxs | split: ','
   assign count = 0
   assign cats = ''
-  for block in section.blocks
-    if block.settings.product != blank
+  for i in idxs
+    assign item = items[i]
+    if use_forma
+      assign v_product = item.products.value.first
+      assign v_category = v_product.type
+    else
+      assign v_product = item.settings.product
+      assign v_category = item.settings.category
+    endif
+    if v_product != blank
       assign count = count | plus: 1
-      assign c = block.settings.category | strip
+      assign c = v_category | strip
       if c != blank
         assign key = '|' | append: c | append: '|'
         unless cats contains key
@@ -22,7 +58,7 @@
     endif
   endfor
   assign shown = count
-  if request.design_mode and count == 0
+  if request.design_mode and count == 0 and use_forma == false
     assign shown = section.blocks.size
   endif
   assign cat_list = cats | split: '|'
@@ -47,24 +83,39 @@
 
       <ol class="fcu-classics__list" style="--fcu-cols: {{ s.columns }}">
         {%- assign n = s.start | minus: 1 -%}
-        {%- for block in section.blocks -%}
-          {%- assign b = block.settings -%}
-          {%- assign p = b.product -%}
+        {%- for i in idxs -%}
+          {%- liquid
+            assign item = items[i]
+            if use_forma
+              assign p = item.products.value.first
+              assign v_image = item.image.value
+              assign v_title = item.title.value
+              assign v_why = item.excerpt.value
+              assign v_category = p.type
+            else
+              assign b = item.settings
+              assign p = b.product
+              assign v_image = b.image
+              assign v_title = b.title
+              assign v_why = b.why
+              assign v_category = b.category
+            endif
+          -%}
           {%- if p == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
           {%- if p == blank and count > 0 -%}{%- continue -%}{%- endif -%}
           {%- assign n = n | plus: 1 -%}
           {%- liquid
-            assign pic = b.image
+            assign pic = v_image
             if pic == blank and p != blank
               assign pic = p.featured_media
             endif
-            assign name = b.title
+            assign name = v_title
             if name == blank and p != blank
               assign name = p.title
             endif
             assign shown_n = n | minus: s.start | plus: 1
           -%}
-          <li class="fcu-classic" data-fcu-item data-cat="{{ b.category | strip | handleize }}"{% if shown_n > s.show_first %} hidden{% endif %} {{ block.shopify_attributes }}>
+          <li class="fcu-classic" data-fcu-item data-cat="{{ v_category | strip | handleize }}"{% if shown_n > s.show_first %} hidden{% endif %} {% unless use_forma %}{{ item.shopify_attributes }}{% endunless %}>
             <a class="fcu-classic__link" href="{{ p.url | default: '#' }}">
               <span class="fdx-media fcu-classic__media">
                 {%- if pic != blank -%}
@@ -76,7 +127,7 @@
               </span>
               <span class="fcu-classic__txt">
                 <span class="fcu-classic__name">{{ name | default: 'The wool rollneck' | escape }}</span>
-                {%- if b.why != blank -%}<span class="fcu-classic__why">{{ b.why | escape }}</span>{%- endif -%}
+                {%- if v_why != blank -%}<span class="fcu-classic__why">{{ v_why | escape }}</span>{%- endif -%}
                 {%- if p != blank -%}<span class="fdx-label fcu-classic__meta">{{ p.vendor | escape }} · {{ p.price | money }}</span>{%- endif -%}
               </span>
             </a>
@@ -95,6 +146,7 @@
 {
   "name": "Culture: classics",
   "settings": [
+    { "type": "select", "id": "source", "label": "Classics from", "options": [ { "value": "blocks", "label": "The blocks below" }, { "value": "forma", "label": "Forma story (shared with the app)" } ], "default": "blocks", "info": "Forma story: every entry of the kind Modern classic, by its Number. The first product is the piece, the Introduction is why it lasts." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "The classics" },
     { "type": "text", "id": "note", "label": "Note", "default": "[count] pieces · updated each season", "info": "[count] becomes the number of classics." },
     { "type": "range", "id": "start", "label": "First number", "min": 1, "max": 10, "step": 1, "default": 2, "info": "2 when No. 01 is shown big above." },

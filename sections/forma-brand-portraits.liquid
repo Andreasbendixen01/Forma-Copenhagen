@@ -2,14 +2,32 @@
   SELECTED BRANDS — BRAND PORTRAITS
   One block per brand: image, why Forma chose it, a few products and a Follow button.
   The Follow button uses the same list as the product pages, so For You learns from it.
+  Or set "Brands from" to Forma brand: every brand with the stage Independent in
+  Shopify admin → Content → Metaobjects → Forma brand, the same as the app.
 {%- endcomment -%}
 {%- render 'forma-discover-assets', section: section -%}
 
 {%- liquid
   assign s = section.settings
+  assign use_forma = false
+  assign items = section.blocks
+  assign count = section.blocks.size
+  if s.source == 'forma'
+    assign use_forma = true
+    assign items = shop.metaobjects.forma_brand.values
+    assign count = 0
+  endif
   assign depts = ''
-  for block in section.blocks
-    assign parts = block.settings.departments | split: ','
+  for item in items
+    if use_forma
+      if item.stage.value != 'Independent'
+        continue
+      endif
+      assign count = count | plus: 1
+      assign parts = item.category.value | split: ','
+    else
+      assign parts = item.settings.departments | split: ','
+    endif
     for part in parts
       assign d = part | strip
       if d != blank
@@ -20,13 +38,13 @@
   assign depts = depts | split: '¶' | uniq
 -%}
 
-{%- if section.blocks.size > 0 -%}
+{%- if count > 0 -%}
 <div class="fdx fdx-section" data-fdx-brands>
   <div class="fdx-wrap" style="display:flex;flex-direction:column;gap:24px">
     {%- if s.heading != blank -%}
       <div class="fdx-na__head">
         <h2 class="fdx-serif fdx-na__title">{{ s.heading | escape }}</h2>
-        {%- if s.note != blank -%}<p class="fdx-na__note">{{ s.note | replace: '[count]', section.blocks.size | escape }}</p>{%- endif -%}
+        {%- if s.note != blank -%}<p class="fdx-na__note">{{ s.note | replace: '[count]', count | escape }}</p>{%- endif -%}
       </div>
     {%- endif -%}
     {%- if s.show_filter and depts.size > 1 -%}
@@ -39,67 +57,106 @@
     {%- endif -%}
 
     <div class="fdx-brands">
-      {%- for block in section.blocks -%}
+      {%- assign n = 0 -%}
+      {%- for item in items -%}
         {%- liquid
-          assign b = block.settings
-          assign name = b.brand | strip
+          if use_forma
+            if item.stage.value != 'Independent'
+              continue
+            endif
+            assign name = item.brand_name.value | strip
+            assign v_departments = item.category.value
+            assign v_image = item.image.value
+            assign v_place = item.city.value
+            assign v_text = ''
+            assign intro = item.intro.value | default: item.description.value
+            if intro != blank
+              assign v_text = intro | escape | newline_to_br | prepend: '<p>' | append: '</p>'
+            endif
+            assign v_quote = ''
+            assign v_founder = item.founder.value
+            assign v_made_in = ''
+            assign v_team = ''
+            assign v_products = ''
+            assign v_collection = collections[item.system.handle]
+            assign v_webshop = item.website.value.url
+            assign link = v_collection.url
+            if link == blank and name != blank
+              assign link = name | url_for_vendor
+            endif
+          else
+            assign b = item.settings
+            assign name = b.brand | strip
+            assign v_departments = b.departments
+            assign v_image = b.image
+            assign v_place = b.place
+            assign v_text = b.text
+            assign v_quote = b.quote
+            assign v_founder = b.founder
+            assign v_made_in = b.made_in
+            assign v_team = b.team
+            assign v_products = b.products
+            assign v_collection = b.collection
+            assign v_webshop = b.webshop
+            assign link = b.link
+            if link == blank
+              if b.collection != blank
+                assign link = b.collection.url
+              elsif name != blank
+                assign link = name | url_for_vendor
+              endif
+            endif
+          endif
           assign side = 'left'
-          assign odd = forloop.index0 | modulo: 2
+          assign odd = n | modulo: 2
           if s.alternate and odd == 1
             assign side = 'right'
           endif
-          assign link = b.link
-          if link == blank
-            if b.collection != blank
-              assign link = b.collection.url
-            elsif name != blank
-              assign link = name | url_for_vendor
-            endif
-          endif
+          assign n = n | plus: 1
           assign dept_keys = ''
-          assign parts = b.departments | split: ','
+          assign parts = v_departments | split: ','
           for part in parts
             assign d = part | strip | handleize
             assign dept_keys = dept_keys | append: d | append: '|'
           endfor
-          assign img_alt = b.image.alt | default: name
+          assign img_alt = v_image.alt | default: name
         -%}
-        <article class="fdx-brand fdx-brand--{{ side }}" data-fdx-dept="{{ dept_keys }}" {{ block.shopify_attributes }}>
+        <article class="fdx-brand fdx-brand--{{ side }}" data-fdx-dept="{{ dept_keys }}" {% unless use_forma %}{{ item.shopify_attributes }}{% endunless %}>
           <div class="fdx-brand__media fdx-media">
-            {%- if b.image != blank -%}
-              {{- b.image | image_url: width: 2000 | image_tag: widths: '600,900,1200,1600,2000', sizes: '(max-width: 999px) 100vw, 58vw', loading: 'lazy', alt: img_alt -}}
+            {%- if v_image != blank -%}
+              {{- v_image | image_url: width: 2000 | image_tag: widths: '600,900,1200,1600,2000', sizes: '(max-width: 999px) 100vw, 58vw', loading: 'lazy', alt: img_alt -}}
             {%- else -%}
               <span class="fdx-placeholder">{%- if request.design_mode -%}{{ 'lifestyle-1' | placeholder_svg_tag }}{%- endif -%}</span>
             {%- endif -%}
           </div>
           <div class="fdx-brand__side">
             <div class="fdx-brand__head">
-              {%- if b.place != blank -%}<p class="fdx-label">{{ b.place | escape }}</p>{%- endif -%}
+              {%- if v_place != blank -%}<p class="fdx-label">{{ v_place | escape }}</p>{%- endif -%}
               <h2 class="fdx-serif fdx-brand__name">{{ name | escape }}</h2>
-              {%- if s.show_badges and b.departments != blank -%}
+              {%- if s.show_badges and v_departments != blank -%}
                 <ul class="fdx-words" role="list">
                   {%- for part in parts -%}{%- assign d = part | strip -%}{%- if d != blank -%}<li>✓ {{ d | escape }}</li>{%- endif -%}{%- endfor -%}
                 </ul>
               {%- endif -%}
-              {%- if b.text != blank -%}<div class="fdx-text">{{ b.text }}</div>{%- endif -%}
+              {%- if v_text != blank -%}<div class="fdx-text">{{ v_text }}</div>{%- endif -%}
             </div>
 
-            {%- if b.quote != blank -%}
+            {%- if v_quote != blank -%}
               <div class="fdx-brand__quote">
-                <p class="fdx-quote">“{{ b.quote | escape }}”</p>
-                {%- if b.founder != blank and s.quote_by != blank -%}<p class="fdx-meta">{{ s.quote_by | replace: '[founder]', b.founder | escape }}</p>{%- endif -%}
+                <p class="fdx-quote">“{{ v_quote | escape }}”</p>
+                {%- if v_founder != blank and s.quote_by != blank -%}<p class="fdx-meta">{{ s.quote_by | replace: '[founder]', v_founder | escape }}</p>{%- endif -%}
               </div>
             {%- endif -%}
 
-            {%- if b.founder != blank or b.made_in != blank or b.team != blank -%}
+            {%- if v_founder != blank or v_made_in != blank or v_team != blank -%}
               <dl class="fdx-facts fdx-facts--row">
-                {%- if b.founder != blank -%}<div><dt>{{ s.founder_label | escape }}</dt><dd>{{ b.founder | escape }}</dd></div>{%- endif -%}
-                {%- if b.made_in != blank -%}<div><dt>{{ s.made_label | escape }}</dt><dd>{{ b.made_in | escape }}</dd></div>{%- endif -%}
-                {%- if b.team != blank -%}<div><dt>{{ s.team_label | escape }}</dt><dd>{{ b.team | escape }}</dd></div>{%- endif -%}
+                {%- if v_founder != blank -%}<div><dt>{{ s.founder_label | escape }}</dt><dd>{{ v_founder | escape }}</dd></div>{%- endif -%}
+                {%- if v_made_in != blank -%}<div><dt>{{ s.made_label | escape }}</dt><dd>{{ v_made_in | escape }}</dd></div>{%- endif -%}
+                {%- if v_team != blank -%}<div><dt>{{ s.team_label | escape }}</dt><dd>{{ v_team | escape }}</dd></div>{%- endif -%}
               </dl>
             {%- endif -%}
 
-            {%- render 'forma-discover-products', products: b.products, collection: b.collection, limit: s.product_count, cols: s.product_count, cols_mobile: s.product_count -%}
+            {%- render 'forma-discover-products', products: v_products, collection: v_collection, limit: s.product_count, cols: s.product_count, cols_mobile: s.product_count -%}
 
             <div class="fdx-brand__actions">
               {%- if name != blank -%}
@@ -111,8 +168,8 @@
               {%- if link != blank -%}
                 <a class="fdx-link" href="{{ link }}"><span>{{ s.explore_label | replace: '[brand]', name | escape }}</span><span aria-hidden="true">→</span></a>
               {%- endif -%}
-              {%- if b.webshop != blank -%}
-                <a class="fdx-link" href="{{ b.webshop }}" target="_blank" rel="noopener"><span>{{ s.webshop_label | escape }}</span><span aria-hidden="true">↗</span></a>
+              {%- if v_webshop != blank -%}
+                <a class="fdx-link" href="{{ v_webshop }}" target="_blank" rel="noopener"><span>{{ s.webshop_label | escape }}</span><span aria-hidden="true">↗</span></a>
               {%- endif -%}
             </div>
           </div>
@@ -127,6 +184,7 @@
 {
   "name": "Brands: portraits",
   "settings": [
+    { "type": "select", "id": "source", "label": "Brands from", "options": [ { "value": "blocks", "label": "The blocks below" }, { "value": "forma", "label": "Forma brand (shared with the app)" } ], "default": "blocks", "info": "Forma brand: every brand with the stage Independent, with its introduction and the products from its collection." },
     { "type": "text", "id": "heading", "label": "Heading", "info": "Optional, e.g. Portraits." },
     { "type": "text", "id": "note", "label": "Note next to the heading", "info": "[count] is filled in, e.g. [count] independent brands." },
     { "type": "range", "id": "product_count", "label": "Products per brand", "min": 2, "max": 4, "step": 1, "default": 3 },

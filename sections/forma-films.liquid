@@ -8,40 +8,84 @@
   Each film has its own link: /pages/<this page>#film-<link name>,
   so New on Forma and the brand pages can point straight to it.
   Video: upload it to Shopify, or paste a YouTube / Vimeo link for long interviews.
+  Or set "Films from" to Forma story: every entry of the kind Film in Shopify
+  admin → Content → Metaobjects → Forma story, newest first, the same as the app.
 {%- endcomment -%}
 {%- render 'forma-discover-assets', section: section -%}
 
 {%- liquid
   assign s = section.settings
+
+  comment
+    The films: the blocks, or the Film entries of Forma story (newest first,
+    by their Published date). idxs holds their positions in items.
+  endcomment
+  assign use_forma = false
+  assign items = section.blocks
+  assign idxs = ''
+  if s.source == 'forma'
+    assign use_forma = true
+    assign items = shop.metaobjects.forma_story.values
+    assign keys = ''
+    for item in items
+      if item.kind.value != 'Film'
+        continue
+      endif
+      assign ts = 0
+      if item.published_on.value != blank
+        assign ts = item.published_on.value | date: '%s' | plus: 0
+      endif
+      assign key = ts | prepend: '0000000000' | slice: -10, 10
+      assign keys = keys | append: key | append: '|' | append: forloop.index0 | append: ','
+    endfor
+    assign keys = keys | split: ',' | sort | reverse
+    for key in keys
+      assign i = key | split: '|' | last
+      assign idxs = idxs | append: i | append: ','
+    endfor
+  else
+    for item in items
+      assign idxs = idxs | append: forloop.index0 | append: ','
+    endfor
+  endif
+  assign idxs = idxs | split: ','
+
   assign featured_index = -1
-  for block in section.blocks
-    if block.settings.featured
-      assign featured_index = forloop.index0
-      break
-    endif
-  endfor
-  if featured_index == -1 and section.blocks.size > 0
-    assign featured_index = 0
+  if use_forma == false
+    for item in items
+      if item.settings.featured
+        assign featured_index = forloop.index0
+        break
+      endif
+    endfor
+  endif
+  if featured_index == -1 and idxs.size > 0
+    assign featured_index = idxs[0] | plus: 0
   endif
 
   assign cats = ''
-  for block in section.blocks
-    if forloop.index0 == featured_index
+  for i in idxs
+    assign idx = i | plus: 0
+    if idx == featured_index
       continue
     endif
-    assign c = block.settings.category | strip
+    if use_forma
+      assign c = items[idx].brand.value.category.value | strip
+    else
+      assign c = items[idx].settings.category | strip
+    endif
     if c != blank
       assign cats = cats | append: c | append: '¶'
     endif
   endfor
   assign cats = cats | split: '¶' | uniq
-  assign others = section.blocks.size | minus: 1
+  assign others = idxs.size | minus: 1
 -%}
 
 <div class="fdx fdx-section" data-fdx-films>
   <div class="fdx-wrap fdx-stack" style="gap: 64px">
 
-    {%- if section.blocks.size == 0 -%}
+    {%- if idxs.size == 0 -%}
       {%- if s.empty_title != blank -%}
         {%- render 'forma-discover-empty', label: s.empty_label, title: s.empty_title, text: s.empty_text, button: s.empty_button, link: s.empty_link -%}
       {%- endif -%}
@@ -50,51 +94,117 @@
     {%- comment -%} The featured film {%- endcomment -%}
     {%- if featured_index > -1 -%}
       {%- liquid
-        assign block = section.blocks[featured_index]
-        assign b = block.settings
-        assign anchor = b.anchor | default: b.brand | default: b.person | default: block.id | handleize
-        assign film_id = 'film-' | append: anchor
-        assign name = b.brand | strip
-        assign link = b.link
-        if link == blank and name != blank
-          assign link = name | url_for_vendor
+        assign item = items[featured_index]
+        if use_forma
+          assign mo = item
+          assign mb = mo.brand.value
+          assign anchor = mo.system.handle
+          assign name = mb.brand_name.value | strip
+          assign link = collections[mb.system.handle].url
+          if link == blank and name != blank
+            assign link = name | url_for_vendor
+          endif
+          assign v_title = mo.title.value
+          assign v_person = mo.person.value
+          assign v_role = mo.role.value
+          assign v_episode = ''
+          assign v_category = mb.category.value
+          assign v_duration = mo.duration.value
+          assign v_video = mo.video.value
+          assign v_image = mo.image.value
+          if v_image == blank and v_video != blank
+            assign v_image = v_video.preview_image
+          endif
+          assign v_teaser = ''
+          assign v_chapters = mo.chapters.value
+          assign v_quote = mo.quote.value
+          assign v_excerpt = ''
+          if mo.excerpt.value != blank
+            assign v_excerpt = mo.excerpt.value | escape | newline_to_br | prepend: '<p>' | append: '</p>'
+          endif
+          assign v_credits = ''
+          assign v_webshop = mb.website.value.url
+          assign v_place = mo.city.value | default: mb.city.value
+          assign v_products = mo.products.value
+          assign v_collection = mo.collection.value
+          if v_collection == blank and mb != blank
+            assign v_collection = collections[mb.system.handle]
+          endif
+          assign link_parts = ''
+          if mo.video_url.value != blank
+            capture link_parts
+              render 'forma-video-link', url: mo.video_url.value
+            endcapture
+          endif
+          assign link_parts = link_parts | strip | split: '|'
+          assign v_vkind = link_parts[0]
+          assign v_vid = link_parts[1]
+        else
+          assign b = item.settings
+          assign anchor = b.anchor | default: b.brand | default: b.person | default: item.id | handleize
+          assign name = b.brand | strip
+          assign link = b.link
+          if link == blank and name != blank
+            assign link = name | url_for_vendor
+          endif
+          assign v_title = b.title
+          assign v_person = b.person
+          assign v_role = b.role
+          assign v_episode = b.episode
+          assign v_category = b.category
+          assign v_duration = b.duration
+          assign v_video = b.video
+          assign v_image = b.image
+          assign v_teaser = b.teaser
+          assign v_chapters = b.chapters
+          assign v_quote = b.quote
+          assign v_excerpt = b.excerpt
+          assign v_credits = b.credits
+          assign v_webshop = b.webshop
+          assign v_place = b.place
+          assign v_products = b.products
+          assign v_collection = b.collection
+          assign v_vkind = b.video_url.type
+          assign v_vid = b.video_url.id
         endif
-        assign img_alt = b.image.alt | default: b.person
+        assign anchor = anchor | handleize
+        assign film_id = 'film-' | append: anchor
+        assign img_alt = v_image.alt | default: v_person
       -%}
-      <section class="fdx-feature" aria-label="{{ s.featured_label | escape }}" {{ block.shopify_attributes }}>
+      <section class="fdx-feature" aria-label="{{ s.featured_label | escape }}" {% unless use_forma %}{{ item.shopify_attributes }}{% endunless %}>
         <div class="fdx-feature__media">
-          {%- if b.teaser != blank -%}
-            <span data-fdx-teaser>{{- b.teaser | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '1800x' -}}</span>
-          {%- elsif b.image != blank -%}
-            {{- b.image | image_url: width: 2000 | image_tag: widths: '800,1200,1600,2000', sizes: '(max-width: 999px) 100vw, 72vw', alt: img_alt, fetchpriority: 'high' -}}
+          {%- if v_teaser != blank -%}
+            <span data-fdx-teaser>{{- v_teaser | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '1800x' -}}</span>
+          {%- elsif v_image != blank -%}
+            {{- v_image | image_url: width: 2000 | image_tag: widths: '800,1200,1600,2000', sizes: '(max-width: 999px) 100vw, 72vw', alt: img_alt, fetchpriority: 'high' -}}
           {%- elsif request.design_mode -%}
             <span class="fdx-placeholder">{{ 'lifestyle-1' | placeholder_svg_tag }}</span>
           {%- endif -%}
           <span class="fdx-feature__shade"></span>
           <div class="fdx-feature__body">
             <div class="fdx-feature__text">
-              <p class="fdx-label">{{ s.featured_label | escape }}{% if b.episode != blank %} · {{ b.episode | escape }}{% endif %}</p>
-              <h2 class="fdx-serif fdx-feature__title">{{ b.title | escape }}</h2>
+              <p class="fdx-label">{{ s.featured_label | escape }}{% if v_episode != blank %} · {{ v_episode | escape }}{% endif %}</p>
+              <h2 class="fdx-serif fdx-feature__title">{{ v_title | escape }}</h2>
               <p class="fdx-feature__by">
-                {{- b.person | escape -}}
-                {%- if b.role != blank %}, {{ b.role | downcase | escape }}{% endif -%}
+                {{- v_person | escape -}}
+                {%- if v_role != blank %}, {{ v_role | downcase | escape }}{% endif -%}
                 {%- if name != blank %} · {{ name | escape }}{% endif -%}
-                {%- if b.duration != blank %} · {{ b.duration | escape }}{% endif -%}
+                {%- if v_duration != blank %} · {{ v_duration | escape }}{% endif -%}
               </p>
             </div>
-            <a class="fdx-feature__play" href="#{{ film_id }}" data-fdx-film-open="{{ film_id }}" aria-label="{{ s.play_label | escape }}: {{ b.title | escape }}">{%- render 'forma-play-icon' -%}</a>
+            <a class="fdx-feature__play" href="#{{ film_id }}" data-fdx-film-open="{{ film_id }}" aria-label="{{ s.play_label | escape }}: {{ v_title | escape }}">{%- render 'forma-play-icon' -%}</a>
           </div>
         </div>
         <aside class="fdx-feature__aside">
-          {%- if b.chapters != blank -%}
+          {%- if v_chapters != blank -%}
             <p class="fdx-label">{{ s.chapters_label | escape }}</p>
-            {%- render 'forma-film-chapters', chapters: b.chapters, film_id: film_id -%}
+            {%- render 'forma-film-chapters', chapters: v_chapters, film_id: film_id -%}
           {%- endif -%}
           {%- if name != blank -%}
             <div class="fdx-feature__brand">
               <p class="fdx-label">{{ s.brand_label | escape }}</p>
               <p class="fdx-name">{{ name | escape }}</p>
-              {%- if b.place != blank -%}<p class="fdx-meta">{{ b.place | escape }}</p>{%- endif -%}
+              {%- if v_place != blank -%}<p class="fdx-meta">{{ v_place | escape }}</p>{%- endif -%}
               <div class="fdx-actions">
                 {%- if link != blank -%}<a class="fdx-pill fdx-pill--paper fdx-pill--sm" href="{{ link }}">{{ s.discover_label | escape }} <span aria-hidden="true">→</span></a>{%- endif -%}
                 <button type="button" class="fdx-pill fdx-pill--sm" data-forma-follow-brand data-brand-name="{{ name | escape }}" data-brand-handle="{{ name | handleize }}" aria-pressed="false"><span data-forma-follow-label>+ Follow brand</span></button>
@@ -110,7 +220,7 @@
       <section class="fdx-na__group" data-fdx-brands aria-label="{{ s.grid_heading | escape }}">
         <div class="fdx-na__head">
           <h2 class="fdx-serif fdx-na__title">{{ s.grid_heading | escape }}</h2>
-          {%- if s.grid_note != blank -%}<p class="fdx-na__note">{{ s.grid_note | replace: '[count]', section.blocks.size }}</p>{%- endif -%}
+          {%- if s.grid_note != blank -%}<p class="fdx-na__note">{{ s.grid_note | replace: '[count]', idxs.size }}</p>{%- endif -%}
         </div>
         {%- if s.show_filter and cats.size > 1 -%}
           <div class="fdx-chips fdx-na__tabs" data-fdx-brand-filter role="group" aria-label="{{ s.filter_label | escape }}">
@@ -121,29 +231,102 @@
           </div>
         {%- endif -%}
         <ul class="fdx-films" role="list">
-          {%- for block in section.blocks -%}
-            {%- if forloop.index0 == featured_index -%}{%- continue -%}{%- endif -%}
+          {%- for i in idxs -%}
+            {%- assign idx = i | plus: 0 -%}
+            {%- if idx == featured_index -%}{%- continue -%}{%- endif -%}
             {%- liquid
-              assign b = block.settings
-              assign anchor = b.anchor | default: b.brand | default: b.person | default: block.id | handleize
-              assign film_id = 'film-' | append: anchor
-              assign img_alt = b.image.alt | default: b.person
-              assign cat = b.category | strip | handleize
+              assign item = items[idx]
+        if use_forma
+          assign mo = item
+          assign mb = mo.brand.value
+          assign anchor = mo.system.handle
+          assign name = mb.brand_name.value | strip
+          assign link = collections[mb.system.handle].url
+          if link == blank and name != blank
+            assign link = name | url_for_vendor
+          endif
+          assign v_title = mo.title.value
+          assign v_person = mo.person.value
+          assign v_role = mo.role.value
+          assign v_episode = ''
+          assign v_category = mb.category.value
+          assign v_duration = mo.duration.value
+          assign v_video = mo.video.value
+          assign v_image = mo.image.value
+          if v_image == blank and v_video != blank
+            assign v_image = v_video.preview_image
+          endif
+          assign v_teaser = ''
+          assign v_chapters = mo.chapters.value
+          assign v_quote = mo.quote.value
+          assign v_excerpt = ''
+          if mo.excerpt.value != blank
+            assign v_excerpt = mo.excerpt.value | escape | newline_to_br | prepend: '<p>' | append: '</p>'
+          endif
+          assign v_credits = ''
+          assign v_webshop = mb.website.value.url
+          assign v_place = mo.city.value | default: mb.city.value
+          assign v_products = mo.products.value
+          assign v_collection = mo.collection.value
+          if v_collection == blank and mb != blank
+            assign v_collection = collections[mb.system.handle]
+          endif
+          assign link_parts = ''
+          if mo.video_url.value != blank
+            capture link_parts
+              render 'forma-video-link', url: mo.video_url.value
+            endcapture
+          endif
+          assign link_parts = link_parts | strip | split: '|'
+          assign v_vkind = link_parts[0]
+          assign v_vid = link_parts[1]
+        else
+          assign b = item.settings
+          assign anchor = b.anchor | default: b.brand | default: b.person | default: item.id | handleize
+          assign name = b.brand | strip
+          assign link = b.link
+          if link == blank and name != blank
+            assign link = name | url_for_vendor
+          endif
+          assign v_title = b.title
+          assign v_person = b.person
+          assign v_role = b.role
+          assign v_episode = b.episode
+          assign v_category = b.category
+          assign v_duration = b.duration
+          assign v_video = b.video
+          assign v_image = b.image
+          assign v_teaser = b.teaser
+          assign v_chapters = b.chapters
+          assign v_quote = b.quote
+          assign v_excerpt = b.excerpt
+          assign v_credits = b.credits
+          assign v_webshop = b.webshop
+          assign v_place = b.place
+          assign v_products = b.products
+          assign v_collection = b.collection
+          assign v_vkind = b.video_url.type
+          assign v_vid = b.video_url.id
+        endif
+        assign anchor = anchor | handleize
+        assign film_id = 'film-' | append: anchor
+        assign img_alt = v_image.alt | default: v_person
+              assign cat = v_category | strip | handleize
             -%}
-            <li data-fdx-dept="{{ cat }}|" {{ block.shopify_attributes }}>
+            <li data-fdx-dept="{{ cat }}|" {% unless use_forma %}{{ item.shopify_attributes }}{% endunless %}>
               <a class="fdx-film-card" href="#{{ film_id }}" data-fdx-film-open="{{ film_id }}">
                 <span class="fdx-media" style="display:block">
-                  {%- if b.image != blank -%}
-                    {{- b.image | image_url: width: 1000 | image_tag: widths: '400,600,800,1000', sizes: '(max-width: 699px) 50vw, 33vw', loading: 'lazy', alt: img_alt -}}
+                  {%- if v_image != blank -%}
+                    {{- v_image | image_url: width: 1000 | image_tag: widths: '400,600,800,1000', sizes: '(max-width: 699px) 50vw, 33vw', loading: 'lazy', alt: img_alt -}}
                   {%- elsif request.design_mode -%}
                     <span class="fdx-placeholder">{{ 'lifestyle-2' | placeholder_svg_tag }}</span>
                   {%- endif -%}
-                  <span class="fdx-film-card__dur"><span class="fdx-play__icon">{%- render 'forma-play-icon' -%}</span>{{ b.duration | default: s.play_label | escape }}</span>
+                  <span class="fdx-film-card__dur"><span class="fdx-play__icon">{%- render 'forma-play-icon' -%}</span>{{ v_duration | default: s.play_label | escape }}</span>
                 </span>
                 <span class="fdx-film-card__info">
-                  <span class="fdx-film-card__person">{{ b.person | escape }}</span>
-                  <span class="fdx-meta" style="font-size:12px">{{ b.role | escape }}{% if b.role != blank and b.brand != blank %} · {% endif %}{{ b.brand | escape }}</span>
-                  <span class="fdx-film-card__title">{{ b.title | escape }}</span>
+                  <span class="fdx-film-card__person">{{ v_person | escape }}</span>
+                  <span class="fdx-meta" style="font-size:12px">{{ v_role | escape }}{% if v_role != blank and name != blank %} · {% endif %}{{ name | escape }}</span>
+                  <span class="fdx-film-card__title">{{ v_title | escape }}</span>
                 </span>
               </a>
             </li>
@@ -154,68 +337,136 @@
   </div>
 
   {%- comment -%} One player per film. Opens on click, or straight away from a #film- link. {%- endcomment -%}
-  {%- for block in section.blocks -%}
+  {%- for i in idxs -%}
     {%- liquid
-      assign b = block.settings
-      assign anchor = b.anchor | default: b.brand | default: b.person | default: block.id | handleize
-      assign film_id = 'film-' | append: anchor
-      assign name = b.brand | strip
-      assign link = b.link
-      if link == blank and name != blank
-        assign link = name | url_for_vendor
-      endif
+      assign item = items[i]
+        if use_forma
+          assign mo = item
+          assign mb = mo.brand.value
+          assign anchor = mo.system.handle
+          assign name = mb.brand_name.value | strip
+          assign link = collections[mb.system.handle].url
+          if link == blank and name != blank
+            assign link = name | url_for_vendor
+          endif
+          assign v_title = mo.title.value
+          assign v_person = mo.person.value
+          assign v_role = mo.role.value
+          assign v_episode = ''
+          assign v_category = mb.category.value
+          assign v_duration = mo.duration.value
+          assign v_video = mo.video.value
+          assign v_image = mo.image.value
+          if v_image == blank and v_video != blank
+            assign v_image = v_video.preview_image
+          endif
+          assign v_teaser = ''
+          assign v_chapters = mo.chapters.value
+          assign v_quote = mo.quote.value
+          assign v_excerpt = ''
+          if mo.excerpt.value != blank
+            assign v_excerpt = mo.excerpt.value | escape | newline_to_br | prepend: '<p>' | append: '</p>'
+          endif
+          assign v_credits = ''
+          assign v_webshop = mb.website.value.url
+          assign v_place = mo.city.value | default: mb.city.value
+          assign v_products = mo.products.value
+          assign v_collection = mo.collection.value
+          if v_collection == blank and mb != blank
+            assign v_collection = collections[mb.system.handle]
+          endif
+          assign link_parts = ''
+          if mo.video_url.value != blank
+            capture link_parts
+              render 'forma-video-link', url: mo.video_url.value
+            endcapture
+          endif
+          assign link_parts = link_parts | strip | split: '|'
+          assign v_vkind = link_parts[0]
+          assign v_vid = link_parts[1]
+        else
+          assign b = item.settings
+          assign anchor = b.anchor | default: b.brand | default: b.person | default: item.id | handleize
+          assign name = b.brand | strip
+          assign link = b.link
+          if link == blank and name != blank
+            assign link = name | url_for_vendor
+          endif
+          assign v_title = b.title
+          assign v_person = b.person
+          assign v_role = b.role
+          assign v_episode = b.episode
+          assign v_category = b.category
+          assign v_duration = b.duration
+          assign v_video = b.video
+          assign v_image = b.image
+          assign v_teaser = b.teaser
+          assign v_chapters = b.chapters
+          assign v_quote = b.quote
+          assign v_excerpt = b.excerpt
+          assign v_credits = b.credits
+          assign v_webshop = b.webshop
+          assign v_place = b.place
+          assign v_products = b.products
+          assign v_collection = b.collection
+          assign v_vkind = b.video_url.type
+          assign v_vid = b.video_url.id
+        endif
+        assign anchor = anchor | handleize
+        assign film_id = 'film-' | append: anchor
+        assign img_alt = v_image.alt | default: v_person
       assign kind = ''
       assign vid = ''
-      if b.video == blank and b.video_url != blank
-        assign kind = b.video_url.type
-        assign vid = b.video_url.id
+      if v_video == blank and v_vkind != blank
+        assign kind = v_vkind
+        assign vid = v_vid
       endif
       assign has_products = false
-      if b.products != blank and b.products.size > 0
+      if v_products != blank and v_products.size > 0
         assign has_products = true
-      elsif b.collection != blank and b.collection.products_count > 0
+      elsif v_collection != blank and v_collection.products_count > 0
         assign has_products = true
       endif
     -%}
-    <dialog class="fdx-film" id="{{ film_id }}" aria-label="{{ b.title | escape }}">
+    <dialog class="fdx-film" id="{{ film_id }}" aria-label="{{ v_title | escape }}">
       <button type="button" class="fdx-film__close" data-fdx-film-close aria-label="{{ s.close_label | escape }}">×</button>
-      <div class="fdx-film__player" data-fdx-player data-kind="{{ kind }}" data-id="{{ vid | escape }}" data-title="{{ b.title | escape }}">
-        {%- if b.video != blank -%}
-          {{- b.video | video_tag: controls: true, preload: 'none', playsinline: true, image_size: '1600x' -}}
-        {%- elsif b.image != blank -%}
-          {{- b.image | image_url: width: 1600 | image_tag: loading: 'lazy', alt: '' -}}
+      <div class="fdx-film__player" data-fdx-player data-kind="{{ kind }}" data-id="{{ vid | escape }}" data-title="{{ v_title | escape }}">
+        {%- if v_video != blank -%}
+          {{- v_video | video_tag: controls: true, preload: 'none', playsinline: true, image_size: '1600x' -}}
+        {%- elsif v_image != blank -%}
+          {{- v_image | image_url: width: 1600 | image_tag: loading: 'lazy', alt: '' -}}
         {%- endif -%}
       </div>
       <div class="fdx-film__body">
         <div class="fdx-film__main">
           <p class="fdx-label">
-            {{- b.episode | escape -}}
-            {%- if b.category != blank %}{% if b.episode != blank %} · {% endif %}{{ b.category | escape }}{% endif -%}
-            {%- if b.duration != blank %} · {{ b.duration | escape }}{% endif -%}
+            {{- v_episode | escape -}}
+            {%- if v_category != blank %}{% if v_episode != blank %} · {% endif %}{{ v_category | escape }}{% endif -%}
+            {%- if v_duration != blank %} · {{ v_duration | escape }}{% endif -%}
           </p>
-          <h2 class="fdx-serif fdx-film__title">{{ b.title | escape }}</h2>
-          <p class="fdx-meta" style="font-size:15px">{{ b.person | escape }}{% if b.role != blank %}, {{ b.role | downcase | escape }}{% endif %}{% if name != blank %} · {{ name | escape }}{% endif %}</p>
-          {%- if b.quote != blank -%}
-            <p class="fdx-quote fdx-film__quote">“{{ b.quote | escape }}”</p>
+          <h2 class="fdx-serif fdx-film__title">{{ v_title | escape }}</h2>
+          <p class="fdx-meta" style="font-size:15px">{{ v_person | escape }}{% if v_role != blank %}, {{ v_role | downcase | escape }}{% endif %}{% if name != blank %} · {{ name | escape }}{% endif %}</p>
+          {%- if v_quote != blank -%}
+            <p class="fdx-quote fdx-film__quote">“{{ v_quote | escape }}”</p>
           {%- endif -%}
-          {%- if b.excerpt != blank -%}<div class="fdx-text">{{ b.excerpt }}</div>{%- endif -%}
-          {%- if b.credits != blank -%}<p class="fdx-film__credits">{{ b.credits | escape }}</p>{%- endif -%}
+          {%- if v_excerpt != blank -%}<div class="fdx-text">{{ v_excerpt }}</div>{%- endif -%}
+          {%- if v_credits != blank -%}<p class="fdx-film__credits">{{ v_credits | escape }}</p>{%- endif -%}
         </div>
         <div class="fdx-film__aside">
-          {%- if b.chapters != blank -%}
+          {%- if v_chapters != blank -%}
             <div>
               <p class="fdx-label" style="margin-bottom:8px">{{ s.chapters_label | escape }}</p>
-              {%- render 'forma-film-chapters', chapters: b.chapters, film_id: film_id, style: 'light' -%}
+              {%- render 'forma-film-chapters', chapters: v_chapters, film_id: film_id, style: 'light' -%}
             </div>
           {%- endif -%}
           {%- if name != blank -%}
             <div class="fdx-film__brand">
               <p class="fdx-label">{{ s.brand_label | escape }}</p>
               <p class="fdx-name" style="font-size:30px">{{ name | escape }}</p>
-              {%- if b.place != blank -%}<p class="fdx-meta">{{ b.place | escape }}</p>{%- endif -%}
+              {%- if v_place != blank -%}<p class="fdx-meta">{{ v_place | escape }}</p>{%- endif -%}
               <div class="fdx-actions">
                 {%- if link != blank -%}<a class="fdx-pill fdx-pill--ink fdx-pill--sm" href="{{ link }}">{{ s.discover_label | escape }} <span aria-hidden="true">→</span></a>{%- endif -%}
-                {%- if b.webshop != blank -%}<a class="fdx-pill fdx-pill--sm" href="{{ b.webshop }}" target="_blank" rel="noopener">{{ s.webshop_label | escape }} <span aria-hidden="true">↗</span></a>{%- endif -%}
+                {%- if v_webshop != blank -%}<a class="fdx-pill fdx-pill--sm" href="{{ v_webshop }}" target="_blank" rel="noopener">{{ s.webshop_label | escape }} <span aria-hidden="true">↗</span></a>{%- endif -%}
                 <button type="button" class="fdx-pill fdx-pill--sm fdx-pill--quiet" data-forma-follow-brand data-brand-name="{{ name | escape }}" data-brand-handle="{{ name | handleize }}" aria-pressed="false"><span data-forma-follow-label>+ Follow brand</span></button>
               </div>
             </div>
@@ -227,7 +478,7 @@
           <div class="fdx-na__head">
             <h3 class="fdx-serif fdx-na__title">{{ s.seen_label | escape }}</h3>
           </div>
-          {%- render 'forma-discover-products', products: b.products, collection: b.collection, limit: 4, cols: 4, cols_mobile: 2 -%}
+          {%- render 'forma-discover-products', products: v_products, collection: v_collection, limit: 4, cols: 4, cols_mobile: 2 -%}
         </div>
       {%- endif -%}
     </dialog>
@@ -239,6 +490,7 @@
   "name": "The Form: films",
   "settings": [
     { "type": "paragraph", "content": "One block per film. Tick \"Featured\" on the film that should fill the top; otherwise the first film is used." },
+    { "type": "select", "id": "source", "label": "Films from", "options": [ { "value": "blocks", "label": "The blocks below" }, { "value": "forma", "label": "Forma story (shared with the app)" } ], "default": "blocks", "info": "Forma story: every entry of the kind Film in Content → Metaobjects → Forma story, newest first. The newest is featured." },
     { "type": "text", "id": "featured_label", "label": "Featured label", "default": "Featured film" },
     { "type": "text", "id": "chapters_label", "label": "Chapters heading", "default": "In this film" },
     { "type": "text", "id": "brand_label", "label": "Brand heading", "default": "The brand" },
