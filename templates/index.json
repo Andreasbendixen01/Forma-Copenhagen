@@ -121,7 +121,7 @@
           "settings": {
             "title": "Journal",
             "text": "Stories from the world of Forma",
-            "link": "shopify://pages/formabrands",
+            "link": "shopify://pages/magazine",
             "image": "shopify://shop_images/Skaermbillede_2026-12-05_kl._21.55.25.png",
             "position": "object-position: 50% 50%"
           }
