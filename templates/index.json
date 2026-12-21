@@ -71,7 +71,7 @@
           "settings": {
             "title": "Wardrobe",
             "text": "Clothes to keep, from houses we trust",
-            "link": "",
+            "link": "shopify://collections/wardrobe",
             "image": "shopify://shop_images/Skaermbillede_2026-10-05_kl._14.36.21.png",
             "position": "object-position: 50% 50%"
           }
