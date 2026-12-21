@@ -81,7 +81,7 @@
           "settings": {
             "title": "The Lifestyle",
             "text": "Skin, body and scent",
-            "link": "",
+            "link": "shopify://collections/all-lifestyle",
             "image": "shopify://shop_images/FRAMA_SCULPTURE_GARDEN_CONTEXT_ESCALIER_HAND_WASH_3_800x_37fd3d2f-7cc6-4e29-b320-232bd6c6d58a.webp",
             "position": "object-position: 50% 50%"
           }
@@ -91,7 +91,7 @@
           "settings": {
             "title": "The Home",
             "text": "Objects for slower days",
-            "link": "",
+            "link": "shopify://collections/home",
             "image": "shopify://shop_images/1123257_1104269015_10_jpg.webp",
             "position": "object-position: 50% 50%"
           }
@@ -101,7 +101,7 @@
           "settings": {
             "title": "The Form",
             "text": "The brands and the people behind them",
-            "link": "",
+            "link": "shopify://collections/the-form",
             "image": "shopify://shop_images/Skaermbillede_2026-10-07_kl._18.28.26.png",
             "position": "object-position: 50% 50%"
           }
@@ -121,7 +121,7 @@
           "settings": {
             "title": "Journal",
             "text": "Stories from the world of Forma",
-            "link": "shopify://blogs/forma-journal",
+            "link": "shopify://pages/magazine",
             "image": "shopify://shop_images/Skaermbillede_2026-12-05_kl._21.55.25.png",
             "position": "object-position: 50% 50%"
           }
