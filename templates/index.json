@@ -111,7 +111,7 @@
           "settings": {
             "title": "Places",
             "text": "Where we eat, drink and stay",
-            "link": "",
+            "link": "shopify://pages/cafe-restaurants",
             "image": "shopify://shop_images/Private_back.jpg",
             "position": "object-position: 50% 50%"
           }
@@ -121,7 +121,7 @@
           "settings": {
             "title": "Journal",
             "text": "Stories from the world of Forma",
-            "link": "shopify://pages/formabrands",
+            "link": "shopify://pages/brands",
             "image": "shopify://shop_images/Skaermbillede_2026-12-05_kl._21.55.25.png",
             "position": "object-position: 50% 50%"
           }
